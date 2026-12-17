@@ -13,6 +13,14 @@
 | D-009 | Native Kotlin/Swift, Next.js, Laravel or NestJS, PostgreSQL and supporting tools are candidates, not final selections. | Provisional | NOT DECIDED |
 | D-010 | Use staged modular architecture unless evidence justifies greater complexity. | Architecture principle | PROVISIONAL |
 | D-011 | Use the existing Nexapay-android repository as the initial project-control workspace. | Operational setup | APPLIED; rename remains open |
+| D-012 | Begin first-round customer discovery with micro-merchants and small businesses, focusing on daily sales close-out and reconciliation pain. | APPROVED DISCOVERY DIRECTION | APPROVED BY OWNER; HYPOTHESIS NOT YET VALIDATED |
+
+## D-012 boundaries
+- Approval is to investigate this segment and problem, not to commit to building the proposed product.
+- First-round target: 10–15 qualitative interviews across varied business types and roles.
+- Research must capture contradictory evidence and current alternatives.
+- No payment initiation, custody, wallet issuance, acquiring, settlement, credential scraping, or autonomous fund movement is authorized by this decision.
+- Review the evidence before deciding whether to continue, narrow, or pivot.
 
 ## New decision template
 - ID / date:
