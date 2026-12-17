@@ -15,8 +15,8 @@
 | Long-term expansion | INTENDED | International, subject to country-by-country feasibility. |
 | Full feature scope | BASELINED IN SOURCE | Twelve product systems and their feature IDs are in the supplied blueprint. |
 | Customer discovery | NOT STARTED | No interviews or customer validation recorded. |
-| Competitor/provider research | NOT STARTED | No verified research register yet. |
-| Legal/regulatory assessment | NOT STARTED | Qualified Ethiopian legal review required. |
+| Competitor/provider research | INITIAL DESK RESEARCH STARTED | Initial NBE, EthSwitch, QR and provider leads documented; partner/API access not verified. |
+| Legal/regulatory assessment | INITIAL ISSUE-SPOTTING COMPLETE | ONPS/10/2025 reviewed; qualified Ethiopian legal opinion still required. |
 | Banking/payment partners | NONE CONFIRMED | No partner or API access may be assumed. |
 | Business model | NOT FINALIZED | Requires validation and financial modeling. |
 | PRD / first-release scope | NOT STARTED | Follows discovery and feasibility. |
@@ -63,7 +63,7 @@
 - [ ] Confirm priority customer segments and discovery access.
 - [ ] Conduct consent-based interviews/observations; avoid unnecessary personal data.
 - [ ] Build problem inventory and evidence/assumption register.
-- [ ] Begin separately labeled desk research into Ethiopia's payment ecosystem.
-- [ ] Run regulatory activity mapping and provider-access research in parallel.
+- [x] Begin separately labeled desk research into Ethiopia's payment ecosystem (initial sources captured; research remains incomplete).
+- [x] Start regulatory activity mapping and provider-access research in parallel (initial issue map created; counsel/provider confirmation pending).
 
 A feature in the blueprint is not automatically legal, integrated, funded, implemented, tested or available. Do not advance status without evidence and required approval.
