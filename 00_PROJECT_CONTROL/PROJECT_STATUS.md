@@ -60,7 +60,7 @@
 - [ ] Owner review/acceptance of this project-control baseline.
 
 ## Stage 1 entry work
-- [ ] Confirm priority customer segments and discovery access.
+- [ ] Owner to approve/reject the proposed first discovery segment (micro-merchants/small businesses) and confirm access to participants.
 - [ ] Conduct consent-based interviews/observations; avoid unnecessary personal data.
 - [ ] Build problem inventory and evidence/assumption register.
 - [x] Begin separately labeled desk research into Ethiopia's payment ecosystem (initial sources captured; research remains incomplete).
