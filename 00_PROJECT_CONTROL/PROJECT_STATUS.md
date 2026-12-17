@@ -1,0 +1,69 @@
+# NEXAPAY Project Status
+
+**Last updated:** 17 December 2026  
+**Current stage:** Stage 0 — Project initialization and governance  
+**Next stage:** Stage 1 — Product discovery  
+**Implementation authorization:** NOT GRANTED
+
+## Verified baseline
+
+| Area | Status | Note |
+|---|---|---|
+| Product name | DRAFT | NEXAPAY is a working name; legal/trademark/domain clearance not verified. |
+| Vision | DRAFT | “The Financial Operating System.” |
+| Initial market | PROPOSED | Ethiopia; owner confirmation still required. |
+| Long-term expansion | INTENDED | International, subject to country-by-country feasibility. |
+| Full feature scope | BASELINED IN SOURCE | Twelve product systems and their feature IDs are in the supplied blueprint. |
+| Customer discovery | NOT STARTED | No interviews or customer validation recorded. |
+| Competitor/provider research | NOT STARTED | No verified research register yet. |
+| Legal/regulatory assessment | NOT STARTED | Qualified Ethiopian legal review required. |
+| Banking/payment partners | NONE CONFIRMED | No partner or API access may be assumed. |
+| Business model | NOT FINALIZED | Requires validation and financial modeling. |
+| PRD / first-release scope | NOT STARTED | Follows discovery and feasibility. |
+| UX/UI | NOT STARTED | No approved design system or screens. |
+| Architecture | PROVISIONAL ONLY | Candidate technologies are hypotheses. |
+| Ledger/database design | NOT STARTED | High-risk financial core requires specialist review. |
+| Backend/mobile/web implementation | NOT STARTED | No product implementation. |
+| Integrations/testing | NOT STARTED | No live integration or test evidence. |
+| Production deployment | NOT STARTED | No production service. |
+| Licenses/approvals | NONE CONFIRMED | Must not be represented as obtained. |
+
+## Stage dashboard
+
+| Stage | Name | Status |
+|---:|---|---|
+| 0 | Project initialization and governance | IN PROGRESS |
+| 1 | Product discovery | NOT STARTED |
+| 2 | Market and competitor research | NOT STARTED |
+| 3 | Regulatory/legal/compliance feasibility | NOT STARTED |
+| 4 | Business model and financial feasibility | NOT STARTED |
+| 5 | Product requirements and scope | NOT STARTED |
+| 6 | User journeys and service design | NOT STARTED |
+| 7 | UX/UI and design system | NOT STARTED |
+| 8 | System architecture | NOT STARTED |
+| 9 | Database and financial ledger engineering | NOT STARTED |
+| 10 | Security, privacy and operational risk | NOT STARTED |
+| 11 | Backend development | NOT STARTED |
+| 12 | Android application | NOT STARTED |
+| 13 | iOS application | NOT STARTED |
+| 14 | Web dashboards and administration | NOT STARTED |
+| 15 | External integrations and partner certification | NOT STARTED |
+| 16 | Quality assurance and testing | NOT STARTED |
+| 17 | Deployment and production operations | NOT STARTED |
+| 18 | Pilot, launch and continuous improvement | NOT STARTED |
+
+## Stage 0 deliverables
+- [x] Establish initial GitHub repository workspace.
+- [x] Add README and governance baseline.
+- [ ] Commit the complete supplied master blueprint verbatim as `MASTER_PROJECT_BLUEPRINT.md`.
+- [ ] Complete control registers and discovery instruments.
+- [ ] Owner review/acceptance of this project-control baseline.
+
+## Stage 1 entry work
+- [ ] Confirm priority customer segments and discovery access.
+- [ ] Conduct consent-based interviews/observations; avoid unnecessary personal data.
+- [ ] Build problem inventory and evidence/assumption register.
+- [ ] Begin separately labeled desk research into Ethiopia's payment ecosystem.
+- [ ] Run regulatory activity mapping and provider-access research in parallel.
+
+A feature in the blueprint is not automatically legal, integrated, funded, implemented, tested or available. Do not advance status without evidence and required approval.
