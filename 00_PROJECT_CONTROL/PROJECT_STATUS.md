@@ -55,8 +55,8 @@
 ## Stage 0 deliverables
 - [x] Establish initial GitHub repository workspace.
 - [x] Add README and governance baseline.
-- [ ] Commit the complete supplied master blueprint verbatim as `MASTER_PROJECT_BLUEPRINT.md`.
-- [ ] Complete control registers and discovery instruments.
+- [x] Commit the complete supplied master blueprint verbatim as `MASTER_PROJECT_BLUEPRINT.md`.
+- [x] Add initial control registers and Stage 1 discovery instruments (drafts; owner review pending).
 - [ ] Owner review/acceptance of this project-control baseline.
 
 ## Stage 1 entry work
