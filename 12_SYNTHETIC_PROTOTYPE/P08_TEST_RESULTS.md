@@ -32,7 +32,7 @@ The existing `engine.py` and `test_engine.py` were not modified.
 ## Local test evidence
 
 Command: `python -m unittest -v`  
-Focused P-08 tests executed in an isolated local Python test harness: **30 passed, 0 failed**.
+Focused P-08 tests executed in an isolated local Python test harness: **31 passed, 0 failed**.
 
 The P-08 test run covered the committed test design in a local source-equivalent harness. It was not a GitHub Actions run, and the fetched repository files were not executed as one combined 72-test repository snapshot during this milestone. The prior P-05 verification remains separately recorded as 42/42 on 19 December 2026. The original engine and its tests were left unchanged.
 
