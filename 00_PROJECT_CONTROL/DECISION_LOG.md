@@ -17,6 +17,7 @@
 | D-013 | Skip merchant interviews for now and proceed with desk-based business-model and feasibility work. | Owner instruction | APPLIED; primary customer validation waived for now |
 | D-014 | Prepare a draft PRD for the proposed merchant reconciliation first-product wedge, preserving all 12 long-term systems and keeping implementation unauthorized. | Process milestone | PRD v0.1 DRAFTED |
 | D-015 | Founder approves progression using PRD v0.1 as the proposed first-release scope for Stage 6 user journeys and service design. | Owner approval | APPROVED FOR STAGE 6 DESIGN ONLY |
+| D-016 | Founder approves progression to Stage 7 UX/UI and design-system drafting based on the Stage 6 service-design direction. | Owner approval | APPROVED FOR DESIGN DOCUMENTATION ONLY |
 
 ## D-012 boundaries
 - Approval is to investigate this segment and problem, not to commit to building the proposed product.
@@ -39,9 +40,13 @@
 
 ## D-015 boundaries
 - Approval authorizes Stage 6 user-journey and service-design documentation only.
-- It does not authorize Stage 7 visual design unless separately approved after review of Stage 6.
 - It does not authorize code, synthetic prototype, real data, provider integration, payment initiation, money movement or production.
-- PRD v0.1 and Stage 6 artifacts remain subject to detailed review and may be revised.
+
+## D-016 boundaries
+- Approval authorizes Stage 7 design documentation and visual specification only.
+- It does not authorize frontend code, a functioning prototype, synthetic-data processing, real financial data, provider integration, payment initiation, money movement or production.
+- Palette, typography and layouts remain draft until founder review.
+- Preserve the master blueprint's complete 12-system / 136-feature scope.
 
 ## New decision template
 - ID / date:
