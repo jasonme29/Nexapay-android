@@ -72,3 +72,12 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - Added adversarial tests for forged proposal metadata, malformed input, malformed snapshots, lineage cycles/branching, sequence violations, ceiling breaches and correction chains.
 - **Verification passed:** GitHub Actions run 50405175553 (run #31) tested exact PR head `bf76fe2e20b3747d8fec9e6954d3f8f577e5ed1a` on Ubuntu 26.04.1 / CPython 3.12.16; **126 passed, 0 failed**. See `P13_TEST_RESULTS.md`. Founder review of the completed PR diff remains open.
 - D-023 remains in force: offline, local, in-memory, invented synthetic data only. No production or external integration capability is authorized.
+
+
+## P-14 — adversarial review of merged P-13
+
+- `P14_ADVERSARIAL_REVIEW_OF_P13.md` (NXP-PROT-020): documentation-only review of the merged allocation engine.
+- Two medium findings: multi-generation corrections can understate available capacity because a superseded ancestor can become active in a temporary calculation snapshot; historical idempotency keys and payload fingerprints are not validated as snapshot invariants.
+- No executable code or tests were changed in P-14. No new CI result is claimed.
+- **Next:** prepare a narrow P-15 corrective proposal; code changes require separate explicit founder approval.
+- D-023 remains in force. Synthetic, offline, in-memory only.
