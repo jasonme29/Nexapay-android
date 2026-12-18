@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-15 merged and verified; P-16 combined synthetic allocation subsystem adversarial review completed (documentation only).  
-**Next gate:** Prepare P-17 corrective proposal for P16-01 through P16-05; no executable changes until separate founder approval.  
+**Current phase:** P-16 review completed and P-17 corrective synthetic implementation completed; PR #12 full CI passed (148/148); merge approval pending.  
+**Next gate:** Founder review and separate merge approval for P-17 PR #12. After merge, prepare the next milestone proposal; do not expand beyond D-023.  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
@@ -23,7 +23,7 @@
 | Financial ledger | CONCEPTUAL ONLY | First wedge does not require a customer-money ledger; future ledger activation is legally/accountingly gated. |
 | Security/privacy/operations | REQUIREMENTS AND DESIGN DRAFTS | No controls claimed implemented, tested or certified. |
 | Cross-stage readiness review | INTERNAL DESK REVIEW COMPLETED | NXP-REV-001 identifies blockers; not an independent audit. |
-| Implemented prototype | LIMITED SYNTHETIC ENGINE | P-01 through P-05 plus P-08 settlement grouping/validation; Python standard library, offline, in-memory, invented records. |
+| Implemented prototype | LIMITED SYNTHETIC ENGINE | P-01 through P-05, P-08 settlement grouping/validation, and P-11 allocation engine with P-13/P-15/P-17 corrections; Python standard library, offline, in-memory, invented records. |
 | Combined CI test evidence | 78 PASSED, 0 FAILED | GitHub Actions run 50398892476; commit `d0ec15a785fc531be7643e6b5c9b4bd9f1c56044`; CPython 3.12.16; 43 engine + 35 settlement tests. No independent QA. |
 | P-06 / P-07 | DOCUMENTATION ONLY | Conceptual settlement/event model and adversarial test specification; no settlement/allocation implementation. |
 | P-08 / P-09 | IMPLEMENTED; VERIFIED BY CI | Immutable in-memory batch/line models and validator; P-09 fixes verified in combined 78-test CI run. See NXP-PROT-013. |
@@ -231,3 +231,18 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **No code changes:** No executable files, tests, workflows or product behavior changed.
 - **Next:** Prepare P-17 proposal with exact scope, tests and exclusions. P-17 implementation requires separate explicit founder approval.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No real data, persistence, APIs, provider integration, payment initiation, funds movement, pilot or production.
+
+
+## P-17 milestone — corrective implementation for P-16 findings
+
+- **Founder approval:** D-031 approves exact proposal NXP-PROT-025 v0.1 for bounded synthetic implementation.
+- **Implementation PR:** #12, branch p17-corrective-implementation; merge approval remains separate and pending.
+- **P16-01:** Added immutable EvidenceAssertion binding obligation, batch, line, namespace, currency and obligation record version. It remains a caller assertion; external evidence authenticity/truth/authority is not verified. No settlement-line source version exists in the current model.
+- **P16-02:** Added a controlled reason-code allowlist; only explicit_evidence is currently permitted.
+- **P16-03:** Accepted allocation entries preserve obligation record version; fingerprints and historical validation bind it to the evidence assertion.
+- **P16-04:** Standalone settlement validator now returns structured error findings for malformed collections and elements.
+- **P16-05:** active_allocations() validates snapshot history and fails closed on structural errors.
+- **Verification:** GitHub Actions run #52 (50411836804) on PR head 4b27183f9fa88b078a38bdeb6cf3561b3f6418f7: Ubuntu 26.04.1, CPython 3.12.16, **148 passed, 0 failed**. CI pull-request merge commit: 49a439d56d7c7435c12f7fe86bc37b991119535b.
+- **Review:** Changed-file scope is limited to six synthetic prototype files plus the decision log; no inline review threads. This is internal source review and automated unit-test evidence, not independent QA or production assurance.
+- **Artifacts:** P17_CORRECTIVE_IMPLEMENTATION_PROPOSAL.md, P17_IMPLEMENTATION_REPORT.md, P17_TEST_RESULTS.md.
+- **Boundary:** D-023 unchanged. No real data, persistence, external evidence verification, network, provider integration, API/UI/service, authentication, fees, accounting, payment initiation, funds movement, external pilot or production.
