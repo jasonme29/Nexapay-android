@@ -2,7 +2,7 @@
 
 NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to build a secure, intelligent and interoperable financial experience connecting people, businesses, banks and payment providers.
 
-> **Current phase: bounded offline synthetic reconciliation engine implemented for P-01 through P-05; P-06/P-07 are documentation-only; P-08 is a proposal awaiting separate founder approval.**
+> **Current phase: bounded offline synthetic reconciliation engine (P-01 through P-05) plus approved P-08 synthetic settlement grouping/validation implemented; P-06/P-07 remain documentation-only.**
 > **The exact fetched-source P-05 suite passed 42/42 locally. This is not CI, independent QA or production assurance.**
 > **No real-data processing, provider integration, database, hosting, public deployment, funds movement or production activity is authorized.**
 
@@ -32,17 +32,18 @@ NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to bui
 - [P-05 exact-source test results](12_SYNTHETIC_PROTOTYPE/P05_TEST_RESULTS.md)
 - [P-06 conceptual settlement/event model](12_SYNTHETIC_PROTOTYPE/P06_SETTLEMENT_AND_FINANCIAL_EVENT_MODEL.md)
 - [P-07 adversarial test specification](12_SYNTHETIC_PROTOTYPE/P07_ADVERSARIAL_SETTLEMENT_TEST_SPEC.md)
-- [P-08 implementation proposal — approval required](12_SYNTHETIC_PROTOTYPE/P08_SYNTHETIC_SETTLEMENT_GROUPING_IMPLEMENTATION_PROPOSAL.md)
+- [P-08 approved implementation specification](12_SYNTHETIC_PROTOTYPE/P08_SYNTHETIC_SETTLEMENT_GROUPING_IMPLEMENTATION_PROPOSAL.md)
+- [P-08 implementation and test results](12_SYNTHETIC_PROTOTYPE/P08_TEST_RESULTS.md)
 
 ## Product and governance boundaries
 1. Preserve all 12 long-term product systems and 136 feature IDs in the master blueprint.
 2. Merchant reconciliation is a proposed first wedge, not a replacement for the full NEXAPAY vision.
 3. Customer demand and willingness to pay remain unvalidated; merchant interviews were waived for now under D-013.
 4. Do not claim provider access, partner agreements, licenses, regulatory approvals or customer validation without evidence.
-5. P-01 through P-05 authorize only the bounded offline synthetic engine. P-06 and P-07 are documentation/specification only. P-08 is a proposal only.
+5. P-01 through P-05 authorize the bounded offline synthetic engine. P-06 and P-07 are documentation/specification only. D-024 authorizes P-08 only for offline synthetic in-memory settlement batch/line grouping and validation.
 6. No real data, imports, persistence, UI, backend, network, provider integration, payment initiation, funds movement, external pilot or production is authorized.
 7. Ethiopian legal/privacy review is deferred, not waived; it remains mandatory before real-data processing, external pilot, provider integration, regulated activity or public release.
 8. Never collect customer passwords, PINs, OTPs or unnecessary sensitive information.
 
 ## Next gate
-Founder must separately approve or reject the exact P-08 proposal before any P-08 code is written. No approval is implied by preparation of the proposal.
+P-08 is implemented within D-024. Any expansion into payment linking, allocation, provider-specific behavior, imports, persistence, UI, network, real data or production requires a new proposal and separate approval.
