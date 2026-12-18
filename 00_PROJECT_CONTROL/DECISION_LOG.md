@@ -133,3 +133,13 @@
 - **No implied approval:** This decision does not approve production technology selection, backend service development, UI deployment, any other NEXAPAY system, or closure of NXP-CLP-001 blockers.
 - **Related artifact:** `12_SYNTHETIC_PROTOTYPE/PROTOTYPE_CHARTER.md`.
 - **Next gate:** Verify P-01 tests and review results, then request a separate decision for any expanded prototype scope. Preserve all 12 systems and 136 feature IDs.
+
+## D-025 — P-10 settlement allocation rules documentation milestone
+- **Date:** 19 December 2026
+- **Decision / instruction:** Proceed with the next planned milestone after P-09: prepare settlement allocation rules and business scenarios as documentation only.
+- **Classification:** Founder instruction / documentation process milestone.
+- **Status:** COMPLETED — NXP-PROT-014 created.
+- **Authorized scope:** Conceptual vocabulary, provider-independent safety invariants, proposed allocation lifecycle, rule catalogue, synthetic scenarios, exception taxonomy, unresolved decisions and future implementation acceptance criteria.
+- **Boundaries:** No allocation implementation, payment linking, fee calculation, accounting, imports, persistence, UI, APIs, backend service, network, provider integration, real data, payment initiation, funds movement, external pilot or production. D-023 and D-024 remain unchanged.
+- **Related artifact:** `12_SYNTHETIC_PROTOTYPE/P10_SETTLEMENT_ALLOCATION_RULES_AND_SCENARIOS.md`.
+- **Next gate:** Review P-10 unresolved business rules and prepare a separate narrow implementation proposal only if appropriate; any code change requires explicit founder approval. Preserve all 12 systems and 136 feature IDs.
