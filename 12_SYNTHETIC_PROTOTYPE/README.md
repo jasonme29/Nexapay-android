@@ -13,7 +13,8 @@ All work in this directory is an offline engineering experiment using invented s
 - P-01 through P-05: implemented bounded synthetic reconciliation behavior and adversarial/scenario tests. See the P-05 test report and scenario catalog.
 - P-06: conceptual settlement and financial-event model; documentation only.
 - P-07: 16 adversarial settlement/event scenarios plus property/boundary requirements; documentation only.
-- P-08: approved and implemented minimal in-memory settlement-batch/line grouping and validation layer. See `P08_TEST_RESULTS.md`; 31 focused tests passed in a local isolated harness.
+- P-08: approved and implemented minimal in-memory settlement-batch/line grouping and validation layer. Historical pre-P-09 harness: 31 focused tests passed.
+- P-09: source review and corrective patches completed; four regression/contract tests added. Post-patch execution pending.
 
 ## Key documents
 
@@ -23,7 +24,8 @@ All work in this directory is an offline engineering experiment using invented s
 - `P06_SETTLEMENT_AND_FINANCIAL_EVENT_MODEL.md` — conceptual model.
 - `P07_ADVERSARIAL_SETTLEMENT_TEST_SPEC.md` — adversarial test specification.
 - `P08_SYNTHETIC_SETTLEMENT_GROUPING_IMPLEMENTATION_PROPOSAL.md` — approved scope and implementation specification.
-- `P08_TEST_RESULTS.md` — implementation summary, local test evidence and limitations.
+- `P08_TEST_RESULTS.md` — implementation summary, historical local test evidence and limitations.
+- `P09_ADVERSARIAL_ENGINEERING_REVIEW.md` — review findings, corrective actions and next verification gate.
 - `settlement_models.py`, `settlement_validation.py`, `test_settlement.py` — P-08 synthetic-only code and tests.
 
 ## Run current implemented suite
