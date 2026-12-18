@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-08 implemented within D-024; P-09 source review completed and corrective patches committed. Current combined test execution is pending.  
-**Next gate:** Execute all 77 current prototype tests from one exact fetched `main` snapshot, record results and fix any failures within D-023/D-024. No scope expansion is authorized.  
+**Current phase:** P-08 implemented within D-024; P-09 source review, corrective patches and combined CI verification completed (78/78 tests passed).  
+**Next gate:** P-10 settlement allocation rules and business scenarios — documentation only, subject to the existing D-023 boundary. No allocation implementation or scope expansion is authorized.  
 **Implementation authorization:** P-01 through P-05 reconciliation engine plus the narrow P-08 offline, in-memory synthetic batch/line models and validator. No UI, database, filesystem persistence, network, provider APIs or real data.
 
 ## Verified baseline
@@ -24,9 +24,9 @@
 | Security/privacy/operations | REQUIREMENTS AND DESIGN DRAFTS | No controls claimed implemented, tested or certified. |
 | Cross-stage readiness review | INTERNAL DESK REVIEW COMPLETED | NXP-REV-001 identifies blockers; not an independent audit. |
 | Implemented prototype | LIMITED SYNTHETIC ENGINE | P-01 through P-05 plus P-08 settlement grouping/validation; Python standard library, offline, in-memory, invented records. |
-| Exact-source test evidence | 42 PASSED, 0 FAILED | Fetched `engine.py` and `test_engine.py` from `main`, then ran the fetched snapshot in an isolated local directory. No CI or independent QA. |
+| Combined CI test evidence | 78 PASSED, 0 FAILED | GitHub Actions run 50398892476; commit `d0ec15a785fc531be7643e6b5c9b4bd9f1c56044`; CPython 3.12.16; 43 engine + 35 settlement tests. No independent QA. |
 | P-06 / P-07 | DOCUMENTATION ONLY | Conceptual settlement/event model and adversarial test specification; no settlement/allocation implementation. |
-| P-08 | IMPLEMENTED; P-09 PATCHES APPLIED | Immutable in-memory batch/line models and validator; P-09 fixed a duplicate-line crash, clarified review state and enforced ordered line IDs. Post-patch execution pending; see NXP-PROT-013. |
+| P-08 / P-09 | IMPLEMENTED; VERIFIED BY CI | Immutable in-memory batch/line models and validator; P-09 fixes verified in combined 78-test CI run. See NXP-PROT-013. |
 | Integrations | NOT STARTED | No live integration or provider access. |
 | Production deployment | NOT STARTED | No production service. |
 | Licenses/approvals | NONE CONFIRMED | Must not be represented as obtained. |
@@ -52,7 +52,7 @@
 | 13 | iOS application | NOT STARTED |
 | 14 | Web dashboards and administration | NOT STARTED |
 | 15 | External integrations and partner certification | NOT STARTED |
-| 16 | Quality assurance and testing | LOCAL UNIT TESTS ONLY; independent QA/CI not evidenced |
+| 16 | Quality assurance and testing | AUTOMATED UNIT TESTS PASS (78/78); independent QA pending |
 | 17 | Deployment and production operations | NOT STARTED |
 | 18 | Pilot, launch and continuous improvement | NOT STARTED |
 
@@ -77,7 +77,7 @@ Critical closure items include:
 - **P-06:** conceptual payment, provider-event, settlement-batch, settlement-line, allocation, fee, refund and reversal model. Documentation only.
 - **P-07:** 16 adversarial settlement/event scenarios plus property/boundary requirements. Documentation only.
 - **P-08:** approved under D-024 and implemented as immutable in-memory settlement batch/line models, deterministic structural validation and explicitly declared synthetic equation checks. Historical pre-P-09 focused harness: 31 passed, 0 failed; this does not verify the later patched snapshot.
-- **P-09:** source review found one high-severity validator crash and two medium-severity API/determinism issues. Corrective patches and four regression/contract tests committed. Current test execution pending; see `P09_ADVERSARIAL_ENGINEERING_REVIEW.md`.
+- **P-09 verification closure:** GitHub Actions run 50398892476 executed commit `d0ec15a785fc531be7643e6b5c9b4bd9f1c56044` with CPython 3.12.16 using `python -m unittest discover -s 12_SYNTHETIC_PROTOTYPE -p "test_*.py" -v`; **78 passed, 0 failed** (43 engine + 35 settlement tests). This is unit-test evidence, not independent QA.
 
 ## P-08 implemented boundary
 
@@ -107,4 +107,4 @@ Founder deferred legal engagement; it was not waived. Qualified Ethiopian legal/
 
 ## Next decision
 
-Approve or reject P-08 exactly as documented in `12_SYNTHETIC_PROTOTYPE/P08_SYNTHETIC_SETTLEMENT_GROUPING_IMPLEMENTATION_PROPOSAL.md`. Any change to that scope requires a new proposal and separate approval.
+Proceed with P-10 settlement allocation rules and business scenarios as documentation only. Any allocation implementation or other scope expansion requires a new proposal and separate founder approval.
