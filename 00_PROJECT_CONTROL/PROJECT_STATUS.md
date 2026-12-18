@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-15 corrective implementation in progress under D-029; merge and verification pending.  
-**Next gate:** Complete P-15 focused/full-suite tests, exact-head CI and scope review; present PR for founder merge approval.  
+**Current phase:** P-15 corrective implementation completed and full-suite CI passed; founder merge approval pending.  
+**Next gate:** Review PR #9 diff and exact-final-head CI evidence; obtain separate founder merge approval.  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
@@ -207,6 +207,6 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **P15-02 implementation:** snapshot validation checks historical idempotency-key uniqueness (ALLOC-036) and reconstructs each historical request to verify its SHA-256 payload fingerprint (ALLOC-037). Invalid history blocks proposal and acceptance without mutation.
 - **Replay contract:** exact replay after a later correction may return the original superseded entry as historical evidence; it is not counted as active.
 - **Tests:** regression coverage added for three-generation corrections, dual-ceiling rejection, duplicate keys, forged/altered historical payloads, fail-closed behavior, historical replay and deterministic findings.
-- **Verification:** pending exact final PR-head CI. No test pass count is claimed until the workflow result is inspected.
+- **Verification:** GitHub Actions run #39 (50407485670) passed on PR head aca6cdfb70bde95d9c83ceabfaf5f3bad2705810: Ubuntu 26.04.1, CPython 3.12.16, 135 passed, 0 failed. A final-head rerun follows the documentation-only results update.
 - **Merge:** separate explicit founder approval required after review of final diff and CI evidence.
 - **Boundary:** D-023 remains in force. Offline, local, in-memory, invented synthetic data only; no real data, imports, persistence, database, APIs, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, external pilot or production.
