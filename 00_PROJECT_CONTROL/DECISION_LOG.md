@@ -191,4 +191,4 @@
 - **Verification gate:** focused and full test suite; GitHub Actions on exact final PR head; changed-file scope review and source review. Merge requires a separate explicit founder approval.
 - **Boundaries:** D-023 remains controlling. Offline, local, in-memory, Python standard library, invented synthetic data only. No real data, imports, persistence, database, API, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, external pilot or production. Preserve the 12-system/136-feature baseline.
 - **Related proposal:** 12_SYNTHETIC_PROTOTYPE/P15_ALLOCATION_CORRECTION_AND_PROVENANCE_IMPLEMENTATION_PROPOSAL.md (NXP-PROT-021 v0.1).
-- **Status:** IMPLEMENTATION AUTHORIZED; MERGE NOT AUTHORIZED.
+- **Status:** IMPLEMENTATION AND MERGE COMPLETED. PR #9 squash-merged on 19 December 2026 as `14094657ae931db827ca97058d9450f2e74c905f` after separate founder approval.
