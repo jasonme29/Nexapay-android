@@ -128,6 +128,21 @@ class SettlementValidationTests(unittest.TestCase):
         result = validate_settlements([batch(line_ids=())], [line()])
         self.assertTrue(any(f.code == "line_not_listed_by_parent" for f in result.findings))
 
+    def test_listed_line_validation_handles_duplicate_observations(self):
+        result = validate_settlements(
+            [batch(line_ids=("L-1",))],
+            [line(), line("L-1", amount=1200)]
+        )
+        self.assertEqual(len(result.lines), 2)
+        self.assertTrue(any(f.code == "duplicate_internal_line_id" for f in result.findings))
+
+    def test_listed_line_with_wrong_parent_is_reported_without_crash(self):
+        result = validate_settlements(
+            [batch(line_ids=("L-1",))],
+            [line(line_id="L-1", batch_id="B-OTHER")]
+        )
+        self.assertTrue(any(f.code == "listed_line_parent_mismatch" for f in result.findings))
+
     def test_duplicate_internal_ids_are_not_discarded(self):
         result = validate_settlements(
             [batch(), batch(line_ids=())], [line(), line()]
