@@ -104,3 +104,18 @@
 - **Boundaries:** This does not determine that the workflow is regulated or exempt, and does not authorize implementation, synthetic prototype, real-data processing, provider integration, payment initiation, money movement or production.
 - **Related artifact:** `03_REGULATORY_FEASIBILITY/ETHIOPIAN_LEGAL_AND_PRIVACY_COUNSEL_BRIEF.md`.
 - **Next action:** Founder to identify and engage qualified Ethiopian counsel for a written opinion. Preserve all 12 systems and 136 feature IDs.
+
+
+## D-023 — Bounded synthetic prototype authorization
+- **Date:** 18 December 2026
+- **Question:** May the project begin a technical prototype while paid Ethiopian legal engagement is deferred?
+- **Decision:** YES, for P-01 only: a strictly local, offline, synthetic-data reconciliation engine using invented in-memory records and Python standard library.
+- **Classification:** APPROVED FOUNDER DECISION — LIMITED SCOPE.
+- **Owner approval:** YES — founder instruction to proceed with the technical prototype after agreeing that formal legal engagement can be deferred until before publication.
+- **Rationale:** Validate the core deterministic reconciliation concept without real financial data, provider connectivity, funds movement, hosting or customer exposure.
+- **Authorized scope:** Exact-reference matching; explicit amount/currency mismatches; duplicate/ambiguous cases routed to human review; unmatched records; deterministic unit tests.
+- **Deferred, not waived:** Qualified Ethiopian legal/privacy review remains mandatory before real-data processing, external pilot, provider integration, regulated activity or public release. Hosting/data-location review, independent security/backend/database review, operations/reliability and accounting reviews remain mandatory before their relevant capabilities are activated.
+- **Prohibited:** Real merchant/customer/bank/provider data; statement imports; credentials/PINs/OTPs; database or cloud deployment; network calls; provider APIs; authentication or multi-tenant service; payment initiation, custody, settlement or money movement; public deployment or merchant use.
+- **No implied approval:** This decision does not approve production technology selection, backend service development, UI deployment, any other NEXAPAY system, or closure of NXP-CLP-001 blockers.
+- **Related artifact:** `12_SYNTHETIC_PROTOTYPE/PROTOTYPE_CHARTER.md`.
+- **Next gate:** Verify P-01 tests and review results, then request a separate decision for any expanded prototype scope. Preserve all 12 systems and 136 feature IDs.
