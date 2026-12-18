@@ -1,9 +1,9 @@
 # NEXAPAY Project Status
 
 **Last updated:** 18 December 2026  
-**Current phase:** P-01 strictly synthetic local prototype (founder-authorized); production readiness and external reviews remain open  
+**Current phase:** P-03 focused engineering review and adversarial synthetic tests (within founder-authorized offline prototype boundary); production readiness and external reviews remain open  
 **Next gate:** Complete code review and expanded synthetic test vectors; keep all real-data, provider, hosting, public-release and regulated-activity gates closed  
-**Implementation authorization:** LIMITED TO THE P-01 SYNTHETIC PROTOTYPE ONLY
+**Implementation authorization:** LIMITED TO THE OFFLINE SYNTHETIC RECONCILIATION ENGINE; NO UI, DATABASE, NETWORK OR REAL DATA
 
 ## Verified baseline
 
@@ -120,4 +120,6 @@ Complete and verify P-01 strictly synthetic local reconciliation-engine tests. L
 - Fees are not silently netted from gross amounts; partial amount differences are surfaced for review.
 - Expanded local unit tests: 24 passed, 0 failed; see `12_SYNTHETIC_PROTOTYPE/P02_EXPANDED_TEST_RESULTS.md`.
 - No CI, independent code review, security/accounting review, persistence, UI, provider integration or real-data testing has occurred.
-- Next gate: focused code review and adversarial synthetic test vectors before requesting any UI expansion.
+- P-03 review found and corrected two input-integrity gaps: non-ASCII currency labels were accepted, and record IDs were checked only within each input side.
+- Added adversarial coverage for cross-side ID collisions, non-ASCII currency labels, shared ambiguous candidates and empty inputs. See the P-03 engineering review and test-results records.
+- UI, persistence, hosting, real-data import and provider integration remain unauthorized.
