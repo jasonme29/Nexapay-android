@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-08 synthetic settlement grouping and validation implemented within the approved D-024 scope. P-01 through P-05 engine remains unchanged.  
-**Next gate:** Any expansion beyond P-08 requires a new, separately approved scope proposal. D-023 remains in force.  
+**Current phase:** P-08 implemented within D-024; P-09 source review completed and corrective patches committed. Current combined test execution is pending.  
+**Next gate:** Execute all 77 current prototype tests from one exact fetched `main` snapshot, record results and fix any failures within D-023/D-024. No scope expansion is authorized.  
 **Implementation authorization:** P-01 through P-05 reconciliation engine plus the narrow P-08 offline, in-memory synthetic batch/line models and validator. No UI, database, filesystem persistence, network, provider APIs or real data.
 
 ## Verified baseline
@@ -26,7 +26,7 @@
 | Implemented prototype | LIMITED SYNTHETIC ENGINE | P-01 through P-05 plus P-08 settlement grouping/validation; Python standard library, offline, in-memory, invented records. |
 | Exact-source test evidence | 42 PASSED, 0 FAILED | Fetched `engine.py` and `test_engine.py` from `main`, then ran the fetched snapshot in an isolated local directory. No CI or independent QA. |
 | P-06 / P-07 | DOCUMENTATION ONLY | Conceptual settlement/event model and adversarial test specification; no settlement/allocation implementation. |
-| P-08 | IMPLEMENTED WITHIN APPROVED SCOPE | Immutable in-memory batch/line models, deterministic structural validation and fixture-declared equation checks; see NXP-PROT-012. |
+| P-08 | IMPLEMENTED; P-09 PATCHES APPLIED | Immutable in-memory batch/line models and validator; P-09 fixed a duplicate-line crash, clarified review state and enforced ordered line IDs. Post-patch execution pending; see NXP-PROT-013. |
 | Integrations | NOT STARTED | No live integration or provider access. |
 | Production deployment | NOT STARTED | No production service. |
 | Licenses/approvals | NONE CONFIRMED | Must not be represented as obtained. |
@@ -76,7 +76,8 @@ Critical closure items include:
 - **P-05 exact-source verification:** fetched current `engine.py` and `test_engine.py` from `main`, copied without intentional edits into an isolated temporary directory and ran `python -m unittest -v`; **42 passed, 0 failed**. No GitHub Actions/CI or independent QA was performed.
 - **P-06:** conceptual payment, provider-event, settlement-batch, settlement-line, allocation, fee, refund and reversal model. Documentation only.
 - **P-07:** 16 adversarial settlement/event scenarios plus property/boundary requirements. Documentation only.
-- **P-08:** approved under D-024 and implemented as immutable in-memory settlement batch/line models, deterministic structural validation and explicitly declared synthetic equation checks. Focused local P-08 harness: 31 passed, 0 failed. No CI or independent QA.
+- **P-08:** approved under D-024 and implemented as immutable in-memory settlement batch/line models, deterministic structural validation and explicitly declared synthetic equation checks. Historical pre-P-09 focused harness: 31 passed, 0 failed; this does not verify the later patched snapshot.
+- **P-09:** source review found one high-severity validator crash and two medium-severity API/determinism issues. Corrective patches and four regression/contract tests committed. Current test execution pending; see `P09_ADVERSARIAL_ENGINEERING_REVIEW.md`.
 
 ## P-08 implemented boundary
 
