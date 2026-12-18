@@ -5,8 +5,8 @@ All work in this directory is an offline engineering experiment using invented s
 ## Current implemented baseline
 
 - `engine.py` and `test_engine.py`: flat deterministic reconciliation engine and its synthetic test suite.
-- Exact-source verification on 19 December 2026: fetched the current files from `main`, executed the fetched source in an isolated local directory with `python -m unittest -v`; **42 passed, 0 failed**.
-- This is local test evidence only. No GitHub Actions/CI, independent QA, provider validation, security audit or production assurance is claimed.
+- Combined GitHub Actions verification on 19 December 2026: commit `d0ec15a785fc531be7643e6b5c9b4bd9f1c56044`; CPython 3.12.16; command `python -m unittest discover -s 12_SYNTHETIC_PROTOTYPE -p "test_*.py" -v`; **78 passed, 0 failed** (43 engine + 35 settlement tests).
+- This is automated unit-test evidence only. Independent QA, provider validation, security audit and production assurance remain outstanding.
 
 ## Milestones
 
@@ -14,7 +14,7 @@ All work in this directory is an offline engineering experiment using invented s
 - P-06: conceptual settlement and financial-event model; documentation only.
 - P-07: 16 adversarial settlement/event scenarios plus property/boundary requirements; documentation only.
 - P-08: approved and implemented minimal in-memory settlement-batch/line grouping and validation layer. Historical pre-P-09 harness: 31 focused tests passed.
-- P-09: source review and corrective patches completed; four regression/contract tests added. Post-patch execution pending.
+- P-09: source review and corrective patches completed; four regression/contract tests added; combined 78-test GitHub Actions run passed.
 
 ## Key documents
 
@@ -33,10 +33,10 @@ All work in this directory is an offline engineering experiment using invented s
 Requirements: Python 3.10+; standard library only.
 
 ```bash
-python -m unittest -v
+python -m unittest discover -s 12_SYNTHETIC_PROTOTYPE -p "test_*.py" -v
 ```
 
-Run from this directory. The current implemented engine has no file import, persistence, database, authentication, network access, provider integration, UI, deployment or payment functionality.
+Run from the repository root. The current implemented engine has no file import, persistence, database, authentication, network access, provider integration, UI, deployment or payment functionality.
 
 ## Non-negotiable boundary
 
