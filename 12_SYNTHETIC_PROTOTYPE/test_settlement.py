@@ -74,6 +74,33 @@ class SettlementModelTests(unittest.TestCase):
 
 
 class SettlementValidationTests(unittest.TestCase):
+
+    def test_none_collection_returns_controlled_error(self):
+        result = validate_settlements(None, [])
+        self.assertFalse(result.is_valid)
+        self.assertTrue(any(f.code == "invalid_input_collection" for f in result.findings))
+
+    def test_non_iterable_collection_returns_controlled_error(self):
+        result = validate_settlements(7, [])
+        self.assertTrue(any(f.code == "invalid_input_collection" for f in result.findings))
+
+    def test_string_and_mapping_collections_are_rejected(self):
+        for value in ("not-a-collection", {"batch": "value"}):
+            with self.subTest(value=type(value).__name__):
+                result = validate_settlements(value, [])
+                self.assertTrue(any(f.code == "invalid_input_collection" for f in result.findings))
+
+    def test_wrong_collection_elements_are_reported_without_crashing(self):
+        result = validate_settlements([batch(), None, object()], [line(), "bad"])
+        self.assertFalse(result.is_valid)
+        self.assertEqual(len(result.batches), 1)
+        self.assertEqual(len(result.lines), 1)
+        self.assertEqual(sum(f.code == "invalid_input_element" for f in result.findings), 3)
+
+    def test_invalid_declared_equation_elements_are_reported(self):
+        result = validate_settlements([batch()], [line()], [object()])
+        self.assertTrue(any(f.code == "invalid_input_element" for f in result.findings))
+
     def test_same_line_reference_in_different_namespaces_is_distinct(self):
         result = validate_settlements(
             [batch(), batch("B-2", "SRC-B", "BATCH-1", line_ids=("L-2",))],
