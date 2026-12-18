@@ -46,3 +46,10 @@ Do not use real statements, merchant/customer records, credentials, provider exp
 - Added `P06_SETTLEMENT_AND_FINANCIAL_EVENT_MODEL.md` defining payment events, settlement batches/lines, allocations, fees, refunds and reversals before implementation.
 - P-06 is documentation-only. No engine behavior, persistence, imports, UI, provider integration or accounting calculation changed.
 - P-05's six added scenario assertions were checked against a faithful transcription of fetched engine behavior (6/6); exact execution of the repository's full 42-test suite remains pending.
+
+
+## P-07 adversarial test specification
+
+- Added `P07_ADVERSARIAL_SETTLEMENT_TEST_SPEC.md` with 16 adversarial scenarios and property/boundary requirements.
+- P-07 is documentation only; the current engine does not implement settlement batches, allocations, event lifecycle or fee/refund accounting.
+- Exact-source execution of the 42-case P-05 suite remains pending. Do not claim it passed.
