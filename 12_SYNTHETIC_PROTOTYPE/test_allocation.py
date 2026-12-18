@@ -61,7 +61,9 @@ class AllocationModelTests(unittest.TestCase):
                 self.assertTrue(any(f.code == "ALLOC-040" for f in proposal.findings))
 
     def test_future_historical_obligation_version_is_rejected(self):
-        entry = self._accepted_entry()
+        accepted = accept_allocation(fixture(), propose_allocation(fixture(), request()))
+        self.assertTrue(accepted.accepted, accepted.findings)
+        entry = accepted.entry
         future = replace(entry, obligation_record_version=2,
                          evidence_assertion=EvidenceAssertion(
                              "PAY-1", "B-1", "L-1", "SRC-A", "ETB", 2, "SYNTH-EVIDENCE-2"))
