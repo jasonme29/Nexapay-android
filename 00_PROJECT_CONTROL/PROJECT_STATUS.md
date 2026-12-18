@@ -156,3 +156,23 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - Review identified six findings: proposal metadata/provenance trust (HIGH); supersession graph and lineage validation (HIGH); malformed evidence input (MEDIUM); malformed snapshot fail-closed handling (MEDIUM); decision-sequence/history invariants (MEDIUM); outcome taxonomy and public API contract (LOW).
 - P-12 review does not authorize code changes. Corrective implementation requires a separate founder approval.
 - **Next gate:** prepare a narrow corrective implementation proposal addressing P12-01 through P12-06; do not modify executable code until approved.
+
+
+## P-13 — allocation engine corrective implementation
+- **Founder authorization:** D-028 approves exact NXP-PROT-018 v0.1.
+- **Implementation:** In progress on branch p13-allocation-corrections.
+- **Authorized corrections:** Internal proposal/provenance recomputation; acyclic single-successor correction lineage with identity preservation; strict evidence-reference types; fail-closed malformed snapshot handling; append-only sequence validation; active allocation dual-ceiling checks; explicit idempotent replay outcome.
+- **Tests added:** Provenance tampering, evidence types, malformed snapshots, self/cyclic/multiple-successor lineage, identity changes, sequence ordering, historical ceilings and correction-chain behavior.
+- **Verification:** Pending full-suite CI on the exact P-13 pull-request head. Do not claim P-13 verified until the run is inspected.
+- **Boundary:** D-023/D-028 only. Offline, local, in-memory, invented synthetic data. No imports, persistence, database, API, UI, authentication, network, provider integration, fees, accounting, payment initiation, funds movement, external pilot or production.
+
+
+## P-13 — automated verification closure
+- **Status:** Full-suite automated CI passed on 19 December 2026; founder review of the completed diff remains open.
+- GitHub Actions run **50405175553** (run #31), tested head `bf76fe2e20b3747d8fec9e6954d3f8f577e5ed1a`.
+- Ubuntu 26.04.1 / CPython 3.12.16.
+- Command: `python -m unittest discover -s 12_SYNTHETIC_PROTOTYPE -p "test_*.py" -v`.
+- **126 tests passed; 0 failed.**
+- This is automated unit-test evidence, not independent QA, security assurance, accounting approval, provider validation, legal clearance or production readiness.
+- **Next gate:** Founder review of PR #6 diff and verification evidence. Do not merge until that review decision is made.
+- D-023/D-028 remain in force; offline, local, in-memory, invented synthetic data only.

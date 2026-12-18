@@ -82,6 +82,8 @@ class AllocationEntry:
     decision_reason: str = "explicit_evidence"
 
     def __post_init__(self) -> None:
+        if not isinstance(self.evidence_reference, str):
+            raise TypeError("evidence_reference must be a string")
         for name in ("allocation_id", "obligation_id", "batch_id", "line_id",
                      "source_namespace", "evidence_reference", "idempotency_key",
                      "payload_fingerprint", "decision_reason"):
@@ -90,8 +92,6 @@ class AllocationEntry:
         object.__setattr__(self, "currency", _currency(self.currency))
         if isinstance(self.decision_sequence, bool) or not isinstance(self.decision_sequence, int) or self.decision_sequence < 1:
             raise ValueError("decision_sequence must be a positive integer")
-        if not isinstance(self.evidence_reference, str):
-            raise TypeError("evidence_reference must be a string")
         if self.supersedes_allocation_id is not None:
             _required_text(self.supersedes_allocation_id, "supersedes_allocation_id")
 
@@ -127,6 +127,8 @@ class AllocationRequest:
     decision_reason: str = "explicit_evidence"
 
     def __post_init__(self) -> None:
+        if not isinstance(self.evidence_reference, str):
+            raise TypeError("evidence_reference must be a string")
         for name in ("obligation_id", "source_namespace", "batch_id", "line_id",
                      "allocation_id", "idempotency_key",
                      "decision_reason"):
@@ -176,3 +178,7 @@ class AllocationResult:
     @property
     def accepted(self) -> bool:
         return self.outcome == "accepted" and not self.has_errors and not self.requires_review
+
+    @property
+    def idempotent_replay(self) -> bool:
+        return self.outcome == "idempotent_replay"

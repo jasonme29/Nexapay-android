@@ -1,4 +1,4 @@
-"""Pure, deterministic synthetic allocation proposal and acceptance engine."""
+"""Pure, deterministic synthetic allocation proposal and acceptance engine (P-13)."""
 from __future__ import annotations
 
 import hashlib
@@ -13,17 +13,23 @@ from allocation_models import (
 from allocation_validation import active_allocations, validate_snapshot
 
 
+_INVALID_SNAPSHOT_FINGERPRINT = "INVALID_SNAPSHOT"
+
+
 def _canonical(value: object) -> str:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
 
 
 def snapshot_fingerprint(snapshot: AllocationSnapshot) -> str:
+    validation = validate_snapshot(snapshot)
+    if validation.has_errors:
+        raise ValueError("Cannot fingerprint a structurally invalid allocation snapshot")
     payload = {
         "obligations": [asdict(x) for x in sorted(snapshot.obligations, key=lambda x: x.obligation_id)],
         "batches": [asdict(x) for x in sorted(snapshot.batches, key=lambda x: x.batch_id)],
         "lines": [asdict(x) for x in sorted(snapshot.lines, key=lambda x: x.line_id)],
         "eligibilities": [asdict(x) for x in sorted(snapshot.line_eligibilities, key=lambda x: x.line_id)],
-        "allocations": [asdict(x) for x in sorted(snapshot.allocations, key=lambda x: (x.decision_sequence, x.allocation_id))],
+        "allocations": [asdict(x) for x in snapshot.allocations],
     }
     return hashlib.sha256(_canonical(payload).encode("utf-8")).hexdigest()
 
@@ -41,8 +47,15 @@ def _totals(snapshot: AllocationSnapshot) -> tuple[dict[str, int], dict[str, int
     return by_obligation, by_line
 
 
+def _invalid_proposal(snapshot: object, request: AllocationRequest,
+                      findings: tuple[AllocationFinding, ...]) -> AllocationProposal:
+    return AllocationProposal(request, _INVALID_SNAPSHOT_FINGERPRINT,
+                              _payload_fingerprint(request), None, None, findings)
+
+
 def _base_findings(snapshot: AllocationSnapshot, request: AllocationRequest) -> list[AllocationFinding]:
     result = list(validate_snapshot(snapshot).findings)
+
     def add(severity: str, code: str, entity: str, message: str) -> None:
         result.append(AllocationFinding(severity, code, entity, message))
 
@@ -74,19 +87,36 @@ def _base_findings(snapshot: AllocationSnapshot, request: AllocationRequest) -> 
             add("review", "ALLOC-007", request.line_id, "Line allocatable amount is not explicitly established.")
         if not request.evidence_reference.strip():
             add("review", "ALLOC-010", request.line_id, "Explicit relationship evidence is required.")
-    if isinstance(request.amount_minor, bool) or not isinstance(request.amount_minor, int) or request.amount_minor <= 0:
-        add("error", "ALLOC-004", request.allocation_id, "Allocation amount must be a positive integer minor-unit value.")
     return result
 
 
 def propose_allocation(snapshot: AllocationSnapshot, request: AllocationRequest) -> AllocationProposal:
+    if not isinstance(request, AllocationRequest):
+        raise TypeError("request must be an AllocationRequest")
+    validation = validate_snapshot(snapshot)
+    if validation.has_errors:
+        return _invalid_proposal(snapshot, request, validation.findings)
     findings = _base_findings(snapshot, request)
     obligations = [x for x in snapshot.obligations if x.obligation_id == request.obligation_id
                    and x.source_namespace == request.source_namespace]
     eligibilities = [x for x in snapshot.line_eligibilities if x.line_id == request.line_id
                      and x.batch_id == request.batch_id and x.source_namespace == request.source_namespace]
-    balance_snapshot = snapshot
     if request.supersedes_allocation_id:
+        active = {x.allocation_id: x for x in active_allocations(snapshot)}
+        target = active.get(request.supersedes_allocation_id)
+        if target is None:
+            findings.append(AllocationFinding("error", "ALLOC-015", request.supersedes_allocation_id,
+                                              "Correction target is missing or no longer active."))
+        elif (target.obligation_id != request.obligation_id or target.line_id != request.line_id
+              or target.batch_id != request.batch_id or target.source_namespace != request.source_namespace
+              or target.currency != request.currency):
+            findings.append(AllocationFinding("error", "ALLOC-032", request.supersedes_allocation_id,
+                                              "Correction must preserve the original allocation identity and currency."))
+
+    balance_snapshot = snapshot
+    if request.supersedes_allocation_id and any(
+        x.allocation_id == request.supersedes_allocation_id for x in snapshot.allocations
+    ):
         balance_snapshot = AllocationSnapshot(
             obligations=snapshot.obligations, batches=snapshot.batches, lines=snapshot.lines,
             line_eligibilities=snapshot.line_eligibilities,
@@ -109,74 +139,100 @@ def propose_allocation(snapshot: AllocationSnapshot, request: AllocationRequest)
         if line_remaining < 0:
             findings.append(AllocationFinding("error", "ALLOC-009", request.line_id,
                                               "Existing active allocations exceed line allocatable amount."))
-    if obligation_remaining is not None and isinstance(request.amount_minor, int) and not isinstance(request.amount_minor, bool):
-        if request.amount_minor > obligation_remaining:
-            findings.append(AllocationFinding("error", "ALLOC-008", request.obligation_id,
-                                              "Requested amount exceeds remaining eligible obligation amount."))
-    if line_remaining is not None and isinstance(request.amount_minor, int) and not isinstance(request.amount_minor, bool):
-        if request.amount_minor > line_remaining:
-            findings.append(AllocationFinding("error", "ALLOC-009", request.line_id,
-                                              "Requested amount exceeds remaining allocatable line amount."))
+    if obligation_remaining is not None and request.amount_minor > obligation_remaining:
+        findings.append(AllocationFinding("error", "ALLOC-008", request.obligation_id,
+                                          "Requested amount exceeds remaining eligible obligation amount."))
+    if line_remaining is not None and request.amount_minor > line_remaining:
+        findings.append(AllocationFinding("error", "ALLOC-009", request.line_id,
+                                          "Requested amount exceeds remaining allocatable line amount."))
     if any(x.allocation_id == request.allocation_id for x in snapshot.allocations):
         findings.append(AllocationFinding("error", "ALLOC-014", request.allocation_id,
                                           "Allocation ID already exists."))
     for prior in snapshot.allocations:
         if prior.idempotency_key == request.idempotency_key:
-            code = "ALLOC-011" if prior.payload_fingerprint == _payload_fingerprint(request) else "ALLOC-012"
-            severity = "review" if code == "ALLOC-011" else "error"
+            same = prior.payload_fingerprint == _payload_fingerprint(request)
+            code = "ALLOC-011" if same else "ALLOC-012"
+            severity = "review" if same else "error"
             findings.append(AllocationFinding(severity, code, request.idempotency_key,
-                                              "Duplicate request replay." if code == "ALLOC-011"
+                                              "Duplicate request replay." if same
                                               else "Idempotency key was reused with a different payload."))
-    if request.supersedes_allocation_id:
-        active = {x.allocation_id: x for x in active_allocations(snapshot)}
-        target = active.get(request.supersedes_allocation_id)
-        if target is None:
-            findings.append(AllocationFinding("review", "ALLOC-015", request.supersedes_allocation_id,
-                                              "Correction target is missing or no longer active."))
-        elif (target.obligation_id != request.obligation_id or target.line_id != request.line_id
-              or target.source_namespace != request.source_namespace):
-            findings.append(AllocationFinding("review", "ALLOC-015", request.supersedes_allocation_id,
-                                              "Correction must preserve the original obligation and line identity."))
     return AllocationProposal(
-        request=request,
-        snapshot_fingerprint=snapshot_fingerprint(snapshot),
+        request=request, snapshot_fingerprint=snapshot_fingerprint(snapshot),
         payload_fingerprint=_payload_fingerprint(request),
         obligation_remaining_before_minor=obligation_remaining,
         line_remaining_before_minor=line_remaining,
-        findings=tuple(sorted(findings)),
+        findings=tuple(sorted(set(findings))),
     )
 
 
 def accept_allocation(snapshot: AllocationSnapshot, proposal: AllocationProposal) -> AllocationResult:
-    if proposal.snapshot_fingerprint != snapshot_fingerprint(snapshot):
+    if not isinstance(proposal, AllocationProposal) or not isinstance(proposal.request, AllocationRequest):
+        finding = AllocationFinding("error", "ALLOC-035", "proposal",
+                                    "A valid AllocationProposal with a valid request is required.")
+        return AllocationResult("rejected", snapshot if isinstance(snapshot, AllocationSnapshot) else AllocationSnapshot(),
+                                None, None, None, None, (finding,))
+
+    validation = validate_snapshot(snapshot)
+    if validation.has_errors:
+        return AllocationResult("rejected", snapshot, proposal, None, None, None, validation.findings)
+    current_fingerprint = snapshot_fingerprint(snapshot)
+    if proposal.snapshot_fingerprint != current_fingerprint:
         finding = AllocationFinding("review", "ALLOC-013", proposal.request.allocation_id,
                                     "Proposal snapshot is stale; create a new proposal.")
         return AllocationResult("review_required", snapshot, proposal, None,
                                 proposal.obligation_remaining_before_minor,
                                 proposal.line_remaining_before_minor, (finding,))
+
     refreshed = propose_allocation(snapshot, proposal.request)
-    findings = tuple(sorted(set(refreshed.findings)))
+    # Treat every proposal field as untrusted. Persist only refreshed metadata.
+    if (proposal.request != refreshed.request
+            or proposal.payload_fingerprint != refreshed.payload_fingerprint
+            or proposal.snapshot_fingerprint != refreshed.snapshot_fingerprint
+            or proposal.findings != refreshed.findings
+            or proposal.obligation_remaining_before_minor != refreshed.obligation_remaining_before_minor
+            or proposal.line_remaining_before_minor != refreshed.line_remaining_before_minor):
+        finding = AllocationFinding("error", "ALLOC-035", proposal.request.allocation_id,
+                                    "Supplied proposal metadata differs from the internally recomputed proposal.")
+        return AllocationResult("rejected", snapshot, refreshed, None,
+                                refreshed.obligation_remaining_before_minor,
+                                refreshed.line_remaining_before_minor, (finding,))
+
+    replay = next((x for x in snapshot.allocations
+                   if x.idempotency_key == proposal.request.idempotency_key
+                   and x.payload_fingerprint == refreshed.payload_fingerprint), None)
+    if replay is not None:
+        return AllocationResult("idempotent_replay", snapshot, refreshed, replay,
+                                refreshed.obligation_remaining_before_minor,
+                                refreshed.line_remaining_before_minor, ())
+
+    findings = refreshed.findings
     if findings:
         outcome = "rejected" if any(x.severity == "error" for x in findings) else "review_required"
         return AllocationResult(outcome, snapshot, refreshed, None,
                                 refreshed.obligation_remaining_before_minor,
                                 refreshed.line_remaining_before_minor, findings)
-    req = proposal.request
+
+    req = refreshed.request
     sequence = max((x.decision_sequence for x in snapshot.allocations), default=0) + 1
     entry = AllocationEntry(
         allocation_id=req.allocation_id, obligation_id=req.obligation_id,
         batch_id=req.batch_id, line_id=req.line_id, source_namespace=req.source_namespace,
         amount_minor=req.amount_minor, currency=req.currency,
         evidence_reference=req.evidence_reference, decision_sequence=sequence,
-        idempotency_key=req.idempotency_key, payload_fingerprint=proposal.payload_fingerprint,
-        supersedes_allocation_id=req.supersedes_allocation_id,
-        decision_reason=req.decision_reason,
+        idempotency_key=req.idempotency_key, payload_fingerprint=refreshed.payload_fingerprint,
+        supersedes_allocation_id=req.supersedes_allocation_id, decision_reason=req.decision_reason,
     )
     new_snapshot = AllocationSnapshot(
         obligations=snapshot.obligations, batches=snapshot.batches, lines=snapshot.lines,
-        line_eligibilities=snapshot.line_eligibilities,
-        allocations=snapshot.allocations + (entry,),
+        line_eligibilities=snapshot.line_eligibilities, allocations=snapshot.allocations + (entry,),
     )
+    post_validation = validate_snapshot(new_snapshot)
+    if post_validation.has_errors or post_validation.requires_review:
+        finding = AllocationFinding("error", "ALLOC-017", req.allocation_id,
+                                    "Post-acceptance invariant failed; original snapshot retained.")
+        return AllocationResult("rejected", snapshot, refreshed, None,
+                                refreshed.obligation_remaining_before_minor,
+                                refreshed.line_remaining_before_minor, (finding,))
     by_obligation, by_line = _totals(new_snapshot)
     obligation = next(x for x in new_snapshot.obligations if x.obligation_id == req.obligation_id
                       and x.source_namespace == req.source_namespace)
@@ -184,11 +240,5 @@ def accept_allocation(snapshot: AllocationSnapshot, proposal: AllocationProposal
                        and x.batch_id == req.batch_id and x.source_namespace == req.source_namespace)
     obligation_remaining = obligation.eligible_amount_minor - by_obligation[req.obligation_id]
     line_remaining = eligibility.allocatable_amount_minor - by_line[req.line_id]
-    if obligation_remaining < 0 or line_remaining < 0:
-        finding = AllocationFinding("error", "ALLOC-017", req.allocation_id,
-                                    "Post-acceptance invariant failed; original snapshot retained.")
-        return AllocationResult("rejected", snapshot, proposal, None,
-                                proposal.obligation_remaining_before_minor,
-                                proposal.line_remaining_before_minor, (finding,))
     return AllocationResult("accepted", new_snapshot, refreshed, entry,
                             obligation_remaining, line_remaining, ())

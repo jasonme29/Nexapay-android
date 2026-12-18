@@ -64,3 +64,11 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - `P12_ADVERSARIAL_ALLOCATION_ENGINE_REVIEW.md` (NXP-PROT-017): source review following P-11's 109/109 passing CI run.
 - Six findings documented, including two high-priority issues involving proposal provenance and supersession lineage.
 - Documentation only; no P-11 code changed and no corrective implementation authorized. D-023 remains in force.
+
+
+## P-13 — allocation engine corrective implementation
+- Approved by founder under D-028 for exact proposal NXP-PROT-018 v0.1.
+- Implemented on branch p13-allocation-corrections: proposal metadata is recomputed and checked before acceptance; persisted provenance comes from the refreshed proposal; malformed snapshots fail closed; evidence references require strings; supersession history enforces identity-preserving single-successor lineage and append-only increasing sequences; active totals are checked against both explicit ceilings; exact idempotent replay has an explicit outcome.
+- Added adversarial tests for forged proposal metadata, malformed input, malformed snapshots, lineage cycles/branching, sequence violations, ceiling breaches and correction chains.
+- **Verification passed:** GitHub Actions run 50405175553 (run #31) tested exact PR head `bf76fe2e20b3747d8fec9e6954d3f8f577e5ed1a` on Ubuntu 26.04.1 / CPython 3.12.16; **126 passed, 0 failed**. See `P13_TEST_RESULTS.md`. Founder review of the completed PR diff remains open.
+- D-023 remains in force: offline, local, in-memory, invented synthetic data only. No production or external integration capability is authorized.
