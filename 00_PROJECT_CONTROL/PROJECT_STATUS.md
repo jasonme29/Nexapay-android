@@ -116,3 +116,12 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Key controls:** no allocation from amount/time coincidence; currency isolation; integer minor units; payment-side and line-side ceilings; no silent clamping; preserve gross/fees/adjustments/net separately; append-only corrections; allocation is not an accounting entry or proof that NEXAPAY moved funds.
 - **Next gate:** Any implementation proposal must first define source-specific eligible and allocatable amounts, evidence/identity scope, partial allocation behavior, refund/reversal semantics and review/override rules. A separate founder approval is required before code.
 - **Boundary:** D-023/D-024 unchanged. No allocation code, payment linking, fees, accounting, imports, persistence, UI, APIs, provider integration, real data, payment initiation, funds movement, pilot or production.
+
+
+## P-11 milestone — synthetic allocation engine implementation proposal
+- **Status:** PROPOSAL PREPARED; FOUNDER APPROVAL REQUIRED BEFORE CODE.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P11_SYNTHETIC_ALLOCATION_ENGINE_IMPLEMENTATION_PROPOSAL.md` (NXP-PROT-015 v0.1).
+- **Proposed scope:** Pure-Python, offline, in-memory synthetic allocation model; explicit evidence-based obligation-to-line links; partial allocations; separate obligation and settlement-line ceilings; deterministic balances; duplicate/replay protection; append-only correction semantics only if explicitly included in approval; adversarial tests.
+- **Critical safeguards:** No amount/time-only inference; no implicit eligible/allocatable amount derivation; no clamping, rounding or netting; no cross-currency allocations; proposal and acceptance are separate; accepted allocations cannot exceed either ceiling.
+- **Next gate:** Founder must explicitly approve this exact bounded proposal and a new decision must be recorded before implementation.
+- **Boundary:** D-023/D-024/D-025 unchanged. No P-11 code, payment linking based on inference, fee calculation, accounting, imports, persistence, UI, APIs, provider integration, real data, payment initiation, funds movement, external pilot or production.
