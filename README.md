@@ -2,9 +2,9 @@
 
 NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to build a secure, intelligent and interoperable financial experience connecting people, businesses, banks and payment providers.
 
-> **Current phase: Cross-stage pre-implementation readiness review completed internally; founder and independent specialist/legal review pending.**
+> **Current phase: P-01 strictly synthetic local prototype authorized; readiness blockers for real-world use remain open.**
 > **PRD, service-design, UX/UI, architecture, database/ledger and security artifacts remain drafts.**
-> **No implementation, synthetic prototype, real-data processing, live integration or production activity is authorized.**
+> **Only the isolated synthetic engine is authorized. No real-data processing, live integration, public deployment or production activity is authorized.**
 
 ## Source of truth
 - [Master project blueprint](MASTER_PROJECT_BLUEPRINT.md)
@@ -46,6 +46,10 @@ NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to bui
 - [Privacy impact and data-flow assessment](10_SECURITY_PRIVACY_RISK/PRIVACY_IMPACT_AND_DATA_FLOW.md)
 - [Incident response and operational resilience plan](10_SECURITY_PRIVACY_RISK/INCIDENT_RESPONSE_AND_OPERATIONAL_RESILIENCE.md)
 
+## Stage 12 — Strictly synthetic prototype
+- [Prototype charter and boundaries](12_SYNTHETIC_PROTOTYPE/PROTOTYPE_CHARTER.md)
+- [P-01 synthetic reconciliation engine](12_SYNTHETIC_PROTOTYPE/README.md)
+
 ## Stage 10A — Pre-implementation readiness review
 - [Cross-stage readiness review and blockers](11_READINESS_REVIEW/PRE_IMPLEMENTATION_READINESS_REVIEW.md)
 
@@ -55,8 +59,8 @@ NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to bui
 3. Customer demand and willingness to pay remain unvalidated; interviews were waived for now under D-013.
 4. Do not claim provider access, partner agreements, licenses, regulatory approvals or customer validation without evidence.
 5. No production payment code before discovery, legal feasibility, requirements, architecture, security and approval gates.
-6. Synthetic-data prototype requires separate explicit founder approval.
+6. Only the bounded P-01 local synthetic prototype is approved under D-023; any expanded scope requires separate approval.
 7. Never collect customer passwords, PINs, OTPs or unnecessary sensitive information.
 
 ## Next gate
-Founder and independent specialist/legal review of NXP-REV-001 and linked design artifacts. Resolve critical issues and prepare a separate explicit approval request for a strictly synthetic prototype. This does not authorize real-data pilot or production.
+Verify the P-01 synthetic engine and unit tests. Ethiopian legal/privacy review remains mandatory before real-data processing, external pilot, provider integration, regulated activity or public release. The P-01 approval does not authorize a backend service, database, hosting, real-data pilot or production.
