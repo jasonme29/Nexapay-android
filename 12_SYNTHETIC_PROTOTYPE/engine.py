@@ -1,7 +1,7 @@
-"""Offline synthetic-only reconciliation engine for NEXAPAY P-01.
+"""Offline synthetic-only reconciliation engine for NEXAPAY P-02.
 
-This module accepts invented records in memory. It has no file, network,
-database, provider, authentication, or payment functionality.
+Accepts invented in-memory records only. No file, network, database, provider,
+authentication, or payment functionality is present.
 """
 from __future__ import annotations
 
@@ -9,6 +9,9 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from enum import Enum
 from typing import Iterable
+
+
+SUPPORTED_RECORD_TYPES = {"sale", "payment", "refund", "reversal", "fee", "settlement"}
 
 
 class Outcome(str, Enum):
@@ -24,18 +27,21 @@ class Record:
     amount_minor: int
     currency: str
     occurred_at: str
+    record_type: str = "sale"
 
     def __post_init__(self) -> None:
-        if not self.record_id.strip():
+        if not isinstance(self.record_id, str) or not self.record_id.strip():
             raise ValueError("record_id is required")
-        if not self.reference.strip():
+        if not isinstance(self.reference, str) or not self.reference.strip():
             raise ValueError("reference is required")
         if isinstance(self.amount_minor, bool) or not isinstance(self.amount_minor, int):
             raise TypeError("amount_minor must be an integer")
         if self.amount_minor < 0:
-            raise ValueError("amount_minor cannot be negative")
-        if len(self.currency) != 3 or not self.currency.isalpha():
+            raise ValueError("amount_minor cannot be negative; use record_type to classify refunds")
+        if not isinstance(self.currency, str) or len(self.currency) != 3 or not self.currency.isalpha():
             raise ValueError("currency must be a three-letter code")
+        if not isinstance(self.record_type, str) or self.record_type not in SUPPORTED_RECORD_TYPES:
+            raise ValueError(f"record_type must be one of: {', '.join(sorted(SUPPORTED_RECORD_TYPES))}")
         _parse_timestamp(self.occurred_at)
 
 
@@ -49,9 +55,11 @@ class ReconciliationResult:
 
 
 def _parse_timestamp(value: str) -> datetime:
+    if not isinstance(value, str):
+        raise ValueError("occurred_at must be an ISO-8601 timestamp")
     try:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
-    except (TypeError, ValueError) as exc:
+    except ValueError as exc:
         raise ValueError("occurred_at must be an ISO-8601 timestamp") from exc
     if parsed.tzinfo is None:
         raise ValueError("occurred_at must include a timezone")
@@ -67,11 +75,14 @@ def reconcile(
     provider_records: Iterable[Record],
     review_window_seconds: int = 300,
 ) -> tuple[ReconciliationResult, ...]:
-    """Only unique exact-reference/equal-value pairs are auto-matched.
+    """Auto-match only unique exact-reference records with equal type, amount and currency.
 
-    Similar amount/time records are surfaced as review candidates only.
-    Duplicate references are never auto-matched.
+    Candidate matching by equal amount/currency/type and nearby time is review-only.
+    Duplicate references are never auto-matched. Fees and settlement amounts are
+    compared as their own records; this engine does not calculate net settlements.
     """
+    if isinstance(review_window_seconds, bool) or not isinstance(review_window_seconds, int):
+        raise TypeError("review_window_seconds must be an integer")
     if review_window_seconds < 0:
         raise ValueError("review_window_seconds cannot be negative")
 
@@ -109,6 +120,11 @@ def reconcile(
                     Outcome.REVIEW, sale.record_id, None,
                     "provider_record_already_assigned", (provider.record_id,),
                 ))
+            elif sale.record_type != provider.record_type:
+                results.append(ReconciliationResult(
+                    Outcome.REVIEW, sale.record_id, provider.record_id,
+                    "record_type_mismatch",
+                ))
             elif sale.currency.upper() != provider.currency.upper():
                 results.append(ReconciliationResult(
                     Outcome.REVIEW, sale.record_id, provider.record_id,
@@ -123,7 +139,7 @@ def reconcile(
                 consumed_provider_ids.add(provider.record_id)
                 results.append(ReconciliationResult(
                     Outcome.MATCHED, sale.record_id, provider.record_id,
-                    "unique_exact_reference_amount_and_currency_match",
+                    "unique_exact_reference_type_amount_and_currency_match",
                 ))
             continue
 
@@ -168,6 +184,8 @@ def _nearby_candidates(
     candidates: list[str] = []
     for provider in providers:
         if provider.record_id in consumed_provider_ids:
+            continue
+        if provider.record_type != sale.record_type:
             continue
         if provider.currency.upper() != sale.currency.upper():
             continue
