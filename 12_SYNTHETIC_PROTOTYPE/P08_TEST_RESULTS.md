@@ -53,3 +53,17 @@ No database, filesystem persistence, imports, UI, API, backend service, authenti
 ## Next gate
 
 P-08 is complete within its narrow scope. Any payment linking, allocation, provider-specific semantics, import, persistence, UI, network access, real data or production capability requires a new proposal and separate founder authorization. D-023 and the legal/external-review gates remain in force.
+
+
+## Post-P-09 combined CI verification
+
+On 19 December 2026, GitHub Actions run **50398892476** checked out commit `d0ec15a785fc531be7643e6b5c9b4bd9f1c56044` and executed the complete suite from that single repository snapshot.
+
+- Python: CPython 3.12.16
+- Runner: Ubuntu 26.04
+- Command: `python -m unittest discover -s 12_SYNTHETIC_PROTOTYPE -p "test_*.py" -v`
+- Result: **78 tests passed, 0 failed**.
+- Breakdown: 43 engine/reconciliation tests and 35 settlement model/validator tests.
+- Workflow conclusion: success.
+
+This supersedes the historical pre-P-09 31-test P-08 local harness as the current combined verification evidence. It does not constitute independent QA, provider validation, security audit or production assurance.
