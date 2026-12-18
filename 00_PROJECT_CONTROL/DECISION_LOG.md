@@ -32,3 +32,12 @@
 - Scope, cost, risk and dependency impact:
 - Owner approval: YES / NO / PENDING
 - Related artifacts:
+
+| D-013 | Founder directs the team to skip merchant interviews and proceed with desk-based business-model and financial-feasibility work. | Owner instruction | APPLIED; primary customer validation waived for now |
+
+## D-013 boundaries
+- This changes the immediate work sequence; it does not establish that the merchant problem or demand is validated.
+- The cross-provider reconciliation opportunity remains a hypothesis.
+- Continue with desk research, provider documentation/outreach preparation, legal issue mapping and business-model analysis.
+- No real merchant data, production payment functions, live integrations or implementation are authorized.
+- Reopen customer validation if documentary evidence cannot resolve material uncertainty or before significant capital is committed.
