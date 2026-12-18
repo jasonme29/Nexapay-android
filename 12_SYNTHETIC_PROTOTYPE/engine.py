@@ -38,8 +38,13 @@ class Record:
             raise TypeError("amount_minor must be an integer")
         if self.amount_minor < 0:
             raise ValueError("amount_minor cannot be negative; use record_type to classify refunds")
-        if not isinstance(self.currency, str) or len(self.currency) != 3 or not self.currency.isalpha():
-            raise ValueError("currency must be a three-letter code")
+        if (
+            not isinstance(self.currency, str)
+            or len(self.currency) != 3
+            or not self.currency.isascii()
+            or not self.currency.isalpha()
+        ):
+            raise ValueError("currency must be a three-letter ASCII code")
         if not isinstance(self.record_type, str) or self.record_type not in SUPPORTED_RECORD_TYPES:
             raise ValueError(f"record_type must be one of: {', '.join(sorted(SUPPORTED_RECORD_TYPES))}")
         _parse_timestamp(self.occurred_at)
@@ -90,6 +95,7 @@ def reconcile(
     providers = tuple(provider_records)
     _ensure_unique_ids(sales, "sales")
     _ensure_unique_ids(providers, "provider")
+    _ensure_unique_ids(sales + providers, "combined sales/provider")
 
     sales_by_ref: dict[str, list[Record]] = {}
     providers_by_ref: dict[str, list[Record]] = {}
