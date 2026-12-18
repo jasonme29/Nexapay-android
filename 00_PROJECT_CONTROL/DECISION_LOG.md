@@ -166,3 +166,16 @@
 - **Boundaries:** D-023 remains in force. No real data, imports, filesystem persistence, database, API, UI, authentication, multi-user service, network, cloud, provider integration, provider semantics, fee calculation, accounting, payment initiation, funds movement, external pilot or production. No change to the 12-system/136-feature baseline.
 - **Verification gate:** Implementation is not considered complete until exact-source full-suite CI passes and the resulting commit and limitations are recorded. Test success is not independent QA or production assurance.
 - **Related artifact:** `12_SYNTHETIC_PROTOTYPE/P11_SYNTHETIC_ALLOCATION_ENGINE_IMPLEMENTATION_PROPOSAL.md` (NXP-PROT-015 v0.1).
+
+
+## D-028 — P-13 allocation engine corrective implementation approval
+- **Date:** 19 December 2026
+- **Question:** May the exact bounded NXP-PROT-018 v0.1 P-13 proposal be implemented?
+- **Decision:** YES. The founder explicitly instructed “Proceed” after the exact proposal and its approval gate were presented.
+- **Classification:** APPROVED FOUNDER DECISION — LIMITED SCOPE.
+- **Authorized scope:** Correct allocation proposal provenance verification; enforce acyclic, single-successor, identity-preserving supersession lineage; validate evidence-reference types; fail closed on malformed snapshots; enforce append-only decision sequence and active amount ceilings; clarify proposal, rejection, review and idempotent replay outcomes. Add adversarial regression tests and exact-commit CI verification.
+- **Authorized files:** allocation_models.py, allocation_validation.py, allocation_engine.py, test_allocation.py, P-13 test/results and implementation report, decision log, project status, change history, prototype README and root README only if necessary.
+- **Required safeguards:** Recompute proposal metadata internally; persist only refreshed metadata; never trust caller findings; preserve immutable history; no cycles/self-links/multiple successors; preserve obligation/line/batch/namespace/currency identity; sequence strictly increases in append order; active totals remain within both explicit ceilings; malformed inputs fail closed; no implicit inference or amount derivation.
+- **Verification gate:** Run the complete repository suite in GitHub Actions on the exact PR head, inspect CI and perform a focused second-pass review. Do not merge until results and remaining limitations are reported.
+- **Boundaries:** D-023 remains in force. Offline, local, in-memory, invented synthetic data only. No imports, persistence, database, API, UI, authentication, network, cloud, provider integration, fee calculation, accounting, payment initiation, funds movement, external pilot or production. Preserve the 12-system/136-feature baseline.
+- **Related artifact:** 12_SYNTHETIC_PROTOTYPE/P13_ALLOCATION_CORRECTIONS_IMPLEMENTATION_PROPOSAL.md (NXP-PROT-018 v0.1).
