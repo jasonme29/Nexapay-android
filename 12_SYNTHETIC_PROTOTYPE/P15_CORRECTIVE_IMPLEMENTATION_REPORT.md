@@ -3,7 +3,7 @@
 **Document ID:** NXP-PROT-022  
 **Version:** 0.1  
 **Date:** 19 December 2026  
-**Status:** IMPLEMENTED ON REVIEW BRANCH — VERIFICATION / MERGE GATES PENDING  
+**Status:** IMPLEMENTED; FULL-SUITE CI PASSED; FOUNDER MERGE APPROVAL PENDING  
 **Authorization:** D-029; exact proposal NXP-PROT-021 v0.1  
 
 ## Scope delivered
@@ -34,7 +34,7 @@ No model files, P-01–P-09 executable files, settlement interfaces, workflows, 
 
 ## Verification status
 
-Focused tests and full-suite GitHub Actions verification must be inspected on the exact final PR head before this milestone can be declared verified. This report does not claim a passing test count until that evidence is recorded in P15_TEST_RESULTS.md.
+GitHub Actions run 50407485670 (run #39) passed the full repository suite on PR head aca6cdfb70bde95d9c83ceabfaf5f3bad2705810: Ubuntu 26.04.1, CPython 3.12.16, 135 tests passed and 0 failed. A subsequent documentation-only update to the test-results record triggers a final-head CI rerun; see P15_TEST_RESULTS.md and the PR conversation for that final-head run.
 
 ## Limitations and boundaries
 
