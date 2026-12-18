@@ -27,3 +27,9 @@ This milestone does not calculate provider fee schedules, allocate partial settl
 ## Synthetic-only warning
 
 Do not use real statements, merchant/customer records, credentials, provider exports or production data. No file import, database, authentication, tenant isolation, network access, provider integration, UI, deployment or payment functionality exists.
+
+## P-04 adversarial test expansion
+
+- The local synthetic suite now covers exact review-window boundaries, one-second-over-boundary exclusion, sorted and repeatable candidate lists, case-insensitive currency matching, Unicode-whitespace normalization collisions, duplicate normalized provider references, zero-second review windows and invalid calendar dates.
+- P-04 execution: 36 tests passed, 0 failed in a local isolated Python run. This includes the 28 P-03 tests plus 8 additional cases.
+- This is local unit-test evidence only; no CI, independent QA, real-data testing, provider semantics validation or production assurance.
