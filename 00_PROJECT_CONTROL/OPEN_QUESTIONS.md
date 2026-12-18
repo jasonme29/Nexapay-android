@@ -39,3 +39,12 @@ Track answers with evidence, date, source and a decision ID when project directi
 24. Which hosting, backup, logging, support, telemetry, email and other subprocessors are being considered, and in which countries are data stored or accessed?
 25. What evidence will be accepted to close each P0 item in NXP-CLP-001?
 26. After P0 closure, should the founder authorize a bounded synthetic-only prototype, request further revisions, or stop the project?
+
+
+## Legal counsel engagement questions (NXP-LGL-001)
+27. Which qualified Ethiopian counsel or law firm will provide the written technology/privacy/financial-services regulatory opinion?
+28. What is the agreed scope, fee, timeline and written deliverable for the counsel engagement?
+29. Does counsel's review confirm the exact read-only merchant reconciliation workflow is outside, inside or conditionally inside an NBE-regulated perimeter?
+30. What current consolidated PSO/PII laws, directives, amendments and Authority decisions must be applied?
+31. What data locations, subprocessors and remote-access arrangements are acceptable under the Personal Data Protection Proclamation for each data category?
+32. What conditions must be met separately before a synthetic prototype, real-data pilot, provider integration and production?
