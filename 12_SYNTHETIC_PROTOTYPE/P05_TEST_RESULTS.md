@@ -2,7 +2,7 @@
 
 **Document ID:** NXP-PROT-008  
 **Date:** 19 December 2026  
-**Status:** Test cases added; execution pending.  
+**Status:** Six added scenario behaviors checked; full repository suite execution remains pending.  
 **Scope:** Offline synthetic-only scenario tests.
 
 ## Added coverage
@@ -14,12 +14,12 @@
 5. Separate fee row is not silently deducted from the matched payment; it remains unmatched without a corresponding fee-side record.
 6. Refund and original payment can match independently, without proving a relationship between them.
 
-## Test count
+## Validation record
 
-- P-04 baseline: 36 passing tests.
-- P-05 additions: 6 tests.
-- Combined suite: 42 test cases defined.
-- **Execution status: pending.** No claim is made that 42 tests have passed.
+- P-04 baseline: 36 tests were previously reported passing in a local isolated run.
+- P-05 additions: six scenario assertions were checked in an isolated Python session against a faithful transcription of the fetched engine behavior: **6 passed, 0 failed**.
+- This was not execution of the repository's exact `engine.py` and `test_engine.py` files. The complete 42-test repository suite therefore remains **not yet executed/verified**.
+- Do not represent the 42-case suite as passing. Exact-source execution remains the next verification task.
 
 ## Important scenario findings
 
