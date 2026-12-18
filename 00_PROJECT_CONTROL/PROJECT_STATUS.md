@@ -135,3 +135,18 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Open verification PR:** #4, created to trigger the complete suite; status/checks must be inspected before closure.
 - **Next gate:** Fix any CI or review findings, rerun the full suite on the exact final commit, then record actual test count and commit SHA.
 - **Boundary:** D-023 remains in force. No real data, imports, persistence, database, API, UI, authentication, network, provider integration, fee calculation, accounting, payment initiation, funds movement, pilot or production. D-023/D-024/D-025 remain unchanged.
+
+
+## P-11 verification closure — 19 December 2026
+- **Status:** VERIFIED BY AUTOMATED CI; independent adversarial review remains the next engineering activity.
+- GitHub Actions run **50402650129** passed on tested PR head `b16cc2921d6c5f898ffc04e77f919fe59c38af5a`.
+- Complete command: `python -m unittest discover -s 12_SYNTHETIC_PROTOTYPE -p "test_*.py" -v`.
+- **109 tests passed; 0 failed.**
+- PR #4 was squash-merged to `main` as `79c700daaa24a4058a79319524dd9bacda27e692`.
+- The test result verifies the tested PR head snapshot. It does not constitute independent QA, provider validation, accounting approval, security assurance, legal clearance or production readiness.
+- P-11 remains within D-027 and D-023: offline, local, in-memory, synthetic-only. No imports, persistence, database, network, API, UI, authentication, provider integration, real data, payment initiation, funds movement, pilot or production.
+
+## P-12 next milestone — adversarial review of P-11
+- **Scope:** documentation-only source review of allocation models, validation, engine and tests; identify correctness, robustness, determinism and test-coverage gaps.
+- **No code changes are authorized by this milestone.** Any corrective implementation beyond D-027 requires a narrowly scoped proposal and separate founder approval.
+- See `12_SYNTHETIC_PROTOTYPE/P12_ADVERSARIAL_ALLOCATION_ENGINE_REVIEW.md`.
