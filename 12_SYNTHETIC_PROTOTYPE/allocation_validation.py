@@ -8,7 +8,8 @@ from allocation_models import (
     AllocationEntry, AllocationFinding, AllocationRequest, AllocationSnapshot,
     LineEligibility, PaymentObligation,
 )
-from settlement_models import SettlementBatch, SettlementLine\nfrom settlement_validation import validate_settlements
+from settlement_models import SettlementBatch, SettlementLine
+from settlement_validation import validate_settlements
 
 
 @dataclass(frozen=True)
