@@ -13,7 +13,7 @@ All work in this directory is an offline engineering experiment using invented s
 - P-01 through P-05: implemented bounded synthetic reconciliation behavior and adversarial/scenario tests. See the P-05 test report and scenario catalog.
 - P-06: conceptual settlement and financial-event model; documentation only.
 - P-07: 16 adversarial settlement/event scenarios plus property/boundary requirements; documentation only.
-- P-08: approved and implemented minimal in-memory settlement-batch/line grouping and validation layer. See `P08_TEST_RESULTS.md`; 30 focused tests passed in a local isolated harness.
+- P-08: approved and implemented minimal in-memory settlement-batch/line grouping and validation layer. See `P08_TEST_RESULTS.md`; 31 focused tests passed in a local isolated harness.
 
 ## Key documents
 
