@@ -110,6 +110,14 @@ class SettlementValidationTests(unittest.TestCase):
         self.assertFalse(result.is_valid)
         self.assertTrue(any(f.code == "line_parent_batch_missing" for f in result.findings))
 
+    def test_review_findings_are_distinguished_from_structural_errors(self):
+        result = validate_settlements(
+            [batch(currency="ETB")], [line(currency="USD")]
+        )
+        self.assertTrue(result.is_valid)
+        self.assertFalse(result.has_errors)
+        self.assertTrue(result.requires_review)
+
     def test_batch_currency_mismatch_is_review_finding(self):
         result = validate_settlements([batch(currency="ETB")], [line(currency="USD")])
         self.assertTrue(any(f.code == "line_currency_mismatch" for f in result.findings))
