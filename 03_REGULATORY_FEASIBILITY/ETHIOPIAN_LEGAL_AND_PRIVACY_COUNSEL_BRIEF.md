@@ -158,7 +158,7 @@ No provider or hosting region has been selected or approved at this stage.
    The Ministry of Justice record identifies the proclamation as in force. Counsel must verify the current official text and any subsequent instruments.
 
 2. **Personal Data Protection Proclamation No. 1321/2024 — official ECA-hosted PDF**  
-   https://pdp.eca.gov.et/files/pdfs/pdp-proclamation/pdp_personal_data_protection_proclamation_No_1321_2024.pdf  
+   https://pdp.eca.et/files/pdfs/pdp-proclamation/pdp_personal_data_protection_proclamation_No_1321_2024.pdf  
    Relevant provisions include processing principles, lawful basis, transparency, purpose limitation, data-subject rights, cross-border transfer and data sovereignty. In particular, Articles 20–22 require careful interpretation for the proposed data flows.
 
 3. **Licensing and Authorization of Payment System Operators Directive No. ONPS/02/2020 — National Bank of Ethiopia**  
