@@ -87,8 +87,15 @@ def _base_findings(snapshot: AllocationSnapshot, request: AllocationRequest) -> 
             add("review", "ALLOC-007", request.line_id, "An explicit unique line allocatable-amount declaration is required.")
         elif eligibility[0].evidence_status != "eligible" or eligibility[0].allocatable_amount_minor is None:
             add("review", "ALLOC-007", request.line_id, "Line allocatable amount is not explicitly established.")
-        if not request.evidence_reference.strip():
-            add("review", "ALLOC-010", request.line_id, "Explicit relationship evidence is required.")
+        assertion = request.evidence_assertion
+        if (assertion.obligation_id != obligation.obligation_id
+                or assertion.batch_id != line.batch_id
+                or assertion.line_id != line.line_id
+                or assertion.source_namespace != obligation.source_namespace
+                or assertion.currency != obligation.currency
+                or assertion.obligation_record_version != obligation.record_version):
+            add("error", "ALLOC-040", request.line_id,
+                "Synthetic evidence assertion does not bind the exact current obligation/line snapshot.")
     return result
 
 
@@ -214,7 +221,11 @@ def accept_allocation(snapshot: AllocationSnapshot, proposal: AllocationProposal
         allocation_id=req.allocation_id, obligation_id=req.obligation_id,
         batch_id=req.batch_id, line_id=req.line_id, source_namespace=req.source_namespace,
         amount_minor=req.amount_minor, currency=req.currency,
-        evidence_reference=req.evidence_reference, decision_sequence=sequence,
+        evidence_assertion=req.evidence_assertion,
+        obligation_record_version=next(x.record_version for x in snapshot.obligations
+                                        if x.obligation_id == req.obligation_id
+                                        and x.source_namespace == req.source_namespace),
+        decision_sequence=sequence,
         idempotency_key=req.idempotency_key, payload_fingerprint=refreshed.payload_fingerprint,
         supersedes_allocation_id=req.supersedes_allocation_id, decision_reason=req.decision_reason,
     )
