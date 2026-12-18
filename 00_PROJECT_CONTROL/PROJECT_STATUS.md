@@ -108,3 +108,11 @@ Founder deferred legal engagement; it was not waived. Qualified Ethiopian legal/
 ## Next decision
 
 Proceed with P-10 settlement allocation rules and business scenarios as documentation only. Any allocation implementation or other scope expansion requires a new proposal and separate founder approval.
+
+## P-10 milestone — settlement allocation rules and scenarios
+- **Status:** DOCUMENTATION COMPLETED; NO IMPLEMENTATION AUTHORIZED.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P10_SETTLEMENT_ALLOCATION_RULES_AND_SCENARIOS.md` (NXP-PROT-014 v0.1).
+- **Contents:** precise amount vocabulary; provider-independent invariants; conceptual allocation lifecycle; 16 allocation/refund/reversal/duplicate/correction scenarios; exception taxonomy; unresolved provider and accounting decisions; acceptance criteria for any future proposal.
+- **Key controls:** no allocation from amount/time coincidence; currency isolation; integer minor units; payment-side and line-side ceilings; no silent clamping; preserve gross/fees/adjustments/net separately; append-only corrections; allocation is not an accounting entry or proof that NEXAPAY moved funds.
+- **Next gate:** Any implementation proposal must first define source-specific eligible and allocatable amounts, evidence/identity scope, partial allocation behavior, refund/reversal semantics and review/override rules. A separate founder approval is required before code.
+- **Boundary:** D-023/D-024 unchanged. No allocation code, payment linking, fees, accounting, imports, persistence, UI, APIs, provider integration, real data, payment initiation, funds movement, pilot or production.
