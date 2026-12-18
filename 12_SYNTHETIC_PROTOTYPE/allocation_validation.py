@@ -89,12 +89,22 @@ def validate_snapshot(snapshot: AllocationSnapshot) -> SnapshotValidation:
             line_id=item.line_id,
             amount_minor=item.amount_minor,
             currency=item.currency,
-            evidence_reference=item.evidence_reference,
+            evidence_assertion=item.evidence_assertion,
             allocation_id=item.allocation_id,
             idempotency_key=item.idempotency_key,
             supersedes_allocation_id=item.supersedes_allocation_id,
             decision_reason=item.decision_reason,
         )
+        if item.obligation_record_version != item.evidence_assertion.obligation_record_version:
+            add("error", "ALLOC-038", item.allocation_id,
+                "Historical obligation version differs from its bound evidence assertion.")
+        if (item.evidence_assertion.obligation_id != item.obligation_id
+                or item.evidence_assertion.batch_id != item.batch_id
+                or item.evidence_assertion.line_id != item.line_id
+                or item.evidence_assertion.source_namespace != item.source_namespace
+                or item.evidence_assertion.currency != item.currency):
+            add("error", "ALLOC-039", item.allocation_id,
+                "Historical evidence assertion is not bound to the allocation relationship.")
         expected_fingerprint = request_payload_fingerprint(historical_request)
         if item.payload_fingerprint != expected_fingerprint:
             add("error", "ALLOC-037", item.allocation_id,
@@ -202,6 +212,10 @@ def validate_snapshot(snapshot: AllocationSnapshot) -> SnapshotValidation:
 
 
 def active_allocations(snapshot: AllocationSnapshot) -> tuple[AllocationEntry, ...]:
+    """Return active entries only for a structurally valid snapshot."""
+    validation = validate_snapshot(snapshot)
+    if validation.has_errors:
+        raise ValueError("Cannot derive active allocations from invalid history")
     superseded = {
         item.supersedes_allocation_id
         for item in snapshot.allocations
