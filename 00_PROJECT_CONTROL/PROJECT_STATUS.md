@@ -125,3 +125,13 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Critical safeguards:** No amount/time-only inference; no implicit eligible/allocatable amount derivation; no clamping, rounding or netting; no cross-currency allocations; proposal and acceptance are separate; accepted allocations cannot exceed either ceiling.
 - **Next gate:** Founder must explicitly approve this exact bounded proposal and a new decision must be recorded before implementation.
 - **Boundary:** D-023/D-024/D-025 unchanged. No P-11 code, payment linking based on inference, fee calculation, accounting, imports, persistence, UI, APIs, provider integration, real data, payment initiation, funds movement, external pilot or production.
+
+
+## P-11 implementation — verification pending
+- **Founder authorization:** D-027 approved exact NXP-PROT-015 v0.1 implementation scope.
+- **Implemented files on main:** `allocation_models.py`, `allocation_validation.py`, `allocation_engine.py`, `test_allocation.py`.
+- **Implemented behavior:** immutable synthetic allocation models; explicit eligible/allocatable declarations; explicit evidence; positive integer minor-unit amounts; currency checks; partial allocations; dual ceilings; proposal/acceptance separation; snapshot fingerprint/stale proposal rejection; duplicate IDs/idempotency handling; append-only supersession/correction; P-08 settlement structure validation.
+- **Verification:** Full GitHub Actions run for the P-11 implementation snapshot has not yet been retrieved. Do not mark P-11 verified or claim a passing test count until CI is confirmed.
+- **Open verification PR:** #4, created to trigger the complete suite; status/checks must be inspected before closure.
+- **Next gate:** Fix any CI or review findings, rerun the full suite on the exact final commit, then record actual test count and commit SHA.
+- **Boundary:** D-023 remains in force. No real data, imports, persistence, database, API, UI, authentication, network, provider integration, fee calculation, accounting, payment initiation, funds movement, pilot or production. D-023/D-024/D-025 remain unchanged.
