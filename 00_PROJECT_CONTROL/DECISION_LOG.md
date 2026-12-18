@@ -179,3 +179,16 @@
 - **Verification gate:** Run the complete repository suite in GitHub Actions on the exact PR head, inspect CI and perform a focused second-pass review. Do not merge until results and remaining limitations are reported.
 - **Boundaries:** D-023 remains in force. Offline, local, in-memory, invented synthetic data only. No imports, persistence, database, API, UI, authentication, network, cloud, provider integration, fee calculation, accounting, payment initiation, funds movement, external pilot or production. Preserve the 12-system/136-feature baseline.
 - **Related artifact:** 12_SYNTHETIC_PROTOTYPE/P13_ALLOCATION_CORRECTIONS_IMPLEMENTATION_PROPOSAL.md (NXP-PROT-018 v0.1).
+
+
+## D-029 — P-15 corrective implementation approval
+
+- **Founder decision:** Approved NXP-PROT-021 v0.1 exactly as written on 19 December 2026.
+- **Authorized milestone:** P-15 implementation of multi-generation correction-capacity calculation and historical idempotency/payload-fingerprint integrity checks.
+- **Exact executable scope:** 12_SYNTHETIC_PROTOTYPE/allocation_engine.py, allocation_validation.py, and test_allocation.py.
+- **Permitted evidence/control files:** P-15 implementation report and test results; this decision log; project status; change history; prototype README.
+- **Required safeguards:** preserve full append-only history; exclude only the active correction target from active totals; validate unique historical idempotency keys; recompute historical payload fingerprints; fail closed on invalid history; preserve both amount ceilings and historical replay semantics.
+- **Verification gate:** focused and full test suite; GitHub Actions on exact final PR head; changed-file scope review and source review. Merge requires a separate explicit founder approval.
+- **Boundaries:** D-023 remains controlling. Offline, local, in-memory, Python standard library, invented synthetic data only. No real data, imports, persistence, database, API, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, external pilot or production. Preserve the 12-system/136-feature baseline.
+- **Related proposal:** 12_SYNTHETIC_PROTOTYPE/P15_ALLOCATION_CORRECTION_AND_PROVENANCE_IMPLEMENTATION_PROPOSAL.md (NXP-PROT-021 v0.1).
+- **Status:** IMPLEMENTATION AUTHORIZED; MERGE NOT AUTHORIZED.
