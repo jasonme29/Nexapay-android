@@ -41,3 +41,12 @@
 - Continue with desk research, provider documentation/outreach preparation, legal issue mapping and business-model analysis.
 - No real merchant data, production payment functions, live integrations or implementation are authorized.
 - Reopen customer validation if documentary evidence cannot resolve material uncertainty or before significant capital is committed.
+
+
+| D-014 | Prepare a draft PRD for the proposed merchant reconciliation first-product wedge, while preserving all 12 long-term product systems and keeping implementation unauthorized. | Process milestone | DRAFT PREPARED; founder approval pending |
+
+## D-014 boundaries
+- The PRD is a proposal, not an approved product scope or build authorization.
+- Customer demand and willingness to pay remain unvalidated because interviews were waived under D-013.
+- Only synthetic-data prototyping may be considered after separate explicit founder approval.
+- No real financial data, live integrations, money movement or production deployment is authorized.
