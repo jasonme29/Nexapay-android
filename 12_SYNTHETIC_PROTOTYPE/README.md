@@ -91,3 +91,13 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - Exact replay after correction may return the original superseded entry as historical evidence; it is not active allocation.
 - Adversarial tests cover three-generation corrections, dual ceilings, duplicate keys, altered/forged historical payloads, fail-closed behavior, replay and deterministic findings.
 - GitHub Actions run #39 (50407485670) passed the full suite on tested PR head aca6cdfb70bde95d9c83ceabfaf5f3bad2705810: Ubuntu 26.04.1 / CPython 3.12.16, 135 passed, 0 failed. Final-head GitHub Actions run #40 (50407601244) passed on ac854379d91ee4fbbf6dfd6d3da7b9c2e5820910: Ubuntu 26.04.1 / CPython 3.12.16, 135 passed, 0 failed. Founder separately approved merge; PR #9 squash-merged to main as `14094657ae931db827ca97058d9450f2e74c905f`. D-023 remains in force: offline, local, in-memory, invented synthetic data only.
+
+
+## P-16 — combined synthetic allocation subsystem adversarial review
+
+- Review artifact: `P16_ADVERSARIAL_REVIEW_OF_COMBINED_ALLOCATION_SUBSYSTEM.md` (NXP-PROT-024 v0.1).
+- Reviewed P-08 settlement models/validator, P-11 allocation engine/models, P-13 and P-15 corrections, tests and CI evidence.
+- Five findings: caller-supplied relationship evidence is not verified; decision reason is free-form; allocation history omits the obligation record version; standalone settlement validation lacks malformed-input guards; active-allocation helper assumes prior validation.
+- P-16 is documentation/review only. No executable code, tests or workflow changed. P-17 proposal recommended; implementation requires separate founder approval.
+- P-15 baseline: GitHub Actions run #40 passed 135 tests, 0 failed on the executable/test head recorded in `P15_TEST_RESULTS.md`.
+- D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No real data, persistence, APIs, UI, network, provider integration, payment initiation, funds movement, pilot or production.
