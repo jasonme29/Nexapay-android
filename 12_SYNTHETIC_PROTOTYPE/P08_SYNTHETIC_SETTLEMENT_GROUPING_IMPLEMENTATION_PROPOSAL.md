@@ -3,7 +3,7 @@
 **Document ID:** NXP-PROT-011  
 **Version:** 0.1  
 **Date:** 19 December 2026  
-**Status:** PROPOSAL ONLY — awaiting separate founder approval  
+**Status:** APPROVED AND IMPLEMENTED WITHIN SCOPE — see NXP-PROT-012  
 **Parent artifacts:** NXP-PROT-009 (P-06) and NXP-PROT-010 (P-07)  
 **Authorization basis:** D-023, strictly local/offline/synthetic prototype boundary
 
@@ -13,7 +13,7 @@ Implement one deliberately small extension to the existing Python prototype: an 
 
 This is the safest useful next increment because P-06 defines the concepts and P-07 identifies failure cases, while actual provider semantics, eligible-payment rules, fee policies and accounting treatment remain unknown.
 
-**Recommendation:** approve only the exact scope in this proposal if the founder wishes to continue. This document itself does not authorize code changes.
+**Decision:** the founder approved this exact scope on 19 December 2026 (D-024). Implementation is recorded in NXP-PROT-012. The approval did not expand any exclusion in Section 6.
 
 ## 2. Problem addressed
 
@@ -154,11 +154,11 @@ Proposed minimum exit criterion: all existing tests and all P-08 tests pass loca
 - No allocation, payment settlement status or remaining balance can be inferred.
 - No accounting, legal, security or privacy conclusion follows from this prototype.
 
-## 10. Approval request and stop conditions
+## 10. Approval record and stop conditions
 
-**Founder decision required:** approve or reject implementation of P-08 exactly as written in Sections 3–9.
+**Founder decision:** APPROVED on 19 December 2026 under D-024, exactly for Sections 3–9.
 
-Approval would authorize only the local, offline, in-memory synthetic batch/line models and deterministic validation tests described above. It would not authorize any out-of-scope capability listed in Section 6.
+The approval authorized only the local, offline, in-memory synthetic batch/line models and deterministic validation tests described above. It did not authorize any out-of-scope capability listed in Section 6.
 
 If implementation requires payment linking, allocations, provider-specific semantics, imports, persistence, UI, network access, real data or any other excluded capability, stop and submit a new scope proposal for separate approval.
 
