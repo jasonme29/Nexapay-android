@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 18 December 2026  
-**Current stage:** Stage 4 — Preliminary business-model and financial-feasibility work (desk-based; interviews waived by founder)  
-**Next gate:** Complete documentary competitor/provider review and obtain qualified Ethiopian legal classification before any prototype authorization  
+**Current stage:** Stage 5 — Product requirements and scope (PRD v0.1 drafted; founder approval pending)  
+**Next gate:** Founder review of PRD v0.1; then service design only if scope is approved  
 **Implementation authorization:** NOT GRANTED
 
 ## Verified baseline
@@ -37,7 +37,7 @@
 | 2 | Market and competitor research | INITIAL DESK RESEARCH COMPLETE FOR FIRST PASS; primary verification pending |
 | 3 | Regulatory/legal/compliance feasibility | INITIAL ISSUE-SPOTTING COMPLETE; validation pending |
 | 4 | Business model and financial feasibility | IN PROGRESS — preliminary desk-based model drafted |
-| 5 | Product requirements and scope | NOT STARTED |
+| 5 | Product requirements and scope | DRAFTED — PRD v0.1 awaiting founder review |
 | 6 | User journeys and service design | NOT STARTED |
 | 7 | UX/UI and design system | NOT STARTED |
 | 8 | System architecture | NOT STARTED |
@@ -93,4 +93,4 @@
 - [ ] Verify competitor capabilities and current pricing from primary sources.
 - [ ] Obtain written provider responses on lawful read-only merchant export access.
 - [ ] Obtain qualified Ethiopian counsel's written classification.
-- [ ] Founder approval of any PRD, UX or synthetic-data prototype.
+- [ ] Founder approval of PRD v0.1 and separate explicit synthetic-prototype authorization.
