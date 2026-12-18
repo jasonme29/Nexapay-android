@@ -1,0 +1,9 @@
+provider_id,provider_name,provider_type,official_contact_source,contact_person_role,date_contacted,channel,status,response_date,read_only_merchant_data_available,merchant_authorization_required,available_fields,export_or_api_method,commercial_terms,geographic_or_customer_eligibility,data_hosting_and_subprocessors,third_party_use_restrictions,documentation_received,follow_up_date,evidence_file,notes
+P-001,EthSwitch,National switch / system operator,,,,Not contacted,,,,,,,,,,,,,,
+P-002,Premier Switch,Switch operator,,,,Not contacted,,,,,,,,,,,,,,
+P-003,ArifPay,POS / payment gateway operator,,,,Not contacted,,,,,,,,,,,,,,
+P-004,AfroPay,Payment gateway lead — verify current status and permitted scope,,,,Not contacted,,,,,,,,,,,,,,
+P-005,AddisPay,Payment service / developer portal lead,,,,Not contacted,,,,,,,,,,,,,,
+P-006,PayNow,Payment service lead,,,,Not contacted,,,,,,,,,,,,,,
+P-007,Merchant's acquiring bank (identify during interviews),Bank / acquiring participant,,,,Not contacted,,,,,,,,,,,,,,
+P-008,Other provider identified through fieldwork,To classify after verification,,,,Not contacted,,,,,,,,,,,,,,
