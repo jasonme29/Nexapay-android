@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
-**Last updated:** 18 December 2026  
+**Last updated:** 19 December 2026  
 **Current phase:** P-03 focused engineering review and adversarial synthetic tests (within founder-authorized offline prototype boundary); production readiness and external reviews remain open  
-**Next gate:** Complete code review and expanded synthetic test vectors; keep all real-data, provider, hosting, public-release and regulated-activity gates closed  
+**Next gate:** Execute the 28-case P-03 suite locally and record the actual result; then decide whether another engine-only hardening pass is needed. All real-data, provider, hosting, public-release and regulated-activity gates remain closed  
 **Implementation authorization:** LIMITED TO THE OFFLINE SYNTHETIC RECONCILIATION ENGINE; NO UI, DATABASE, NETWORK OR REAL DATA
 
 ## Verified baseline
@@ -76,7 +76,7 @@ Critical closure items include:
 ## Non-negotiable guardrails
 
 - Review documents are drafts and do not prove controls are implemented, tested or certified.
-- Only the isolated P-01 synthetic prototype is authorized. No backend service, database, infrastructure deployment, real merchant/customer financial data, live integrations, payment initiation, money movement, external pilot or production is authorized.
+- Only the isolated offline synthetic reconciliation engine (P-01 through P-03 hardening) is authorized. No backend service, database, infrastructure deployment, real merchant/customer financial data, live integrations, payment initiation, money movement, external pilot or production is authorized.
 - No customer credentials, PINs, OTPs or unnecessary identity data may be collected.
 - The first merchant-reconciliation wedge does not hold or move funds and does not require a customer-money ledger.
 - Future ledger, wallet, payment and other regulated functions require separate legal, partner, accounting, security and founder gates.
@@ -84,7 +84,7 @@ Critical closure items include:
 
 ## Next gate
 
-Complete and verify P-01 strictly synthetic local reconciliation-engine tests. Legal engagement is deferred by founder decision, not waived; qualified Ethiopian legal/privacy review remains mandatory before real-data processing, external pilot, provider integration, regulated activity or public release. Independent engineering, security, operations and accounting reviews remain required before any persistent multi-user service or operational use. No P-01 work closes the P0/P1/P2 items in NXP-CLP-001.
+Run and verify the P-03 strictly synthetic local reconciliation-engine suite. The test-case count is 28; execution evidence is still pending. Legal engagement is deferred by founder decision, not waived; qualified Ethiopian legal/privacy review remains mandatory before real-data processing, external pilot, provider integration, regulated activity or public release. Independent engineering, security, operations and accounting reviews remain required before any persistent multi-user service or operational use. No P-01 work closes the P0/P1/P2 items in NXP-CLP-001.
 
 ## Closure packet milestone
 
