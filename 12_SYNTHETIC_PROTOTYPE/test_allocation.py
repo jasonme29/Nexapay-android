@@ -187,7 +187,7 @@ class AllocationEngineTests(unittest.TestCase):
     def test_correction_supersedes_without_deleting_history(self):
         snapshot = fixture()
         first = accept_allocation(snapshot, propose_allocation(snapshot, request(400)))
-        correction_request = request(300, allocation_id="A-2", idempotency_key="KEY-2",
+        correction_request = request(700, allocation_id="A-2", idempotency_key="KEY-2",
                                      supersedes_allocation_id="A-1")
         corrected = accept_allocation(first.snapshot,
                                       propose_allocation(first.snapshot, correction_request))
