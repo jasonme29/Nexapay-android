@@ -2,7 +2,7 @@
 
 **Last updated:** 19 December 2026  
 **Current phase:** P-07 adversarial settlement/event test specification (documentation only); production readiness and external reviews remain open  
-**Next gate:** Execute the exact repository P-05 42-test suite; then resolve P-06/P-07 domain decisions before any separately authorized implementation proposal. All real-data, provider, hosting, public-release and regulated-activity gates remain closed  
+**Next gate:** Prepare a narrowly scoped P-08 implementation proposal based on P-06/P-07, with explicit exclusions and a separate founder approval gate. No settlement/allocation code may be changed before that approval. All real-data, provider, hosting, public-release and regulated-activity gates remain closed  
 **Implementation authorization:** LIMITED TO THE OFFLINE SYNTHETIC RECONCILIATION ENGINE; NO UI, DATABASE, NETWORK OR REAL DATA
 
 ## Verified baseline
@@ -136,4 +136,16 @@ P-04 strictly synthetic local reconciliation-engine suite executed: 36 passed, 0
 
 - `12_SYNTHETIC_PROTOTYPE/P07_ADVERSARIAL_SETTLEMENT_TEST_SPEC.md` defines 16 adversarial scenarios plus property/boundary tests for settlement batches, partial allocations, over-allocation, cross-currency attempts, gross/fee/net variances, duplicate/replayed events, refunds, reversals, late events and corrections.
 - P-07 is a test specification only. No engine, schema, persistence, import, UI, provider integration or accounting behavior changed.
-- P-05 exact-source 42-test execution remains pending and is a prerequisite before any further engine change proposal.
+- P-05 exact fetched-source test execution completed: 42 passed, 0 failed in an isolated local Python unittest run. No CI or independent QA was performed.
+
+
+## P-05 exact-source verification update
+
+- Fetched `engine.py` and `test_engine.py` from `main`, copied the fetched contents without intentional edits into an isolated temporary directory, and ran `python -m unittest -v`.
+- Result: **42 passed, 0 failed**. No GitHub Actions/CI or independent QA run was performed.
+- P-06 and P-07 remain documentation/specification only. Settlement allocation, event lifecycle and accounting behavior are not implemented.
+
+## P-08 next milestone
+
+- Prepare an implementation proposal only, based on the P-06 conceptual model and P-07 adversarial cases.
+- The proposal must define a narrow synthetic-only scope, acceptance tests, known limitations and explicit exclusions. No engine change is authorized until the founder separately approves that exact scope.
