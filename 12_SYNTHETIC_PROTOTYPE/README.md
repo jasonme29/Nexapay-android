@@ -59,3 +59,8 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - Uses P-08 settlement structural validation. No provider semantics or automatic amount/time matching.
 - **Verification passed:** GitHub Actions run 50402650129 executed the complete repository suite on tested PR head `b16cc2921d6c5f898ffc04e77f919fe59c38af5a`: **109 passed, 0 failed**. PR #4 squash-merged to main as `79c700daaa24a4058a79319524dd9bacda27e692`. See `P11_TEST_RESULTS.md`.
 - All D-023 offline/synthetic-only exclusions remain in force.
+
+## P-12 — adversarial allocation-engine review
+- `P12_ADVERSARIAL_ALLOCATION_ENGINE_REVIEW.md` (NXP-PROT-017): source review following P-11's 109/109 passing CI run.
+- Six findings documented, including two high-priority issues involving proposal provenance and supersession lineage.
+- Documentation only; no P-11 code changed and no corrective implementation authorized. D-023 remains in force.
