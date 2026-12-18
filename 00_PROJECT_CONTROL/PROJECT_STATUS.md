@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-06 conceptual settlement and financial-event modeling (documentation only); production readiness and external reviews remain open  
-**Next gate:** Execute the exact repository P-05 42-test suite, then review P-06 domain semantics before proposing any engine change. All real-data, provider, hosting, public-release and regulated-activity gates remain closed  
+**Current phase:** P-07 adversarial settlement/event test specification (documentation only); production readiness and external reviews remain open  
+**Next gate:** Execute the exact repository P-05 42-test suite; then resolve P-06/P-07 domain decisions before any separately authorized implementation proposal. All real-data, provider, hosting, public-release and regulated-activity gates remain closed  
 **Implementation authorization:** LIMITED TO THE OFFLINE SYNTHETIC RECONCILIATION ENGINE; NO UI, DATABASE, NETWORK OR REAL DATA
 
 ## Verified baseline
@@ -76,7 +76,7 @@ Critical closure items include:
 ## Non-negotiable guardrails
 
 - Review documents are drafts and do not prove controls are implemented, tested or certified.
-- Only the isolated offline synthetic reconciliation engine and scenario tests (P-01 through P-05) are authorized. P-06 is documentation-only and does not expand implementation authorization. No backend service, database, infrastructure deployment, real merchant/customer financial data, live integrations, payment initiation, money movement, external pilot or production is authorized.
+- Only the isolated offline synthetic reconciliation engine and tests within the bounded P-01 through P-05 scope are authorized. P-06 and P-07 are documentation/test-specification milestones only; they do not authorize settlement allocation or financial-event implementation. No backend service, database, infrastructure deployment, real merchant/customer financial data, live integrations, payment initiation, money movement, external pilot or production is authorized.
 - No customer credentials, PINs, OTPs or unnecessary identity data may be collected.
 - The first merchant-reconciliation wedge does not hold or move funds and does not require a customer-money ledger.
 - Future ledger, wallet, payment and other regulated functions require separate legal, partner, accounting, security and founder gates.
@@ -130,3 +130,10 @@ P-04 strictly synthetic local reconciliation-engine suite executed: 36 passed, 0
 - `12_SYNTHETIC_PROTOTYPE/P06_SETTLEMENT_AND_FINANCIAL_EVENT_MODEL.md` defines conceptual payment, provider-event, settlement-batch, settlement-line, allocation, fee, refund and reversal concepts plus safety invariants.
 - No settlement allocation, fee calculation, accounting policy or engine change was implemented.
 - P-05: six added scenario assertions checked against a faithful transcription of fetched engine behavior (6/6); exact execution of repository `engine.py` and full `test_engine.py` (42 cases) remains pending. Do not claim the full suite passed.
+
+
+## P-07 adversarial specification milestone
+
+- `12_SYNTHETIC_PROTOTYPE/P07_ADVERSARIAL_SETTLEMENT_TEST_SPEC.md` defines 16 adversarial scenarios plus property/boundary tests for settlement batches, partial allocations, over-allocation, cross-currency attempts, gross/fee/net variances, duplicate/replayed events, refunds, reversals, late events and corrections.
+- P-07 is a test specification only. No engine, schema, persistence, import, UI, provider integration or accounting behavior changed.
+- P-05 exact-source 42-test execution remains pending and is a prerequisite before any further engine change proposal.
