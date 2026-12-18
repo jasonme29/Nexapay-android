@@ -224,9 +224,9 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 
 ## P-16 — combined synthetic allocation subsystem adversarial review
 
-- **Status:** INTERNAL SOURCE REVIEW COMPLETED; DOCUMENTATION ONLY.
+- **Status:** INTERNAL SOURCE REVIEW COMPLETED; DOCUMENTATION PR #10 MERGED to `main` as `ff39211ec7aae541e8228c943796aa1a220f0fd7`.
 - **Artifact:** `12_SYNTHETIC_PROTOTYPE/P16_ADVERSARIAL_REVIEW_OF_COMBINED_ALLOCATION_SUBSYSTEM.md` (NXP-PROT-024 v0.1).
-- **Baseline:** P-15 merge commit `14094657ae931db827ca97058d9450f2e74c905f`; prior exact executable/test-head CI run #40 (`50407601244`) passed 135 tests, 0 failed.
+- **Baseline:** P-15 merge commit `14094657ae931db827ca97058d9450f2e74c905f`; P-16 PR #10 head CI run #45 (`50409046895`) passed the complete 135-test suite, 0 failed (Ubuntu GitHub-hosted runner, CPython 3.12.16). The PR changed documentation only; this is a regression check, not independent validation of findings.
 - **Findings:** P16-01 evidence reference is only a caller-supplied non-empty string and is not verified against source records or an evidence authority; P16-02 decision reason is free-form despite P-11's controlled-code requirement; P16-03 accepted allocation history does not retain the obligation record version; P16-04 standalone P-08 validator can raise on malformed inputs; P16-05 active-allocation helper assumes prior snapshot validation.
 - **No code changes:** No executable files, tests, workflows or product behavior changed.
 - **Next:** Prepare P-17 proposal with exact scope, tests and exclusions. P-17 implementation requires separate explicit founder approval.
