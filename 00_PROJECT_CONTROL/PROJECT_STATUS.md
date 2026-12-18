@@ -111,3 +111,13 @@ Complete and verify P-01 strictly synthetic local reconciliation-engine tests. L
 - Initial local unit-test run: 10 passed, 0 failed; see `12_SYNTHETIC_PROTOTYPE/P01_TEST_RESULTS.md`.
 - This is not independent QA, CI verification, security review or production evidence.
 - Next: code review and expanded synthetic test vectors. No expansion to UI, persistence, hosting or external use is implied.
+
+
+## P-02 expanded synthetic test milestone
+
+- Engine now models explicit `sale`, `payment`, `refund`, `reversal`, `fee` and `settlement` record types.
+- Automatic matching requires a unique normalized reference plus equal record type, amount and currency.
+- Fees are not silently netted from gross amounts; partial amount differences are surfaced for review.
+- Expanded local unit tests: 24 passed, 0 failed; see `12_SYNTHETIC_PROTOTYPE/P02_EXPANDED_TEST_RESULTS.md`.
+- No CI, independent code review, security/accounting review, persistence, UI, provider integration or real-data testing has occurred.
+- Next gate: focused code review and adversarial synthetic test vectors before requesting any UI expansion.
