@@ -2,7 +2,7 @@
 
 NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to build a secure, intelligent and interoperable financial experience connecting people, businesses, banks and payment providers.
 
-> **Current phase: bounded offline synthetic reconciliation engine (P-01 through P-05) plus approved P-08 synthetic settlement grouping/validation implemented; P-06/P-07 remain documentation-only.**
+> **Current phase: bounded offline synthetic engine (P-01 through P-05) plus P-08 settlement grouping/validation; P-09 source review and corrective patches committed. Post-patch combined tests pending.**
 > **The exact fetched-source P-05 suite passed 42/42 locally. This is not CI, independent QA or production assurance.**
 > **No real-data processing, provider integration, database, hosting, public deployment, funds movement or production activity is authorized.**
 
@@ -33,7 +33,8 @@ NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to bui
 - [P-06 conceptual settlement/event model](12_SYNTHETIC_PROTOTYPE/P06_SETTLEMENT_AND_FINANCIAL_EVENT_MODEL.md)
 - [P-07 adversarial test specification](12_SYNTHETIC_PROTOTYPE/P07_ADVERSARIAL_SETTLEMENT_TEST_SPEC.md)
 - [P-08 approved implementation specification](12_SYNTHETIC_PROTOTYPE/P08_SYNTHETIC_SETTLEMENT_GROUPING_IMPLEMENTATION_PROPOSAL.md)
-- [P-08 implementation and test results](12_SYNTHETIC_PROTOTYPE/P08_TEST_RESULTS.md)
+- [P-08 implementation and historical test results](12_SYNTHETIC_PROTOTYPE/P08_TEST_RESULTS.md)
+- [P-09 adversarial engineering review](12_SYNTHETIC_PROTOTYPE/P09_ADVERSARIAL_ENGINEERING_REVIEW.md)
 
 ## Product and governance boundaries
 1. Preserve all 12 long-term product systems and 136 feature IDs in the master blueprint.
@@ -46,4 +47,4 @@ NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to bui
 8. Never collect customer passwords, PINs, OTPs or unnecessary sensitive information.
 
 ## Next gate
-P-08 is implemented within D-024. Any expansion into payment linking, allocation, provider-specific behavior, imports, persistence, UI, network, real data or production requires a new proposal and separate approval.
+Execute the current combined 77-test prototype suite from one exact fetched `main` snapshot and record the outcome. Any expansion beyond the D-024 synthetic-only scope requires a new proposal and separate approval.
