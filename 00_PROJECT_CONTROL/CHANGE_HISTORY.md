@@ -17,3 +17,5 @@
 | P-09 verification closure | 19 Dec 2026 | AI assistant | `.github/workflows/synthetic-prototype-tests.yml`, P-09/P-08 test reports, project status | Added repeatable GitHub Actions test workflow. Commit `d0ec15a785fc531be7643e6b5c9b4bd9f1c56044`; CPython 3.12.16; combined command executed 78 tests, all passed. | Verification only; D-023/D-024 boundaries retained |
 
 For every material update record version, date, editor/agent, artifacts, change, owner approval status and related decision ID. Preserve history.
+
+| P-10 | 19 Dec 2026 | AI assistant | `P10_SETTLEMENT_ALLOCATION_RULES_AND_SCENARIOS.md`, decision log, project status and prototype README | Documented provider-independent allocation invariants, conceptual lifecycle, 16 synthetic scenarios, exception handling, unresolved provider/accounting decisions and future acceptance criteria. Documentation only; no executable code or tests changed. | Founder instruction for documentation milestone; D-023/D-024 boundaries retained |
