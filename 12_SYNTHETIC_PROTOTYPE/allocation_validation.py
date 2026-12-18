@@ -149,6 +149,9 @@ def validate_snapshot(snapshot: AllocationSnapshot) -> SnapshotValidation:
         if obligation is None or line is None or batch is None:
             add("error", "ALLOC-024", entry.allocation_id,
                 "Existing allocation references a missing obligation, batch or line.")
+        elif entry.obligation_record_version > obligation.record_version:
+            add("error", "ALLOC-041", entry.allocation_id,
+                "Historical obligation version cannot be newer than the current source record.")
         elif (entry.source_namespace != obligation.source_namespace
               or entry.source_namespace != line.source_namespace
               or entry.currency != obligation.currency or entry.currency != line.currency
