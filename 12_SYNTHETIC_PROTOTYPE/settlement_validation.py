@@ -114,6 +114,9 @@ def validate_settlements(
                 "Line parent exists but the batch does not list this line ID.")
 
     for batch in batch_items:
+        if len(batch.line_ids) != len(set(batch.line_ids)):
+            add("review", "duplicate_listed_line_id", batch.batch_id,
+                "The batch repeats a line ID in its declared line list; no observation was discarded.")
         for listed_id in batch.line_ids:
             line = line_lookup.get(listed_id)
             if line is None:
