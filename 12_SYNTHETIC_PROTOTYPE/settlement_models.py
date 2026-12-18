@@ -92,7 +92,7 @@ class SettlementLine:
             "line_type",
         ):
             _required_text(getattr(self, field), field)
-        if self.line_type not in self.ALLOWED_TYPES:
+        if not isinstance(self.line_type, str) or self.line_type not in self.ALLOWED_TYPES:
             raise ValueError(f"line_type must be one of: {', '.join(sorted(self.ALLOWED_TYPES))}")
         _minor_units(self.amount_minor)
         object.__setattr__(self, "currency", _currency(self.currency))
@@ -116,5 +116,5 @@ class DeclaredBatchEquation:
         _required_text(self.batch_id, "batch_id")
         for field in ("gross_sign", "fee_sign", "adjustment_sign", "net_sign"):
             value = getattr(self, field)
-            if isinstance(value, bool) or value not in (-1, 1):
+            if isinstance(value, bool) or not isinstance(value, int) or value not in (-1, 1):
                 raise ValueError(f"{field} must be -1 or 1")
