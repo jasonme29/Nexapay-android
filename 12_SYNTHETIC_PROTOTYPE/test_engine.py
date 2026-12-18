@@ -163,5 +163,81 @@ class ReconciliationTests(unittest.TestCase):
         self.assertEqual(reconcile([], []), ())
 
 
+    def test_candidate_at_exact_review_window_boundary_is_included(self):
+        result = reconcile(
+            [rec("S-1", "SALE-X", 5000)],
+            [rec("P-1", "OTHER-X", 5000,
+                 occurred_at="2026-01-15T10:05:00+03:00")],
+            review_window_seconds=300,
+        )
+        self.assertEqual(result[0].outcome, Outcome.REVIEW)
+        self.assertEqual(result[0].candidate_provider_ids, ("P-1",))
+
+    def test_candidate_one_second_outside_review_window_is_excluded(self):
+        result = reconcile(
+            [rec("S-1", "SALE-X", 5000)],
+            [rec("P-1", "OTHER-X", 5000,
+                 occurred_at="2026-01-15T10:05:01+03:00")],
+            review_window_seconds=300,
+        )
+        self.assertEqual(result[0].outcome, Outcome.UNMATCHED)
+
+    def test_candidate_ids_are_sorted_and_results_are_repeatable(self):
+        sales = [rec("S-1", "SALE-X", 5000)]
+        providers = [
+            rec("P-3", "OTHER-C", 5000),
+            rec("P-1", "OTHER-A", 5000),
+            rec("P-2", "OTHER-B", 5000),
+        ]
+        first = reconcile(sales, providers)
+        second = reconcile(sales, list(reversed(providers)))
+        self.assertEqual(first, second)
+        self.assertEqual(first[0].candidate_provider_ids, ("P-1", "P-2", "P-3"))
+
+    def test_currency_case_is_normalized_for_matching(self):
+        result = reconcile(
+            [rec("S-1", "REF-1", 1000, currency="etb")],
+            [rec("P-1", "REF-1", 1000, currency="ETB")],
+        )
+        self.assertEqual(result[0].outcome, Outcome.MATCHED)
+
+    def test_unicode_whitespace_normalization_collision_requires_review(self):
+        result = reconcile(
+            [rec("S-1", "SALE-1", 1000)],
+            [
+                rec("P-1", "PAY\\u00a0-1", 1000),
+                rec("P-2", "pay -1", 1000),
+            ],
+        )
+        self.assertEqual(result[0].outcome, Outcome.REVIEW)
+        self.assertEqual(result[0].candidate_provider_ids, ("P-1", "P-2"))
+
+    def test_normalized_duplicate_provider_references_never_auto_match(self):
+        result = reconcile(
+            [rec("S-1", "ab c-1", 1000)],
+            [
+                rec("P-1", "ABC-1", 1000),
+                rec("P-2", "a b c-1", 1000),
+            ],
+        )
+        self.assertEqual(result[0].outcome, Outcome.REVIEW)
+        self.assertIsNone(result[0].provider_record_id)
+        self.assertEqual(result[0].candidate_provider_ids, ("P-1", "P-2"))
+
+    def test_zero_review_window_allows_only_same_instant_candidate(self):
+        result = reconcile(
+            [rec("S-1", "SALE-X", 5000)],
+            [rec("P-1", "OTHER-X", 5000,
+                 occurred_at="2026-01-15T07:00:00Z")],
+            review_window_seconds=0,
+        )
+        self.assertEqual(result[0].outcome, Outcome.REVIEW)
+        self.assertEqual(result[0].candidate_provider_ids, ("P-1",))
+
+    def test_invalid_calendar_timestamp_is_rejected(self):
+        with self.assertRaises(ValueError):
+            rec("S-1", "REF-1", 1000, occurred_at="2026-02-30T10:00:00+03:00")
+
+
 if __name__ == "__main__":
     unittest.main()
