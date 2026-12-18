@@ -51,3 +51,11 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - `P11_SYNTHETIC_ALLOCATION_ENGINE_IMPLEMENTATION_PROPOSAL.md` (NXP-PROT-015): detailed proposal for explicit-evidence allocation, partial balances, dual ceilings, deterministic acceptance, duplicate/replay controls, correction boundaries and adversarial testing.
 - **Not approved for implementation.** No P-11 code or tests have been added. A separate explicit founder decision is required before coding.
 - D-023/D-024/D-025 remain unchanged. The prototype remains offline, local and synthetic-only; no provider integration, persistence, real data, payment initiation or funds movement.
+
+
+## P-11 — synthetic allocation engine
+- Implemented under founder approval D-027: `allocation_models.py`, `allocation_validation.py`, `allocation_engine.py`, `test_allocation.py`.
+- Supports explicit evidence-based allocation only, partial balances, dual amount ceilings, immutable proposals and accepted snapshots, stale-proposal rejection, duplicate/replay controls and append-only supersession.
+- Uses P-08 settlement structural validation. No provider semantics or automatic amount/time matching.
+- **Verification pending:** do not treat P-11 as verified until the complete GitHub Actions suite passes on the final implementation commit. See `P11_TEST_RESULTS.md`.
+- All D-023 offline/synthetic-only exclusions remain in force.
