@@ -19,3 +19,5 @@
 For every material update record version, date, editor/agent, artifacts, change, owner approval status and related decision ID. Preserve history.
 
 | P-10 | 19 Dec 2026 | AI assistant | `P10_SETTLEMENT_ALLOCATION_RULES_AND_SCENARIOS.md`, decision log, project status and prototype README | Documented provider-independent allocation invariants, conceptual lifecycle, 16 synthetic scenarios, exception handling, unresolved provider/accounting decisions and future acceptance criteria. Documentation only; no executable code or tests changed. | Founder instruction for documentation milestone; D-023/D-024 boundaries retained |
+
+| P-11 proposal | 19 Dec 2026 | AI assistant | `P11_SYNTHETIC_ALLOCATION_ENGINE_IMPLEMENTATION_PROPOSAL.md`, decision log, project status and prototype README | Prepared a detailed, implementation-ready proposal for an offline in-memory synthetic allocation engine, including explicit evidence, dual ceilings, partial balances, duplicate/replay protection, correction boundaries and adversarial tests. No code or tests added; implementation awaits separate founder approval. | PROPOSAL ONLY; D-023/D-024/D-025 unchanged |
