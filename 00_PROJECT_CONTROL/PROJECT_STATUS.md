@@ -84,4 +84,11 @@ Critical closure items include:
 
 ## Next gate
 
-Obtain founder review and independent specialist/legal review of NXP-REV-001 and the linked design artifacts. Close critical findings and prepare a separate decision request for a strictly synthetic-data prototype. Passing this gate would not authorize real-data pilot or production.
+Obtain founder review and independent specialist/legal review of NXP-REV-001 and the linked design artifacts using `11_READINESS_REVIEW/CLOSURE_CHECKLIST_AND_SPECIALIST_REVIEW_PACKET.md`. Close critical findings with evidence and prepare a separate decision request for a strictly synthetic-data prototype. Passing this gate would not authorize real-data pilot or production.
+
+## Closure packet milestone
+
+- `11_READINESS_REVIEW/CLOSURE_CHECKLIST_AND_SPECIALIST_REVIEW_PACKET.md` created (NXP-CLP-001 v0.1).
+- P0/P1/P2 closure items prioritized and assigned to reviewer disciplines.
+- Review sequence, reviewer questions, evidence expectations, document packet, response template, stop conditions and future synthetic-prototype boundary documented.
+- Founder and external reviews remain pending; no P0 closure evidence has been established.
