@@ -18,6 +18,7 @@
 | D-014 | Prepare a draft PRD for the proposed merchant reconciliation first-product wedge, preserving all 12 long-term systems and keeping implementation unauthorized. | Process milestone | PRD v0.1 DRAFTED |
 | D-015 | Founder approves progression using PRD v0.1 as the proposed first-release scope for Stage 6 user journeys and service design. | Owner approval | APPROVED FOR STAGE 6 DESIGN ONLY |
 | D-016 | Founder approves progression to Stage 7 UX/UI and design-system drafting based on the Stage 6 service-design direction. | Owner approval | APPROVED FOR DESIGN DOCUMENTATION ONLY |
+| D-017 | Proceed to Stage 8 system architecture documentation, retaining options and trade-offs; no implementation or technology selection is authorized. | Owner instruction / process milestone | STAGE 8 DRAFTS PREPARED; REVIEW PENDING |
 
 ## D-012 boundaries
 - Approval is to investigate this segment and problem, not to commit to building the proposed product.
@@ -47,6 +48,13 @@
 - It does not authorize frontend code, a functioning prototype, synthetic-data processing, real financial data, provider integration, payment initiation, money movement or production.
 - Palette, typography and layouts remain draft until founder review.
 - Preserve the master blueprint's complete 12-system / 136-feature scope.
+
+## D-017 boundaries
+- Proceeding to Stage 8 authorizes architecture documentation only.
+- It does not authorize framework/cloud/provider selection, implementation, synthetic prototype, real-data processing, provider integration, payment initiation, money movement or production.
+- Architecture recommendations remain provisional until founder and specialist review.
+- Data residency, cross-border processing and regulatory classifications require qualified Ethiopian legal review.
+- Preserve all 12 systems and 136 feature IDs.
 
 ## New decision template
 - ID / date:
