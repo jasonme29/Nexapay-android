@@ -57,5 +57,5 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - Implemented under founder approval D-027: `allocation_models.py`, `allocation_validation.py`, `allocation_engine.py`, `test_allocation.py`.
 - Supports explicit evidence-based allocation only, partial balances, dual amount ceilings, immutable proposals and accepted snapshots, stale-proposal rejection, duplicate/replay controls and append-only supersession.
 - Uses P-08 settlement structural validation. No provider semantics or automatic amount/time matching.
-- **Verification pending:** do not treat P-11 as verified until the complete GitHub Actions suite passes on the final implementation commit. See `P11_TEST_RESULTS.md`.
+- **Verification passed:** GitHub Actions run 50402650129 executed the complete repository suite on tested PR head `b16cc2921d6c5f898ffc04e77f919fe59c38af5a`: **109 passed, 0 failed**. PR #4 squash-merged to main as `79c700daaa24a4058a79319524dd9bacda27e692`. See `P11_TEST_RESULTS.md`.
 - All D-023 offline/synthetic-only exclusions remain in force.
