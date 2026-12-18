@@ -2,12 +2,12 @@
 
 NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to build a secure, intelligent and interoperable financial experience connecting people, businesses, banks and payment providers.
 
-> **Current phase: Stage 8 — System architecture (draft v0.1; review pending).**
-> **PRD, service-design, UX/UI and architecture artifacts remain drafts.**
+> **Current phase: Stage 9 — Database and financial ledger engineering (logical design v0.1; review pending).**
+> **PRD, service-design, UX/UI, architecture and database/ledger artifacts remain drafts.**
 > **No implementation, synthetic prototype, real-data processing, live integration or production activity is authorized.**
 
 ## Source of truth
-- [Master project blueprint](MASTER_PROJECT_BLUEPRINT.md) — controlling scope, feature IDs, constraints, roadmap and AI handoff rules.
+- [Master project blueprint](MASTER_PROJECT_BLUEPRINT.md)
 - [Project status](00_PROJECT_CONTROL/PROJECT_STATUS.md)
 - [Master feature register](00_PROJECT_CONTROL/MASTER_FEATURE_REGISTER.md)
 - [Decision log](00_PROJECT_CONTROL/DECISION_LOG.md)
@@ -31,9 +31,17 @@ NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to bui
 - [System context, trust boundaries and data flows](08_SYSTEM_ARCHITECTURE/CONTEXT_AND_DATA_FLOW.md)
 - [Architecture decision register](08_SYSTEM_ARCHITECTURE/ARCHITECTURE_DECISION_REGISTER.md)
 
+## Stage 9 — Database and financial ledger engineering
+- [Logical ERD and data model](09_DATABASE_LEDGER/ERD_AND_DATA_MODEL.md)
+- [Data dictionary](09_DATABASE_LEDGER/DATA_DICTIONARY.md)
+- [Conceptual financial ledger specification](09_DATABASE_LEDGER/LEDGER_SPECIFICATION.md)
+- [Transaction and reconciliation state models](09_DATABASE_LEDGER/TRANSACTION_STATE_MODEL.md)
+- [Data retention and privacy framework](09_DATABASE_LEDGER/DATA_RETENTION_AND_PRIVACY.md)
+- [Backup, restore and recovery plan](09_DATABASE_LEDGER/BACKUP_AND_RESTORE.md)
+
 ## Product and governance boundaries
-1. Preserve all 12 long-term product systems and 136 feature IDs in the master blueprint.
-2. Treat merchant reconciliation as a proposed first wedge, not a replacement for the full NEXAPAY vision.
+1. Preserve all 12 long-term product systems and 136 feature IDs.
+2. Merchant reconciliation is a proposed first wedge, not a replacement for the full NEXAPAY vision.
 3. Customer demand and willingness to pay remain unvalidated; interviews were waived for now under D-013.
 4. Do not claim provider access, partner agreements, licenses, regulatory approvals or customer validation without evidence.
 5. No production payment code before discovery, legal feasibility, requirements, architecture, security and approval gates.
@@ -41,4 +49,4 @@ NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to bui
 7. Never collect customer passwords, PINs, OTPs or unnecessary sensitive information.
 
 ## Next gate
-Founder and specialist review of Stage 8 architecture drafts. Revise and baseline architecture before Stage 9 database and financial-ledger design; implementation remains unauthorized.
+Founder and specialist review of Stage 9 logical database and ledger drafts. Physical schema, migrations, implementation and ledger activation remain separate decisions and are not authorized.
