@@ -199,7 +199,7 @@
 - **Date:** 19 December 2026
 - **Founder instruction:** “Yeah go” in response to the P-16 adversarial review recommendation.
 - **Classification:** APPROVED REVIEW / DOCUMENTATION MILESTONE ONLY.
-- **Status:** INTERNAL SOURCE REVIEW COMPLETED; FIVE FINDINGS RECORDED; NO CODE CHANGES AUTHORIZED.
+- **Status:** INTERNAL SOURCE REVIEW COMPLETED; FIVE FINDINGS RECORDED; DOCUMENTATION PR #10 SQUASH-MERGED to `main` as `ff39211ec7aae541e8228c943796aa1a220f0fd7`; NO CODE CHANGES AUTHORIZED.
 - **Scope reviewed:** P-08 settlement models/validator/tests; P-11 allocation models/validator/engine/tests; P-13 and P-15 corrective implementation; related proposals, reports, CI workflow and test evidence.
 - **Review artifact:** `12_SYNTHETIC_PROTOTYPE/P16_ADVERSARIAL_REVIEW_OF_COMBINED_ALLOCATION_SUBSYSTEM.md` (NXP-PROT-024 v0.1).
 - **Key findings:** P16-01 evidence-reference trust boundary; P16-02 free-form decision reason; P16-03 missing obligation-version provenance in allocation history; P16-04 standalone settlement-validator malformed-input handling; P16-05 active-allocation helper assumes prior validation.
