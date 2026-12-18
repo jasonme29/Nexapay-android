@@ -45,6 +45,29 @@ class AllocationModelTests(unittest.TestCase):
         self.assertEqual(accepted.entry.obligation_record_version, 7)
         self.assertEqual(accepted.entry.evidence_assertion.obligation_record_version, 7)
 
+
+    def test_evidence_assertion_must_match_every_relationship_dimension(self):
+        snapshot = fixture()
+        assertions = (
+            EvidenceAssertion("PAY-1", "OTHER-BATCH", "L-1", "SRC-A", "ETB", 1, "E-1"),
+            EvidenceAssertion("PAY-1", "B-1", "OTHER-LINE", "SRC-A", "ETB", 1, "E-1"),
+            EvidenceAssertion("PAY-1", "B-1", "L-1", "OTHER-SOURCE", "ETB", 1, "E-1"),
+            EvidenceAssertion("PAY-1", "B-1", "L-1", "SRC-A", "USD", 1, "E-1"),
+            EvidenceAssertion("PAY-1", "B-1", "L-1", "SRC-A", "ETB", 2, "E-1"),
+        )
+        for assertion in assertions:
+            with self.subTest(assertion=assertion):
+                proposal = propose_allocation(snapshot, request(evidence_assertion=assertion))
+                self.assertTrue(any(f.code == "ALLOC-040" for f in proposal.findings))
+
+    def test_future_historical_obligation_version_is_rejected(self):
+        entry = self._accepted_entry()
+        future = replace(entry, obligation_record_version=2,
+                         evidence_assertion=EvidenceAssertion(
+                             "PAY-1", "B-1", "L-1", "SRC-A", "ETB", 2, "SYNTH-EVIDENCE-2"))
+        invalid = replace(fixture(), allocations=(future,))
+        self.assertTrue(any(f.code == "ALLOC-041" for f in validate_snapshot(invalid).findings))
+
     def test_evidence_assertion_rejects_unsupported_basis(self):
         with self.assertRaises(ValueError):
             EvidenceAssertion("PAY-1", "B-1", "L-1", "SRC-A", "ETB", 1,
