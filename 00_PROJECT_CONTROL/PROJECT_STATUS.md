@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
-**Last updated:** 17 December 2026  
-**Current stage:** Stage 1 — Product discovery (fieldwork preparation)  
-**Next gate:** Complete first 10–15 merchant interviews and review evidence  
+**Last updated:** 18 December 2026  
+**Current stage:** Stage 1 — Product discovery (fieldwork package prepared; fieldwork not yet conducted)  
+**Next gate:** Recruit and complete the first 10–15 merchant interviews, then review evidence  
 **Implementation authorization:** NOT GRANTED
 
 ## Verified baseline
@@ -14,9 +14,9 @@
 | Initial market | PROPOSED | Ethiopia; owner confirmation still required. |
 | Long-term expansion | INTENDED | International, subject to country-by-country feasibility. |
 | Full feature scope | BASELINED IN SOURCE | Twelve product systems and their feature IDs are in the supplied blueprint. |
-| Customer discovery | FIELDWORK PREPARED | Merchant-first segment approved as the initial discovery focus; interviews have not yet been completed. |
-| Competitor/provider research | INITIAL DESK RESEARCH STARTED | Initial NBE, EthSwitch, QR and provider leads documented; partner/API access not verified. |
-| Legal/regulatory assessment | INITIAL ISSUE-SPOTTING COMPLETE | ONPS/10/2025 reviewed; qualified Ethiopian legal opinion still required. |
+| Customer discovery | FIELDWORK PACKAGE PREPARED | Merchant-first segment approved; recruitment and interviews have not yet been completed. |
+| Competitor/provider research | INITIAL DESK RESEARCH COMPLETE FOR FIRST PASS | Provider leads identified; no provider contact, partner agreement or API access is confirmed. |
+| Legal/regulatory assessment | INITIAL ISSUE-SPOTTING COMPLETE | Qualified Ethiopian legal opinion still required. |
 | Banking/payment partners | NONE CONFIRMED | No partner or API access may be assumed. |
 | Business model | NOT FINALIZED | Requires validation and financial modeling. |
 | PRD / first-release scope | NOT STARTED | Follows discovery and feasibility. |
@@ -33,8 +33,8 @@
 | Stage | Name | Status |
 |---:|---|---|
 | 0 | Project initialization and governance | BASELINE ESTABLISHED; owner review remains open |
-| 1 | Product discovery | IN PROGRESS — fieldwork preparation complete |
-| 2 | Market and competitor research | INITIAL DESK RESEARCH IN PROGRESS |
+| 1 | Product discovery | IN PROGRESS — execution pack prepared; recruitment and interviews pending |
+| 2 | Market and competitor research | INITIAL DESK RESEARCH COMPLETE FOR FIRST PASS; primary verification pending |
 | 3 | Regulatory/legal/compliance feasibility | INITIAL ISSUE-SPOTTING COMPLETE; validation pending |
 | 4 | Business model and financial feasibility | NOT STARTED |
 | 5 | Product requirements and scope | NOT STARTED |
@@ -63,13 +63,26 @@
 - [x] Approve micro-merchants/small businesses as the first discovery segment.
 - [x] Prepare fieldwork protocol, interview notes template, and anonymized tracker.
 - [x] Create evidence log to separate observation, participant claims, and researcher inference.
+- [x] Prepare practical fieldwork execution pack, neutral interview script, consent wording and observation checklist.
+- [x] Add anonymized recruitment pipeline for 15 prospective interviews.
+- [x] Prepare provider outreach questionnaire, email/message templates and evidence tracker.
 - [ ] Recruit 10–15 varied merchants and complete interviews (GitHub issue #1).
 - [ ] Synthesize evidence, contradictions, and segment differences.
-- [x] Begin separately labeled desk research into Ethiopia's payment ecosystem (initial sources captured; research remains incomplete).
-- [x] Start regulatory activity mapping and provider-access research in parallel (initial issue map created; counsel/provider confirmation pending; GitHub issue #2).
+- [x] Complete initial desk research into Ethiopia's payment ecosystem; current provider/API status remains unverified.
+- [x] Start regulatory activity mapping and provider-access research in parallel (counsel/provider confirmation pending).
+- [ ] Send provider inquiries and record actual responses; no outreach is claimed as completed.
+- [ ] Obtain qualified Ethiopian counsel's written classification of the exact proposed data and service model.
+
+## Newly added execution artifacts
+- `01_PRODUCT_DISCOVERY/FIELDWORK_EXECUTION_PACK.md`
+- `01_PRODUCT_DISCOVERY/RECRUITMENT_PIPELINE.csv`
+- `02_MARKET_RESEARCH/PROVIDER_OUTREACH_QUESTIONNAIRE_AND_TEMPLATES.md`
+- `02_MARKET_RESEARCH/PROVIDER_OUTREACH_TRACKER.csv`
 
 ## Non-negotiable guardrails
 - A feature in the blueprint is not automatically legal, integrated, funded, implemented, tested or available.
 - No production payment application code until the blueprint's stage gates are satisfied.
 - The initial discovery hypothesis is not validated until primary evidence is collected.
-- Do not collect customer passwords, PINs, OTPs, identity numbers, or unnecessary personal financial data.
+- Do not collect customer passwords, PINs, OTPs, identity numbers, account numbers, payer phone numbers or unredacted financial statements.
+- Do not store participant names or contact details in public repository research files.
+- Blank recruitment/provider tracker rows mean no contact or interview has yet been recorded; never fabricate activity.
