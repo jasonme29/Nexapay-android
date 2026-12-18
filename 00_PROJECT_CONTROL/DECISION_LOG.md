@@ -14,13 +14,34 @@
 | D-010 | Use staged modular architecture unless evidence justifies greater complexity. | Architecture principle | PROVISIONAL |
 | D-011 | Use the existing Nexapay-android repository as the initial project-control workspace. | Operational setup | APPLIED; rename remains open |
 | D-012 | Begin first-round customer discovery with micro-merchants and small businesses, focusing on daily sales close-out and reconciliation pain. | APPROVED DISCOVERY DIRECTION | APPROVED BY OWNER; HYPOTHESIS NOT YET VALIDATED |
+| D-013 | Skip merchant interviews for now and proceed with desk-based business-model and feasibility work. | Owner instruction | APPLIED; primary customer validation waived for now |
+| D-014 | Prepare a draft PRD for the proposed merchant reconciliation first-product wedge, preserving all 12 long-term systems and keeping implementation unauthorized. | Process milestone | PRD v0.1 DRAFTED |
+| D-015 | Founder approves progression using PRD v0.1 as the proposed first-release scope for Stage 6 user journeys and service design. | Owner approval | APPROVED FOR STAGE 6 DESIGN ONLY |
 
 ## D-012 boundaries
 - Approval is to investigate this segment and problem, not to commit to building the proposed product.
-- First-round target: 10–15 qualitative interviews across varied business types and roles.
+- First-round target was 10–15 qualitative interviews across varied business types and roles.
 - Research must capture contradictory evidence and current alternatives.
 - No payment initiation, custody, wallet issuance, acquiring, settlement, credential scraping, or autonomous fund movement is authorized by this decision.
-- Review the evidence before deciding whether to continue, narrow, or pivot.
+
+## D-013 boundaries
+- This changes the immediate work sequence; it does not establish that the merchant problem or demand is validated.
+- The cross-provider reconciliation opportunity remains a hypothesis.
+- Continue with desk research, provider documentation/outreach preparation, legal issue mapping and business-model analysis.
+- No real merchant data, production payment functions, live integrations or implementation are authorized.
+- Reopen customer validation if documentary evidence cannot resolve material uncertainty or before significant capital is committed.
+
+## D-014 boundaries
+- The PRD is a proposal, not an implementation authorization.
+- Customer demand and willingness to pay remain unvalidated because interviews were waived under D-013.
+- Synthetic-data prototyping requires separate explicit founder approval.
+- No real financial data, live integrations, money movement or production deployment is authorized.
+
+## D-015 boundaries
+- Approval authorizes Stage 6 user-journey and service-design documentation only.
+- It does not authorize Stage 7 visual design unless separately approved after review of Stage 6.
+- It does not authorize code, synthetic prototype, real data, provider integration, payment initiation, money movement or production.
+- PRD v0.1 and Stage 6 artifacts remain subject to detailed review and may be revised.
 
 ## New decision template
 - ID / date:
@@ -32,21 +53,3 @@
 - Scope, cost, risk and dependency impact:
 - Owner approval: YES / NO / PENDING
 - Related artifacts:
-
-| D-013 | Founder directs the team to skip merchant interviews and proceed with desk-based business-model and financial-feasibility work. | Owner instruction | APPLIED; primary customer validation waived for now |
-
-## D-013 boundaries
-- This changes the immediate work sequence; it does not establish that the merchant problem or demand is validated.
-- The cross-provider reconciliation opportunity remains a hypothesis.
-- Continue with desk research, provider documentation/outreach preparation, legal issue mapping and business-model analysis.
-- No real merchant data, production payment functions, live integrations or implementation are authorized.
-- Reopen customer validation if documentary evidence cannot resolve material uncertainty or before significant capital is committed.
-
-
-| D-014 | Prepare a draft PRD for the proposed merchant reconciliation first-product wedge, while preserving all 12 long-term product systems and keeping implementation unauthorized. | Process milestone | DRAFT PREPARED; founder approval pending |
-
-## D-014 boundaries
-- The PRD is a proposal, not an approved product scope or build authorization.
-- Customer demand and willingness to pay remain unvalidated because interviews were waived under D-013.
-- Only synthetic-data prototyping may be considered after separate explicit founder approval.
-- No real financial data, live integrations, money movement or production deployment is authorized.
