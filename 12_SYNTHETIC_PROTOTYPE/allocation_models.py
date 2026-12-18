@@ -90,6 +90,8 @@ class AllocationEntry:
         object.__setattr__(self, "currency", _currency(self.currency))
         if isinstance(self.decision_sequence, bool) or not isinstance(self.decision_sequence, int) or self.decision_sequence < 1:
             raise ValueError("decision_sequence must be a positive integer")
+        if not isinstance(self.evidence_reference, str):
+            raise TypeError("evidence_reference must be a string")
         if self.supersedes_allocation_id is not None:
             _required_text(self.supersedes_allocation_id, "supersedes_allocation_id")
 
@@ -126,7 +128,7 @@ class AllocationRequest:
 
     def __post_init__(self) -> None:
         for name in ("obligation_id", "source_namespace", "batch_id", "line_id",
-                     "evidence_reference", "allocation_id", "idempotency_key",
+                     "allocation_id", "idempotency_key",
                      "decision_reason"):
             _required_text(getattr(self, name), name)
         _positive_int(self.amount_minor, "amount_minor")
