@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 18 December 2026  
-**Current stage:** Stage 10 — Security, privacy and operational risk (design v0.1 prepared; founder and specialist review pending)  
-**Next gate:** Review threat model, security control baseline, privacy/data-flow assessment and incident-response plan; obtain independent security review and qualified Ethiopian legal/privacy review before any real-data processing  
+**Current phase:** Pre-implementation readiness review (cross-stage desk review completed; founder and independent specialist/legal review pending)  
+**Next gate:** Resolve design blockers in NXP-REV-001 and obtain qualified Ethiopian legal/privacy advice plus independent engineering/security/accounting review  
 **Implementation authorization:** NOT GRANTED
 
 ## Verified baseline
@@ -11,7 +11,7 @@
 |---|---|---|
 | Product name | DRAFT | NEXAPAY is a working name; legal/trademark/domain clearance not verified. |
 | Initial market | PROPOSED | Ethiopia-first. |
-| Full feature scope | BASELINED IN SOURCE | Twelve product systems and 136 feature IDs remain preserved. |
+| Full feature scope | BASELINED IN SOURCE | Twelve product systems and 136 feature IDs remain preserved in the master blueprint. |
 | Customer discovery | INTERVIEWS WAIVED FOR NOW | Demand, prevalence, usability and willingness to pay remain unvalidated. |
 | Provider research | INITIAL DESK RESEARCH | No provider contact, partner agreement or API access is confirmed. |
 | Legal/regulatory assessment | INITIAL ISSUE-SPOTTING | Qualified Ethiopian legal opinion still required. |
@@ -19,15 +19,16 @@
 | PRD / first-release scope | DRAFT v0.1 | Proposed merchant reconciliation wedge; not approved for implementation. |
 | Service design | DRAFT v0.1 | Review pending. |
 | UX/UI | DRAFT v0.1 | Palette/layouts remain provisional. |
-| System architecture | DRAFT v0.1 | Options and recommendations remain provisional; specialist review pending. |
+| System architecture | DRAFT v0.1 | Options and recommendations remain provisional; ADRs unresolved. |
 | Logical database model | DRAFT v0.1 | ERD and dictionary prepared; not an executable or approved schema. |
 | Financial ledger | CONCEPTUAL ONLY | First wedge does not require a customer-money ledger; future ledger activation is legally/accountingly gated. |
 | Retention/privacy | FRAMEWORK DRAFT | No retention periods or legal conclusions approved. |
 | Backup/recovery | DESIGN DRAFT | No infrastructure selected, deployed or tested. |
-| Security threat model | DRAFT v0.1 | Desk-based STRIDE-oriented assessment; not independently validated. |
+| Security threat model | DRAFT v0.1 | Desk-based assessment; not independently validated. |
 | Security controls | REQUIREMENTS DRAFT | No controls claimed implemented or tested. |
 | Privacy impact/data flow | PRELIMINARY SCREENING | Legal basis, roles, locations, transfers and retention remain open. |
 | Incident response | PLAN DRAFT | No team, notification process, recovery objective or exercise established. |
+| Cross-stage readiness review | INTERNAL DESK REVIEW COMPLETED | NXP-REV-001 identifies blockers and required evidence; not an independent audit. |
 | Implementation | NOT STARTED | No product code, database migrations or functioning prototype. |
 | Integrations/testing | NOT STARTED | No live integration or test evidence. |
 | Production deployment | NOT STARTED | No production service. |
@@ -45,10 +46,11 @@
 | 5 | Product requirements and scope | PRD v0.1 DRAFTED; implementation not authorized |
 | 6 | User journeys and service design | DRAFT v0.1 PREPARED; review pending |
 | 7 | UX/UI and design system | DRAFT v0.1 PREPARED; review pending |
-| 8 | System architecture | DRAFT v0.1 PREPARED; review pending |
-| 9 | Database and financial ledger engineering | LOGICAL DESIGN v0.1 PREPARED; review pending |
-| 10 | Security, privacy and operational risk | DESIGN v0.1 PREPARED; founder and specialist review pending |
-| 11 | Backend development | NOT STARTED |
+| 8 | System architecture | DRAFT v0.1 PREPARED; specialist review pending |
+| 9 | Database and financial ledger engineering | LOGICAL DESIGN v0.1 PREPARED; specialist review pending |
+| 10 | Security, privacy and operational risk | DESIGN v0.1 PREPARED; specialist/legal review pending |
+| 10A | Cross-stage pre-implementation readiness review | INTERNAL DESK REVIEW COMPLETED; external reviews pending |
+| 11 | Backend development | NOT STARTED — NOT AUTHORIZED |
 | 12 | Android application | NOT STARTED |
 | 13 | iOS application | NOT STARTED |
 | 14 | Web dashboards and administration | NOT STARTED |
@@ -57,28 +59,29 @@
 | 17 | Deployment and production operations | NOT STARTED |
 | 18 | Pilot, launch and continuous improvement | NOT STARTED |
 
-## Stage 10 deliverables
+## Readiness review findings
 
-- [x] Threat model and attack-surface assessment, including trust boundaries and STRIDE-oriented threats.
-- [x] Security control baseline for identity, authorization, tenant isolation, cryptography, APIs, imports/exports, audit and secure SDLC.
-- [x] Preliminary privacy impact and data-flow assessment with Ethiopia-specific legal review questions.
-- [x] Incident response and operational resilience plan.
-- [ ] Founder review of scope, priorities and residual-risk appetite.
-- [ ] Independent security review of threat model and proposed controls.
-- [ ] Qualified Ethiopian legal/privacy review of data roles, local storage, transfers, subprocessors and retention.
-- [ ] Assign accountable security, privacy, engineering and incident-response owners.
-- [ ] Reconcile control requirements against final architecture and record evidence before any pilot gate.
+The cross-document review is recorded in [Pre-Implementation Readiness Review](../11_READINESS_REVIEW/PRE_IMPLEMENTATION_READINESS_REVIEW.md).
+
+Critical closure items include:
+1. Ethiopian legal/privacy assessment of actual data roles, lawful basis, local storage, transfers, vendors, retention and any regulated activity.
+2. Complete hosting, backup, logging, support and subprocessor data-location map.
+3. Identity, session, recovery and tenant authorization design.
+4. Physical database constraints, idempotency, concurrency and audit integrity.
+5. Safe import/export pipeline and deterministic matching acceptance criteria.
+6. Backup/restore objectives and tested recovery.
+7. Named incident owners and tabletop exercise.
+8. Independent security, backend/database and specialist accounting review.
 
 ## Non-negotiable guardrails
 
-- Stage 10 documents are requirements and planning artifacts, not implemented security controls, audit evidence or certification.
-- No real merchant/customer financial data, live integrations, payment initiation, money movement, synthetic prototype or production deployment is authorized.
+- Review documents are drafts and do not prove controls are implemented, tested or certified.
+- No application code, infrastructure deployment, synthetic prototype, real merchant/customer financial data, live integrations, payment initiation, money movement or production is authorized.
 - No customer credentials, PINs, OTPs or unnecessary identity data may be collected.
-- Tenant isolation, server-side authorization, secure import/export, audit integrity, key management and incident readiness are critical before real-data use.
-- Ethiopian data-location and cross-border obligations require counsel review against the complete vendor and data-flow map.
 - The first merchant-reconciliation wedge does not hold or move funds and does not require a customer-money ledger.
+- Future ledger, wallet, payment and other regulated functions require separate legal, partner, accounting, security and founder gates.
 - Preserve all 12 long-term systems and 136 feature IDs.
 
 ## Next gate
 
-Founder and independent specialist review of Stage 10 artifacts, together with unresolved Stage 8 and Stage 9 reviews. Close critical design gaps and obtain legal/privacy advice before considering a synthetic prototype or real-data pilot. Backend, mobile, web implementation and all production activity remain separate decisions and are not authorized.
+Obtain founder review and independent specialist/legal review of NXP-REV-001 and the linked design artifacts. Close critical findings and prepare a separate decision request for a strictly synthetic-data prototype. Passing this gate would not authorize real-data pilot or production.
