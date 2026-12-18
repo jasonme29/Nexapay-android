@@ -1,9 +1,9 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-08 implementation proposal prepared; awaiting separate founder decision. P-01 through P-05 synthetic engine scope remains the only implemented prototype scope.  
-**Next gate:** Founder approval or rejection of `12_SYNTHETIC_PROTOTYPE/P08_SYNTHETIC_SETTLEMENT_GROUPING_IMPLEMENTATION_PROPOSAL.md`. No P-08 implementation may begin before explicit approval of that exact scope.  
-**Implementation authorization:** Existing offline, in-memory synthetic reconciliation engine only (P-01 through P-05). No UI, database, filesystem persistence, network, provider APIs or real data.
+**Current phase:** P-08 synthetic settlement grouping and validation implemented within the approved D-024 scope. P-01 through P-05 engine remains unchanged.  
+**Next gate:** Any expansion beyond P-08 requires a new, separately approved scope proposal. D-023 remains in force.  
+**Implementation authorization:** P-01 through P-05 reconciliation engine plus the narrow P-08 offline, in-memory synthetic batch/line models and validator. No UI, database, filesystem persistence, network, provider APIs or real data.
 
 ## Verified baseline
 
@@ -23,10 +23,10 @@
 | Financial ledger | CONCEPTUAL ONLY | First wedge does not require a customer-money ledger; future ledger activation is legally/accountingly gated. |
 | Security/privacy/operations | REQUIREMENTS AND DESIGN DRAFTS | No controls claimed implemented, tested or certified. |
 | Cross-stage readiness review | INTERNAL DESK REVIEW COMPLETED | NXP-REV-001 identifies blockers; not an independent audit. |
-| Implemented prototype | LIMITED SYNTHETIC ENGINE | P-01 through P-05 only; Python standard library, offline, in-memory, invented records. |
+| Implemented prototype | LIMITED SYNTHETIC ENGINE | P-01 through P-05 plus P-08 settlement grouping/validation; Python standard library, offline, in-memory, invented records. |
 | Exact-source test evidence | 42 PASSED, 0 FAILED | Fetched `engine.py` and `test_engine.py` from `main`, then ran the fetched snapshot in an isolated local directory. No CI or independent QA. |
 | P-06 / P-07 | DOCUMENTATION ONLY | Conceptual settlement/event model and adversarial test specification; no settlement/allocation implementation. |
-| P-08 | PROPOSAL ONLY | Narrow in-memory batch/line grouping and validation proposal prepared; founder approval required. |
+| P-08 | IMPLEMENTED WITHIN APPROVED SCOPE | Immutable in-memory batch/line models, deterministic structural validation and fixture-declared equation checks; see NXP-PROT-012. |
 | Integrations | NOT STARTED | No live integration or provider access. |
 | Production deployment | NOT STARTED | No production service. |
 | Licenses/approvals | NONE CONFIRMED | Must not be represented as obtained. |
@@ -76,11 +76,11 @@ Critical closure items include:
 - **P-05 exact-source verification:** fetched current `engine.py` and `test_engine.py` from `main`, copied without intentional edits into an isolated temporary directory and ran `python -m unittest -v`; **42 passed, 0 failed**. No GitHub Actions/CI or independent QA was performed.
 - **P-06:** conceptual payment, provider-event, settlement-batch, settlement-line, allocation, fee, refund and reversal model. Documentation only.
 - **P-07:** 16 adversarial settlement/event scenarios plus property/boundary requirements. Documentation only.
-- **P-08:** implementation proposal for immutable in-memory settlement batches/lines and deterministic validation only. No code changed; founder approval is pending.
+- **P-08:** approved under D-024 and implemented as immutable in-memory settlement batch/line models, deterministic structural validation and explicitly declared synthetic equation checks. Focused local P-08 harness: 30 passed, 0 failed. No CI or independent QA.
 
-## P-08 proposed boundary
+## P-08 implemented boundary
 
-If separately approved, P-08 would add only:
+D-024 approved and implementation added only:
 - immutable in-memory synthetic settlement batch and line concepts;
 - integer minor-unit amount validation;
 - explicit synthetic source namespace and scoped duplicate findings;
@@ -88,12 +88,12 @@ If separately approved, P-08 would add only:
 - fixture-declared arithmetic checks only;
 - deterministic, side-effect-free validation results and focused tests.
 
-It would not implement payment linking, allocation, allocation ceilings, fee calculations, accounting, provider event lifecycle, imports, persistence, UI, APIs, network, provider integrations or real-data handling. See the complete proposal for acceptance criteria and exclusions.
+It does not implement payment linking, allocation, allocation ceilings, fee calculations, accounting, provider event lifecycle, imports, persistence, UI, APIs, network, provider integrations or real-data handling. See the complete proposal for acceptance criteria and exclusions.
 
 ## Non-negotiable guardrails
 
 - Review documents are drafts and do not prove controls are implemented, tested or certified.
-- Only P-01 through P-05 engine behavior is implemented/authorized. P-06 and P-07 are documentation/specification only; P-08 is proposal-only pending a separate founder decision.
+- P-01 through P-05 engine behavior and the narrow P-08 synthetic settlement grouping/validation layer are implemented/authorized. P-06 and P-07 remain documentation/specification only.
 - No backend service, database, filesystem persistence, infrastructure deployment, real merchant/customer financial data, live integrations, payment initiation, money movement, external pilot or production is authorized.
 - No customer credentials, PINs, OTPs or unnecessary identity data may be collected.
 - The first merchant-reconciliation wedge does not hold or move funds and does not require a customer-money ledger.
