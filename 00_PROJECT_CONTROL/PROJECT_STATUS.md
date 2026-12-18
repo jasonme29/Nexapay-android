@@ -176,3 +176,13 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - This is automated unit-test evidence, not independent QA, security assurance, accounting approval, provider validation, legal clearance or production readiness.
 - **Next gate:** Founder review of PR #6 diff and verification evidence. Do not merge until that review decision is made.
 - D-023/D-028 remain in force; offline, local, in-memory, invented synthetic data only.
+
+
+## P-13 — merge completed
+- **Status:** MERGED to main on 19 December 2026.
+- Pull request: #6; squash merge commit: `2e90055538bfa3575ba2568d3650bd5eb7d33b00`.
+- Tested PR head: `3381adc54f900b969128df84ca744be5257e7562`.
+- GitHub Actions run #33 (`50405344196`) and run #32 (`50405311356`) both completed successfully for the exact PR head. Full suite: 126 passed, 0 failed.
+- PR #6 is closed and merged. No unresolved inline review threads were present at merge time.
+- This closes the P-13 implementation gate only. It does not close legal, provider, security, accounting, operational or production-readiness gates.
+- D-023 remains in force: offline, local, in-memory, invented synthetic data only.
