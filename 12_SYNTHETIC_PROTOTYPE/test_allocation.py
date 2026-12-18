@@ -2,9 +2,9 @@ import unittest
 from dataclasses import replace
 
 from allocation_models import (
-    AllocationRequest, AllocationSnapshot, LineEligibility, PaymentObligation,
+    AllocationEntry, AllocationRequest, AllocationSnapshot, LineEligibility, PaymentObligation,
 )
-from allocation_engine import accept_allocation, propose_allocation, snapshot_fingerprint
+from allocation_engine import accept_allocation, propose_allocation, snapshot_fingerprint, _payload_fingerprint
 from allocation_validation import validate_snapshot
 from settlement_models import SettlementBatch, SettlementLine
 
@@ -346,6 +346,125 @@ class P13CorrectiveTests(unittest.TestCase):
         self.assertEqual(len(second.snapshot.allocations), 2)
         self.assertEqual(second.obligation_remaining_minor, 300)
         self.assertEqual(second.line_remaining_minor, 300)
+
+
+
+class P15CorrectionAndHistoryIntegrityTests(unittest.TestCase):
+    def test_three_generation_correction_uses_active_history_without_resurrection(self):
+        base = fixture()
+        a1 = accept_allocation(base, propose_allocation(base, request(
+            400, allocation_id="A-1", idempotency_key="KEY-1")))
+        a2 = accept_allocation(a1.snapshot, propose_allocation(a1.snapshot, request(
+            700, allocation_id="A-2", idempotency_key="KEY-2",
+            supersedes_allocation_id="A-1")))
+        self.assertTrue(a2.accepted, a2.findings)
+        req3 = request(900, allocation_id="A-3", idempotency_key="KEY-3",
+                       supersedes_allocation_id="A-2")
+        proposal = propose_allocation(a2.snapshot, req3)
+        self.assertEqual(proposal.obligation_remaining_before_minor, 1000)
+        self.assertEqual(proposal.line_remaining_before_minor, 1000)
+        a3 = accept_allocation(a2.snapshot, proposal)
+        self.assertTrue(a3.accepted, a3.findings)
+        self.assertEqual(len(a3.snapshot.allocations), 3)
+        self.assertEqual([x.supersedes_allocation_id for x in a3.snapshot.allocations],
+                         [None, "A-1", "A-2"])
+        self.assertEqual([x.allocation_id for x in a3.snapshot.allocations
+                          if x.allocation_id in {y.allocation_id for y in
+                          __import__("allocation_validation").active_allocations(a3.snapshot)}],
+                         ["A-3"])
+        self.assertEqual(a3.obligation_remaining_minor, 100)
+        self.assertEqual(a3.line_remaining_minor, 100)
+
+    def test_three_generation_replacement_over_either_ceiling_is_rejected(self):
+        base = fixture(eligible=1000, allocatable=950)
+        a1 = accept_allocation(base, propose_allocation(base, request(
+            400, allocation_id="A-1", idempotency_key="KEY-1")))
+        a2 = accept_allocation(a1.snapshot, propose_allocation(a1.snapshot, request(
+            700, allocation_id="A-2", idempotency_key="KEY-2",
+            supersedes_allocation_id="A-1")))
+        proposal = propose_allocation(a2.snapshot, request(
+            951, allocation_id="A-3", idempotency_key="KEY-3",
+            supersedes_allocation_id="A-2"))
+        self.assertTrue(any(f.code == "ALLOC-009" for f in proposal.findings))
+        self.assertEqual(accept_allocation(a2.snapshot, proposal).snapshot, a2.snapshot)
+
+    def _rehash_entry(self, entry, **changes):
+        changed = replace(entry, **changes)
+        req = AllocationRequest(
+            obligation_id=changed.obligation_id, source_namespace=changed.source_namespace,
+            batch_id=changed.batch_id, line_id=changed.line_id,
+            amount_minor=changed.amount_minor, currency=changed.currency,
+            evidence_reference=changed.evidence_reference, allocation_id=changed.allocation_id,
+            idempotency_key=changed.idempotency_key,
+            supersedes_allocation_id=changed.supersedes_allocation_id,
+            decision_reason=changed.decision_reason)
+        return replace(changed, payload_fingerprint=_payload_fingerprint(req))
+
+    def _accepted_entry(self, allocation_id="A-1", key="KEY-1", amount=100):
+        base = fixture()
+        result = accept_allocation(base, propose_allocation(base, request(
+            amount, allocation_id=allocation_id, idempotency_key=key)))
+        self.assertTrue(result.accepted, result.findings)
+        return result.snapshot.allocations[0]
+
+    def test_duplicate_historical_key_same_payload_is_structural_error(self):
+        first = self._accepted_entry()
+        second = self._rehash_entry(first, allocation_id="A-2")
+        snapshot = replace(fixture(), allocations=(first, second))
+        findings = validate_snapshot(snapshot).findings
+        self.assertTrue(any(f.code == "ALLOC-036" for f in findings))
+
+    def test_duplicate_historical_key_conflicting_payload_is_structural_error(self):
+        first = self._accepted_entry()
+        second = self._rehash_entry(first, allocation_id="A-2", amount_minor=200)
+        snapshot = replace(fixture(), allocations=(first, second))
+        self.assertTrue(any(f.code == "ALLOC-036" for f in validate_snapshot(snapshot).findings))
+
+    def test_forged_historical_payload_fingerprint_is_structural_error(self):
+        entry = replace(self._accepted_entry(), payload_fingerprint="forged")
+        self.assertTrue(any(f.code == "ALLOC-037" for f in
+                            validate_snapshot(replace(fixture(), allocations=(entry,))).findings))
+
+    def test_changed_historical_request_field_without_fingerprint_update_is_structural_error(self):
+        entry = replace(self._accepted_entry(), amount_minor=101)
+        self.assertTrue(any(f.code == "ALLOC-037" for f in
+                            validate_snapshot(replace(fixture(), allocations=(entry,))).findings))
+
+    def test_invalid_history_blocks_proposal_and_acceptance_without_mutation(self):
+        entry = replace(self._accepted_entry(), payload_fingerprint="forged")
+        snapshot = replace(fixture(), allocations=(entry,))
+        before = snapshot.allocations
+        proposal = propose_allocation(snapshot, request(50, allocation_id="A-2", idempotency_key="KEY-2"))
+        self.assertEqual(proposal.snapshot_fingerprint, "INVALID_SNAPSHOT")
+        self.assertTrue(any(f.code == "ALLOC-037" for f in proposal.findings))
+        result = accept_allocation(snapshot, proposal)
+        self.assertEqual(result.outcome, "rejected")
+        self.assertEqual(result.snapshot.allocations, before)
+        self.assertNotEqual(result.outcome, "idempotent_replay")
+
+    def test_exact_replay_after_correction_returns_superseded_historical_entry(self):
+        base = fixture()
+        first_request = request(400, allocation_id="A-1", idempotency_key="KEY-1")
+        first = accept_allocation(base, propose_allocation(base, first_request))
+        second = accept_allocation(first.snapshot, propose_allocation(first.snapshot, request(
+            700, allocation_id="A-2", idempotency_key="KEY-2",
+            supersedes_allocation_id="A-1")))
+        replay = accept_allocation(second.snapshot, propose_allocation(second.snapshot, first_request))
+        self.assertEqual(replay.outcome, "idempotent_replay")
+        self.assertEqual(replay.entry.allocation_id, "A-1")
+        self.assertIn("A-1", {x.supersedes_allocation_id for x in second.snapshot.allocations})
+        active_ids = {x.allocation_id for x in
+                      __import__("allocation_validation").active_allocations(second.snapshot)}
+        self.assertNotIn(replay.entry.allocation_id, active_ids)
+
+    def test_repeated_validation_and_fingerprints_are_deterministic(self):
+        first = self._accepted_entry()
+        second = self._rehash_entry(first, allocation_id="A-2", idempotency_key="KEY-2")
+        snapshot = replace(fixture(), allocations=(first, second))
+        one = validate_snapshot(snapshot).findings
+        two = validate_snapshot(snapshot).findings
+        self.assertEqual(one, two)
+        self.assertEqual(one, tuple(sorted(set(one))))
 
 
 if __name__ == "__main__":
