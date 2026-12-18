@@ -143,3 +143,13 @@
 - **Boundaries:** No allocation implementation, payment linking, fee calculation, accounting, imports, persistence, UI, APIs, backend service, network, provider integration, real data, payment initiation, funds movement, external pilot or production. D-023 and D-024 remain unchanged.
 - **Related artifact:** `12_SYNTHETIC_PROTOTYPE/P10_SETTLEMENT_ALLOCATION_RULES_AND_SCENARIOS.md`.
 - **Next gate:** Review P-10 unresolved business rules and prepare a separate narrow implementation proposal only if appropriate; any code change requires explicit founder approval. Preserve all 12 systems and 136 feature IDs.
+
+
+## DRAFT D-026 — P-11 synthetic allocation engine implementation proposal
+- **Date:** 19 December 2026
+- **Status:** PROPOSAL PREPARED; NOT APPROVED FOR IMPLEMENTATION.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P11_SYNTHETIC_ALLOCATION_ENGINE_IMPLEMENTATION_PROPOSAL.md` (NXP-PROT-015 v0.1).
+- **Purpose:** Define a narrow offline/in-memory synthetic allocation component for explicitly evidenced obligation-to-settlement-line allocation, partial balances, dual ceilings, duplicate/replay protection, deterministic results and optional correction lineage.
+- **Decision requested:** Founder must explicitly approve the exact proposal before any P-11 code is written.
+- **Boundaries:** D-023/D-024/D-025 remain unchanged. No allocation code, provider semantics, fee calculation, accounting, imports, persistence, UI, APIs, network, real data, payment initiation, funds movement, external pilot or production is authorized.
+- **Preserved scope:** All 12 NEXAPAY systems and 136 feature IDs remain in the master blueprint.
