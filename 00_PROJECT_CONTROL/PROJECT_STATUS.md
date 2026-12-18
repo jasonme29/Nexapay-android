@@ -150,3 +150,9 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Scope:** documentation-only source review of allocation models, validation, engine and tests; identify correctness, robustness, determinism and test-coverage gaps.
 - **No code changes are authorized by this milestone.** Any corrective implementation beyond D-027 requires a narrowly scoped proposal and separate founder approval.
 - See `12_SYNTHETIC_PROTOTYPE/P12_ADVERSARIAL_ALLOCATION_ENGINE_REVIEW.md`.
+
+## P-12 adversarial source review — completed, documentation only
+- Artifact: `12_SYNTHETIC_PROTOTYPE/P12_ADVERSARIAL_ALLOCATION_ENGINE_REVIEW.md` (NXP-PROT-017 v0.1).
+- Review identified six findings: proposal metadata/provenance trust (HIGH); supersession graph and lineage validation (HIGH); malformed evidence input (MEDIUM); malformed snapshot fail-closed handling (MEDIUM); decision-sequence/history invariants (MEDIUM); outcome taxonomy and public API contract (LOW).
+- P-12 review does not authorize code changes. Corrective implementation requires a separate founder approval.
+- **Next gate:** prepare a narrow corrective implementation proposal addressing P12-01 through P12-06; do not modify executable code until approved.
