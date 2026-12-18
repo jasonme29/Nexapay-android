@@ -1,0 +1,198 @@
+import unittest
+
+from settlement_models import DeclaredBatchEquation, SettlementBatch, SettlementLine
+from settlement_validation import validate_settlements
+
+
+def batch(batch_id="B-1", namespace="SRC-A", reference="BATCH-1",
+          currency="ETB", line_ids=("L-1",), gross=None, fee=None,
+          adjustment=None, net=None):
+    return SettlementBatch(
+        batch_id, namespace, reference, currency, line_ids,
+        gross, fee, adjustment, net
+    )
+
+
+def line(line_id="L-1", batch_id="B-1", namespace="SRC-A",
+         reference="ROW-1", kind="payment", amount=1000,
+         currency="ETB", transaction_reference=None):
+    return SettlementLine(
+        line_id, batch_id, namespace, reference, kind, amount,
+        currency, transaction_reference
+    )
+
+
+class SettlementModelTests(unittest.TestCase):
+    def test_batch_and_multiple_lines_are_immutable_and_preserved(self):
+        b = batch(line_ids=("L-1", "L-2"))
+        rows = [line(), line("L-2", reference="ROW-2", amount=250)]
+        result = validate_settlements([b], rows)
+        self.assertEqual(len(result.batches), 1)
+        self.assertEqual(len(result.lines), 2)
+        self.assertTrue(result.is_valid)
+
+    def test_batch_currency_is_normalized(self):
+        self.assertEqual(batch(currency="etb").currency, "ETB")
+
+    def test_line_currency_is_normalized(self):
+        self.assertEqual(line(currency="etb").currency, "ETB")
+
+    def test_bool_amount_rejected(self):
+        with self.assertRaises(TypeError):
+            line(amount=True)
+
+    def test_float_amount_rejected(self):
+        with self.assertRaises(TypeError):
+            line(amount=1.5)
+
+    def test_negative_amount_rejected(self):
+        with self.assertRaises(ValueError):
+            line(amount=-1)
+
+    def test_zero_amount_is_valid(self):
+        self.assertEqual(line(amount=0).amount_minor, 0)
+
+    def test_large_integer_is_preserved_exactly(self):
+        value = 10**40 + 7
+        self.assertEqual(line(amount=value).amount_minor, value)
+
+    def test_malformed_currency_rejected(self):
+        with self.assertRaises(ValueError):
+            line(currency="ET1")
+
+    def test_invalid_line_type_rejected(self):
+        with self.assertRaises(ValueError):
+            line(kind="settlement")
+
+    def test_empty_ids_rejected(self):
+        with self.assertRaises(ValueError):
+            line(line_id=" ")
+
+
+class SettlementValidationTests(unittest.TestCase):
+    def test_same_line_reference_in_different_namespaces_is_distinct(self):
+        result = validate_settlements(
+            [batch(), batch("B-2", "SRC-B", "BATCH-1", line_ids=("L-2",))],
+            [line(), line("L-2", "B-2", "SRC-B")]
+        )
+        self.assertFalse(any(f.code == "duplicate_source_line_identity" for f in result.findings))
+
+    def test_duplicate_line_identity_same_scope_is_reviewed_and_preserved(self):
+        result = validate_settlements(
+            [batch(line_ids=("L-1", "L-2"))],
+            [line(), line("L-2")]
+        )
+        self.assertEqual(len(result.lines), 2)
+        self.assertTrue(any(f.code == "duplicate_source_line_identity" for f in result.findings))
+
+    def test_same_line_reference_in_different_batches_is_reviewed_not_merged(self):
+        result = validate_settlements(
+            [batch(), batch("B-2", reference="BATCH-2", line_ids=("L-2",))],
+            [line(), line("L-2", "B-2")]
+        )
+        self.assertEqual(len(result.lines), 2)
+        self.assertTrue(any(f.code == "source_line_reference_reused_across_batches" for f in result.findings))
+
+    def test_same_batch_reference_in_different_namespaces_is_distinct(self):
+        result = validate_settlements(
+            [batch(), batch("B-2", "SRC-B", "BATCH-1", line_ids=())], []
+        )
+        self.assertFalse(any(f.code == "duplicate_source_batch_identity" for f in result.findings))
+
+    def test_duplicate_batch_identity_same_namespace_is_reviewed(self):
+        result = validate_settlements(
+            [batch(), batch("B-2", reference="BATCH-1", line_ids=())], []
+        )
+        self.assertTrue(any(f.code == "duplicate_source_batch_identity" for f in result.findings))
+
+    def test_missing_parent_batch_is_error(self):
+        result = validate_settlements([], [line(batch_id="MISSING")])
+        self.assertFalse(result.is_valid)
+        self.assertTrue(any(f.code == "line_parent_batch_missing" for f in result.findings))
+
+    def test_batch_currency_mismatch_is_review_finding(self):
+        result = validate_settlements([batch(currency="ETB")], [line(currency="USD")])
+        self.assertTrue(any(f.code == "line_currency_mismatch" for f in result.findings))
+
+    def test_namespace_mismatch_is_error(self):
+        result = validate_settlements([batch()], [line(namespace="OTHER")])
+        self.assertFalse(result.is_valid)
+        self.assertTrue(any(f.code == "line_namespace_mismatch" for f in result.findings))
+
+    def test_listed_line_missing_is_error(self):
+        result = validate_settlements([batch()], [])
+        self.assertFalse(result.is_valid)
+        self.assertTrue(any(f.code == "listed_line_missing" for f in result.findings))
+
+    def test_line_not_listed_by_parent_is_review_finding(self):
+        result = validate_settlements([batch(line_ids=())], [line()])
+        self.assertTrue(any(f.code == "line_not_listed_by_parent" for f in result.findings))
+
+    def test_duplicate_internal_ids_are_not_discarded(self):
+        result = validate_settlements(
+            [batch(), batch(line_ids=())], [line(), line()]
+        )
+        self.assertEqual(len(result.batches), 2)
+        self.assertEqual(len(result.lines), 2)
+        self.assertTrue(any(f.code == "duplicate_internal_batch_id" for f in result.findings))
+        self.assertTrue(any(f.code == "duplicate_internal_line_id" for f in result.findings))
+
+    def test_reported_totals_without_equation_are_not_evaluated(self):
+        result = validate_settlements(
+            [batch(gross=1000, fee=20, adjustment=0, net=980)], [line()]
+        )
+        self.assertTrue(any(f.code == "reported_totals_not_evaluated" for f in result.findings))
+
+    def test_explicit_balanced_fixture_equation_passes(self):
+        b = batch(gross=1000, fee=20, adjustment=0, net=980)
+        equation = DeclaredBatchEquation("B-1", 1, -1, 1, -1)
+        result = validate_settlements([b], [line()], [equation])
+        self.assertTrue(any(f.code == "declared_equation_balanced" for f in result.findings))
+
+    def test_explicit_unbalanced_fixture_equation_reports_variance(self):
+        b = batch(gross=1000, fee=20, adjustment=0, net=970)
+        equation = DeclaredBatchEquation("B-1", 1, -1, 1, -1)
+        result = validate_settlements([b], [line()], [equation])
+        self.assertTrue(any(f.code == "declared_equation_variance" for f in result.findings))
+
+    def test_equation_with_missing_component_is_not_evaluated(self):
+        equation = DeclaredBatchEquation("B-1", 1, -1, 1, -1)
+        result = validate_settlements([batch(gross=1000)], [line()], [equation])
+        self.assertTrue(any(f.code == "equation_components_incomplete" for f in result.findings))
+
+    def test_transaction_reference_is_retained_without_payment_link(self):
+        row = line(transaction_reference="SYNTH-TXN-77")
+        result = validate_settlements([batch()], [row])
+        self.assertEqual(result.lines[0].transaction_reference, "SYNTH-TXN-77")
+        self.assertFalse(hasattr(result.lines[0], "payment_id"))
+
+    def test_empty_inputs_return_empty_valid_result(self):
+        result = validate_settlements([], [])
+        self.assertEqual(result.batches, ())
+        self.assertEqual(result.lines, ())
+        self.assertEqual(result.findings, ())
+        self.assertTrue(result.is_valid)
+
+    def test_result_and_findings_are_order_independent(self):
+        b1 = batch(line_ids=("L-1",))
+        b2 = batch("B-2", "SRC-B", "BATCH-2", line_ids=("L-2",))
+        l1 = line()
+        l2 = line("L-2", "B-2", "SRC-B", reference="ROW-2")
+        first = validate_settlements([b1, b2], [l1, l2])
+        second = validate_settlements([b2, b1], [l2, l1])
+        self.assertEqual(first, second)
+
+    def test_duplicate_observations_are_preserved(self):
+        rows = [line(), line("L-2")]
+        result = validate_settlements([batch(line_ids=("L-1", "L-2"))], rows)
+        self.assertEqual(set(item.line_id for item in result.lines), {"L-1", "L-2"})
+
+    def test_line_reference_does_not_create_allocation(self):
+        result = validate_settlements(
+            [batch()], [line(transaction_reference="SYNTH-PAY-1")]
+        )
+        self.assertFalse(hasattr(result, "allocations"))
+
+
+if __name__ == "__main__":
+    unittest.main()
