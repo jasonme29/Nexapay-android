@@ -3,7 +3,7 @@
 **Document ID:** NXP-PROT-023  
 **Version:** 0.1  
 **Date:** 19 December 2026  
-**Status:** PENDING EXACT-HEAD CI  
+**Status:** FULL-SUITE CI PASSED ON PR HEAD; FINAL DOCUMENTATION-ONLY UPDATE TO BE RECHECKED  
 
 ## Required command
 
@@ -25,11 +25,14 @@ python -m unittest discover -s 12_SYNTHETIC_PROTOTYPE -p "test_*.py" -v
 
 | Evidence | Result |
 |---|---|
-| Focused P-15 tests | Pending |
-| Full repository test suite | Pending |
-| GitHub Actions run ID | Pending |
-| Exact tested commit SHA | Pending |
-| Runner / Python version | Pending |
-| Total passed / failed | Pending |
+| Focused P-15 tests | Included in full suite; passed |
+| Full repository test suite | Passed |
+| GitHub Actions run ID | 50407485670 (run #39) |
+| Exact tested PR head SHA | aca6cdfb70bde95d9c83ceabfaf5f3bad2705810 |
+| Runner / Python version | Ubuntu 26.04.1 / CPython 3.12.16 |
+| Total passed / failed | 135 passed / 0 failed |
 
 No test pass count is claimed until the exact final PR-head workflow completes successfully. A passing CI run is unit-test evidence only, not independent QA, security audit, accounting approval, provider validation, legal clearance or production readiness.
+
+
+Run #39 was triggered by the pull_request event for PR #9 and completed successfully. The workflow job's test step completed successfully; the log reports 135 tests in 0.032 seconds and CPython 3.12.16. A later documentation-only update to this results record will trigger another CI run; that final-head run will be recorded in the PR conversation to avoid an endless self-updating test report.
