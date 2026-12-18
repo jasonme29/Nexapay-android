@@ -64,3 +64,9 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - `P12_ADVERSARIAL_ALLOCATION_ENGINE_REVIEW.md` (NXP-PROT-017): source review following P-11's 109/109 passing CI run.
 - Six findings documented, including two high-priority issues involving proposal provenance and supersession lineage.
 - Documentation only; no P-11 code changed and no corrective implementation authorized. D-023 remains in force.
+
+
+## P-13 — allocation-engine corrective implementation proposal
+- `P13_ALLOCATION_CORRECTIONS_IMPLEMENTATION_PROPOSAL.md` (NXP-PROT-018 v0.1) defines a bounded response to all six P-12 findings: proposal provenance, supersession lineage, evidence input types, malformed snapshot handling, history/sequence invariants and API outcome taxonomy.
+- **Proposal only; not approved for implementation.** No executable code or tests were changed. Explicit founder approval is required before modifying allocation code.
+- D-023 remains in force. All 12 product systems and 136 feature IDs remain preserved; no real data, persistence, network, provider integration, payment or production capability is authorized.
