@@ -76,7 +76,7 @@ Critical closure items include:
 - **P-05 exact-source verification:** fetched current `engine.py` and `test_engine.py` from `main`, copied without intentional edits into an isolated temporary directory and ran `python -m unittest -v`; **42 passed, 0 failed**. No GitHub Actions/CI or independent QA was performed.
 - **P-06:** conceptual payment, provider-event, settlement-batch, settlement-line, allocation, fee, refund and reversal model. Documentation only.
 - **P-07:** 16 adversarial settlement/event scenarios plus property/boundary requirements. Documentation only.
-- **P-08:** approved under D-024 and implemented as immutable in-memory settlement batch/line models, deterministic structural validation and explicitly declared synthetic equation checks. Focused local P-08 harness: 30 passed, 0 failed. No CI or independent QA.
+- **P-08:** approved under D-024 and implemented as immutable in-memory settlement batch/line models, deterministic structural validation and explicitly declared synthetic equation checks. Focused local P-08 harness: 31 passed, 0 failed. No CI or independent QA.
 
 ## P-08 implemented boundary
 
