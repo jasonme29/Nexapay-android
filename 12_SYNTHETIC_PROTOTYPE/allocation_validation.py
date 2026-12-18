@@ -1,12 +1,12 @@
-"""Deterministic structural and eligibility validation for P-11."""
+"""Fail-closed structural, lineage and amount validation for P-13."""
 from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass
 
 from allocation_models import (
-    AllocationEntry, AllocationFinding, AllocationRequest, AllocationSnapshot,
-    LineEligibility, PaymentObligation,
+    AllocationEntry, AllocationFinding, AllocationSnapshot, LineEligibility,
+    PaymentObligation,
 )
 from settlement_models import SettlementBatch, SettlementLine
 from settlement_validation import validate_settlements
@@ -31,71 +31,139 @@ def validate_snapshot(snapshot: AllocationSnapshot) -> SnapshotValidation:
     def add(severity: str, code: str, entity: str, message: str) -> None:
         findings.append(AllocationFinding(severity, code, entity, message))
 
-    collections = (
+    if not isinstance(snapshot, AllocationSnapshot):
+        return SnapshotValidation((AllocationFinding(
+            "error", "ALLOC-030", "snapshot", "Snapshot must be an AllocationSnapshot."
+        ),))
+
+    specs = (
         ("obligation", snapshot.obligations, PaymentObligation, "obligation_id"),
         ("batch", snapshot.batches, SettlementBatch, "batch_id"),
         ("line", snapshot.lines, SettlementLine, "line_id"),
         ("eligibility", snapshot.line_eligibilities, LineEligibility, "line_id"),
         ("allocation", snapshot.allocations, AllocationEntry, "allocation_id"),
     )
-    for label, items, expected, id_field in collections:
-        for item in items:
-            if not isinstance(item, expected):
-                add("error", "ALLOC-020", label, f"Snapshot contains a non-{label} object.")
+    valid_by_label = {}
+    for label, items, expected, id_field in specs:
+        if not isinstance(items, tuple):
+            add("error", "ALLOC-030", label, f"{label} collection must be an ordered tuple.")
+            valid_by_label[label] = []
+            continue
         valid = [x for x in items if isinstance(x, expected)]
+        if len(valid) != len(items):
+            add("error", "ALLOC-020", label, f"Snapshot contains a non-{label} object.")
         counts = Counter(getattr(x, id_field) for x in valid)
         for identity, count in counts.items():
             if count > 1:
                 add("error", "ALLOC-014" if label == "allocation" else "ALLOC-021",
                     identity, f"Duplicate {label} identity in snapshot.")
+        valid_by_label[label] = valid
 
-    obligations = {x.obligation_id: x for x in snapshot.obligations if isinstance(x, PaymentObligation)}
-    batches = {x.batch_id: x for x in snapshot.batches if isinstance(x, SettlementBatch)}
-    lines = {x.line_id: x for x in snapshot.lines if isinstance(x, SettlementLine)}
-    eligibilities = {x.line_id: x for x in snapshot.line_eligibilities if isinstance(x, LineEligibility)}
+    obligations = {x.obligation_id: x for x in valid_by_label["obligation"]}
+    batches = {x.batch_id: x for x in valid_by_label["batch"]}
+    lines = {x.line_id: x for x in valid_by_label["line"]}
+    eligibilities = {x.line_id: x for x in valid_by_label["eligibility"]}
+    allocations = valid_by_label["allocation"]
 
-    settlement_result = validate_settlements(
-        (x for x in snapshot.batches if isinstance(x, SettlementBatch)),
-        (x for x in snapshot.lines if isinstance(x, SettlementLine)),
-    )
-    for item in settlement_result.findings:
-        if item.severity in ("error", "review"):
-            add(item.severity, "ALLOC-025", item.entity_id,
-                f"Underlying settlement structure requires attention: {item.code}.")
+    # Validate settlement objects only after their types and containers are known.
+    if isinstance(snapshot.batches, tuple) and isinstance(snapshot.lines, tuple):
+        settlement_result = validate_settlements(valid_by_label["batch"], valid_by_label["line"])
+        for item in settlement_result.findings:
+            if item.severity in ("error", "review"):
+                add(item.severity, "ALLOC-025", item.entity_id,
+                    f"Underlying settlement structure requires attention: {item.code}.")
 
-    for item in snapshot.line_eligibilities:
-        if not isinstance(item, LineEligibility):
-            continue
+    for item in valid_by_label["eligibility"]:
         line = lines.get(item.line_id)
         if line is None:
             add("error", "ALLOC-022", item.line_id, "Eligibility references a missing settlement line.")
         elif (line.batch_id != item.batch_id or line.source_namespace != item.source_namespace
               or line.currency != item.currency):
-            add("error", "ALLOC-023", item.line_id, "Eligibility identity, parent or currency differs from the settlement line.")
+            add("error", "ALLOC-023", item.line_id,
+                "Eligibility identity, parent or currency differs from the settlement line.")
         elif item.allocatable_amount_minor is not None and item.allocatable_amount_minor > line.amount_minor:
-            add("error", "ALLOC-026", item.line_id, "Declared allocatable amount cannot exceed the source line amount.")
+            add("error", "ALLOC-026", item.line_id,
+                "Declared allocatable amount cannot exceed the source line amount.")
+
+    # Decision history is an append-only log: tuple order is commit order and
+    # decision_sequence must be strictly increasing and unique.
+    sequences = [x.decision_sequence for x in allocations]
+    if len(set(sequences)) != len(sequences):
+        add("error", "ALLOC-031", "history", "Decision sequence values must be unique.")
+    if any(right <= left for left, right in zip(sequences, sequences[1:])):
+        add("error", "ALLOC-031", "history",
+            "Decision sequence must increase strictly in append order.")
+
+    by_id = {x.allocation_id: x for x in allocations}
+    successor_count: Counter[str] = Counter()
     superseded: set[str] = set()
-    allocation_ids = {x.allocation_id for x in snapshot.allocations if isinstance(x, AllocationEntry)}
-    for entry in snapshot.allocations:
-        if not isinstance(entry, AllocationEntry):
-            continue
+    for entry in allocations:
         obligation = obligations.get(entry.obligation_id)
         line = lines.get(entry.line_id)
         batch = batches.get(entry.batch_id)
         if obligation is None or line is None or batch is None:
-            add("error", "ALLOC-024", entry.allocation_id, "Existing allocation references a missing obligation, batch or line.")
+            add("error", "ALLOC-024", entry.allocation_id,
+                "Existing allocation references a missing obligation, batch or line.")
         elif (entry.source_namespace != obligation.source_namespace
               or entry.source_namespace != line.source_namespace
               or entry.currency != obligation.currency or entry.currency != line.currency
               or line.batch_id != entry.batch_id):
-            add("error", "ALLOC-027", entry.allocation_id, "Existing allocation namespace, currency or batch relationship is inconsistent.")
-        if entry.supersedes_allocation_id:
-            if entry.supersedes_allocation_id not in allocation_ids:
-                add("review", "ALLOC-015", entry.allocation_id, "Supersession target is missing.")
-            if entry.supersedes_allocation_id in superseded:
-                add("review", "ALLOC-015", entry.allocation_id, "Supersession target is superseded more than once.")
-            superseded.add(entry.supersedes_allocation_id)
-    return SnapshotValidation(tuple(sorted(findings)))
+            add("error", "ALLOC-027", entry.allocation_id,
+                "Existing allocation namespace, currency or batch relationship is inconsistent.")
+
+        target_id = entry.supersedes_allocation_id
+        if target_id is None:
+            continue
+        if target_id == entry.allocation_id:
+            add("error", "ALLOC-032", entry.allocation_id, "An allocation cannot supersede itself.")
+            continue
+        target = by_id.get(target_id)
+        if target is None:
+            add("error", "ALLOC-015", entry.allocation_id, "Supersession target is missing.")
+            continue
+        successor_count[target_id] += 1
+        superseded.add(target_id)
+        if successor_count[target_id] > 1:
+            add("error", "ALLOC-032", target_id,
+                "A historical allocation may have only one direct successor.")
+        if entry.decision_sequence <= target.decision_sequence:
+            add("error", "ALLOC-031", entry.allocation_id,
+                "A superseding entry must have a strictly later decision sequence.")
+        identity_fields = ("obligation_id", "line_id", "batch_id", "source_namespace", "currency")
+        if any(getattr(entry, field) != getattr(target, field) for field in identity_fields):
+            add("error", "ALLOC-032", entry.allocation_id,
+                "A correction must preserve obligation, line, batch, namespace and currency identity.")
+
+    # Strictly earlier supersession targets make cycles impossible; walk anyway
+    # so malformed histories receive an explicit lineage finding.
+    for start in by_id:
+        seen: set[str] = set()
+        current = start
+        while current in by_id and by_id[current].supersedes_allocation_id is not None:
+            if current in seen:
+                add("error", "ALLOC-032", start, "Supersession lineage contains a cycle.")
+                break
+            seen.add(current)
+            current = by_id[current].supersedes_allocation_id  # type: ignore[assignment]
+
+    active = [x for x in allocations if x.allocation_id not in superseded]
+    by_obligation: dict[str, int] = {}
+    by_line: dict[str, int] = {}
+    for entry in active:
+        by_obligation[entry.obligation_id] = by_obligation.get(entry.obligation_id, 0) + entry.amount_minor
+        by_line[entry.line_id] = by_line.get(entry.line_id, 0) + entry.amount_minor
+    for obligation_id, total in by_obligation.items():
+        item = obligations.get(obligation_id)
+        if item and item.eligible_amount_minor is not None and total > item.eligible_amount_minor:
+            add("error", "ALLOC-033", obligation_id,
+                "Active allocation history exceeds the obligation eligibility ceiling.")
+    for line_id, total in by_line.items():
+        item = eligibilities.get(line_id)
+        if item and item.allocatable_amount_minor is not None and total > item.allocatable_amount_minor:
+            add("error", "ALLOC-034", line_id,
+                "Active allocation history exceeds the settlement-line ceiling.")
+
+    return SnapshotValidation(tuple(sorted(set(findings))))
 
 
 def active_allocations(snapshot: AllocationSnapshot) -> tuple[AllocationEntry, ...]:
