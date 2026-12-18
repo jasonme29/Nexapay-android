@@ -1,9 +1,9 @@
 # NEXAPAY Project Status
 
 **Last updated:** 18 December 2026  
-**Current phase:** Pre-implementation readiness review (cross-stage desk review completed; founder and independent specialist/legal review pending)  
-**Next gate:** Resolve design blockers in NXP-REV-001 and obtain qualified Ethiopian legal/privacy advice plus independent engineering/security/accounting review  
-**Implementation authorization:** NOT GRANTED
+**Current phase:** P-01 strictly synthetic local prototype (founder-authorized); production readiness and external reviews remain open  
+**Next gate:** Verify P-01 engine/tests; keep all real-data, provider, hosting, public-release and regulated-activity gates closed  
+**Implementation authorization:** LIMITED TO THE P-01 SYNTHETIC PROTOTYPE ONLY
 
 ## Verified baseline
 
@@ -29,7 +29,7 @@
 | Privacy impact/data flow | PRELIMINARY SCREENING | Legal basis, roles, locations, transfers and retention remain open. |
 | Incident response | PLAN DRAFT | No team, notification process, recovery objective or exercise established. |
 | Cross-stage readiness review | INTERNAL DESK REVIEW COMPLETED | NXP-REV-001 identifies blockers and required evidence; not an independent audit. |
-| Implementation | NOT STARTED | No product code, database migrations or functioning prototype. |
+| Implementation | LIMITED PROTOTYPE ONLY | Isolated offline Python reconciliation engine and unit tests under `12_SYNTHETIC_PROTOTYPE/`; not production code. |
 | Integrations/testing | NOT STARTED | No live integration or test evidence. |
 | Production deployment | NOT STARTED | No production service. |
 | Licenses/approvals | NONE CONFIRMED | Must not be represented as obtained. |
@@ -50,7 +50,7 @@
 | 9 | Database and financial ledger engineering | LOGICAL DESIGN v0.1 PREPARED; specialist review pending |
 | 10 | Security, privacy and operational risk | DESIGN v0.1 PREPARED; specialist/legal review pending |
 | 10A | Cross-stage pre-implementation readiness review | INTERNAL DESK REVIEW COMPLETED; external reviews pending |
-| 11 | Backend development | NOT STARTED — NOT AUTHORIZED |
+| 11 | Backend development | NOT AUTHORIZED; P-01 ISOLATED ENGINE ONLY |
 | 12 | Android application | NOT STARTED |
 | 13 | iOS application | NOT STARTED |
 | 14 | Web dashboards and administration | NOT STARTED |
@@ -76,7 +76,7 @@ Critical closure items include:
 ## Non-negotiable guardrails
 
 - Review documents are drafts and do not prove controls are implemented, tested or certified.
-- No application code, infrastructure deployment, synthetic prototype, real merchant/customer financial data, live integrations, payment initiation, money movement or production is authorized.
+- Only the isolated P-01 synthetic prototype is authorized. No backend service, database, infrastructure deployment, real merchant/customer financial data, live integrations, payment initiation, money movement, external pilot or production is authorized.
 - No customer credentials, PINs, OTPs or unnecessary identity data may be collected.
 - The first merchant-reconciliation wedge does not hold or move funds and does not require a customer-money ledger.
 - Future ledger, wallet, payment and other regulated functions require separate legal, partner, accounting, security and founder gates.
@@ -84,7 +84,7 @@ Critical closure items include:
 
 ## Next gate
 
-Obtain founder review and engage qualified Ethiopian counsel using `03_REGULATORY_FEASIBILITY/ETHIOPIAN_LEGAL_AND_PRIVACY_COUNSEL_BRIEF.md`. In parallel, plan independent backend/database, application-security, operations/reliability and accounting reviews under `11_READINESS_REVIEW/CLOSURE_CHECKLIST_AND_SPECIALIST_REVIEW_PACKET.md`. Close critical findings with evidence and prepare a separate decision request for a strictly synthetic-data prototype. Passing this gate would not authorize real-data pilot or production.
+Complete and verify P-01 strictly synthetic local reconciliation-engine tests. Legal engagement is deferred by founder decision, not waived; qualified Ethiopian legal/privacy review remains mandatory before real-data processing, external pilot, provider integration, regulated activity or public release. Independent engineering, security, operations and accounting reviews remain required before any persistent multi-user service or operational use. No P-01 work closes the P0/P1/P2 items in NXP-CLP-001.
 
 ## Closure packet milestone
 
@@ -94,3 +94,12 @@ Obtain founder review and engage qualified Ethiopian counsel using `03_REGULATOR
 - Founder and external reviews remain pending; no P0 closure evidence has been established.
 - `03_REGULATORY_FEASIBILITY/ETHIOPIAN_LEGAL_AND_PRIVACY_COUNSEL_BRIEF.md` created (NXP-LGL-001 v0.1) to define the written Ethiopian legal/privacy engagement.
 - Official legal-source desk research completed for the brief; this is not a legal opinion and does not close any legal blocker.
+
+
+## D-023 — Synthetic prototype authorization
+
+- Founder authorized only the bounded P-01 local synthetic reconciliation engine.
+- Prototype uses invented in-memory records and Python standard library; no database, network, real data, provider integration, credentials, payment initiation, money movement, public deployment or customer use.
+- Legal counsel engagement is deferred, not waived. Qualified Ethiopian legal/privacy review remains a mandatory gate before real-data processing, external pilot, provider integration, regulated activity or public release.
+- All 12 systems and 136 feature IDs remain preserved. The merchant reconciliation wedge remains a hypothesis, not validated demand.
+- Prototype code and tests are exploratory and are not production-ready.
