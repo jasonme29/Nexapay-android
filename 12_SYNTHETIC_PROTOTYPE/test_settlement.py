@@ -187,6 +187,15 @@ class SettlementValidationTests(unittest.TestCase):
         result = validate_settlements([batch(line_ids=("L-1", "L-2"))], rows)
         self.assertEqual(set(item.line_id for item in result.lines), {"L-1", "L-2"})
 
+    def test_duplicate_internal_id_findings_are_input_order_independent(self):
+        first_batch = batch(line_ids=("L-1",))
+        second_batch = batch(line_ids=())
+        rows = [line()]
+        self.assertEqual(
+            validate_settlements([first_batch, second_batch], rows),
+            validate_settlements([second_batch, first_batch], rows),
+        )
+
     def test_line_reference_does_not_create_allocation(self):
         result = validate_settlements(
             [batch()], [line(transaction_reference="SYNTH-PAY-1")]
