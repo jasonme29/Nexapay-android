@@ -166,3 +166,13 @@
 - **Boundaries:** D-023 remains in force. No real data, imports, filesystem persistence, database, API, UI, authentication, multi-user service, network, cloud, provider integration, provider semantics, fee calculation, accounting, payment initiation, funds movement, external pilot or production. No change to the 12-system/136-feature baseline.
 - **Verification gate:** Implementation is not considered complete until exact-source full-suite CI passes and the resulting commit and limitations are recorded. Test success is not independent QA or production assurance.
 - **Related artifact:** `12_SYNTHETIC_PROTOTYPE/P11_SYNTHETIC_ALLOCATION_ENGINE_IMPLEMENTATION_PROPOSAL.md` (NXP-PROT-015 v0.1).
+
+
+## DRAFT D-028 — P-13 allocation-engine corrective implementation proposal
+- **Date:** 19 December 2026
+- **Status:** PROPOSAL PREPARED; NOT APPROVED FOR IMPLEMENTATION.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P13_ALLOCATION_CORRECTIONS_IMPLEMENTATION_PROPOSAL.md` (NXP-PROT-018 v0.1).
+- **Purpose:** Define a bounded correction plan for all six P-12 findings: proposal provenance integrity; acyclic, identity-preserving supersession lineage; strict evidence input types; fail-closed malformed snapshot validation; historical sequence/amount invariants; and an unambiguous public API outcome taxonomy.
+- **Decision requested:** Founder approval of the exact P-13 scope, authorized files, required adversarial tests and CI verification gate before any executable code changes.
+- **Boundaries:** Documentation only at this stage. D-023 remains in force: offline, local, in-memory, invented synthetic data only. No real data, imports, persistence, database, API, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, pilot or production.
+- **Preserved scope:** All 12 NEXAPAY systems and 136 feature IDs remain unchanged.

@@ -156,3 +156,13 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - Review identified six findings: proposal metadata/provenance trust (HIGH); supersession graph and lineage validation (HIGH); malformed evidence input (MEDIUM); malformed snapshot fail-closed handling (MEDIUM); decision-sequence/history invariants (MEDIUM); outcome taxonomy and public API contract (LOW).
 - P-12 review does not authorize code changes. Corrective implementation requires a separate founder approval.
 - **Next gate:** prepare a narrow corrective implementation proposal addressing P12-01 through P12-06; do not modify executable code until approved.
+
+
+## P-13 — allocation-engine corrective implementation proposal
+- **Status:** PROPOSAL PREPARED; NOT APPROVED FOR IMPLEMENTATION.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P13_ALLOCATION_CORRECTIONS_IMPLEMENTATION_PROPOSAL.md` (NXP-PROT-018 v0.1).
+- **Scope proposed:** Correct all six P-12 findings covering forged proposal provenance, supersession cycles/identity drift, malformed evidence types, malformed snapshot fail-closed behavior, sequence/history invariants and public outcome taxonomy.
+- **Executable changes:** None. No allocation source or test files were modified in this milestone.
+- **Next gate:** Obtain explicit founder approval of the exact P-13 proposal before code changes. If approved, implement only the listed files, add adversarial regression tests, and require full GitHub Actions verification on the exact final commit.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory and synthetic-only. No real data, imports, persistence, database, API, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, external pilot or production.
+- **Scope preservation:** All 12 systems and 136 feature IDs remain unchanged.
