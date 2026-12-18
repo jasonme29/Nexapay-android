@@ -84,7 +84,7 @@ Critical closure items include:
 
 ## Next gate
 
-Obtain founder review and independent specialist/legal review of NXP-REV-001 and the linked design artifacts using `11_READINESS_REVIEW/CLOSURE_CHECKLIST_AND_SPECIALIST_REVIEW_PACKET.md`. Close critical findings with evidence and prepare a separate decision request for a strictly synthetic-data prototype. Passing this gate would not authorize real-data pilot or production.
+Obtain founder review and engage qualified Ethiopian counsel using `03_REGULATORY_FEASIBILITY/ETHIOPIAN_LEGAL_AND_PRIVACY_COUNSEL_BRIEF.md`. In parallel, plan independent backend/database, application-security, operations/reliability and accounting reviews under `11_READINESS_REVIEW/CLOSURE_CHECKLIST_AND_SPECIALIST_REVIEW_PACKET.md`. Close critical findings with evidence and prepare a separate decision request for a strictly synthetic-data prototype. Passing this gate would not authorize real-data pilot or production.
 
 ## Closure packet milestone
 
@@ -92,3 +92,5 @@ Obtain founder review and independent specialist/legal review of NXP-REV-001 and
 - P0/P1/P2 closure items prioritized and assigned to reviewer disciplines.
 - Review sequence, reviewer questions, evidence expectations, document packet, response template, stop conditions and future synthetic-prototype boundary documented.
 - Founder and external reviews remain pending; no P0 closure evidence has been established.
+- `03_REGULATORY_FEASIBILITY/ETHIOPIAN_LEGAL_AND_PRIVACY_COUNSEL_BRIEF.md` created (NXP-LGL-001 v0.1) to define the written Ethiopian legal/privacy engagement.
+- Official legal-source desk research completed for the brief; this is not a legal opinion and does not close any legal blocker.
