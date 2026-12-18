@@ -13,7 +13,7 @@ All work in this directory is an offline engineering experiment using invented s
 - P-01 through P-05: implemented bounded synthetic reconciliation behavior and adversarial/scenario tests. See the P-05 test report and scenario catalog.
 - P-06: conceptual settlement and financial-event model; documentation only.
 - P-07: 16 adversarial settlement/event scenarios plus property/boundary requirements; documentation only.
-- P-08: proposed minimal in-memory settlement-batch/line grouping and validation layer. **Proposal only; implementation awaits separate founder approval.**
+- P-08: approved and implemented minimal in-memory settlement-batch/line grouping and validation layer. See `P08_TEST_RESULTS.md`; 30 focused tests passed in a local isolated harness.
 
 ## Key documents
 
@@ -22,7 +22,9 @@ All work in this directory is an offline engineering experiment using invented s
 - `P05_TEST_RESULTS.md` — exact-source 42-test verification record.
 - `P06_SETTLEMENT_AND_FINANCIAL_EVENT_MODEL.md` — conceptual model.
 - `P07_ADVERSARIAL_SETTLEMENT_TEST_SPEC.md` — adversarial test specification.
-- `P08_SYNTHETIC_SETTLEMENT_GROUPING_IMPLEMENTATION_PROPOSAL.md` — proposal awaiting founder approval.
+- `P08_SYNTHETIC_SETTLEMENT_GROUPING_IMPLEMENTATION_PROPOSAL.md` — approved scope and implementation specification.
+- `P08_TEST_RESULTS.md` — implementation summary, local test evidence and limitations.
+- `settlement_models.py`, `settlement_validation.py`, `test_settlement.py` — P-08 synthetic-only code and tests.
 
 ## Run current implemented suite
 
@@ -36,4 +38,4 @@ Run from this directory. The current implemented engine has no file import, pers
 
 ## Non-negotiable boundary
 
-No real statements or merchant/customer/provider data; no credentials, PINs or OTPs; no database, filesystem persistence, UI, API, backend service, network, cloud, provider API, payment initiation, funds movement, external pilot or production. P-06/P-07/P-08 documentation does not authorize settlement allocation or financial-event implementation. Any expanded implementation requires separate founder approval.
+No real statements or merchant/customer/provider data; no credentials, PINs or OTPs; no database, filesystem persistence, UI, API, backend service, network, cloud, provider API, payment initiation, funds movement, external pilot or production. P-06/P-07 remain documentation/specification only. P-08 authorizes only the narrow synthetic in-memory batch/line models and validator; settlement allocation and financial-event implementation remain prohibited. Any expansion requires separate founder approval.
