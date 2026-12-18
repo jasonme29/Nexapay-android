@@ -38,14 +38,14 @@ Do not use real statements, merchant/customer records, credentials, provider exp
 
 - Added six scenario tests covering multi-channel daily close, delayed exact-reference behavior, missing provider records, partial settlement review, separate fee rows and independent refund/payment matching.
 - Added `P05_SCENARIO_CATALOG.md` with ten business scenarios and unresolved rules for settlement allocation, fees, refund linkage, reversals, delays and cash evidence.
-- Combined test-case count is 42; P-05 execution is pending. Do not treat test definitions as passing evidence.
+- Combined test-case count is 42; P-05 exact fetched-source execution: 42 passed, 0 failed in an isolated local Python unittest run. No GitHub Actions/CI or independent QA was performed.
 
 
 ## P-06 conceptual settlement model
 
 - Added `P06_SETTLEMENT_AND_FINANCIAL_EVENT_MODEL.md` defining payment events, settlement batches/lines, allocations, fees, refunds and reversals before implementation.
 - P-06 is documentation-only. No engine behavior, persistence, imports, UI, provider integration or accounting calculation changed.
-- P-05's six added scenario assertions were checked against a faithful transcription of fetched engine behavior (6/6); exact execution of the repository's full 42-test suite remains pending.
+- P-05 exact fetched-source execution: 42 tests passed, 0 failed in an isolated local Python unittest run. No GitHub Actions/CI or independent QA was performed.
 
 
 ## P-07 adversarial test specification
@@ -53,3 +53,9 @@ Do not use real statements, merchant/customer records, credentials, provider exp
 - Added `P07_ADVERSARIAL_SETTLEMENT_TEST_SPEC.md` with 16 adversarial scenarios and property/boundary requirements.
 - P-07 is documentation only; the current engine does not implement settlement batches, allocations, event lifecycle or fee/refund accounting.
 - Exact-source execution of the 42-case P-05 suite remains pending. Do not claim it passed.
+
+
+## P-07 adversarial test specification
+
+- Added `P07_ADVERSARIAL_SETTLEMENT_TEST_SPEC.md` with 16 adversarial scenarios and property/boundary requirements.
+- P-07 is documentation only; the current engine does not implement settlement batches, allocations, event lifecycle or fee/refund accounting.
