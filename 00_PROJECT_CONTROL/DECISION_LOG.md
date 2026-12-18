@@ -192,3 +192,16 @@
 - **Boundaries:** D-023 remains controlling. Offline, local, in-memory, Python standard library, invented synthetic data only. No real data, imports, persistence, database, API, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, external pilot or production. Preserve the 12-system/136-feature baseline.
 - **Related proposal:** 12_SYNTHETIC_PROTOTYPE/P15_ALLOCATION_CORRECTION_AND_PROVENANCE_IMPLEMENTATION_PROPOSAL.md (NXP-PROT-021 v0.1).
 - **Status:** IMPLEMENTATION AND MERGE COMPLETED. PR #9 squash-merged on 19 December 2026 as `14094657ae931db827ca97058d9450f2e74c905f` after separate founder approval.
+
+
+## D-030 — P-16 combined synthetic allocation subsystem adversarial review
+
+- **Date:** 19 December 2026
+- **Founder instruction:** “Yeah go” in response to the P-16 adversarial review recommendation.
+- **Classification:** APPROVED REVIEW / DOCUMENTATION MILESTONE ONLY.
+- **Status:** INTERNAL SOURCE REVIEW COMPLETED; FIVE FINDINGS RECORDED; NO CODE CHANGES AUTHORIZED.
+- **Scope reviewed:** P-08 settlement models/validator/tests; P-11 allocation models/validator/engine/tests; P-13 and P-15 corrective implementation; related proposals, reports, CI workflow and test evidence.
+- **Review artifact:** `12_SYNTHETIC_PROTOTYPE/P16_ADVERSARIAL_REVIEW_OF_COMBINED_ALLOCATION_SUBSYSTEM.md` (NXP-PROT-024 v0.1).
+- **Key findings:** P16-01 evidence-reference trust boundary; P16-02 free-form decision reason; P16-03 missing obligation-version provenance in allocation history; P16-04 standalone settlement-validator malformed-input handling; P16-05 active-allocation helper assumes prior validation.
+- **Recommendation:** prepare a narrow P-17 corrective proposal; do not modify executable code until separately approved.
+- **Boundaries:** D-023 remains in force. Offline, local, in-memory, invented synthetic data only. No real data, imports, persistence, database, API, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, external pilot or production. Preserve all 12 systems and 136 feature IDs.

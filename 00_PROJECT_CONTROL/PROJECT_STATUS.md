@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-15 corrective implementation completed, full-suite CI passed, and PR #9 merged to main.  
-**Next gate:** Prepare the next narrowly scoped synthetic-only engineering milestone; any new implementation requires a separate proposal and founder approval.  
+**Current phase:** P-15 merged and verified; P-16 combined synthetic allocation subsystem adversarial review completed (documentation only).  
+**Next gate:** Prepare P-17 corrective proposal for P16-01 through P16-05; no executable changes until separate founder approval.  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
@@ -220,3 +220,14 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Verified CI:** GitHub Actions run #40 (50407601244), Ubuntu 26.04.1 / CPython 3.12.16, **135 passed / 0 failed** on executable/test head `ac854379d91ee4fbbf6dfd6d3da7b9c2e5820910`. Subsequent differences were documentation-only.
 - **Scope:** P-15 authorized allocation engine, validator and tests plus evidence/control documentation only.
 - **Boundary:** D-023 remains in force. No real data, imports, persistence, database, APIs, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, external pilot or production is authorized.
+
+
+## P-16 — combined synthetic allocation subsystem adversarial review
+
+- **Status:** INTERNAL SOURCE REVIEW COMPLETED; DOCUMENTATION ONLY.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P16_ADVERSARIAL_REVIEW_OF_COMBINED_ALLOCATION_SUBSYSTEM.md` (NXP-PROT-024 v0.1).
+- **Baseline:** P-15 merge commit `14094657ae931db827ca97058d9450f2e74c905f`; prior exact executable/test-head CI run #40 (`50407601244`) passed 135 tests, 0 failed.
+- **Findings:** P16-01 evidence reference is only a caller-supplied non-empty string and is not verified against source records or an evidence authority; P16-02 decision reason is free-form despite P-11's controlled-code requirement; P16-03 accepted allocation history does not retain the obligation record version; P16-04 standalone P-08 validator can raise on malformed inputs; P16-05 active-allocation helper assumes prior snapshot validation.
+- **No code changes:** No executable files, tests, workflows or product behavior changed.
+- **Next:** Prepare P-17 proposal with exact scope, tests and exclusions. P-17 implementation requires separate explicit founder approval.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No real data, persistence, APIs, provider integration, payment initiation, funds movement, pilot or production.
