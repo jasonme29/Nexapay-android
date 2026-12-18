@@ -1,15 +1,23 @@
 """Fail-closed structural, lineage and amount validation for P-13."""
 from __future__ import annotations
 
+import hashlib
+import json
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 
 from allocation_models import (
-    AllocationEntry, AllocationFinding, AllocationSnapshot, LineEligibility,
+    AllocationEntry, AllocationFinding, AllocationRequest, AllocationSnapshot, LineEligibility,
     PaymentObligation,
 )
 from settlement_models import SettlementBatch, SettlementLine
 from settlement_validation import validate_settlements
+
+
+def request_payload_fingerprint(request: AllocationRequest) -> str:
+    """Canonical SHA-256 fingerprint shared by new and historical requests."""
+    payload = json.dumps(asdict(request), sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
 @dataclass(frozen=True)
@@ -64,6 +72,33 @@ def validate_snapshot(snapshot: AllocationSnapshot) -> SnapshotValidation:
     lines = {x.line_id: x for x in valid_by_label["line"]}
     eligibilities = {x.line_id: x for x in valid_by_label["eligibility"]}
     allocations = valid_by_label["allocation"]
+
+    # Historical idempotency keys are globally unique within this snapshot.
+    key_counts = Counter(item.idempotency_key for item in allocations)
+    for key, count in sorted(key_counts.items()):
+        if count > 1:
+            add("error", "ALLOC-036", key,
+                "Historical allocation idempotency keys must be unique within the snapshot.")
+
+    # Reconstruct each historical request exactly and verify its stored provenance.
+    for item in allocations:
+        historical_request = AllocationRequest(
+            obligation_id=item.obligation_id,
+            source_namespace=item.source_namespace,
+            batch_id=item.batch_id,
+            line_id=item.line_id,
+            amount_minor=item.amount_minor,
+            currency=item.currency,
+            evidence_reference=item.evidence_reference,
+            allocation_id=item.allocation_id,
+            idempotency_key=item.idempotency_key,
+            supersedes_allocation_id=item.supersedes_allocation_id,
+            decision_reason=item.decision_reason,
+        )
+        expected_fingerprint = request_payload_fingerprint(historical_request)
+        if item.payload_fingerprint != expected_fingerprint:
+            add("error", "ALLOC-037", item.allocation_id,
+                "Historical payload fingerprint does not match its stored request-equivalent fields.")
 
     # Validate settlement objects only after their types and containers are known.
     if isinstance(snapshot.batches, tuple) and isinstance(snapshot.lines, tuple):
