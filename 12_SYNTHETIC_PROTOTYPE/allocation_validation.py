@@ -79,8 +79,16 @@ def validate_snapshot(snapshot: AllocationSnapshot) -> SnapshotValidation:
     for entry in snapshot.allocations:
         if not isinstance(entry, AllocationEntry):
             continue
-        if entry.obligation_id not in obligations or entry.line_id not in lines:
-            add("error", "ALLOC-024", entry.allocation_id, "Existing allocation references a missing obligation or line.")
+        obligation = obligations.get(entry.obligation_id)
+        line = lines.get(entry.line_id)
+        batch = batches.get(entry.batch_id)
+        if obligation is None or line is None or batch is None:
+            add("error", "ALLOC-024", entry.allocation_id, "Existing allocation references a missing obligation, batch or line.")
+        elif (entry.source_namespace != obligation.source_namespace
+              or entry.source_namespace != line.source_namespace
+              or entry.currency != obligation.currency or entry.currency != line.currency
+              or line.batch_id != entry.batch_id):
+            add("error", "ALLOC-027", entry.allocation_id, "Existing allocation namespace, currency or batch relationship is inconsistent.")
         if entry.supersedes_allocation_id:
             if entry.supersedes_allocation_id not in allocation_ids:
                 add("review", "ALLOC-015", entry.allocation_id, "Supersession target is missing.")
