@@ -2,7 +2,7 @@
 
 **Last updated:** 18 December 2026  
 **Current phase:** P-01 strictly synthetic local prototype (founder-authorized); production readiness and external reviews remain open  
-**Next gate:** Verify P-01 engine/tests; keep all real-data, provider, hosting, public-release and regulated-activity gates closed  
+**Next gate:** Complete code review and expanded synthetic test vectors; keep all real-data, provider, hosting, public-release and regulated-activity gates closed  
 **Implementation authorization:** LIMITED TO THE P-01 SYNTHETIC PROTOTYPE ONLY
 
 ## Verified baseline
@@ -103,3 +103,11 @@ Complete and verify P-01 strictly synthetic local reconciliation-engine tests. L
 - Legal counsel engagement is deferred, not waived. Qualified Ethiopian legal/privacy review remains a mandatory gate before real-data processing, external pilot, provider integration, regulated activity or public release.
 - All 12 systems and 136 feature IDs remain preserved. The merchant reconciliation wedge remains a hypothesis, not validated demand.
 - Prototype code and tests are exploratory and are not production-ready.
+
+
+## P-01 initial test milestone
+
+- Standalone engine and ten unit-test cases added under `12_SYNTHETIC_PROTOTYPE/`.
+- Initial local unit-test run: 10 passed, 0 failed; see `12_SYNTHETIC_PROTOTYPE/P01_TEST_RESULTS.md`.
+- This is not independent QA, CI verification, security review or production evidence.
+- Next: code review and expanded synthetic test vectors. No expansion to UI, persistence, hosting or external use is implied.
