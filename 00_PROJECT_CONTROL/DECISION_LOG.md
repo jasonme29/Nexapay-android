@@ -20,6 +20,7 @@
 | D-016 | Progress to Stage 7 UX/UI and design-system drafting. | Owner approval | APPROVED FOR DESIGN DOCUMENTATION ONLY |
 | D-017 | Proceed to Stage 8 architecture documentation; retain options and trade-offs; no implementation or technology selection. | Owner instruction / process milestone | DRAFTS PREPARED; REVIEW PENDING |
 | D-018 | Proceed to Stage 9 logical database and financial-ledger design documentation; do not implement schema or activate a ledger. | Owner instruction / process milestone | DRAFTS PREPARED; REVIEW PENDING |
+| D-019 | Proceed to Stage 10 security, privacy and operational-risk design documentation only; preserve implementation and real-data gates. | Owner instruction / process milestone | DRAFTS PREPARED; REVIEW PENDING |
 
 ## D-012 boundaries
 - Approval was to investigate, not commit to building the proposed product.
@@ -52,6 +53,13 @@
 - Does not authorize physical database schema, SQL migrations, application code, prototype, real-data processing, provider integration, payment initiation, money movement or production.
 - The first merchant-reconciliation wedge does not require a customer-money ledger.
 - Future ledger activation depends on legal role, licenses/partner arrangements where applicable, approved accounting policy and independent specialist review.
+- Preserve all 12 systems and 136 feature IDs.
+
+## D-019 boundaries
+- Authorizes Stage 10 security, privacy and operational-risk documentation only.
+- Does not authorize application code, infrastructure deployment, security testing against live systems, synthetic prototype, real-data processing, provider integration, payment initiation, money movement or production.
+- Stage 10 artifacts are drafts, not evidence that controls are implemented, tested or certified.
+- Independent security review and qualified Ethiopian legal/privacy review remain required.
 - Preserve all 12 systems and 136 feature IDs.
 
 ## New decision template
