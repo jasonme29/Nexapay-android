@@ -85,7 +85,15 @@ def propose_allocation(snapshot: AllocationSnapshot, request: AllocationRequest)
                    and x.source_namespace == request.source_namespace]
     eligibilities = [x for x in snapshot.line_eligibilities if x.line_id == request.line_id
                      and x.batch_id == request.batch_id and x.source_namespace == request.source_namespace]
-    by_obligation, by_line = _totals(snapshot)
+    balance_snapshot = snapshot
+    if request.supersedes_allocation_id:
+        balance_snapshot = AllocationSnapshot(
+            obligations=snapshot.obligations, batches=snapshot.batches, lines=snapshot.lines,
+            line_eligibilities=snapshot.line_eligibilities,
+            allocations=tuple(x for x in snapshot.allocations
+                              if x.allocation_id != request.supersedes_allocation_id),
+        )
+    by_obligation, by_line = _totals(balance_snapshot)
     obligation_remaining: Optional[int] = None
     line_remaining: Optional[int] = None
     if len(obligations) == 1 and obligations[0].eligible_amount_minor is not None:
