@@ -1,9 +1,9 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-08 implemented within D-024; P-09 source review, corrective patches and combined CI verification completed (78/78 tests passed).  
-**Next gate:** P-10 settlement allocation rules and business scenarios — documentation only, subject to the existing D-023 boundary. No allocation implementation or scope expansion is authorized.  
-**Implementation authorization:** P-01 through P-05 reconciliation engine plus the narrow P-08 offline, in-memory synthetic batch/line models and validator. No UI, database, filesystem persistence, network, provider APIs or real data.
+**Current phase:** P-13 corrective implementation merged; P-14 adversarial source review completed with two additional findings.  
+**Next gate:** Prepare P-15 corrective implementation proposal for P14-01 and P14-02; no code changes until separate founder approval.  
+**Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
 
@@ -186,3 +186,15 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - PR #6 is closed and merged. No unresolved inline review threads were present at merge time.
 - This closes the P-13 implementation gate only. It does not close legal, provider, security, accounting, operational or production-readiness gates.
 - D-023 remains in force: offline, local, in-memory, invented synthetic data only.
+
+
+## P-14 — adversarial review of merged P-13
+
+- **Status:** SOURCE REVIEW COMPLETED; DOCUMENTATION ONLY.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P14_ADVERSARIAL_REVIEW_OF_P13.md` (NXP-PROT-020 v0.1).
+- Reviewed the merged P-13 allocation models, validator, engine, tests and P-08 settlement interfaces on `main`.
+- **P14-01 — MEDIUM:** a multi-generation correction can resurrect a superseded ancestor in the temporary balance snapshot, understating available capacity and incorrectly rejecting a valid correction.
+- **P14-02 — MEDIUM:** historical snapshot validation does not enforce idempotency-key uniqueness or verify stored allocation payload fingerprints against the entry's own request-equivalent fields. Corrupted/manually assembled history can therefore cause ambiguous or false replay classification.
+- P-14 made no executable code or test changes and did not run a new CI job. The 126/126 CI result remains tied to the exact P-13 PR head, not this review.
+- **Next gate:** prepare a narrow P-15 corrective implementation proposal with exact files, invariants, adversarial tests and exclusions. Separate explicit founder approval is required before code.
+- **Boundary:** D-023 unchanged. Offline, local, in-memory, invented synthetic data only; no real data, imports, persistence, database, API, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, external pilot or production.
