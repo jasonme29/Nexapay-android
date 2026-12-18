@@ -64,6 +64,10 @@ class SettlementModelTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             line(kind="settlement")
 
+    def test_unordered_line_id_collection_is_rejected(self):
+        with self.assertRaises(TypeError):
+            batch(line_ids={"L-1", "L-2"})
+
     def test_empty_ids_rejected(self):
         with self.assertRaises(ValueError):
             line(line_id=" ")
