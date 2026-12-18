@@ -33,3 +33,9 @@ Do not use real statements, merchant/customer records, credentials, provider exp
 - The local synthetic suite now covers exact review-window boundaries, one-second-over-boundary exclusion, sorted and repeatable candidate lists, case-insensitive currency matching, Unicode-whitespace normalization collisions, duplicate normalized provider references, zero-second review windows and invalid calendar dates.
 - P-04 execution: 36 tests passed, 0 failed in a local isolated Python run. This includes the 28 P-03 tests plus 8 additional cases.
 - This is local unit-test evidence only; no CI, independent QA, real-data testing, provider semantics validation or production assurance.
+
+## P-05 business-scenario test design
+
+- Added six scenario tests covering multi-channel daily close, delayed exact-reference behavior, missing provider records, partial settlement review, separate fee rows and independent refund/payment matching.
+- Added `P05_SCENARIO_CATALOG.md` with ten business scenarios and unresolved rules for settlement allocation, fees, refund linkage, reversals, delays and cash evidence.
+- Combined test-case count is 42; P-05 execution is pending. Do not treat test definitions as passing evidence.
