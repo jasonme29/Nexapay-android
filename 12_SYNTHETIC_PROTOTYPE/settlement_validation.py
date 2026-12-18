@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from collections.abc import Iterable, Mapping
 from typing import Iterable
 
 from settlement_models import (
@@ -44,11 +45,42 @@ def validate_settlements(
     lines: Iterable[SettlementLine],
     declared_equations: Iterable[DeclaredBatchEquation] = (),
 ) -> SettlementValidationResult:
-    """Validate structure only; never links lines to payments or allocates amounts."""
-    batch_items = tuple(batches)
-    line_items = tuple(lines)
-    equations = tuple(declared_equations)
+    """Validate structure only; malformed collections fail with controlled findings.
+
+    Valid elements in a mixed collection are preserved for diagnostics, while each
+    invalid element is reported and prevents a clean validation result.
+    """
     findings: list[ValidationFinding] = []
+
+    def collect(value: object, expected: type, label: str) -> tuple:
+        if value is None or isinstance(value, (str, bytes, bytearray, Mapping)) or not isinstance(value, Iterable):
+            findings.append(ValidationFinding(
+                "error", "invalid_input_collection", label,
+                f"{label} must be a non-null iterable collection of {expected.__name__} values."
+            ))
+            return ()
+        try:
+            raw = tuple(value)
+        except Exception:
+            findings.append(ValidationFinding(
+                "error", "invalid_input_collection", label,
+                f"{label} could not be read as a stable collection."
+            ))
+            return ()
+        valid = []
+        for index, item in enumerate(raw):
+            if isinstance(item, expected):
+                valid.append(item)
+            else:
+                findings.append(ValidationFinding(
+                    "error", "invalid_input_element", f"{label}[{index}]",
+                    f"{label} contains an item that is not a {expected.__name__}."
+                ))
+        return tuple(valid)
+
+    batch_items = collect(batches, SettlementBatch, "batches")
+    line_items = collect(lines, SettlementLine, "lines")
+    equations = collect(declared_equations, DeclaredBatchEquation, "declared_equations")
 
     def add(severity: str, code: str, entity_id: str, message: str) -> None:
         findings.append(ValidationFinding(severity, code, entity_id, message))
