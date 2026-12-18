@@ -29,3 +29,13 @@
 18. Which technology choices are justified by evidence and team capability?
 
 Track answers with evidence, date, source and a decision ID when project direction changes.
+
+## Readiness closure questions (NXP-CLP-001)
+19. Who will conduct the qualified Ethiopian legal/privacy review, and what is the agreed written scope?
+20. Who can independently review backend/database design and tenant isolation?
+21. Who can independently review application security and provide a written findings register?
+22. Who will review backup/restore, RTO/RPO and incident ownership?
+23. Which qualified accounting specialist can validate reconciliation, fees, refunds, reversals and currency semantics?
+24. Which hosting, backup, logging, support, telemetry, email and other subprocessors are being considered, and in which countries are data stored or accessed?
+25. What evidence will be accepted to close each P0 item in NXP-CLP-001?
+26. After P0 closure, should the founder authorize a bounded synthetic-only prototype, request further revisions, or stop the project?
