@@ -205,3 +205,18 @@
 - **Key findings:** P16-01 evidence-reference trust boundary; P16-02 free-form decision reason; P16-03 missing obligation-version provenance in allocation history; P16-04 standalone settlement-validator malformed-input handling; P16-05 active-allocation helper assumes prior validation.
 - **Recommendation:** prepare a narrow P-17 corrective proposal; do not modify executable code until separately approved.
 - **Boundaries:** D-023 remains in force. Offline, local, in-memory, invented synthetic data only. No real data, imports, persistence, database, API, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, external pilot or production. Preserve all 12 systems and 136 feature IDs.
+
+
+## D-031 — P-17 corrective implementation approval
+
+- **Date:** 19 December 2026
+- **Question:** May the exact NXP-PROT-025 v0.1 P-17 proposal be implemented?
+- **Decision:** YES. The founder explicitly approved the proposal with: “Yes proceed.”
+- **Classification:** APPROVED FOUNDER DECISION — LIMITED SCOPE.
+- **Authorized scope:** Implement the five P-16 corrections exactly within NXP-PROT-025: bound synthetic evidence assertions to obligation/line/source attributes while preserving the caller-assertion limitation; introduce controlled allocation decision reason codes; preserve obligation record-version provenance in accepted allocation history and fingerprints; make standalone settlement validation fail closed on malformed inputs; and prevent active-allocation history helpers from bypassing validation.
+- **Authorized implementation surface:** `allocation_models.py`, `allocation_validation.py`, `allocation_engine.py`, `settlement_validation.py`, `test_allocation.py`, `test_settlement.py`, and directly related P-17 results/report and project-control documentation only.
+- **Required safeguards:** Preserve P-15 multi-generation correction capacity, historical idempotency-key uniqueness and payload fingerprint verification. No legacy string-only evidence path may bypass assertion binding. Use only source versions that exist in current models. Keep reason codes finite and non-sensitive. Fail closed on malformed data. Add adversarial regression tests and run the complete suite in CI on the exact final PR head.
+- **Verification gate:** Implementation is not complete until focused and full tests pass, exact-head GitHub Actions is inspected, and a second-pass source/diff review confirms the approved scope. Merge requires separate explicit founder approval.
+- **Boundaries:** D-023 remains controlling. Offline, local, in-memory, Python standard library, invented synthetic data only. No real data, imports, persistence, database, API, UI, authentication, multi-user service, network, cloud, provider integration, external evidence verification, fees, accounting, payment initiation, funds movement, external pilot or production. Preserve the 12-system/136-feature baseline.
+- **Related proposal:** `12_SYNTHETIC_PROTOTYPE/P17_CORRECTIVE_IMPLEMENTATION_PROPOSAL.md` (NXP-PROT-025 v0.1), PR #11.
+- **Status:** IMPLEMENTATION AUTHORIZED; NOT YET IMPLEMENTED OR VERIFIED.
