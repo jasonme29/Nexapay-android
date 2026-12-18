@@ -156,3 +156,12 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - Review identified six findings: proposal metadata/provenance trust (HIGH); supersession graph and lineage validation (HIGH); malformed evidence input (MEDIUM); malformed snapshot fail-closed handling (MEDIUM); decision-sequence/history invariants (MEDIUM); outcome taxonomy and public API contract (LOW).
 - P-12 review does not authorize code changes. Corrective implementation requires a separate founder approval.
 - **Next gate:** prepare a narrow corrective implementation proposal addressing P12-01 through P12-06; do not modify executable code until approved.
+
+
+## P-13 — allocation engine corrective implementation
+- **Founder authorization:** D-028 approves exact NXP-PROT-018 v0.1.
+- **Implementation:** In progress on branch p13-allocation-corrections.
+- **Authorized corrections:** Internal proposal/provenance recomputation; acyclic single-successor correction lineage with identity preservation; strict evidence-reference types; fail-closed malformed snapshot handling; append-only sequence validation; active allocation dual-ceiling checks; explicit idempotent replay outcome.
+- **Tests added:** Provenance tampering, evidence types, malformed snapshots, self/cyclic/multiple-successor lineage, identity changes, sequence ordering, historical ceilings and correction-chain behavior.
+- **Verification:** Pending full-suite CI on the exact P-13 pull-request head. Do not claim P-13 verified until the run is inspected.
+- **Boundary:** D-023/D-028 only. Offline, local, in-memory, invented synthetic data. No imports, persistence, database, API, UI, authentication, network, provider integration, fees, accounting, payment initiation, funds movement, external pilot or production.
