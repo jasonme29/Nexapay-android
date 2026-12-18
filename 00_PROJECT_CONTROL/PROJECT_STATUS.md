@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 18 December 2026  
-**Current stage:** Stage 1 — Product discovery (fieldwork package prepared; fieldwork not yet conducted)  
-**Next gate:** Recruit and complete the first 10–15 merchant interviews, then review evidence  
+**Current stage:** Stage 4 — Preliminary business-model and financial-feasibility work (desk-based; interviews waived by founder)  
+**Next gate:** Complete documentary competitor/provider review and obtain qualified Ethiopian legal classification before any prototype authorization  
 **Implementation authorization:** NOT GRANTED
 
 ## Verified baseline
@@ -14,7 +14,7 @@
 | Initial market | PROPOSED | Ethiopia; owner confirmation still required. |
 | Long-term expansion | INTENDED | International, subject to country-by-country feasibility. |
 | Full feature scope | BASELINED IN SOURCE | Twelve product systems and their feature IDs are in the supplied blueprint. |
-| Customer discovery | FIELDWORK PACKAGE PREPARED | Merchant-first segment approved; recruitment and interviews have not yet been completed. |
+| Customer discovery | INTERVIEWS WAIVED FOR NOW | Founder directed desk-based progression; customer demand remains unvalidated. |
 | Competitor/provider research | INITIAL DESK RESEARCH COMPLETE FOR FIRST PASS | Provider leads identified; no provider contact, partner agreement or API access is confirmed. |
 | Legal/regulatory assessment | INITIAL ISSUE-SPOTTING COMPLETE | Qualified Ethiopian legal opinion still required. |
 | Banking/payment partners | NONE CONFIRMED | No partner or API access may be assumed. |
@@ -33,10 +33,10 @@
 | Stage | Name | Status |
 |---:|---|---|
 | 0 | Project initialization and governance | BASELINE ESTABLISHED; owner review remains open |
-| 1 | Product discovery | IN PROGRESS — execution pack prepared; recruitment and interviews pending |
+| 1 | Product discovery | DESK RESEARCH ONLY — interviews waived by founder; hypothesis remains unvalidated |
 | 2 | Market and competitor research | INITIAL DESK RESEARCH COMPLETE FOR FIRST PASS; primary verification pending |
 | 3 | Regulatory/legal/compliance feasibility | INITIAL ISSUE-SPOTTING COMPLETE; validation pending |
-| 4 | Business model and financial feasibility | NOT STARTED |
+| 4 | Business model and financial feasibility | IN PROGRESS — preliminary desk-based model drafted |
 | 5 | Product requirements and scope | NOT STARTED |
 | 6 | User journeys and service design | NOT STARTED |
 | 7 | UX/UI and design system | NOT STARTED |
@@ -66,8 +66,8 @@
 - [x] Prepare practical fieldwork execution pack, neutral interview script, consent wording and observation checklist.
 - [x] Add anonymized recruitment pipeline for 15 prospective interviews.
 - [x] Prepare provider outreach questionnaire, email/message templates and evidence tracker.
-- [ ] Recruit 10–15 varied merchants and complete interviews (GitHub issue #1).
-- [ ] Synthesize evidence, contradictions, and segment differences.
+- [ ] Customer interviews (waived for now by founder under D-013; primary demand validation remains outstanding).
+- [ ] Synthesize any future customer evidence if validation is reopened.
 - [x] Complete initial desk research into Ethiopia's payment ecosystem; current provider/API status remains unverified.
 - [x] Start regulatory activity mapping and provider-access research in parallel (counsel/provider confirmation pending).
 - [ ] Send provider inquiries and record actual responses; no outreach is claimed as completed.
@@ -86,3 +86,11 @@
 - Do not collect customer passwords, PINs, OTPs, identity numbers, account numbers, payer phone numbers or unredacted financial statements.
 - Do not store participant names or contact details in public repository research files.
 - Blank recruitment/provider tracker rows mean no contact or interview has yet been recorded; never fabricate activity.
+
+
+## Stage 4 — preliminary business-model work
+- [x] Draft desk-based B2B SaaS business model and unit-economics framework.
+- [ ] Verify competitor capabilities and current pricing from primary sources.
+- [ ] Obtain written provider responses on lawful read-only merchant export access.
+- [ ] Obtain qualified Ethiopian counsel's written classification.
+- [ ] Founder approval of any PRD, UX or synthetic-data prototype.
