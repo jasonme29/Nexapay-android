@@ -407,7 +407,7 @@ class P15CorrectionAndHistoryIntegrityTests(unittest.TestCase):
         self.assertTrue(result.accepted, result.findings)
         return result.snapshot.allocations[0]
 
-    def test_duplicate_historical_key_same_payload_is_structural_error(self):
+    def test_duplicate_historical_key_with_same_amount_and_evidence_is_structural_error(self):
         first = self._accepted_entry()
         second = self._rehash_entry(first, allocation_id="A-2")
         snapshot = replace(fixture(), allocations=(first, second))
