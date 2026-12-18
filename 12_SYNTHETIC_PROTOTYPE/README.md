@@ -41,3 +41,7 @@ Run from the repository root. The current implemented engine has no file import,
 ## Non-negotiable boundary
 
 No real statements or merchant/customer/provider data; no credentials, PINs or OTPs; no database, filesystem persistence, UI, API, backend service, network, cloud, provider API, payment initiation, funds movement, external pilot or production. P-06/P-07 remain documentation/specification only. P-08 authorizes only the narrow synthetic in-memory batch/line models and validator; settlement allocation and financial-event implementation remain prohibited. Any expansion requires separate founder approval.
+
+## P-10 — settlement allocation rules and scenarios
+- `P10_SETTLEMENT_ALLOCATION_RULES_AND_SCENARIOS.md` (NXP-PROT-014): documentation-only catalogue of allocation vocabulary, invariants, lifecycle states, 16 synthetic business scenarios, exception handling and unresolved provider/accounting rules.
+- P-10 adds no executable code or tests and does not authorize payment linking, allocation, fee calculation, accounting, imports, persistence, UI, APIs, provider integration or real-data handling. Any implementation requires a separate proposal and explicit founder approval.
