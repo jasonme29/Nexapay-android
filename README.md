@@ -2,8 +2,9 @@
 
 NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to build a secure, intelligent and interoperable financial experience connecting people, businesses, banks and payment providers.
 
-> **Current phase: Stage 0 — project initialization and controlled discovery.**
-> **Production implementation is not authorized.** This repository begins with project governance and discovery artifacts, not a live wallet or payment product.
+> **Current phase: Stage 1 — product discovery.**
+> **Merchant fieldwork package prepared; interviews and provider outreach have not yet been conducted.**
+> **Production implementation is not authorized.**
 
 ## Source of truth
 - [Master project blueprint](MASTER_PROJECT_BLUEPRINT.md) — controlling scope, feature IDs, constraints, roadmap and AI handoff rules.
@@ -11,6 +12,15 @@ NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to bui
 - [Master feature register](00_PROJECT_CONTROL/MASTER_FEATURE_REGISTER.md)
 - [Decision log](00_PROJECT_CONTROL/DECISION_LOG.md)
 - [Open questions](00_PROJECT_CONTROL/OPEN_QUESTIONS.md)
+- [Consolidated discovery and feasibility assessment](02_MARKET_RESEARCH/CONSOLIDATED_DISCOVERY_AND_FEASIBILITY_ASSESSMENT.md)
+
+## Stage 1 execution materials
+- [Merchant fieldwork execution pack](01_PRODUCT_DISCOVERY/FIELDWORK_EXECUTION_PACK.md)
+- [Merchant recruitment screener](01_PRODUCT_DISCOVERY/MERCHANT_RECRUITMENT_AND_SCREENER.md)
+- [Interview notes template](01_PRODUCT_DISCOVERY/INTERVIEW_NOTES_TEMPLATE.md)
+- [Recruitment pipeline](01_PRODUCT_DISCOVERY/RECRUITMENT_PIPELINE.csv)
+- [Provider outreach questionnaire and message templates](02_MARKET_RESEARCH/PROVIDER_OUTREACH_QUESTIONNAIRE_AND_TEMPLATES.md)
+- [Provider outreach tracker](02_MARKET_RESEARCH/PROVIDER_OUTREACH_TRACKER.csv)
 
 ## Non-negotiable principles
 1. Trust, customer protection and legal feasibility before growth.
@@ -22,11 +32,12 @@ NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to bui
 
 ## Repository map
 - `00_PROJECT_CONTROL/` — status, scope, decisions, risks, assumptions and history.
-- `01_PRODUCT_DISCOVERY/` — discovery plan, customer segments and interview materials.
+- `01_PRODUCT_DISCOVERY/` — discovery plan, recruitment, interview and fieldwork materials.
+- `02_MARKET_RESEARCH/` — Ethiopia payment landscape, competitor/provider research and feasibility assessment.
 - Future stages follow the directory map defined in the master blueprint.
 
 ## Current next step
-Prepare and run Stage 1 product discovery. Desk research must be clearly separated from primary customer research. No interviews, survey results or customer validation are claimed until evidence is collected.
+Recruit and interview 10–15 varied merchants, prioritizing businesses using at least two digital payment channels plus cash. Interview the person who actually performs daily close-out. Separately, send carefully scoped provider inquiries about merchant-authorized, read-only transaction and settlement data. Neither interviews nor provider outreach are claimed as completed until evidence is recorded.
 
 ## Status vocabulary
 Use the status definitions in the master blueprint. Every completion claim must link to an artifact or evidence.
