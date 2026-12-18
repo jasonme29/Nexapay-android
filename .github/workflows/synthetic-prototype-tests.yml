@@ -1,0 +1,28 @@
+name: Synthetic prototype tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "12_SYNTHETIC_PROTOTYPE/**"
+      - ".github/workflows/synthetic-prototype-tests.yml"
+  pull_request:
+    paths:
+      - "12_SYNTHETIC_PROTOTYPE/**"
+      - ".github/workflows/synthetic-prototype-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run complete synthetic prototype suite
+        run: python -m unittest discover -s 12_SYNTHETIC_PROTOTYPE -p "test_*.py" -v
