@@ -153,3 +153,16 @@
 - **Decision requested:** Founder must explicitly approve the exact proposal before any P-11 code is written.
 - **Boundaries:** D-023/D-024/D-025 remain unchanged. No allocation code, provider semantics, fee calculation, accounting, imports, persistence, UI, APIs, network, real data, payment initiation, funds movement, external pilot or production is authorized.
 - **Preserved scope:** All 12 NEXAPAY systems and 136 feature IDs remain in the master blueprint.
+
+
+## D-027 — P-11 synthetic allocation engine implementation approval
+- **Date:** 19 December 2026
+- **Question:** May the exact bounded P-11 proposal NXP-PROT-015 v0.1 be implemented?
+- **Decision:** YES. The founder explicitly approved the P-11 proposal and emphasized that implementation must be handled with high confidence and care.
+- **Classification:** APPROVED FOUNDER DECISION — LIMITED SCOPE.
+- **Authorized scope:** Implement only the offline, local, in-memory, Python-standard-library synthetic allocation component and tests described in NXP-PROT-015, including immutable models, explicit evidence, eligible/allocatable amount declarations, partial allocations, dual ceilings, deterministic proposal/acceptance, duplicate/replay controls, stale-snapshot protection and append-only correction/supersession where safely testable.
+- **Required engineering standard:** No inference from amount/time coincidence; no implicit amount derivation; no clamping, rounding, netting or cross-currency allocation; no mutation of prior snapshots; fail closed on ambiguity; separate structural errors from review findings; test every accepted invariant and adversarial boundary; run the complete existing and new suite in CI on the exact commit reported.
+- **Authorized files:** `allocation_models.py`, `allocation_validation.py`, `allocation_engine.py`, `test_allocation.py`, `P11_TEST_RESULTS.md`, plus project control/README updates. Existing P-01–P-09 implementation files must remain unchanged.
+- **Boundaries:** D-023 remains in force. No real data, imports, filesystem persistence, database, API, UI, authentication, multi-user service, network, cloud, provider integration, provider semantics, fee calculation, accounting, payment initiation, funds movement, external pilot or production. No change to the 12-system/136-feature baseline.
+- **Verification gate:** Implementation is not considered complete until exact-source full-suite CI passes and the resulting commit and limitations are recorded. Test success is not independent QA or production assurance.
+- **Related artifact:** `12_SYNTHETIC_PROTOTYPE/P11_SYNTHETIC_ALLOCATION_ENGINE_IMPLEMENTATION_PROPOSAL.md` (NXP-PROT-015 v0.1).
