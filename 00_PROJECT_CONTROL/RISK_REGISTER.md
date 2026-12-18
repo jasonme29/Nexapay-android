@@ -15,5 +15,14 @@
 | R-011 | Contactless/NFC unsupported by payment ecosystem. | HIGH | Validate issuer/network/tokenization/terminal requirements before investment. | OPEN |
 | R-012 | Funding and operating costs exceed available resources. | HIGH | Costed roadmap, partner strategy, staged financing and go/no-go gates. | OPEN |
 | R-013 | Merchant tax/reporting feature is inaccurate or misrepresented. | HIGH | Qualified tax review; never claim certification without evidence. | OPEN |
+| R-014 | Cross-tenant authorization defect exposes merchant records or files. | CRITICAL | Server-side tenant scoping on every request, object, cache and job; negative authorization tests; independent review. | OPEN |
+| R-015 | Malicious or malformed import file compromises parser or causes resource exhaustion. | HIGH | Isolated parsing, allowlisted formats, strict size/row/resource limits, safe exports and security testing. | OPEN |
+| R-016 | Credentials, signing keys or deployment secrets are exposed. | CRITICAL | Managed secret/key storage, least privilege, rotation, secret scanning and incident runbook. | OPEN |
+| R-017 | Personal data is stored, backed up or remotely accessed contrary to applicable Ethiopian requirements. | CRITICAL | End-to-end data-location/subprocessor map and qualified legal review before vendor/region selection or real-data use. | OPEN |
+| R-018 | Logs, analytics, support tools or AI vendors receive excessive personal/financial data. | HIGH | Data minimization, redaction, vendor review, transfer assessment and restricted access. | OPEN |
+| R-019 | Incident response or restore capability is inadequate when compromise occurs. | HIGH | Named incident roles, escalation tree, tested restore, tabletop exercise and corrective-action tracking. | OPEN |
+| R-020 | Audit or reconciliation evidence can be silently altered or repudiated. | HIGH | Append-only event history, provenance hashes, versioned rules, protected audit access and integrity checks. | OPEN |
+| R-021 | Supply-chain or CI/CD compromise introduces malicious code. | HIGH | Protected branches, peer review, dependency/secret scanning, release controls and build provenance. | OPEN |
+| R-022 | Future AI tool access or prompt injection exposes data or initiates unauthorized actions. | CRITICAL (future capability) | No model authority over funds or policy; tool isolation, minimized context, deterministic authorization and explicit user confirmation. | OPEN |
 
-Every risk needs an owner, probability, impact, mitigation, contingency and review date before it can be considered managed.
+Every risk needs an owner, probability, impact, mitigation, contingency and review date before it can be considered managed. Stage 10 risk ratings are preliminary desk assessments, not quantified residual-risk acceptance.
