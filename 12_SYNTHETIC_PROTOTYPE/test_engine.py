@@ -205,7 +205,7 @@ class ReconciliationTests(unittest.TestCase):
         result = reconcile(
             [rec("S-1", "SALE-1", 1000)],
             [
-                rec("P-1", "PAY\\u00a0-1", 1000),
+                rec("P-1", "PAY -1", 1000),
                 rec("P-2", "pay -1", 1000),
             ],
         )
