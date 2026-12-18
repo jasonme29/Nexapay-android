@@ -81,3 +81,12 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - No executable code or tests were changed in P-14. No new CI result is claimed.
 - **Next:** prepare a narrow P-15 corrective proposal; code changes require separate explicit founder approval.
 - D-023 remains in force. Synthetic, offline, in-memory only.
+
+
+## P-15 — allocation correction and historical provenance integrity proposal
+
+- `P15_ALLOCATION_CORRECTION_AND_PROVENANCE_IMPLEMENTATION_PROPOSAL.md` (NXP-PROT-021 v0.1) proposes two narrow fixes: prevent superseded ancestors from being counted during multi-generation correction balance calculations; validate historical idempotency-key uniqueness and recomputed payload fingerprints before replay handling.
+- Proposed executable scope is limited to `allocation_engine.py`, `allocation_validation.py`, and `test_allocation.py`. Additional report and project-control files are enumerated in the proposal.
+- Required regression coverage includes a three-generation correction, both amount ceilings, duplicate historical keys, forged fingerprints, exact replay and replay after supersession.
+- **PROPOSAL ONLY:** no executable code or tests were changed. Explicit founder approval is required before implementation; merge would require separate approval.
+- D-023 remains in force: offline, local, in-memory and invented synthetic data only.

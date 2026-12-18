@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-13 corrective implementation merged; P-14 adversarial source review completed with two additional findings.  
-**Next gate:** Prepare P-15 corrective implementation proposal for P14-01 and P14-02; no code changes until separate founder approval.  
+**Current phase:** P-13 corrective implementation merged; P-14 adversarial review completed; P-15 corrective implementation proposal prepared for founder decision.  
+**Next gate:** Founder decision on NXP-PROT-021 v0.1. No P-15 executable changes are authorized until explicit approval.  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
@@ -107,7 +107,7 @@ Founder deferred legal engagement; it was not waived. Qualified Ethiopian legal/
 
 ## Next decision
 
-Proceed with P-10 settlement allocation rules and business scenarios as documentation only. Any allocation implementation or other scope expansion requires a new proposal and separate founder approval.
+Review and approve or reject NXP-PROT-021 v0.1. P-15 remains proposal-only; no executable changes are authorized until explicit approval.
 
 ## P-10 milestone — settlement allocation rules and scenarios
 - **Status:** DOCUMENTATION COMPLETED; NO IMPLEMENTATION AUTHORIZED.
@@ -198,3 +198,14 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - P-14 made no executable code or test changes and did not run a new CI job. The 126/126 CI result remains tied to the exact P-13 PR head, not this review.
 - **Next gate:** prepare a narrow P-15 corrective implementation proposal with exact files, invariants, adversarial tests and exclusions. Separate explicit founder approval is required before code.
 - **Boundary:** D-023 unchanged. Offline, local, in-memory, invented synthetic data only; no real data, imports, persistence, database, API, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, external pilot or production.
+
+
+## P-15 — allocation correction and historical provenance integrity proposal
+
+- **Status:** PROPOSAL PREPARED; IMPLEMENTATION NOT AUTHORIZED.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P15_ALLOCATION_CORRECTION_AND_PROVENANCE_IMPLEMENTATION_PROPOSAL.md` (NXP-PROT-021 v0.1).
+- **Purpose:** address P14-01 multi-generation correction balance calculation and P14-02 historical idempotency-key/payload-fingerprint validation.
+- **Proposed code scope, only after approval:** `allocation_engine.py`, `allocation_validation.py`, and `test_allocation.py`. Proposed evidence/report and project-control updates are also listed in NXP-PROT-021. No other executable files are authorized.
+- **Acceptance:** three-generation correction regression; dual-ceiling negative boundaries; duplicate-key and forged-fingerprint snapshots fail closed; exact replay and replay-after-supersession semantics tested; full repository suite and exact-head GitHub Actions CI pass.
+- **Founder decision required:** approve or reject the exact NXP-PROT-021 v0.1 scope. Merge requires a later, separate approval.
+- **Boundary:** D-023 remains in force. Offline, local, in-memory, Python-standard-library and invented synthetic data only. No real data, imports, persistence, database, APIs, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, pilot or production.
