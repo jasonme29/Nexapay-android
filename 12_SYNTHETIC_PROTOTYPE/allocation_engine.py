@@ -10,7 +10,7 @@ from allocation_models import (
     AllocationEntry, AllocationFinding, AllocationProposal, AllocationRequest,
     AllocationResult, AllocationSnapshot,
 )
-from allocation_validation import active_allocations, validate_snapshot
+from allocation_validation import active_allocations, validate_snapshot, request_payload_fingerprint
 
 
 _INVALID_SNAPSHOT_FINGERPRINT = "INVALID_SNAPSHOT"
@@ -35,13 +35,15 @@ def snapshot_fingerprint(snapshot: AllocationSnapshot) -> str:
 
 
 def _payload_fingerprint(request: AllocationRequest) -> str:
-    return hashlib.sha256(_canonical(asdict(request)).encode("utf-8")).hexdigest()
+    return request_payload_fingerprint(request)
 
 
-def _totals(snapshot: AllocationSnapshot) -> tuple[dict[str, int], dict[str, int]]:
+def _totals(snapshot: AllocationSnapshot, exclude_allocation_id: Optional[str] = None) -> tuple[dict[str, int], dict[str, int]]:
     by_obligation: dict[str, int] = {}
     by_line: dict[str, int] = {}
     for entry in active_allocations(snapshot):
+        if entry.allocation_id == exclude_allocation_id:
+            continue
         by_obligation[entry.obligation_id] = by_obligation.get(entry.obligation_id, 0) + entry.amount_minor
         by_line[entry.line_id] = by_line.get(entry.line_id, 0) + entry.amount_minor
     return by_obligation, by_line
@@ -113,17 +115,11 @@ def propose_allocation(snapshot: AllocationSnapshot, request: AllocationRequest)
             findings.append(AllocationFinding("error", "ALLOC-032", request.supersedes_allocation_id,
                                               "Correction must preserve the original allocation identity and currency."))
 
-    balance_snapshot = snapshot
-    if request.supersedes_allocation_id and any(
-        x.allocation_id == request.supersedes_allocation_id for x in snapshot.allocations
-    ):
-        balance_snapshot = AllocationSnapshot(
-            obligations=snapshot.obligations, batches=snapshot.batches, lines=snapshot.lines,
-            line_eligibilities=snapshot.line_eligibilities,
-            allocations=tuple(x for x in snapshot.allocations
-                              if x.allocation_id != request.supersedes_allocation_id),
-        )
-    by_obligation, by_line = _totals(balance_snapshot)
+    # Calculate from the original validated history. Exclude only the active
+    # correction target from the active totals; never delete it from history,
+    # which could resurrect a superseded ancestor.
+    excluded_target_id = request.supersedes_allocation_id
+    by_obligation, by_line = _totals(snapshot, exclude_allocation_id=excluded_target_id)
     obligation_remaining: Optional[int] = None
     line_remaining: Optional[int] = None
     if len(obligations) == 1 and obligations[0].eligible_amount_minor is not None:
