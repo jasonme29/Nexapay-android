@@ -7,3 +7,5 @@
 
 For every material update record version, date, editor/agent, sections changed, reason, owner approval status and related decision ID. Preserve history.
 | 1.0-repo-baseline.1 | 17 Dec 2026 | AI assistant | `MASTER_PROJECT_BLUEPRINT.md`, project status | Added the supplied 2,386-line controlling blueprint verbatim and marked the related repository deliverables complete. | PENDING OWNER REVIEW |
+
+| P-03 | 19 Dec 2026 | AI assistant | `12_SYNTHETIC_PROTOTYPE/engine.py`, `test_engine.py`, P-03 review/results, README and project status | Tightened currency syntax to ASCII; enforced cross-input record-ID uniqueness; added four adversarial test cases; documented ambiguous candidate semantics and remaining limitations. | Founder authorized next engineering move; no UI or infrastructure expansion authorized (D-023 boundary) |
