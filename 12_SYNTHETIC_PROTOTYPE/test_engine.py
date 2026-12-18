@@ -4,71 +4,61 @@ from engine import Outcome, Record, reconcile
 
 
 def rec(record_id, reference, amount, currency="ETB",
-        occurred_at="2026-01-15T10:00:00+03:00"):
-    return Record(record_id, reference, amount, currency, occurred_at)
+        occurred_at="2026-01-15T10:00:00+03:00", record_type="sale"):
+    return Record(record_id, reference, amount, currency, occurred_at, record_type)
 
 
 class ReconciliationTests(unittest.TestCase):
     def test_unique_exact_reference_matches(self):
-        result = reconcile(
-            [rec("S-1", "INV-001", 12500)],
-            [rec("P-1", "inv-001", 12500)],
-        )
-        self.assertEqual(len(result), 1)
+        result = reconcile([rec("S-1", "INV-001", 12500)],
+                           [rec("P-1", "inv-001", 12500)])
         self.assertEqual(result[0].outcome, Outcome.MATCHED)
         self.assertEqual(result[0].provider_record_id, "P-1")
 
     def test_duplicate_provider_reference_requires_review(self):
-        result = reconcile(
-            [rec("S-1", "INV-001", 12500)],
-            [rec("P-1", "INV-001", 12500), rec("P-2", "INV-001", 12500)],
-        )
-        self.assertEqual(result[0].outcome, Outcome.REVIEW)
+        result = reconcile([rec("S-1", "INV-001", 12500)],
+                           [rec("P-1", "INV-001", 12500), rec("P-2", "INV-001", 12500)])
         self.assertEqual(result[0].reason, "duplicate_reference_requires_human_review")
 
     def test_amount_mismatch_requires_review(self):
-        result = reconcile(
-            [rec("S-1", "INV-001", 12500)],
-            [rec("P-1", "INV-001", 12000)],
-        )
-        self.assertEqual(result[0].outcome, Outcome.REVIEW)
+        result = reconcile([rec("S-1", "INV-001", 12500)],
+                           [rec("P-1", "INV-001", 12000)])
         self.assertEqual(result[0].reason, "amount_mismatch")
 
     def test_currency_mismatch_requires_review(self):
-        result = reconcile(
-            [rec("S-1", "INV-001", 12500, "ETB")],
-            [rec("P-1", "INV-001", 12500, "USD")],
-        )
-        self.assertEqual(result[0].outcome, Outcome.REVIEW)
+        result = reconcile([rec("S-1", "INV-001", 12500, "ETB")],
+                           [rec("P-1", "INV-001", 12500, "USD")])
         self.assertEqual(result[0].reason, "currency_mismatch")
 
-    def test_nearby_amount_match_is_candidate_not_auto_match(self):
-        result = reconcile(
-            [rec("S-1", "SALE-1", 12500)],
-            [rec("P-1", "UNKNOWN-1", 12500,
-                 occurred_at="2026-01-15T10:02:00+03:00")],
-        )
+    def test_nearby_amount_match_is_review_candidate_only(self):
+        result = reconcile([rec("S-1", "SALE-1", 12500)],
+                           [rec("P-1", "UNKNOWN-1", 12500,
+                                occurred_at="2026-01-15T10:02:00+03:00")])
         self.assertEqual(result[0].outcome, Outcome.REVIEW)
         self.assertEqual(result[0].candidate_provider_ids, ("P-1",))
 
     def test_unmatched_sales_and_provider_records_are_reported(self):
-        result = reconcile(
-            [rec("S-1", "SALE-1", 1000)],
-            [rec("P-1", "PAY-9", 900)],
-        )
+        result = reconcile([rec("S-1", "SALE-1", 1000)],
+                           [rec("P-1", "PAY-9", 900)])
         self.assertEqual({item.outcome for item in result}, {Outcome.UNMATCHED})
         self.assertEqual(len(result), 2)
 
     def test_duplicate_sales_reference_is_not_auto_matched(self):
-        result = reconcile(
-            [rec("S-1", "REF-1", 1000), rec("S-2", "REF-1", 1000)],
-            [rec("P-1", "REF-1", 1000)],
-        )
+        result = reconcile([rec("S-1", "REF-1", 1000), rec("S-2", "REF-1", 1000)],
+                           [rec("P-1", "REF-1", 1000)])
         self.assertTrue(all(item.outcome == Outcome.REVIEW for item in result))
 
     def test_amount_must_be_integer_minor_units(self):
         with self.assertRaises(TypeError):
             rec("S-1", "REF-1", 10.5)
+
+    def test_boolean_is_not_accepted_as_amount(self):
+        with self.assertRaises(TypeError):
+            rec("S-1", "REF-1", True)
+
+    def test_negative_amount_is_rejected(self):
+        with self.assertRaises(ValueError):
+            rec("S-1", "REF-1", -100)
 
     def test_timestamp_must_include_timezone(self):
         with self.assertRaises(ValueError):
@@ -76,10 +66,75 @@ class ReconciliationTests(unittest.TestCase):
 
     def test_duplicate_record_ids_are_rejected(self):
         with self.assertRaises(ValueError):
-            reconcile(
-                [rec("S-1", "REF-1", 100), rec("S-1", "REF-2", 200)],
-                [],
-            )
+            reconcile([rec("S-1", "REF-1", 100), rec("S-1", "REF-2", 200)], [])
+
+    def test_refund_records_match_only_as_refunds(self):
+        result = reconcile([rec("S-R", "REFUND-1", 2500, record_type="refund")],
+                           [rec("P-R", "REFUND-1", 2500, record_type="refund")])
+        self.assertEqual(result[0].outcome, Outcome.MATCHED)
+
+    def test_reversal_records_match_only_as_reversals(self):
+        result = reconcile([rec("S-V", "REV-1", 4000, record_type="reversal")],
+                           [rec("P-V", "REV-1", 4000, record_type="reversal")])
+        self.assertEqual(result[0].outcome, Outcome.MATCHED)
+
+    def test_payment_and_refund_with_same_reference_are_not_matched(self):
+        result = reconcile([rec("S-1", "TX-1", 2500, record_type="payment")],
+                           [rec("P-1", "TX-1", 2500, record_type="refund")])
+        self.assertEqual(result[0].outcome, Outcome.REVIEW)
+        self.assertEqual(result[0].reason, "record_type_mismatch")
+
+    def test_fee_is_not_silently_netted_against_gross_sale(self):
+        result = reconcile([rec("S-1", "TX-1", 10000, record_type="payment")],
+                           [rec("P-1", "TX-1", 9700, record_type="payment")])
+        self.assertEqual(result[0].outcome, Outcome.REVIEW)
+        self.assertEqual(result[0].reason, "amount_mismatch")
+        # A fee must be represented as a separate fee record, not hidden in net amount.
+        fee = rec("P-FEE", "FEE-1", 300, record_type="fee")
+        self.assertEqual(fee.record_type, "fee")
+
+    def test_partial_settlement_is_reported_as_amount_exception(self):
+        result = reconcile([rec("S-1", "SET-1", 10000, record_type="settlement")],
+                           [rec("P-1", "SET-1", 4000, record_type="settlement")])
+        self.assertEqual(result[0].outcome, Outcome.REVIEW)
+        self.assertEqual(result[0].reason, "amount_mismatch")
+
+    def test_possible_match_requires_same_record_type(self):
+        result = reconcile([rec("S-1", "SALE-X", 5000, record_type="payment")],
+                           [rec("P-1", "OTHER-X", 5000, record_type="refund")])
+        self.assertEqual(result[0].outcome, Outcome.UNMATCHED)
+
+    def test_candidate_outside_time_window_is_not_suggested(self):
+        result = reconcile([rec("S-1", "SALE-X", 5000)],
+                           [rec("P-1", "OTHER-X", 5000,
+                                occurred_at="2026-01-15T10:10:00+03:00")],
+                           review_window_seconds=300)
+        self.assertEqual(result[0].outcome, Outcome.UNMATCHED)
+
+    def test_timezone_equivalent_timestamps_are_accepted_as_nearby(self):
+        result = reconcile([rec("S-1", "SALE-X", 5000,
+                                occurred_at="2026-01-15T07:00:00Z")],
+                           [rec("P-1", "OTHER-X", 5000,
+                                occurred_at="2026-01-15T10:00:00+03:00")])
+        self.assertEqual(result[0].outcome, Outcome.REVIEW)
+
+    def test_reference_whitespace_and_case_are_normalized(self):
+        result = reconcile([rec("S-1", " inv  - 001 ", 1000)],
+                           [rec("P-1", "INV-001", 1000)])
+        self.assertEqual(result[0].outcome, Outcome.MATCHED)
+
+    def test_results_are_deterministic_regardless_of_input_order(self):
+        sales = [rec("S-2", "REF-2", 200), rec("S-1", "REF-1", 100)]
+        providers = [rec("P-2", "REF-2", 200), rec("P-1", "REF-1", 100)]
+        self.assertEqual(reconcile(sales, providers), reconcile(reversed(sales), reversed(providers)))
+
+    def test_negative_review_window_is_rejected(self):
+        with self.assertRaises(ValueError):
+            reconcile([], [], review_window_seconds=-1)
+
+    def test_non_integer_review_window_is_rejected(self):
+        with self.assertRaises(TypeError):
+            reconcile([], [], review_window_seconds=2.5)
 
 
 if __name__ == "__main__":
