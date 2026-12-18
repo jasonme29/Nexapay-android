@@ -2,8 +2,8 @@
 
 NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to build a secure, intelligent and interoperable financial experience connecting people, businesses, banks and payment providers.
 
-> **Current phase: Stage 7 — UX/UI and design system.**
-> **PRD, service-design and UX/UI artifacts are drafts for founder review.**
+> **Current phase: Stage 8 — System architecture (draft v0.1; review pending).**
+> **PRD, service-design, UX/UI and architecture artifacts remain drafts.**
 > **No implementation, synthetic prototype, real-data processing, live integration or production activity is authorized.**
 
 ## Source of truth
@@ -26,6 +26,11 @@ NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to bui
 - [Core workflow screen specifications](07_UX_UI/CORE_WORKFLOW_SCREEN_SPECIFICATIONS.md)
 - [Mobile, responsive and accessibility specification](07_UX_UI/MOBILE_RESPONSIVE_AND_ACCESSIBILITY.md)
 
+## Stage 8 — System architecture
+- [Architecture overview](08_SYSTEM_ARCHITECTURE/ARCHITECTURE_OVERVIEW.md)
+- [System context, trust boundaries and data flows](08_SYSTEM_ARCHITECTURE/CONTEXT_AND_DATA_FLOW.md)
+- [Architecture decision register](08_SYSTEM_ARCHITECTURE/ARCHITECTURE_DECISION_REGISTER.md)
+
 ## Product and governance boundaries
 1. Preserve all 12 long-term product systems and 136 feature IDs in the master blueprint.
 2. Treat merchant reconciliation as a proposed first wedge, not a replacement for the full NEXAPAY vision.
@@ -36,4 +41,4 @@ NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to bui
 7. Never collect customer passwords, PINs, OTPs or unnecessary sensitive information.
 
 ## Next gate
-Founder review of Stage 7 visual direction, dashboard hierarchy and workflow specifications. Revise and baseline the design package before proposing implementation work.
+Founder and specialist review of Stage 8 architecture drafts. Revise and baseline architecture before Stage 9 database and financial-ledger design; implementation remains unauthorized.
