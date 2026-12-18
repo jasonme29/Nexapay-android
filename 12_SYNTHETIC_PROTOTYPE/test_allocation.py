@@ -8,8 +8,8 @@ from allocation_engine import accept_allocation, propose_allocation, snapshot_fi
 from settlement_models import SettlementBatch, SettlementLine
 
 
-def fixture(eligible=1000, allocatable=1000, amount=1000):
-    obligation = PaymentObligation("PAY-1", "SRC-A", "ETB", 1000, eligible,
+def fixture(eligible=1000, allocatable=1000, amount=1000, original=1000):
+    obligation = PaymentObligation("PAY-1", "SRC-A", "ETB", original, eligible,
                                    "eligible", "SYNTH-PAY-1")
     batch = SettlementBatch("B-1", "SRC-A", "BATCH-1", "ETB", ("L-1",))
     line = SettlementLine("L-1", "B-1", "SRC-A", "ROW-1", "payment",
@@ -204,8 +204,7 @@ class AllocationEngineTests(unittest.TestCase):
 
     def test_large_integer_arithmetic_exact(self):
         huge = 10**50 + 3
-        snapshot = fixture(eligible=huge, allocatable=huge, amount=huge)
-        snapshot = replace(snapshot, obligations=(replace(snapshot.obligations[0], original_amount_minor=huge),))
+        snapshot = fixture(eligible=huge, allocatable=huge, amount=huge, original=huge)
         result = accept_allocation(snapshot, propose_allocation(snapshot, request(huge)))
         self.assertTrue(result.accepted)
         self.assertEqual(result.obligation_remaining_minor, 0)
