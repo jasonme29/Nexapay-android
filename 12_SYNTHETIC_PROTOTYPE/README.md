@@ -10,14 +10,15 @@ Offline engineering experiment using invented in-memory records only.
 
 ## Record model
 
-Each record has an invented ID, reference, integer amount in minor units, currency, timezone-aware timestamp, and explicit type: `sale`, `payment`, `refund`, `reversal`, `fee`, or `settlement`.
+Each record has an invented ID, reference, integer amount in minor units, a three-letter ASCII currency label, timezone-aware timestamp, and explicit type: `sale`, `payment`, `refund`, `reversal`, `fee`, or `settlement`.
 
 ## Matching policy
 
 - Automatic match requires one unique normalized reference on each side, equal record type, amount and currency.
 - Duplicate references, exact-reference mismatches, or equal amount/currency/type/time-near candidates require human review.
 - Unmatched sales/provider records are reported.
-- Candidate matching is never automatic.
+- Candidate matching is never automatic; one ambiguous provider row may be shown as a review candidate for multiple sales rows until a human resolves the ambiguity.
+- Record IDs must be unique across both input collections so result references are unambiguous.
 - Refunds and reversals are represented as separate positive-amount records with their own type, not negative values.
 - Fees and settlements are separate records. A net settlement is not silently equated with a gross sale; a partial amount is surfaced as an exception.
 
