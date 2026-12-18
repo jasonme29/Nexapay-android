@@ -93,3 +93,14 @@
 - **Required reviewers:** Qualified Ethiopian legal/privacy counsel; independent backend/database specialist; independent application-security reviewer; operations/reliability reviewer; fintech accounting specialist.
 - **Related artifact:** `11_READINESS_REVIEW/CLOSURE_CHECKLIST_AND_SPECIALIST_REVIEW_PACKET.md`.
 - **Next decision:** After evidence-backed review, present a separate founder decision memo. Preserve all 12 systems and 136 feature IDs.
+
+
+## D-022 — Ethiopian legal/privacy counsel brief
+- **Date:** 18 December 2026
+- **Decision:** Prepare NXP-LGL-001, a focused written-legal-review brief covering the proposed merchant reconciliation workflow, NBE payment-system classification, personal-data roles and lawful basis, local storage, cross-border data flows, contracting and staged approval requirements.
+- **Classification:** Desk-research deliverable / engagement preparation.
+- **Status:** BRIEF CREATED; COUNSEL NOT YET ENGAGED; NO LEGAL OPINION OBTAINED.
+- **Rationale:** The internal readiness review identified legal classification and data-location questions as P0 blockers. These must be answered against the actual workflow and data flows by qualified Ethiopian counsel.
+- **Boundaries:** This does not determine that the workflow is regulated or exempt, and does not authorize implementation, synthetic prototype, real-data processing, provider integration, payment initiation, money movement or production.
+- **Related artifact:** `03_REGULATORY_FEASIBILITY/ETHIOPIAN_LEGAL_AND_PRIVACY_COUNSEL_BRIEF.md`.
+- **Next action:** Founder to identify and engage qualified Ethiopian counsel for a written opinion. Preserve all 12 systems and 136 feature IDs.
