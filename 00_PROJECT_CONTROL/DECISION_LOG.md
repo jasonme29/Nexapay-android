@@ -71,6 +71,20 @@
 - The next request for approval must identify a strictly synthetic prototype's exact scope and exclusions; prototype authorization must be separate and explicit.
 - Preserve all 12 systems and 136 feature IDs.
 
+## D-024 — P-08 synthetic settlement grouping and validation approval
+- **Date:** 19 December 2026
+- **Question:** May the exact P-08 proposal be implemented?
+- **Decision:** YES. The founder explicitly instructed: “Proceed and continue,” approving the previously presented P-08 proposal exactly as written.
+- **Classification:** APPROVED FOUNDER DECISION — LIMITED SCOPE.
+- **Owner approval:** YES.
+- **Authorized scope:** Local/offline/in-memory synthetic `SettlementBatch` and `SettlementLine` models; integer minor-unit validation; explicit synthetic source namespaces; duplicate and parent/line integrity findings; currency consistency checks; deterministic side-effect-free validation; and arithmetic checks only when a synthetic fixture explicitly declares component signs and all required values.
+- **Implementation:** `settlement_models.py`, `settlement_validation.py`, and `test_settlement.py`; results recorded in `P08_TEST_RESULTS.md`.
+- **Verification:** 30 focused P-08 tests passed in an isolated local test harness. This is not a GitHub Actions/CI run or independent QA. The previous P-05 42-test result remains separately recorded. The original `engine.py` and `test_engine.py` were not modified.
+- **Boundaries:** No payment linking, allocation, fee calculation, accounting, provider semantics, imports, persistence, UI, API, backend service, authentication, network, cloud, real data, payment initiation, funds movement, external pilot or production.
+- **No implied approval:** This decision does not authorize any other NEXAPAY system, changes to the 12-system/136-feature scope, or closure of NXP-CLP-001 blockers. D-023 remains in force.
+- **Related artifacts:** `12_SYNTHETIC_PROTOTYPE/P08_SYNTHETIC_SETTLEMENT_GROUPING_IMPLEMENTATION_PROPOSAL.md`; `12_SYNTHETIC_PROTOTYPE/P08_TEST_RESULTS.md`.
+- **Next gate:** Any scope expansion requires a new proposal and separate founder approval.
+
 ## New decision template
 - ID / date:
 - Question and context:
