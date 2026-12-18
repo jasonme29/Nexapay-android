@@ -5,6 +5,7 @@ from allocation_models import (
     AllocationRequest, AllocationSnapshot, LineEligibility, PaymentObligation,
 )
 from allocation_engine import accept_allocation, propose_allocation, snapshot_fingerprint
+from allocation_validation import validate_snapshot
 from settlement_models import SettlementBatch, SettlementLine
 
 
