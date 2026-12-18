@@ -34,7 +34,7 @@ The existing `engine.py` and `test_engine.py` were not modified.
 Command: `python -m unittest -v`  
 Focused P-08 tests executed in an isolated local Python test harness: **31 passed, 0 failed**.
 
-The P-08 test run covered the committed test design in a local source-equivalent harness. It was not a GitHub Actions run, and the fetched repository files were not executed as one combined 72-test repository snapshot during this milestone. The prior P-05 verification remains separately recorded as 42/42 on 19 December 2026. The original engine and its tests were left unchanged.
+The P-08 test run covered the pre-P-09 committed test design in a local source-equivalent harness. It was not a GitHub Actions run, and the fetched repository files were not executed as one combined repository snapshot. P-09 subsequently changed the validator/model and added four tests; the historical 31/31 result does not verify the current patched source. The prior P-05 verification remains separately recorded as 42/42 on 19 December 2026. The original engine and its tests were left unchanged.
 
 No CI, independent QA, provider validation, security audit or production assurance is claimed.
 
