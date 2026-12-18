@@ -239,5 +239,69 @@ class ReconciliationTests(unittest.TestCase):
             rec("S-1", "REF-1", 1000, occurred_at="2026-02-30T10:00:00+03:00")
 
 
+    def test_daily_close_with_multiple_channels_matches_each_exact_reference(self):
+        sales = [
+            rec("S-CASH", "CASH-001", 12000, record_type="sale"),
+            rec("S-TELEBIRR", "TB-001", 8500, record_type="payment"),
+            rec("S-CHAPA", "CH-001", 15000, record_type="payment"),
+        ]
+        providers = [
+            rec("P-CHAPA", "CH-001", 15000, record_type="payment"),
+            rec("P-TB", "TB-001", 8500, record_type="payment"),
+            rec("P-CASH", "CASH-001", 12000, record_type="sale"),
+        ]
+        results = reconcile(sales, providers)
+        self.assertEqual(len(results), 3)
+        self.assertTrue(all(item.outcome == Outcome.MATCHED for item in results))
+
+    def test_delayed_exact_reference_is_matched_without_time_guard(self):
+        # This records current behavior, not an approved production rule.
+        result = reconcile(
+            [rec("S-1", "TX-DELAY", 5000)],
+            [rec("P-1", "TX-DELAY", 5000,
+                 occurred_at="2026-01-16T10:00:00+03:00")],
+        )
+        self.assertEqual(result[0].outcome, Outcome.MATCHED)
+
+    def test_missing_provider_record_reports_unmatched_sale(self):
+        result = reconcile([rec("S-1", "MISSING-1", 5000)], [])
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0].outcome, Outcome.UNMATCHED)
+        self.assertEqual(result[0].reason, "no_provider_record_found")
+
+    def test_partial_settlement_is_reviewed_not_allocated(self):
+        result = reconcile(
+            [rec("S-1", "SETTLE-1", 10000, record_type="settlement")],
+            [rec("P-1", "SETTLE-1", 4000, record_type="settlement")],
+        )
+        self.assertEqual(result[0].outcome, Outcome.REVIEW)
+        self.assertEqual(result[0].reason, "amount_mismatch")
+
+    def test_fee_is_not_deducted_from_matched_payment(self):
+        sales = [rec("S-1", "PAY-1", 10000, record_type="payment")]
+        providers = [
+            rec("P-1", "PAY-1", 10000, record_type="payment"),
+            rec("P-FEE", "FEE-1", 300, record_type="fee"),
+        ]
+        results = reconcile(sales, providers)
+        self.assertEqual(results[0].outcome, Outcome.MATCHED)
+        fee_result = next(item for item in results if item.provider_record_id == "P-FEE")
+        self.assertEqual(fee_result.outcome, Outcome.UNMATCHED)
+
+    def test_refund_and_original_payment_are_matched_independently(self):
+        sales = [
+            rec("S-PAY", "PAY-ORIGINAL", 10000, record_type="payment"),
+            rec("S-REF", "REFUND-NEW", 2500, record_type="refund"),
+        ]
+        providers = [
+            rec("P-PAY", "PAY-ORIGINAL", 10000, record_type="payment"),
+            rec("P-REF", "REFUND-NEW", 2500, record_type="refund"),
+        ]
+        results = reconcile(sales, providers)
+        self.assertEqual(len(results), 2)
+        self.assertTrue(all(item.outcome == Outcome.MATCHED for item in results))
+        # Record model has no original-payment linkage; matching does not establish it.
+
+
 if __name__ == "__main__":
     unittest.main()
