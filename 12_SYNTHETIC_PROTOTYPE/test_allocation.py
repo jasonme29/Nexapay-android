@@ -478,6 +478,25 @@ class P15CorrectionAndHistoryIntegrityTests(unittest.TestCase):
                       __import__("allocation_validation").active_allocations(second.snapshot)}
         self.assertNotIn(replay.entry.allocation_id, active_ids)
 
+
+    def test_active_allocations_rejects_invalid_history_when_called_directly(self):
+        entry = replace(self._accepted_entry(), payload_fingerprint="forged")
+        invalid = replace(fixture(), allocations=(entry,))
+        with self.assertRaises(ValueError):
+            __import__("allocation_validation").active_allocations(invalid)
+
+    def test_obligation_version_change_changes_snapshot_fingerprint(self):
+        base = fixture()
+        changed_obligation = replace(base.obligations[0], record_version=2)
+        changed = replace(base, obligations=(changed_obligation,))
+        self.assertNotEqual(snapshot_fingerprint(base), snapshot_fingerprint(changed))
+
+    def test_historical_entry_version_must_match_bound_assertion_version(self):
+        entry = self._accepted_entry()
+        changed = replace(entry, obligation_record_version=2)
+        invalid = replace(fixture(), allocations=(changed,))
+        self.assertTrue(any(f.code == "ALLOC-038" for f in validate_snapshot(invalid).findings))
+
     def test_repeated_validation_and_fingerprints_are_deterministic(self):
         first = self._accepted_entry()
         second = self._rehash_entry(first, allocation_id="A-2", idempotency_key="KEY-2")
