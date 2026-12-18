@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-13 corrective implementation merged; P-14 adversarial source review completed with two additional findings.  
-**Next gate:** Prepare P-15 corrective implementation proposal for P14-01 and P14-02; no code changes until separate founder approval.  
+**Current phase:** P-15 corrective implementation completed and full-suite CI passed; founder merge approval pending.  
+**Next gate:** Review PR #9 diff and exact-final-head CI evidence; obtain separate founder merge approval.  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
@@ -198,3 +198,15 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - P-14 made no executable code or test changes and did not run a new CI job. The 126/126 CI result remains tied to the exact P-13 PR head, not this review.
 - **Next gate:** prepare a narrow P-15 corrective implementation proposal with exact files, invariants, adversarial tests and exclusions. Separate explicit founder approval is required before code.
 - **Boundary:** D-023 unchanged. Offline, local, in-memory, invented synthetic data only; no real data, imports, persistence, database, API, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, external pilot or production.
+
+
+## P-15 — allocation correction and historical provenance integrity
+
+- **Founder authorization:** D-029 approves NXP-PROT-021 v0.1 exactly as scoped. Implementation is authorized; merge is not.
+- **P15-01 implementation:** allocation totals are calculated from active history while excluding only the active correction target. The historical snapshot is never rebuilt by deleting a correction node, preventing ancestor resurrection.
+- **P15-02 implementation:** snapshot validation checks historical idempotency-key uniqueness (ALLOC-036) and reconstructs each historical request to verify its SHA-256 payload fingerprint (ALLOC-037). Invalid history blocks proposal and acceptance without mutation.
+- **Replay contract:** exact replay after a later correction may return the original superseded entry as historical evidence; it is not counted as active.
+- **Tests:** regression coverage added for three-generation corrections, dual-ceiling rejection, duplicate keys, forged/altered historical payloads, fail-closed behavior, historical replay and deterministic findings.
+- **Verification:** GitHub Actions run #39 (50407485670) passed on PR head aca6cdfb70bde95d9c83ceabfaf5f3bad2705810: Ubuntu 26.04.1, CPython 3.12.16, 135 passed, 0 failed. Final-head rerun #40 (50407601244) also passed on PR head ac854379d91ee4fbbf6dfd6d3da7b9c2e5820910: Ubuntu 26.04.1, CPython 3.12.16, 135 passed, 0 failed. The current update changes only status/evidence documentation; its final-head rerun is tracked in PR #9.
+- **Merge:** separate explicit founder approval required after review of final diff and CI evidence.
+- **Boundary:** D-023 remains in force. Offline, local, in-memory, invented synthetic data only; no real data, imports, persistence, database, APIs, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, external pilot or production.

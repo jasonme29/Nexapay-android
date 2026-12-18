@@ -81,3 +81,13 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - No executable code or tests were changed in P-14. No new CI result is claimed.
 - **Next:** prepare a narrow P-15 corrective proposal; code changes require separate explicit founder approval.
 - D-023 remains in force. Synthetic, offline, in-memory only.
+
+
+## P-15 — allocation correction and historical provenance integrity
+
+- Approved by founder under D-029 for exact proposal NXP-PROT-021 v0.1.
+- Correction capacity is computed from active history while excluding only the active target being replaced; no temporary deletion of a history node and no ancestor resurrection.
+- Historical snapshots validate idempotency-key uniqueness (ALLOC-036) and recomputed payload fingerprints (ALLOC-037) before proposal or replay classification.
+- Exact replay after correction may return the original superseded entry as historical evidence; it is not active allocation.
+- Adversarial tests cover three-generation corrections, dual ceilings, duplicate keys, altered/forged historical payloads, fail-closed behavior, replay and deterministic findings.
+- GitHub Actions run #39 (50407485670) passed the full suite on tested PR head aca6cdfb70bde95d9c83ceabfaf5f3bad2705810: Ubuntu 26.04.1 / CPython 3.12.16, 135 passed, 0 failed. Final-head GitHub Actions run #40 (50407601244) passed on ac854379d91ee4fbbf6dfd6d3da7b9c2e5820910: Ubuntu 26.04.1 / CPython 3.12.16, 135 passed, 0 failed. Separate founder merge approval remains required. D-023 remains in force: offline, local, in-memory, invented synthetic data only.
