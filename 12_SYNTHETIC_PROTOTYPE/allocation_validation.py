@@ -53,6 +53,15 @@ def validate_snapshot(snapshot: AllocationSnapshot) -> SnapshotValidation:
     lines = {x.line_id: x for x in snapshot.lines if isinstance(x, SettlementLine)}
     eligibilities = {x.line_id: x for x in snapshot.line_eligibilities if isinstance(x, LineEligibility)}
 
+    settlement_result = validate_settlements(
+        (x for x in snapshot.batches if isinstance(x, SettlementBatch)),
+        (x for x in snapshot.lines if isinstance(x, SettlementLine)),
+    )
+    for item in settlement_result.findings:
+        if item.severity in ("error", "review"):
+            add(item.severity, "ALLOC-025", item.entity_id,
+                f"Underlying settlement structure requires attention: {item.code}.")
+
     for item in snapshot.line_eligibilities:
         if not isinstance(item, LineEligibility):
             continue
@@ -62,6 +71,8 @@ def validate_snapshot(snapshot: AllocationSnapshot) -> SnapshotValidation:
         elif (line.batch_id != item.batch_id or line.source_namespace != item.source_namespace
               or line.currency != item.currency):
             add("error", "ALLOC-023", item.line_id, "Eligibility identity, parent or currency differs from the settlement line.")
+        elif item.allocatable_amount_minor is not None and item.allocatable_amount_minor > line.amount_minor:
+            add("error", "ALLOC-026", item.line_id, "Declared allocatable amount cannot exceed the source line amount.")
     superseded: set[str] = set()
     allocation_ids = {x.allocation_id for x in snapshot.allocations if isinstance(x, AllocationEntry)}
     for entry in snapshot.allocations:
