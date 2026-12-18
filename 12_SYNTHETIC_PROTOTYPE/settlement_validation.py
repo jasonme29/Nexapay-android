@@ -26,8 +26,17 @@ class SettlementValidationResult:
     findings: tuple[ValidationFinding, ...]
 
     @property
+    def has_errors(self) -> bool:
+        return any(item.severity == "error" for item in self.findings)
+
+    @property
+    def requires_review(self) -> bool:
+        return any(item.severity == "review" for item in self.findings)
+
+    @property
     def is_valid(self) -> bool:
-        return not any(item.severity == "error" for item in self.findings)
+        """True means no structural errors; review findings remain separately visible."""
+        return not self.has_errors
 
 
 def validate_settlements(
