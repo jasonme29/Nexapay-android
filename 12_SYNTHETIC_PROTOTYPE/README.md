@@ -1,28 +1,28 @@
-# P-01 — Synthetic Reconciliation Engine
+# P-02 — Synthetic Reconciliation Engine
 
-This is an isolated, offline engineering experiment. It uses invented in-memory records only.
+Offline engineering experiment using invented in-memory records only.
 
-## Requirements
+## Requirements and tests
 
 - Python 3.10 or newer
 - Python standard library only
+- Run: `python -m unittest -v`
 
-## Run tests
+## Record model
 
-From this directory:
-
-```bash
-python -m unittest -v
-```
+Each record has an invented ID, reference, integer amount in minor units, currency, timezone-aware timestamp, and explicit type: `sale`, `payment`, `refund`, `reversal`, `fee`, or `settlement`.
 
 ## Matching policy
 
-- Automatic match: one unique normalized reference on each side, same integer amount in minor units, same currency.
-- Human review: duplicate references, amount/currency mismatches, or amount/currency/time-near candidate records.
-- Unmatched: no exact reference and no review candidate.
+- Automatic match requires one unique normalized reference on each side, equal record type, amount and currency.
+- Duplicate references, exact-reference mismatches, or equal amount/currency/type/time-near candidates require human review.
+- Unmatched sales/provider records are reported.
+- Candidate matching is never automatic.
+- Refunds and reversals are represented as separate positive-amount records with their own type, not negative values.
+- Fees and settlements are separate records. A net settlement is not silently equated with a gross sale; a partial amount is surfaced as an exception.
 
-Heuristic candidates are never automatically matched. Inputs are immutable dataclasses; the engine does not read files, call networks, persist data, or move money.
+This milestone does not calculate provider fee schedules, allocate partial settlements across multiple sales, infer refund linkage, or decide accounting treatment. Those require separately specified rules and review.
 
 ## Synthetic-only warning
 
-Do not use real statements, merchant/customer records, credentials, provider exports or production data. This folder is not a deployable service and has no authentication, database, tenant isolation, audit service, file-import safety controls or operational monitoring.
+Do not use real statements, merchant/customer records, credentials, provider exports or production data. No file import, database, authentication, tenant isolation, network access, provider integration, UI, deployment or payment functionality exists.
