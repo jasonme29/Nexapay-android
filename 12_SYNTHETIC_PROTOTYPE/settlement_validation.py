@@ -60,8 +60,12 @@ def validate_settlements(
             add("error", "duplicate_internal_line_id", line_id,
                 "Multiple line observations share an internal line ID; none were discarded.")
 
-    batch_lookup = {item.batch_id: item for item in batch_items}
-    line_lookup = {item.line_id: item for item in line_items}
+    batch_lookup: dict[str, list[SettlementBatch]] = {}
+    for item in batch_items:
+        batch_lookup.setdefault(item.batch_id, []).append(item)
+    line_lookup: dict[str, list[SettlementLine]] = {}
+    for item in line_items:
+        line_lookup.setdefault(item.line_id, []).append(item)
 
     # Repeated source batch identity is scoped to its explicit source namespace.
     source_batches: dict[tuple[str, str], list[SettlementBatch]] = {}
@@ -98,18 +102,18 @@ def validate_settlements(
                         "The source line reference appears in multiple batches; it was not merged.")
 
     for line in line_items:
-        parent = batch_lookup.get(line.batch_id)
-        if parent is None:
+        parents = batch_lookup.get(line.batch_id, [])
+        if not parents:
             add("error", "line_parent_batch_missing", line.line_id,
                 f"Line references missing batch {line.batch_id!r}.")
             continue
-        if line.source_namespace != parent.source_namespace:
+        if any(line.source_namespace != parent.source_namespace for parent in parents):
             add("error", "line_namespace_mismatch", line.line_id,
                 "Line and parent batch source namespaces differ.")
-        if line.currency != parent.currency:
+        if any(line.currency != parent.currency for parent in parents):
             add("review", "line_currency_mismatch", line.line_id,
                 "Line currency differs from batch currency; no arithmetic was performed.")
-        if line.line_id not in parent.line_ids:
+        if not any(line.line_id in parent.line_ids for parent in parents):
             add("review", "line_not_listed_by_parent", line.line_id,
                 "Line parent exists but the batch does not list this line ID.")
 
@@ -134,11 +138,16 @@ def validate_settlements(
             add("error", "duplicate_declared_equation", batch_id,
                 "More than one fixture equation was declared for this batch.")
             continue
-        batch = batch_lookup.get(batch_id)
-        if batch is None:
+        matching_batches = batch_lookup.get(batch_id, [])
+        if not matching_batches:
             add("error", "equation_batch_missing", batch_id,
                 "Declared fixture equation references a missing batch.")
             continue
+        if len(matching_batches) > 1:
+            add("review", "equation_batch_ambiguous", batch_id,
+                "Declared equation not evaluated because the internal batch ID is duplicated.")
+            continue
+        batch = matching_batches[0]
         values = (
             batch.reported_gross_minor,
             batch.reported_fee_minor,
@@ -176,10 +185,17 @@ def validate_settlements(
 
     return SettlementValidationResult(
         batches=tuple(sorted(batch_items, key=lambda item: (
-            item.source_namespace, item.source_batch_reference, item.batch_id
+            item.source_namespace, item.source_batch_reference, item.batch_id,
+            item.currency, item.line_ids,
+            item.reported_gross_minor if item.reported_gross_minor is not None else -1,
+            item.reported_fee_minor if item.reported_fee_minor is not None else -1,
+            item.reported_adjustment_minor if item.reported_adjustment_minor is not None else -1,
+            item.reported_net_minor if item.reported_net_minor is not None else -1,
         ))),
         lines=tuple(sorted(line_items, key=lambda item: (
-            item.source_namespace, item.batch_id, item.source_line_reference, item.line_id
+            item.source_namespace, item.batch_id, item.source_line_reference,
+            item.line_id, item.line_type, item.amount_minor, item.currency,
+            item.transaction_reference or "",
         ))),
         findings=tuple(sorted(findings)),
     )
