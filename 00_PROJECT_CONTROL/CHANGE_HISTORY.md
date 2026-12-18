@@ -30,3 +30,6 @@ For every material update record version, date, editor/agent, artifacts, change,
 | P-13 implementation | 19 Dec 2026 | AI assistant | allocation models, validator, engine, adversarial tests, D-028 and project documentation | Implemented approved corrective work for provenance verification, fail-closed input validation, append-only lineage/sequence integrity, dual-ceiling history checks and explicit idempotent replay outcomes. Full CI verification pending on exact PR head. | APPROVED under D-028; D-023 boundary retained |
 
 | P-13 verification closure | 19 Dec 2026 | AI assistant | P-13 test results/report, project status, PR #6 | GitHub Actions run 50405175553 (run #31) passed the full suite on exact tested head `bf76fe2e20b3747d8fec9e6954d3f8f577e5ed1a`: Ubuntu 26.04.1, CPython 3.12.16, 126 tests passed, 0 failed. Founder diff review remains open; no merge performed. | Verification under D-028; D-023 boundary retained |
+
+
+| P-13 merge | 19 Dec 2026 | AI assistant | PR #6 / synthetic allocation corrective implementation | Squash-merged PR #6 to main as `2e90055538bfa3575ba2568d3650bd5eb7d33b00` after successful exact-head CI (126/126 tests) and founder approval. D-023 boundary retained. | MERGED; no production authorization |
