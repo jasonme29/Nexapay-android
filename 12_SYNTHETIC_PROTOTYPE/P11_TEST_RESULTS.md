@@ -3,7 +3,7 @@
 **Document ID:** NXP-PROT-016  
 **Version:** 0.1  
 **Date:** 19 December 2026  
-**Status:** IMPLEMENTATION COMMITTED; CI VERIFICATION PENDING
+**Status:** VERIFIED BY GITHUB ACTIONS UNIT TESTS; INDEPENDENT REVIEW PENDING
 
 ## Scope under test
 
@@ -34,10 +34,12 @@ python -m unittest discover -s 12_SYNTHETIC_PROTOTYPE -p "test_*.py" -v
 
 ## Verification status
 
-- Implementation files have been committed to `main`.
-- Exact-source GitHub Actions execution is required before marking this milestone verified.
-- **CI result: PENDING at the time this document was prepared.**
-- No test count or pass claim is made until the workflow run for the implementation snapshot is inspected.
+- The implementation was merged into `main` through PR #4 after the corrected implementation branch passed CI.
+- **Result: 109 tests passed, 0 failed.**
+- GitHub Actions run: [50402650129](https://github.com/jasonme29/Nexapay-android/actions/runs/50402650129).
+- Tested head commit: `b16cc2921d6c5f898ffc04e77f919fe59c38af5a` (PR branch); PR #4 was squash-merged to `main` as `79c700daaa24a4058a79319524dd9bacda27e692`.
+- Workflow: `.github/workflows/synthetic-prototype-tests.yml`; command: `python -m unittest discover -s 12_SYNTHETIC_PROTOTYPE -p "test_*.py" -v`.
+- The workflow job completed successfully. This establishes automated test evidence for the tested PR head snapshot; it is not independent QA or a security/provider/accounting review.
 
 ## Limitations
 
