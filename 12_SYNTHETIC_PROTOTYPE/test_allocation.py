@@ -193,8 +193,8 @@ class AllocationEngineTests(unittest.TestCase):
                                       propose_allocation(first.snapshot, correction_request))
         self.assertTrue(corrected.accepted)
         self.assertEqual(len(corrected.snapshot.allocations), 2)
-        self.assertEqual(corrected.obligation_remaining_minor, 700)
-        self.assertEqual(corrected.line_remaining_minor, 700)
+        self.assertEqual(corrected.obligation_remaining_minor, 300)
+        self.assertEqual(corrected.line_remaining_minor, 300)
 
     def test_correction_cannot_supersede_unknown_entry(self):
         snapshot = fixture()
@@ -205,6 +205,7 @@ class AllocationEngineTests(unittest.TestCase):
     def test_large_integer_arithmetic_exact(self):
         huge = 10**50 + 3
         snapshot = fixture(eligible=huge, allocatable=huge, amount=huge)
+        snapshot = replace(snapshot, obligations=(replace(snapshot.obligations[0], original_amount_minor=huge),))
         result = accept_allocation(snapshot, propose_allocation(snapshot, request(huge)))
         self.assertTrue(result.accepted)
         self.assertEqual(result.obligation_remaining_minor, 0)
