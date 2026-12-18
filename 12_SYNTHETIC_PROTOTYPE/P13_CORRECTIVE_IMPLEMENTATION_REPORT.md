@@ -3,7 +3,7 @@
 **Document ID:** NXP-PROT-019  
 **Version:** 0.1  
 **Date:** 19 December 2026  
-**Status:** IMPLEMENTED — AUTOMATED VERIFICATION PENDING  
+**Status:** IMPLEMENTED — AUTOMATED CI PASSED  
 **Authorization:** D-028 / NXP-PROT-018 v0.1  
 **Branch:** p13-allocation-corrections
 
@@ -65,10 +65,15 @@ No P-01 through P-09 implementation files were intentionally changed.
 
 ## 3. Verification
 
-Full-suite CI is pending. No passing test count is claimed in this report until the GitHub Actions run for the exact PR head has been inspected and matched to its commit SHA.
+- GitHub Actions workflow run: **50405175553** (run #31)
+- Tested PR head SHA: `bf76fe2e20b3747d8fec9e6954d3f8f577e5ed1a`
+- Runner: Ubuntu 26.04.1
+- Python: CPython 3.12.16
+- Command: `python -m unittest discover -s 12_SYNTHETIC_PROTOTYPE -p "test_*.py" -v`
+- Result: **126 tests passed, 0 failed**
+- Conclusion: `success`; tested SHA exactly matches the successful PR head.
 
-Required command:
-`python -m unittest discover -s 12_SYNTHETIC_PROTOTYPE -p "test_*.py" -v`
+A preceding run failed because a newly added test import was missing. The import was corrected, and the subsequent exact-head run passed.
 
 ## 4. Limitations and non-claims
 
