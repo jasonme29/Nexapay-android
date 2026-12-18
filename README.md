@@ -2,15 +2,15 @@
 
 NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to build a secure, intelligent and interoperable financial experience connecting people, businesses, banks and payment providers.
 
-> **Current phase: Stage 9 — Database and financial ledger engineering (logical design v0.1; review pending).**
-> **PRD, service-design, UX/UI, architecture and database/ledger artifacts remain drafts.**
+> **Current phase: Stage 10 — Security, privacy and operational risk (design v0.1; review pending).**
+> **PRD, service-design, UX/UI, architecture, database/ledger and security artifacts remain drafts.**
 > **No implementation, synthetic prototype, real-data processing, live integration or production activity is authorized.**
 
 ## Source of truth
 - [Master project blueprint](MASTER_PROJECT_BLUEPRINT.md)
 - [Project status](00_PROJECT_CONTROL/PROJECT_STATUS.md)
-- [Master feature register](00_PROJECT_CONTROL/MASTER_FEATURE_REGISTER.md)
 - [Decision log](00_PROJECT_CONTROL/DECISION_LOG.md)
+- [Risk register](00_PROJECT_CONTROL/RISK_REGISTER.md)
 - [Open questions](00_PROJECT_CONTROL/OPEN_QUESTIONS.md)
 - [Consolidated discovery and feasibility assessment](02_MARKET_RESEARCH/CONSOLIDATED_DISCOVERY_AND_FEASIBILITY_ASSESSMENT.md)
 - [PRD v0.1 — merchant reconciliation proposal](05_PRODUCT_REQUIREMENTS/PRD_V0.1_MERCHANT_RECONCILIATION.md)
@@ -39,6 +39,12 @@ NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to bui
 - [Data retention and privacy framework](09_DATABASE_LEDGER/DATA_RETENTION_AND_PRIVACY.md)
 - [Backup, restore and recovery plan](09_DATABASE_LEDGER/BACKUP_AND_RESTORE.md)
 
+## Stage 10 — Security, privacy and operational risk
+- [Threat model and attack-surface assessment](10_SECURITY_PRIVACY_RISK/THREAT_MODEL_AND_ATTACK_SURFACE.md)
+- [Security control baseline](10_SECURITY_PRIVACY_RISK/SECURITY_CONTROL_BASELINE.md)
+- [Privacy impact and data-flow assessment](10_SECURITY_PRIVACY_RISK/PRIVACY_IMPACT_AND_DATA_FLOW.md)
+- [Incident response and operational resilience plan](10_SECURITY_PRIVACY_RISK/INCIDENT_RESPONSE_AND_OPERATIONAL_RESILIENCE.md)
+
 ## Product and governance boundaries
 1. Preserve all 12 long-term product systems and 136 feature IDs.
 2. Merchant reconciliation is a proposed first wedge, not a replacement for the full NEXAPAY vision.
@@ -49,4 +55,4 @@ NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to bui
 7. Never collect customer passwords, PINs, OTPs or unnecessary sensitive information.
 
 ## Next gate
-Founder and specialist review of Stage 9 logical database and ledger drafts. Physical schema, migrations, implementation and ledger activation remain separate decisions and are not authorized.
+Founder and independent specialist review of Stage 10 security/privacy drafts, alongside unresolved architecture and database reviews. Qualified Ethiopian legal/privacy advice and data-flow clearance are required before real-data processing. Implementation remains unauthorized.
