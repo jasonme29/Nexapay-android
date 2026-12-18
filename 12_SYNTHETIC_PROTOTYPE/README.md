@@ -45,3 +45,9 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 ## P-10 — settlement allocation rules and scenarios
 - `P10_SETTLEMENT_ALLOCATION_RULES_AND_SCENARIOS.md` (NXP-PROT-014): documentation-only catalogue of allocation vocabulary, invariants, lifecycle states, 16 synthetic business scenarios, exception handling and unresolved provider/accounting rules.
 - P-10 adds no executable code or tests and does not authorize payment linking, allocation, fee calculation, accounting, imports, persistence, UI, APIs, provider integration or real-data handling. Any implementation requires a separate proposal and explicit founder approval.
+
+
+## P-11 — synthetic allocation engine implementation proposal
+- `P11_SYNTHETIC_ALLOCATION_ENGINE_IMPLEMENTATION_PROPOSAL.md` (NXP-PROT-015): detailed proposal for explicit-evidence allocation, partial balances, dual ceilings, deterministic acceptance, duplicate/replay controls, correction boundaries and adversarial testing.
+- **Not approved for implementation.** No P-11 code or tests have been added. A separate explicit founder decision is required before coding.
+- D-023/D-024/D-025 remain unchanged. The prototype remains offline, local and synthetic-only; no provider integration, persistence, real data, payment initiation or funds movement.
