@@ -101,3 +101,5 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - P-16 is documentation/review only. No executable code, tests or workflow changed. P-17 proposal recommended; implementation requires separate founder approval.
 - P-15 baseline: GitHub Actions run #40 passed 135 tests, 0 failed on the executable/test head recorded in `P15_TEST_RESULTS.md`.
 - D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No real data, persistence, APIs, UI, network, provider integration, payment initiation, funds movement, pilot or production.
+
+- P-16 review PR #10 was approved for merge by the founder and squash-merged to `main` as `ff39211ec7aae541e8228c943796aa1a220f0fd7`. GitHub Actions run #45 (`50409046895`) on PR head `3562172c3a4f1c2cc0693f6c4a8ae53c1af9c6ac` passed the complete existing suite: 135 passed, 0 failed, Ubuntu runner / CPython 3.12.16. This was a regression check of unchanged executable code, not validation of P-16 findings. P-17 proposal is the next gate; implementation is not authorized. D-023 remains in force.
