@@ -49,6 +49,7 @@ NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to bui
 ## Stage 12 — Strictly synthetic prototype
 - [Prototype charter and boundaries](12_SYNTHETIC_PROTOTYPE/PROTOTYPE_CHARTER.md)
 - [P-01 synthetic reconciliation engine](12_SYNTHETIC_PROTOTYPE/README.md)
+- [P-01 initial test results](12_SYNTHETIC_PROTOTYPE/P01_TEST_RESULTS.md)
 
 ## Stage 10A — Pre-implementation readiness review
 - [Cross-stage readiness review and blockers](11_READINESS_REVIEW/PRE_IMPLEMENTATION_READINESS_REVIEW.md)
