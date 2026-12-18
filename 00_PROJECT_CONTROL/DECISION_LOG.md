@@ -81,3 +81,15 @@
 - Scope, cost, risk and dependency impact:
 - Owner approval: YES / NO / PENDING
 - Related artifacts:
+
+
+## D-021 — Closure checklist and specialist review packet
+- **Date:** 18 December 2026
+- **Decision:** Prepare and use NXP-CLP-001 to organize founder, legal/privacy and independent specialist reviews and evidence-backed closure of the pre-implementation blockers.
+- **Classification:** Process milestone / review planning.
+- **Status:** DOCUMENT CREATED; REVIEWS NOT YET COMPLETED.
+- **Rationale:** NXP-REV-001 identified critical design and evidence gaps. A prioritized register and bounded review scopes are needed before a responsible prototype decision.
+- **Boundaries:** This authorizes documentation and review planning only. It does not authorize implementation, a synthetic prototype, real-data processing, provider integration, payment initiation, money movement or production.
+- **Required reviewers:** Qualified Ethiopian legal/privacy counsel; independent backend/database specialist; independent application-security reviewer; operations/reliability reviewer; fintech accounting specialist.
+- **Related artifact:** `11_READINESS_REVIEW/CLOSURE_CHECKLIST_AND_SPECIALIST_REVIEW_PACKET.md`.
+- **Next decision:** After evidence-backed review, present a separate founder decision memo. Preserve all 12 systems and 136 feature IDs.
