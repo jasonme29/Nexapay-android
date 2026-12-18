@@ -2,7 +2,7 @@
 
 **Document ID:** NXP-PROT-008  
 **Date:** 19 December 2026  
-**Status:** Six added scenario behaviors checked; full repository suite execution remains pending.  
+**Status:** VERIFIED — exact fetched repository source executed successfully in an isolated local test directory.  
 **Scope:** Offline synthetic-only scenario tests.
 
 ## Added coverage
@@ -14,12 +14,13 @@
 5. Separate fee row is not silently deducted from the matched payment; it remains unmatched without a corresponding fee-side record.
 6. Refund and original payment can match independently, without proving a relationship between them.
 
-## Validation record
+## Exact-source validation
 
-- P-04 baseline: 36 tests were previously reported passing in a local isolated run.
-- P-05 additions: six scenario assertions were checked in an isolated Python session against a faithful transcription of the fetched engine behavior: **6 passed, 0 failed**.
-- This was not execution of the repository's exact `engine.py` and `test_engine.py` files. The complete 42-test repository suite therefore remains **not yet executed/verified**.
-- Do not represent the 42-case suite as passing. Exact-source execution remains the next verification task.
+- The current `engine.py` and `test_engine.py` contents were fetched from the repository's `main` branch and copied without intentional edits into an isolated temporary directory.
+- Executed with Python's standard-library unittest runner: `python -m unittest -v`.
+- **Result: 42 tests passed, 0 failed.**
+- The 42 cases include the P-04 baseline and all six P-05 scenario tests.
+- No GitHub Actions/CI run or independent QA was performed. This is local unit-test evidence for the fetched source snapshot, not production assurance.
 
 ## Important scenario findings
 
@@ -28,6 +29,6 @@
 - Refunds and reversals are typed independent records; original-transaction linkage and event lifecycle are not modeled.
 - Unmatched rows do not explain whether the cause is delay, missing export, failed transaction, omission or provider outage.
 
-See `P05_SCENARIO_CATALOG.md` for ten scenario definitions and the unresolved business-rule decisions.
+See `P05_SCENARIO_CATALOG.md` for ten scenario definitions and unresolved business-rule decisions.
 
 No real data, provider integration, accounting calculation, database, UI, network or deployment was introduced.
