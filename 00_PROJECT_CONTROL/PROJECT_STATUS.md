@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 18 December 2026  
-**Current stage:** Stage 9 — Database and financial ledger engineering (logical design v0.1 prepared; founder and specialist review pending)  
-**Next gate:** Review logical ERD, data dictionary, ledger boundaries/invariants, state models, retention and recovery controls; obtain database, fintech accounting, security and Ethiopian legal review before schema freeze  
+**Current stage:** Stage 10 — Security, privacy and operational risk (design v0.1 prepared; founder and specialist review pending)  
+**Next gate:** Review threat model, security control baseline, privacy/data-flow assessment and incident-response plan; obtain independent security review and qualified Ethiopian legal/privacy review before any real-data processing  
 **Implementation authorization:** NOT GRANTED
 
 ## Verified baseline
@@ -22,9 +22,12 @@
 | System architecture | DRAFT v0.1 | Options and recommendations remain provisional; specialist review pending. |
 | Logical database model | DRAFT v0.1 | ERD and dictionary prepared; not an executable or approved schema. |
 | Financial ledger | CONCEPTUAL ONLY | First wedge does not require a customer-money ledger; future ledger activation is legally/accountingly gated. |
-| Transaction/reconciliation states | DRAFT v0.1 | Separate import, payment, settlement, reconciliation and ledger states. |
 | Retention/privacy | FRAMEWORK DRAFT | No retention periods or legal conclusions approved. |
 | Backup/recovery | DESIGN DRAFT | No infrastructure selected, deployed or tested. |
+| Security threat model | DRAFT v0.1 | Desk-based STRIDE-oriented assessment; not independently validated. |
+| Security controls | REQUIREMENTS DRAFT | No controls claimed implemented or tested. |
+| Privacy impact/data flow | PRELIMINARY SCREENING | Legal basis, roles, locations, transfers and retention remain open. |
+| Incident response | PLAN DRAFT | No team, notification process, recovery objective or exercise established. |
 | Implementation | NOT STARTED | No product code, database migrations or functioning prototype. |
 | Integrations/testing | NOT STARTED | No live integration or test evidence. |
 | Production deployment | NOT STARTED | No production service. |
@@ -44,7 +47,7 @@
 | 7 | UX/UI and design system | DRAFT v0.1 PREPARED; review pending |
 | 8 | System architecture | DRAFT v0.1 PREPARED; review pending |
 | 9 | Database and financial ledger engineering | LOGICAL DESIGN v0.1 PREPARED; review pending |
-| 10 | Security, privacy and operational risk | NOT STARTED |
+| 10 | Security, privacy and operational risk | DESIGN v0.1 PREPARED; founder and specialist review pending |
 | 11 | Backend development | NOT STARTED |
 | 12 | Android application | NOT STARTED |
 | 13 | iOS application | NOT STARTED |
@@ -54,31 +57,28 @@
 | 17 | Deployment and production operations | NOT STARTED |
 | 18 | Pilot, launch and continuous improvement | NOT STARTED |
 
-## Stage 9 deliverables
+## Stage 10 deliverables
 
-- [x] Logical ERD and data model.
-- [x] Logical data dictionary.
-- [x] Conceptual double-entry ledger specification and activation boundary.
-- [x] Separate import, reconciliation, payment, settlement and ledger state models.
-- [x] Data retention, archival and privacy framework.
-- [x] Backup, restore and recovery design.
-- [ ] Founder review of model and scope boundaries.
-- [ ] Database engineer review of constraints, tenant isolation and schema design.
-- [ ] Fintech accounting/ledger specialist review of future ledger invariants.
-- [ ] Security and qualified Ethiopian legal/privacy review.
-- [ ] Revise and baseline logical design before any physical schema/migration proposal.
+- [x] Threat model and attack-surface assessment, including trust boundaries and STRIDE-oriented threats.
+- [x] Security control baseline for identity, authorization, tenant isolation, cryptography, APIs, imports/exports, audit and secure SDLC.
+- [x] Preliminary privacy impact and data-flow assessment with Ethiopia-specific legal review questions.
+- [x] Incident response and operational resilience plan.
+- [ ] Founder review of scope, priorities and residual-risk appetite.
+- [ ] Independent security review of threat model and proposed controls.
+- [ ] Qualified Ethiopian legal/privacy review of data roles, local storage, transfers, subprocessors and retention.
+- [ ] Assign accountable security, privacy, engineering and incident-response owners.
+- [ ] Reconcile control requirements against final architecture and record evidence before any pilot gate.
 
 ## Non-negotiable guardrails
 
-- Stage 9 documents are logical design artifacts, not SQL migrations or implementation authorization.
-- The first merchant-reconciliation wedge does not hold or move funds and does not need a customer-money ledger.
-- Operational source records, payment states, settlement states, reconciliation matches and accounting journals must not be conflated.
-- No floating-point arithmetic for money; exact currency-aware representation is mandatory.
-- Posted future journal entries must be immutable and corrected through linked compensating entries.
-- No synthetic prototype until separate explicit founder authorization.
-- No real merchant/customer financial data, live integrations, money movement or production deployment.
+- Stage 10 documents are requirements and planning artifacts, not implemented security controls, audit evidence or certification.
+- No real merchant/customer financial data, live integrations, payment initiation, money movement, synthetic prototype or production deployment is authorized.
+- No customer credentials, PINs, OTPs or unnecessary identity data may be collected.
+- Tenant isolation, server-side authorization, secure import/export, audit integrity, key management and incident readiness are critical before real-data use.
+- Ethiopian data-location and cross-border obligations require counsel review against the complete vendor and data-flow map.
+- The first merchant-reconciliation wedge does not hold or move funds and does not require a customer-money ledger.
 - Preserve all 12 long-term systems and 136 feature IDs.
 
 ## Next gate
 
-Founder and specialist review of Stage 9 logical database and ledger documents. After review, revise and baseline the design. Physical SQL schema, migrations, database implementation and ledger activation remain separate decisions and are not authorized.
+Founder and independent specialist review of Stage 10 artifacts, together with unresolved Stage 8 and Stage 9 reviews. Close critical design gaps and obtain legal/privacy advice before considering a synthetic prototype or real-data pilot. Backend, mobile, web implementation and all production activity remain separate decisions and are not authorized.
