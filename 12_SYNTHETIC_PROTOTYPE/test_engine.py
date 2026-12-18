@@ -137,5 +137,31 @@ class ReconciliationTests(unittest.TestCase):
             reconcile([], [], review_window_seconds=2.5)
 
 
+    def test_non_ascii_three_letter_currency_is_rejected(self):
+        with self.assertRaises(ValueError):
+            rec("S-1", "REF-1", 100, currency="ＥＴＢ")
+
+    def test_record_ids_must_be_unique_across_both_input_sides(self):
+        with self.assertRaises(ValueError):
+            reconcile([rec("SHARED-ID", "SALE-1", 100)],
+                      [rec("SHARED-ID", "PAY-1", 100)])
+
+    def test_one_ambiguous_provider_can_be_candidate_for_multiple_sales(self):
+        sales = [
+            rec("S-1", "SALE-A", 1000),
+            rec("S-2", "SALE-B", 1000,
+                occurred_at="2026-01-15T10:01:00+03:00"),
+        ]
+        providers = [rec("P-1", "UNKNOWN", 1000)]
+        result = reconcile(sales, providers)
+        self.assertEqual(len(result), 2)
+        self.assertTrue(all(item.outcome == Outcome.REVIEW for item in result))
+        self.assertTrue(all(item.provider_record_id is None for item in result))
+        self.assertTrue(all(item.candidate_provider_ids == ("P-1",) for item in result))
+
+    def test_empty_inputs_return_no_results(self):
+        self.assertEqual(reconcile([], []), ())
+
+
 if __name__ == "__main__":
     unittest.main()
