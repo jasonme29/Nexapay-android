@@ -50,14 +50,11 @@ class SettlementBatch:
         for field in ("batch_id", "source_namespace", "source_batch_reference"):
             _required_text(getattr(self, field), field)
         object.__setattr__(self, "currency", _currency(self.currency))
-        if isinstance(self.line_ids, (str, bytes)):
-            raise TypeError("line_ids must be an iterable of line ID strings")
-        try:
-            normalized_ids = tuple(
-                _required_text(item, "line_id") for item in self.line_ids
-            )
-        except TypeError as exc:
-            raise TypeError("line_ids must be an iterable of line ID strings") from exc
+        if not isinstance(self.line_ids, (tuple, list)):
+            raise TypeError("line_ids must be an ordered tuple or list of line ID strings")
+        normalized_ids = tuple(
+            _required_text(item, "line_id") for item in self.line_ids
+        )
         object.__setattr__(self, "line_ids", normalized_ids)
         for field in (
             "reported_gross_minor",
