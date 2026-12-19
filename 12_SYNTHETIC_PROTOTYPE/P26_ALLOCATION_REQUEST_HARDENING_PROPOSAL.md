@@ -3,7 +3,7 @@
 **Document ID:** NXP-PROT-041 v0.1  
 **Date:** 19 December 2026  
 **Source finding:** P25-01 in NXP-PROT-040 v0.1  
-**Status:** PROPOSAL — executable implementation not yet authorized
+**Status:** APPROVED BY FOUNDER; IMPLEMENTED IN PR #22; MERGE APPROVAL PENDING
 
 ## 1. Objective
 
