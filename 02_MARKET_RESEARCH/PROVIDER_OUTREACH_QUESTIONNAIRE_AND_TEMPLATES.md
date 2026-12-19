@@ -12,6 +12,19 @@ No API access, partnership or eligibility is assumed. A public developer portal 
 
 ## 2. Questions to ask
 
+
+### A0. EthioPay / national-switch-specific diligence (EthSwitch)
+Before treating the network or merchant portal as an integration opportunity, establish:
+1. Is the Interoperable Merchant Portal currently live, in controlled rollout, or only planned? Which merchant types, banks, payment instruments and geographies can use it?
+2. Does it show only transactions routed through participating members, or can a merchant view transactions across all participating channels and providers?
+3. Does it provide daily close-out, transaction-level exports, settlement batch reports, discrepancy/exception handling, refund/reversal visibility or downloadable audit evidence?
+4. Is there a documented third-party read-only API, webhook or merchant-authorized export route? Who is eligible to contract: the merchant, a bank/PII/PSO participant, or an independent software provider?
+5. What is the relationship between the Interoperable Merchant Portal, EthioPay IPS and the National Payment Gateway? Which capabilities are operational today versus announced/rolling out?
+6. What are the participant sponsorship, certification, security, data-protection, commercial, support and SLA requirements?
+7. Does EthSwitch permit a neutral software provider to combine a merchant's own records with authorized transaction/settlement data from more than one member institution?
+
+Do not infer that a network-level open API, a portal announcement or an interoperable rail provides NEXAPAY with access rights.
+
 ### A. Eligibility and operating model
 1. Does your organization provide merchant transaction or settlement data to third-party software providers?
 2. Which legal entity must contract with you: the merchant, NEXAPAY, a licensed payment service provider, or another participant?
@@ -88,8 +101,12 @@ Hello. I am following up on our inquiry about merchant-authorized, read-only tra
 
 ## 7. Provider-specific caution
 
-- **EthSwitch / Premier Switch:** Ask about participant eligibility and whether the proposed startup model must work through a licensed participant. Do not infer direct startup access from system-level infrastructure or open-API descriptions.
-- **ArifPay / AddisPay / PayNow / AfroPay:** Verify current legal entity, current regulatory status, merchant coverage, API scope and written third-party eligibility. Do not rely only on marketing claims or a developer portal.
+- **EthSwitch:** NBE's 19 Dec 2026 register snapshot lists it as a commercialized National Switch Operator. Ask specifically about the Interoperable Merchant Portal, National Payment Gateway, merchant data exports, API eligibility and whether a third-party read-only model is permitted. Do not infer access from system-level infrastructure.
+- **Premier Switch:** NBE's snapshot lists it as a commercialized Switch Operator. Ask about participant eligibility, data access and whether a licensed participant must sponsor the use case.
+- **ArifPay, Chapa, SantimPay, AddisPay, YagoutPay, FenanPay and StarPay:** NBE's snapshot lists these as commercialized POS/payment-gateway or payment-gateway operators. Verify exact product scope, legal entity, merchant coverage, read-only data access and third-party eligibility in writing.
+- **Telebirr, Kacha, M-PESA and Yaya:** NBE's snapshot lists these as commercialized PIIs. Ask about merchant statement/export access and permitted merchant-authorized third-party use; no account aggregation or payment initiation is assumed.
+- **AfroPay:** NBE's snapshot lists it as pilot phase, not commercialized. Do not treat it as a production-ready integration prospect without rechecking status and written authorization.
+- **PayNow:** It was not located by name in the NBE live register snapshot dated 19 Dec 2026. This is not a conclusion that it is unlicensed; verify exact legal entity and category before considering outreach.
 - **Merchant's bank/acquirer:** Ask the merchant which provider actually settles the transaction, then identify the bank/provider and its official business contact route. Do not request account details from the merchant.
 
 ## 8. Outreach gate
