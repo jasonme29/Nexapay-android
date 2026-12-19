@@ -245,7 +245,7 @@
 - **Authorized files:** allocation_models.py, allocation_validation.py, allocation_engine.py only for evidence resolution/fingerprinting/snapshot preservation, test_allocation.py, and directly related P-20 reports and project-control documentation.
 - **Trust boundary:** Records are invented caller-supplied fixtures. Resolution proves referential consistency only; it does not establish authenticity, truth, external existence, authority, provider recognition, real settlement or funds movement.
 - **Boundaries:** D-023 remains controlling: offline/local/in-memory invented synthetic data only. No real data/imports/persistence/database/API/UI/authentication/network/cloud/provider integration/fees/accounting/payment initiation/custody/settlement/funds movement/external pilot/production. Preserve the 12-system/136-feature baseline.
-- **Implementation status:** Implemented on PR #16. Exact-head CI run #69 (`50464626005`) passed 161/161 tests on `0bb4505c931a56bbd3f3bf2717442b5e283ae2d1`; final documentation-updated PR head requires a fresh run.
+- **Implementation status:** Implemented on PR #16. Exact-head CI run #69 (`50464626005`) passed 161/161 tests on `0bb4505c931a56bbd3f3bf2717442b5e283ae2d1`; documentation-updated PR head `47d096908597c80eb1eb2d3a53c85382b36e6d83` also passed run #72 (`50464736194`): 161/161 tests.
 - **Review:** Internal second-pass source/diff review completed; no out-of-scope executable files or trust claims identified.
 - **Reports:** `12_SYNTHETIC_PROTOTYPE/P20_IMPLEMENTATION_REPORT.md` and `P20_TEST_RESULTS.md`.
 - **Verification gate:** No merge until exact-head full CI succeeds on the final PR head and final changed-file/source review is complete. Merge requires separate explicit founder approval.
