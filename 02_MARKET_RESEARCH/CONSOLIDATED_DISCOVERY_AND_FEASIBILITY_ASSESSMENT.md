@@ -13,25 +13,25 @@
 
 **Continue merchant-first discovery, but narrow the problem hypothesis to independent, cross-provider reconciliation and exception handling for small businesses that use multiple digital payment channels. Do not build a generic POS, wallet, gateway or payment app as the first product.**
 
-This is the strongest hypothesis currently supported by the combined desk research, but it remains unvalidated. The team has not yet interviewed merchants, observed close-out workflows, tested competitor products, contacted providers or confirmed any API access.
+This is the strongest hypothesis currently supported by the combined desk research, but it remains unvalidated. Under D-013, merchant interviews are waived for now; no interviews or workflow observations have been conducted. Competitor products have not been tested, providers have not been contacted and no API access is confirmed.
 
 The practical sequence is:
 
-1. Conduct 10–15 merchant interviews and observe real close-out workflows.
-2. Identify which merchants actually have at least two digital payment channels and cash, and how they currently reconcile them.
-3. Build a clickable workflow or synthetic-data prototype only if repeated evidence shows a costly unresolved problem.
-4. Obtain Ethiopian counsel's written classification of the exact manual-entry/upload workflow and the proposed data flows.
-5. Ask licensed providers whether they can lawfully supply merchant-authorized read-only transaction/settlement records.
-6. Reassess the opportunity before any real-data pilot or live integration.
+1. Continue desk-based evidence reconciliation only; the D-013 interview waiver remains active.
+2. Keep the proposed 10–15 merchant sample and interview guide dormant; do not recruit or interview unless the founder separately lifts the waiver.
+3. Keep provider diligence materials prepared but do not contact providers, request APIs/sandboxes or exchange data without a separate explicit founder decision.
+4. Prepare the counsel engagement package; no counsel outreach or engagement occurs without separate founder approval.
+5. Maintain the current NO-GO for a merchant-facing application prototype, real-data processing, provider integration, pilot and production.
+6. Reassess only when new attributable evidence or a separate founder decision changes a gate.
 
 ### Current go/no-go
 
 | Workstream | Current position | Decision |
 |---|---|---|
-| Merchant problem | Plausible but unvalidated; substitutes already exist. | GO — primary discovery only |
+| Merchant problem | Plausible but unvalidated; interviews waived under D-013. | GO — desk research only |
 | Generic POS / sales ledger | Crowded and weakly differentiated. | NO-GO as initial product |
 | Cross-provider reconciliation | Potential gap; no direct customer evidence yet. | TEST — do not assume demand |
-| Synthetic-data prototype | Can test workflow without real financial data. | CONDITIONAL GO after discovery evidence |
+| Merchant-facing synthetic application prototype | Distinct from completed P-11 engine; not authorized. | NO-GO pending separate explicit founder scope decision |
 | Real merchant financial data | Privacy and legal design unresolved. | NO-GO |
 | Provider APIs / live payments | No NEXAPAY contract, credentials or confirmed access. | NO-GO |
 | Wallet, custody, acquiring, payouts, escrow, remittance/FX | Separate regulated business models. | NO-GO pending legal/partner clearance |
@@ -102,7 +102,7 @@ Suggested qualitative sample:
 - 2–3 cafes/restaurants or shift-based businesses;
 - 1–2 multi-branch or larger merchants if accessible.
 
-Interview the person who actually closes the till, not only the owner. A sample of 10–15 is for workflow discovery and contradiction-finding; it cannot estimate national demand.
+If D-013 is separately lifted, interview the person who actually closes the till, not only the owner. A sample of 10–15 would support workflow discovery and contradiction-finding only; it cannot estimate national demand.
 
 ---
 
@@ -187,9 +187,11 @@ The register must be rechecked immediately before any partnership decision. A re
 - that NEXAPAY has production permission;
 - that all marketed features are within the provider's approved scope.
 
-### 7.2 Provider shortlist for discovery — not endorsement
+### 7.2 Provider shortlist for future diligence — no outreach authorized
 
-| Priority | Provider / ecosystem | Why contact | Main unresolved questions |
+The following shortlist and the “why contact” descriptions are preparation only. No provider may be contacted, and no API/sandbox request or data exchange may be made, without a separate explicit founder decision.
+
+| Priority | Provider / ecosystem | Potential diligence relevance if authorized | Main unresolved questions |
 |---|---|---|---|
 | 1 | AddisPay | Public developer portal and gateway documentation. | Read-only transaction/settlement data? Merchant export? Third-party vendor access? Pricing and production approval? |
 | 2 | ArifPay | NBE-listed commercialized POS/gateway operator; merchant app advertises transaction and settlement views. | Export/API fields, fees, merchant authorization, reconciliation data, partner terms? |
@@ -248,13 +250,16 @@ A merchant-controlled daily close-out workspace:
 
 ---
 
-## 9. Primary discovery plan — next concrete work
+## 9. Dormant primary discovery plan — D-013 waiver active
 
-### 9.1 Interview objective
+**Current disposition:** The founder has waived merchant interviews for now under D-013. This section preserves preparation material only. Do not recruit, schedule, contact or interview merchants until the founder separately lifts the waiver. Demand and willingness to pay remain unvalidated.
+
+
+### 9.1 Future interview objective (inactive unless D-013 is lifted)
 
 Establish whether the workflow exists, how often it happens, how it is currently solved, what the consequences are, and whether the merchant would change/pay for a better solution.
 
-### 9.2 Core interview sequence
+### 9.2 Core interview sequence (prepared for future use only)
 
 1. “Walk me through how you closed your last completed business day.”
 2. “Which payment methods did customers use that day?”
@@ -273,7 +278,7 @@ Establish whether the workflow exists, how often it happens, how it is currently
 
 Avoid leading questions such as “Would you use our app?” Ask about past behavior and real examples before discussing a prototype.
 
-### 9.3 Evidence to record
+### 9.3 Evidence to record if interviews are later authorized
 
 For each interview:
 - anonymized merchant ID, sector, size band and role interviewed;
@@ -290,9 +295,9 @@ For each interview:
 
 Do not collect credentials, PINs, OTPs, Fayda/national ID, full account numbers, full payer phone numbers or unredacted statements. If a merchant voluntarily shows a screen, observe without retaining personal details.
 
-### 9.4 Decision thresholds
+### 9.4 Decision thresholds if interviews are later authorized
 
-After 10–15 interviews, do not use a simple majority alone. Assess:
+Only after a separate founder decision lifts D-013 and 10–15 interviews are actually completed, do not use a simple majority alone. Assess:
 - How many participants actually use 2+ digital channels?
 - How many reconcile across more than one provider?
 - How many describe a recent, specific mismatch or manual reconciliation burden?
@@ -319,7 +324,7 @@ If the problem is rare, low-cost, already solved or impossible to access data fo
 7. Which AML/CFT, outsourcing, cybersecurity, consumer-protection and breach duties attach to each proposed model?
 8. What contract and disclosures are required for a software vendor working with a licensed PSO/PII?
 
-### Providers and EthSwitch — written answers required
+### Providers and EthSwitch — prepared questions only; outreach not authorized
 1. Do you provide read-only merchant transaction and settlement data?
 2. Can a merchant authorize an independent software vendor to receive it?
 3. Is access by CSV export, API, webhook or scheduled report?
@@ -337,7 +342,7 @@ If the problem is rare, low-cost, already solved or impossible to access data fo
 
 | Risk | Current assessment | Required control / gate |
 |---|---|---|
-| Market need is not real or not costly | HIGH | Merchant workflow interviews and observed close-out |
+| Market need is not real or not costly | HIGH | Merchant workflow interviews and observed close-out, only if D-013 is separately lifted |
 | Existing tools already solve it | HIGH | Competitor demos and merchant comparison |
 | No read-only provider data access | HIGH | Written provider responses; manual export fallback |
 | Software role classified as regulated | CRITICAL | Written Ethiopian counsel memo before launch |
@@ -348,18 +353,18 @@ If the problem is rare, low-cost, already solved or impossible to access data fo
 
 ---
 
-## 12. Next 14-day execution plan
+## 12. Next permissible work — no external contact
 
-| Sequence | Work | Output | Gate |
-|---|---|---|---|
-| Days 1–2 | Confirm interview targets and recruit 10–15 merchants. | Fieldwork tracker populated. | No sensitive-data collection. |
-| Days 3–8 | Conduct interviews and observe close-out workflows. | Completed interview notes and evidence log. | No product pitch before workflow evidence. |
-| Days 5–9 | Send written data-access questions to 4–6 shortlisted providers. | Provider response tracker. | No credential or API-key request. |
-| Days 7–10 | Prepare a concise counsel briefing with exact workflow/data map. | Counsel-ready legal questions. | Do not treat desk research as clearance. |
-| Days 9–12 | Synthesize interviews, contradictions and competitor evidence. | Problem evidence summary. | Separate facts from assumptions. |
-| Days 13–14 | Founder review and go/no-go decision. | Decision-log entry. | Owner approval required. |
+| Workstream | Permissible current action | Output / gate |
+|---|---|---|
+| Desk evidence | Reconcile dated primary sources, limitations and open contradictions. | Updated source register; no unsupported market claims. |
+| Competitor evidence | Prepare comparison criteria; do not claim hands-on validation. | Test plan only; product demos remain outstanding. |
+| Merchant discovery | Preserve interview guide/sample as dormant preparation. | No recruitment or interviews unless D-013 is separately lifted. |
+| Provider diligence | Maintain questions and tracker; no calls, emails, API/sandbox requests or data exchange. | Separate explicit founder decision required before outreach. |
+| Counsel engagement | Maintain brief and candidate comparison pack. | Separate founder approval required before sending an RFP or engaging counsel. |
+| Product scope | Keep merchant-facing prototype, real-data pilot and production gates closed. | Separate decisions required for each later stage. |
 
-This is a proposed sequence, not evidence that outreach or interviews have occurred.
+This is a current work boundary, not a time-based commitment. No interviews, provider outreach or counsel engagement are authorized.
 
 ---
 
@@ -394,3 +399,14 @@ The Ministry of Justice lists PDP Proclamation No. 1321/2024 as in force. The Ga
 The NBE NDPS page still labels BRIDGE 2030 / NDPS 2026–2030 as draft, although ENA reported a launch in December 2025. Formal final-document status remains unresolved. No customer interviews, provider outreach, API tests, pricing verification or legal advice were completed by this refresh. Stage 1 demand remains unvalidated.
 
 See `P58_ETHIOPIA_PAYMENT_ECOSYSTEM_PRIMARY_SOURCE_REFRESH.md` and source-register entries SRC-011 through SRC-017.
+
+
+## P-70 gate-alignment addendum — 19 December 2026
+
+D-013 remains active: merchant interviews are waived for now. The interview objective, questions, sample and thresholds in Section 9 are retained as dormant preparation only. No recruitment or interviews may be scheduled or conducted unless the founder separately lifts the waiver.
+
+P-60 remains controlling for provider diligence: no provider contact, API request, sandbox application or data exchange is authorized. The provider questions in Section 10 are preparation only. Counsel candidate research and the P-59 brief do not authorize an RFP, engagement or payment; separate founder approval remains required.
+
+The merchant-facing synthetic application prototype is not authorized. The completed P-11 synthetic allocation engine is a distinct component and does not change this gate. Real-data processing, provider integration, payment initiation, custody, settlement execution, funds movement, pilot and production remain NO-GO.
+
+This addendum supersedes any conflicting active-sequence wording in this assessment; it does not change D-013, P-60 or D-023.

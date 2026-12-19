@@ -796,3 +796,11 @@
 - **Changes:** Corrected provider tracker status-column alignment for P-001–P-008; clarified that the research plan is partially completed rather than wholly incomplete; separated completed P-58/P-60 desk work from outstanding customer, pricing, provider/API and legal verification; made the source-register and competitor-matrix snapshot chronology explicit.
 - **Disposition:** Recordkeeping and documentation only. No provider or counsel outreach, API test, customer validation, legal opinion or implementation authorization.
 - **Boundary:** D-013 interview waiver and D-023 synthetic-only boundary remain controlling.
+
+
+## D-087 — P-70 discovery and external-outreach gate alignment
+
+- **Date:** 19 December 2026.
+- **Source:** P-70 / NXP-MKT-004.
+- **Decision:** Treat the merchant interview guide/sample and provider/counsel question packs as dormant preparation only. D-013 interview waiver remains active. P-60 external provider outreach remains unauthorized without a separate explicit founder decision. Counsel RFP/engagement also requires separate founder approval. Merchant-facing synthetic application prototype remains separately unapproved under P-63.
+- **Boundary:** No external contact or implementation authorized. D-023 remains controlling.
