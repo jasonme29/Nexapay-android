@@ -68,7 +68,7 @@ class AuthController extends Controller
             ->where('email', mb_strtolower(trim($data['email'])))
             ->first();
 
-        if (!$user || !Hash::check($data['password'], $user->password) || $user->organization?->status !== 'active') {
+        if (!$user || !Hash::check($data['password'], $user->password) || $user->organization?->status !== 'active' || $user->status !== 'active') {
             throw ValidationException::withMessages([
                 'email' => ['The provided credentials are invalid.'],
             ]);
