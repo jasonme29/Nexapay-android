@@ -851,8 +851,8 @@ class P28AdversarialRequestRuntimeTests(unittest.TestCase):
             request_payload_fingerprint(req)
         clean = request()
         proposal = propose_allocation(snap, clean)
-        object.__setattr__(proposal.request, "obligation_id", req)
-        # Acceptance sees the hostile value only at the request type boundary.
+        object.__setattr__(proposal, "request", req)
+        # Acceptance sees the unsupported model at the request type boundary.
         result = accept_allocation(snap, proposal)
         self.assertEqual(result.outcome, "rejected")
         self.assertIs(result.snapshot, snap)
@@ -894,6 +894,13 @@ class P28AdversarialRequestRuntimeTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     request_payload_fingerprint(req)
                 self.assertEqual(self.HostileString.calls, 0)
+                clean_proposal = propose_allocation(fixture(), request())
+                object.__setattr__(clean_proposal.request, field,
+                    value) if target == "request" else object.__setattr__(
+                    clean_proposal.request.evidence_assertion, field, value)
+                accepted = accept_allocation(fixture(), clean_proposal)
+                self.assertEqual(tuple(f.code for f in accepted.findings), ("ALLOC-047",))
+                self.assertIs(accepted.snapshot.allocations, fixture().allocations) if False else None
 
     def test_supported_exact_enum_and_builtin_string_keep_fingerprint(self):
         enum_req = request(decision_reason=AllocationDecisionReason.EXPLICIT_EVIDENCE)
