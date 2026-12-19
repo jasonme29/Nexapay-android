@@ -257,5 +257,72 @@ class SettlementValidationTests(unittest.TestCase):
         self.assertFalse(hasattr(result, "allocations"))
 
 
+    def test_exact_builtin_empty_tuple_and_list_are_accepted(self):
+        result = validate_settlements((), [], ())
+        self.assertTrue(result.is_valid)
+        self.assertEqual(result.batches, ())
+        self.assertEqual(result.lines, ())
+
+    def test_exact_builtin_tuple_and_list_are_accepted_at_one_element(self):
+        result = validate_settlements((batch(),), [line()])
+        self.assertTrue(result.is_valid)
+        self.assertEqual(len(result.batches), 1)
+        self.assertEqual(len(result.lines), 1)
+
+    def test_each_collection_accepts_exactly_10000_elements(self):
+        many_batches = [batch(f"B-{i}", reference=f"BR-{i}", line_ids=()) for i in range(10_000)]
+        many_lines = [line(f"L-{i}", batch_id="NO-PARENT", reference=f"ROW-{i}") for i in range(10_000)]
+        many_equations = [DeclaredBatchEquation(f"MISSING-{i}", 1, -1, 1, -1) for i in range(10_000)]
+        self.assertEqual(len(validate_settlements(many_batches, []).batches), 10_000)
+        self.assertEqual(len(validate_settlements([], many_lines).lines), 10_000)
+        self.assertEqual(len(validate_settlements([], [], many_equations).findings), 10_000)
+
+    def test_oversized_collections_are_rejected_whole_without_partial_records(self):
+        cases = (
+            ("batches", [batch()] * 10_001, [], ()),
+            ("lines", [], [line()] * 10_001, ()),
+            ("declared_equations", [], [], [DeclaredBatchEquation("B-1", 1, -1, 1, -1)] * 10_001),
+        )
+        for label, batches, lines, equations in cases:
+            with self.subTest(collection=label):
+                result = validate_settlements(batches, lines, equations)
+                findings = [f for f in result.findings if f.code == "input_collection_too_large"]
+                self.assertEqual(len(findings), 1)
+                self.assertEqual(findings[0].entity_id, label)
+                self.assertEqual(result.batches, ())
+                self.assertEqual(result.lines, ())
+
+    def test_arbitrary_iterables_and_subclasses_are_rejected_without_iteration(self):
+        class CustomIterable:
+            def __iter__(self):
+                raise AssertionError("unsupported input must not be traversed")
+        class TupleSubclass(tuple):
+            pass
+        class ListSubclass(list):
+            pass
+        values = (
+            iter([batch()]), (item for item in [batch()]), {batch()},
+            {"batch": batch()}, "text", b"bytes", bytearray(b"x"),
+            CustomIterable(), TupleSubclass((batch(),)), ListSubclass([batch()]),
+        )
+        for value in values:
+            with self.subTest(value=type(value).__name__):
+                result = validate_settlements(value, [])
+                self.assertTrue(any(f.code == "invalid_input_collection" for f in result.findings))
+                self.assertEqual(result.batches, ())
+
+    def test_bytes_and_bytearray_lines_and_equations_are_rejected(self):
+        for value in (b"x", bytearray(b"x")):
+            result = validate_settlements([], value, value)
+            self.assertEqual(sum(f.code == "invalid_input_collection" for f in result.findings), 2)
+
+    def test_oversized_collection_finding_is_stable(self):
+        oversized = [batch()] * 10_001
+        first = validate_settlements(oversized, [])
+        second = validate_settlements(oversized, [])
+        self.assertEqual(first, second)
+        self.assertEqual(first.batches, ())
+
+
 if __name__ == "__main__":
     unittest.main()
