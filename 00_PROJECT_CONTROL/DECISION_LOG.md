@@ -357,3 +357,15 @@
 - **Scope review:** Only the three D-040-authorized executable files changed; remaining changes were directly related documentation and project-control updates.
 - **Disposition:** P-26 closed and merged. This does not constitute independent security certification, legal/accounting approval, provider validation or production readiness.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs; no real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
+
+
+## D-045 — P-28 allocation request runtime subclass hardening authorization
+
+- **Date:** 19 December 2026
+- **Founder decision:** Approved NXP-PROT-045 v0.1 exactly as proposed; implementation authorized.
+- **Source finding:** P27-01 (medium), documented in NXP-PROT-044 v0.1.
+- **Authorized executable files:** `12_SYNTHETIC_PROTOTYPE/allocation_validation.py`, `12_SYNTHETIC_PROTOTYPE/allocation_engine.py`, and `12_SYNTHETIC_PROTOTYPE/test_allocation.py` only.
+- **Required contract:** Exact `AllocationRequest` and `EvidenceAssertion` runtime types; reject model subclasses and string subclasses before custom attribute/equality/hash behavior; preserve exact built-in `"explicit_evidence"` and exact `AllocationDecisionReason.EXPLICIT_EVIDENCE`; map unsupported types to deterministic `ALLOC-047`; retain `ALLOC-046` for malformed ordinary fields; preserve invalid-request markers, controlled direct-fingerprint failure and exact snapshot identity on acceptance rejection.
+- **Exclusions:** No allocation policy, evidence authority, settlement, amount, correction, replay or product-system scope change. No dependencies, workflows, APIs, UI, persistence, network, provider integrations, payment initiation, custody, settlement, funds movement, pilot or production.
+- **Merge:** Implementation approval does not authorize merging the implementation PR; separate founder approval remains required.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
