@@ -11,7 +11,7 @@ from allocation_models import (
     AllocationResult, AllocationSnapshot,
 )
 from allocation_validation import (active_allocations, validate_snapshot, request_payload_fingerprint,
-                                   _well_formed_request)
+                                   _well_formed_request, request_runtime_issue)
 
 
 _INVALID_SNAPSHOT_FINGERPRINT = "INVALID_SNAPSHOT"
@@ -58,11 +58,11 @@ def _invalid_proposal(snapshot: object, request: AllocationRequest,
                               _payload_fingerprint(request), None, None, findings)
 
 
-def _invalid_request_proposal(request: AllocationRequest) -> AllocationProposal:
-    finding = AllocationFinding(
-        "error", "ALLOC-046", "request",
-        "Allocation request or nested evidence assertion has malformed runtime fields."
-    )
+def _invalid_request_proposal(request: AllocationRequest, code: str = "ALLOC-046") -> AllocationProposal:
+    message = ("Allocation request contains an unsupported runtime type."
+               if code == "ALLOC-047" else
+               "Allocation request or nested evidence assertion has malformed runtime fields.")
+    finding = AllocationFinding("error", code, "request", message)
     return AllocationProposal(request, _INVALID_REQUEST_FINGERPRINT,
                               _INVALID_REQUEST_FINGERPRINT, None, None, (finding,))
 
@@ -129,8 +129,11 @@ def _base_findings(snapshot: AllocationSnapshot, request: AllocationRequest) -> 
 def propose_allocation(snapshot: AllocationSnapshot, request: AllocationRequest) -> AllocationProposal:
     if not isinstance(request, AllocationRequest):
         raise TypeError("request must be an AllocationRequest")
+    runtime_issue = request_runtime_issue(request)
+    if runtime_issue is not None:
+        return _invalid_request_proposal(request, runtime_issue)
     if not _well_formed_request(request):
-        return _invalid_request_proposal(request)
+        return _invalid_request_proposal(request, "ALLOC-046")
     validation = validate_snapshot(snapshot)
     if validation.has_errors:
         return _invalid_proposal(snapshot, request, validation.findings)
@@ -204,11 +207,13 @@ def accept_allocation(snapshot: AllocationSnapshot, proposal: AllocationProposal
         return AllocationResult("rejected", snapshot if isinstance(snapshot, AllocationSnapshot) else AllocationSnapshot(),
                                 None, None, None, None, (finding,))
 
-    if not _well_formed_request(proposal.request):
-        finding = AllocationFinding(
-            "error", "ALLOC-046", "request",
-            "Allocation request or nested evidence assertion has malformed runtime fields."
-        )
+    runtime_issue = request_runtime_issue(proposal.request)
+    if runtime_issue is not None or not _well_formed_request(proposal.request):
+        code = runtime_issue or "ALLOC-046"
+        message = ("Allocation request contains an unsupported runtime type."
+                   if code == "ALLOC-047" else
+                   "Allocation request or nested evidence assertion has malformed runtime fields.")
+        finding = AllocationFinding("error", code, "request", message)
         return AllocationResult("rejected", snapshot, proposal, None, None, None, (finding,))
 
     validation = validate_snapshot(snapshot)

@@ -7,8 +7,8 @@ from collections import Counter
 from dataclasses import asdict, dataclass
 
 from allocation_models import (
-    AllocationEntry, AllocationFinding, AllocationRequest, AllocationSnapshot, EvidenceAssertion, LineEligibility,
-    PaymentObligation, SyntheticEvidenceRecord,
+    AllocationDecisionReason, AllocationEntry, AllocationFinding, AllocationRequest, AllocationSnapshot,
+    EvidenceAssertion, LineEligibility, PaymentObligation, SyntheticEvidenceRecord,
 )
 from settlement_models import SettlementBatch, SettlementLine
 from settlement_validation import validate_settlements
@@ -54,7 +54,7 @@ def _valid_int(value: object, *, optional: bool = False, minimum: int = 0) -> bo
 
 def _request_text(value: object, *, optional: bool = False) -> bool:
     return ((optional and value is None)
-            or (isinstance(value, str) and bool(str.strip(value))))
+            or (type(value) is str and bool(str.strip(value))))
 
 
 def _request_currency(value: object) -> bool:
@@ -62,9 +62,40 @@ def _request_currency(value: object) -> bool:
             and value.isalpha() and value == value.upper())
 
 
+def request_runtime_issue(request: object) -> str | None:
+    """Classify unsupported runtime types without invoking subclass behavior."""
+    if type(request) is not AllocationRequest:
+        return "ALLOC-047" if issubclass(type(request), AllocationRequest) else "ALLOC-046"
+
+    # Exact model type is established before reading any request field.
+    assertion = request.evidence_assertion
+    if type(assertion) is not EvidenceAssertion:
+        return "ALLOC-047" if issubclass(type(assertion), EvidenceAssertion) else "ALLOC-046"
+
+    request_text_fields = (
+        request.obligation_id, request.source_namespace, request.batch_id,
+        request.line_id, request.allocation_id, request.idempotency_key,
+        request.currency,
+    )
+    if request.supersedes_allocation_id is not None:
+        request_text_fields += (request.supersedes_allocation_id,)
+    assertion_text_fields = (
+        assertion.obligation_id, assertion.batch_id, assertion.line_id,
+        assertion.source_namespace, assertion.currency,
+        assertion.evidence_reference, assertion.assertion_basis,
+    )
+    if any(type(value) is not str and issubclass(type(value), str)
+           for value in request_text_fields + assertion_text_fields):
+        return "ALLOC-047"
+    reason = request.decision_reason
+    if type(reason) is not AllocationDecisionReason and issubclass(type(reason), str) and type(reason) is not str:
+        return "ALLOC-047"
+    return None
+
+
 def _well_formed_request(request: object) -> bool:
-    """Preflight request and nested assertion fields before hashing or decision logic."""
-    if not isinstance(request, AllocationRequest):
+    """Preflight exact model/runtime contracts before hashing or decision logic."""
+    if request_runtime_issue(request) is not None:
         return False
     if not all(_request_text(getattr(request, name)) for name in (
             "obligation_id", "source_namespace", "batch_id", "line_id",
@@ -77,11 +108,12 @@ def _well_formed_request(request: object) -> bool:
     if request.supersedes_allocation_id is not None and not _request_text(
             request.supersedes_allocation_id):
         return False
-    if not isinstance(request.decision_reason, str) or request.decision_reason != "explicit_evidence":
+    reason = request.decision_reason
+    if not ((type(reason) is str and reason == "explicit_evidence")
+            or (type(reason) is AllocationDecisionReason
+                and reason is AllocationDecisionReason.EXPLICIT_EVIDENCE)):
         return False
     assertion = request.evidence_assertion
-    if not isinstance(assertion, EvidenceAssertion):
-        return False
     if not all(_request_text(getattr(assertion, name)) for name in (
             "obligation_id", "batch_id", "line_id", "source_namespace",
             "evidence_reference")):
@@ -90,7 +122,7 @@ def _well_formed_request(request: object) -> bool:
         return False
     if type(assertion.obligation_record_version) is not int or assertion.obligation_record_version < 1:
         return False
-    return (isinstance(assertion.assertion_basis, str)
+    return (type(assertion.assertion_basis) is str
             and assertion.assertion_basis == "synthetic_explicit_reference")
 
 
