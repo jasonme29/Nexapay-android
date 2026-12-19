@@ -2,7 +2,7 @@
 
 **Document ID:** NXP-PROT-057 v0.1  
 **Date:** 19 December 2026  
-**Status:** Prepared under standing founder delegation D-054  
+**Status:** IMPLEMENTED ON P-35 PR BRANCH — VERIFICATION PENDING  
 **Source:** P33-01, NXP-PROT-056 v0.1  
 **Baseline:** P-32 merge commit `37bd68b9de287529202b05aecd850f4b2c955257`
 
@@ -48,4 +48,4 @@ No real financial data, external records, integrations, authentication, APIs, da
 
 ## 6. Governance
 
-D-054 is the standing founder delegation for routine in-scope implementation and verified merges; no repeated approval is required. D-023 remains controlling and no scope expansion is authorized.
+D-054 is the standing founder delegation for routine in-scope implementation and verified merges; no repeated approval is required. P-35 implements this proposal; the resulting PR remains subject to exact-head CI and second-pass review. D-023 remains controlling and no scope expansion is authorized.
