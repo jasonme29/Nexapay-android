@@ -763,3 +763,11 @@
 - **Source:** P-62 / NXP-PRD-003 v0.1, internal consistency and testability review.
 - **Changes:** NXP-PRD-001 now defines P0/P1/P2 as relative requirement priorities only; distinguishes the completed P-11 engine, unapproved merchant-facing synthetic application prototype, unapproved real-data pilot and unapproved production; removes “MVP” as an authorization term; reframes NFR-007 as a provisional performance hypothesis requiring a documented workload and baseline; and corrects the stale Stage 6–7 sequencing statement to refer to existing draft artifacts.
 - **Disposition:** Documentation-only clarification. No product scope or implementation is approved. P-11 remains separate from the merchant-facing PRD. D-023, D-027, D-054 and D-081 remain controlling.
+
+
+## D-083 — P-65 Stage 6–8 design clarification
+
+- **Date:** 19 December 2026.
+- **Source:** P-64 / NXP-DES-002 v0.1.
+- **Changes:** Stage 6 now labels synthetic provider import as dormant until separate merchant-facing prototype authorization and qualifies import/storage behavior as a future target only. Stage 7 requires the actual source currency code rather than hardcoding ETB. Stage 8 explicitly distinguishes the completed D-027 P-11 synthetic engine from the unapproved merchant-facing application prototype.
+- **Disposition:** Documentation-only. No application, UI, backend, schema, persistence or prototype scope is authorized. D-023, D-027, D-081 and D-082 remain controlling.
