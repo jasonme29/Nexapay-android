@@ -804,3 +804,12 @@
 - **Source:** P-70 / NXP-MKT-004.
 - **Decision:** Treat the merchant interview guide/sample and provider/counsel question packs as dormant preparation only. D-013 interview waiver remains active. P-60 external provider outreach remains unauthorized without a separate explicit founder decision. Counsel RFP/engagement also requires separate founder approval. Merchant-facing synthetic application prototype remains separately unapproved under P-63.
 - **Boundary:** No external contact or implementation authorized. D-023 remains controlling.
+
+
+## D-088 — P-71 counsel candidate public-source refresh
+
+- **Date:** 19 December 2026.
+- **Source:** P-71 / NXP-LGL-004 and current public firm/practitioner pages.
+- **Changes:** Updated DABLO's public role title and contact route; updated Tilahun Weldie's status at Aman & Partners from Principal Associate to Partner; distinguished directory-listed direct contact from official firm contact routes; refreshed Million Alemu & Partners' official fintech-practice and contact references.
+- **Disposition:** Public-source research only. No RFP, email, call, conflict check, engagement, fee negotiation or legal opinion.
+- **Boundary:** D-023 and D-087 remain controlling; counsel outreach still requires separate founder approval.
