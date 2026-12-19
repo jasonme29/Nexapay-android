@@ -77,6 +77,6 @@ No real financial data, external records, provider integrations, authentication,
 
 ## 7. Approval boundary
 
-This document is a proposal only. Founder explicitly approved NXP-PROT-053 v0.1 on 19 December 2026. Implementation is authorized only within the files, runtime contract, rejection behavior and tests above. A later implementation PR still requires separate explicit merge authorization.
+This document records the approved implementation scope. Founder explicitly approved NXP-PROT-053 v0.1 on 19 December 2026. Implementation is authorized only within the files, runtime contract, rejection behavior and tests above. A later implementation PR still requires separate explicit merge authorization.
 
 D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No claims of real-world financial validity, security assurance, provider acceptance, legal/accounting compliance or production readiness.
