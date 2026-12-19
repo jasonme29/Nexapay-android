@@ -633,3 +633,26 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Intentional exclusions:** Fee distribution, refunds/reversals, late/out-of-order events, manual overrides and aggregate-line splitting remain unsupported; no provider-specific semantics are inferred.
 - **Next:** P-53 test-only proposal limited to test_allocation.py.
 - **Boundary:** D-023 remains controlling; D-054 applies.
+
+
+## P-53 — P-10 multi-batch/multi-line scenario test proposal — IMPLEMENTED
+
+- Artifact: 12_SYNTHETIC_PROTOTYPE/P53_P10_SCENARIO_TEST_PROPOSAL.md (NXP-PROT-080 v0.1).
+- Scope: test-only addition in test_allocation.py.
+- P-54 adds end-to-end coverage for P-10 S-02 and S-01; no production code changed.
+
+## P-54 — P-10 scenario coverage tests — IMPLEMENTED; VERIFICATION IN PROGRESS
+
+- Source: P52-01/P52-02; scope NXP-PROT-080 v0.1.
+- Executable change: only 12_SYNTHETIC_PROTOTYPE/test_allocation.py.
+- Tests: one obligation partially allocated across two batches; two obligations independently allocated to two lines in one batch.
+- Focused/full CI, exact-head verification and second-pass review pending.
+- Boundary: D-023/D-054 remain controlling.
+
+
+## P-54 — P-10 scenario coverage tests — IMPLEMENTED; INITIAL CI PASSED; FINAL PR-HEAD CI PENDING
+
+- PR #50 branch p54-p10-allocation-scenario-coverage.
+- Exact code/test-head run #212 passed 226/226 on 8fb49251b1e4a9cfaeeaee5d86ac91199f672eee.
+- Second-pass review confirms one authorized executable file and five related documentation/project-control files only.
+- Final documentation-refresh CI pending.

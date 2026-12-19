@@ -1438,5 +1438,105 @@ class P49AllocationConstructorRuntimeTests(unittest.TestCase):
                          "explicit_evidence")
 
 
+
+
+
+
+class P54P10ScenarioCoverageTests(unittest.TestCase):
+    def test_one_obligation_can_receive_partial_allocations_across_two_batches(self):
+        base = fixture(eligible=1000, allocatable=600, amount=600)
+        second_batch = SettlementBatch("B-2", "SRC-A", "BATCH-2", "ETB", ("L-2",))
+        second_line = SettlementLine("L-2", "B-2", "SRC-A", "ROW-2",
+                                     "payment", 400, "ETB")
+        second_eligibility = LineEligibility("L-2", "B-2", "SRC-A", "ETB",
+                                             400, "eligible")
+        second_evidence = SyntheticEvidenceRecord(
+            "ER-2", "SRC-A", "SYNTH-EVIDENCE-2", "synthetic_fixture",
+            "PAY-1", 1, "B-2", "L-2", "ETB")
+        snapshot = replace(
+            base,
+            batches=base.batches + (second_batch,),
+            lines=base.lines + (second_line,),
+            line_eligibilities=base.line_eligibilities + (second_eligibility,),
+            evidence_records=base.evidence_records + (second_evidence,),
+        )
+
+        first = accept_allocation(
+            snapshot,
+            propose_allocation(snapshot, request(
+                600, allocation_id="A-1", idempotency_key="KEY-1")))
+        self.assertTrue(first.accepted, first.findings)
+
+        second_request = request(
+            400, batch_id="B-2", line_id="L-2",
+            allocation_id="A-2", idempotency_key="KEY-2",
+            evidence_assertion=EvidenceAssertion(
+                "PAY-1", "B-2", "L-2", "SRC-A", "ETB", 1,
+                "SYNTH-EVIDENCE-2"),
+        )
+        proposal = propose_allocation(first.snapshot, second_request)
+        self.assertEqual(proposal.obligation_remaining_before_minor, 400)
+        self.assertEqual(proposal.line_remaining_before_minor, 400)
+        second = accept_allocation(first.snapshot, proposal)
+
+        self.assertTrue(second.accepted, second.findings)
+        self.assertEqual(len(second.snapshot.allocations), 2)
+        self.assertEqual(second.obligation_remaining_minor, 0)
+        self.assertEqual(second.line_remaining_minor, 0)
+        self.assertEqual(
+            [(entry.batch_id, entry.line_id, entry.amount_minor)
+             for entry in second.snapshot.allocations],
+            [("B-1", "L-1", 600), ("B-2", "L-2", 400)],
+        )
+
+    def test_two_obligations_allocate_independently_to_two_lines_in_one_batch(self):
+        base = fixture()
+        second_obligation = PaymentObligation(
+            "PAY-2", "SRC-A", "ETB", 500, 500, "eligible", "SYNTH-PAY-2")
+        updated_batch = replace(base.batches[0], line_ids=("L-1", "L-2"))
+        second_line = SettlementLine("L-2", "B-1", "SRC-A", "ROW-2",
+                                     "payment", 500, "ETB")
+        second_eligibility = LineEligibility(
+            "L-2", "B-1", "SRC-A", "ETB", 500, "eligible")
+        second_evidence = SyntheticEvidenceRecord(
+            "ER-2", "SRC-A", "SYNTH-EVIDENCE-2", "synthetic_fixture",
+            "PAY-2", 1, "B-1", "L-2", "ETB")
+        snapshot = replace(
+            base,
+            obligations=base.obligations + (second_obligation,),
+            batches=(updated_batch,),
+            lines=base.lines + (second_line,),
+            line_eligibilities=base.line_eligibilities + (second_eligibility,),
+            evidence_records=base.evidence_records + (second_evidence,),
+        )
+
+        first = accept_allocation(
+            snapshot,
+            propose_allocation(snapshot, request(
+                1000, allocation_id="A-1", idempotency_key="KEY-1")))
+        self.assertTrue(first.accepted, first.findings)
+
+        second_request = request(
+            500, obligation_id="PAY-2", batch_id="B-1", line_id="L-2",
+            allocation_id="A-2", idempotency_key="KEY-2",
+            evidence_assertion=EvidenceAssertion(
+                "PAY-2", "B-1", "L-2", "SRC-A", "ETB", 1,
+                "SYNTH-EVIDENCE-2"),
+        )
+        second = accept_allocation(
+            first.snapshot, propose_allocation(first.snapshot, second_request))
+
+        self.assertTrue(second.accepted, second.findings)
+        self.assertEqual(len(second.snapshot.allocations), 2)
+        self.assertEqual(
+            [(entry.obligation_id, entry.batch_id, entry.line_id, entry.amount_minor)
+             for entry in second.snapshot.allocations],
+            [("PAY-1", "B-1", "L-1", 1000),
+             ("PAY-2", "B-1", "L-2", 500)],
+        )
+        self.assertEqual(second.obligation_remaining_minor, 0)
+        self.assertEqual(second.line_remaining_minor, 0)
+
+
 if __name__ == "__main__":
     unittest.main()

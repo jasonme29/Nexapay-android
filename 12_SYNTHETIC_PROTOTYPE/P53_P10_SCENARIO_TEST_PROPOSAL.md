@@ -2,7 +2,7 @@
 
 **Document ID:** NXP-PROT-080 v0.1  
 **Date:** 19 December 2026  
-**Status:** Prepared under standing delegation D-054  
+**Status:** IMPLEMENTED; INITIAL EXACT-HEAD CI PASSED; FINAL DOCUMENTATION-REFRESH CI PENDING  
 **Source:** P52-01 and P52-02 / NXP-PROT-079 v0.1.
 
 ## 1. Objective
