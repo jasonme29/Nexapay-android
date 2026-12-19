@@ -275,3 +275,16 @@
 - **Verification:** PR #18 head `62c3b6b7bde509a4119e8ba0ecae0de0e1bb5634`; GitHub Actions run #86 (`50466749823`) passed the full suite: 164 passed, 0 failed, Ubuntu / CPython 3.12.16.
 - **Reports:** `12_SYNTHETIC_PROTOTYPE/P22_IMPLEMENTATION_REPORT.md` and `P22_TEST_RESULTS.md`.
 - **Boundaries:** D-023 remains controlling. Offline, local, in-memory, invented synthetic data only. No real data, imports, persistence, database, API, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, custody, settlement, funds movement, pilot or production. Preserve all 12 systems and 136 feature IDs.
+
+
+## D-036 — P-23 bounded settlement validator input contract (PROPOSED)
+
+- **Date:** 19 December 2026
+- **Status:** PROPOSAL ONLY; founder decision pending.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P23_BOUNDED_SETTLEMENT_INPUT_CONTRACT_PROPOSAL.md` (NXP-PROT-036 v0.1).
+- **Source:** P21-02 in NXP-PROT-033: arbitrary iterable inputs are eagerly materialized and may be infinite or excessively large.
+- **Decision requested:** Accept exact built-in tuple/list containers only; reject arbitrary iterables, iterators, sets, mappings, strings/bytes, and subclasses; enforce maximum 10,000 elements independently for batches, lines and declared equations before traversal; reject oversized collections whole with stable `input_collection_too_large`; retain `invalid_input_collection` for unsupported types.
+- **Proposed executable files:** `12_SYNTHETIC_PROTOTYPE/settlement_validation.py` and `test_settlement.py` only, plus directly related docs/reports.
+- **Safeguards:** Preserve current bounded-input diagnostics, valid-element preservation, duplicate retention, deterministic output and all existing finding codes. No broad exception swallowing.
+- **Founder approval required before executable changes.**
+- **Boundary:** D-023 remains controlling; offline, local, in-memory, invented synthetic data only. No real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
