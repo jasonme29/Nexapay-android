@@ -549,3 +549,14 @@
 - **Tests:** Adversarial coverage for hostile snapshot/record subclasses, nested assertion, tuple iteration, string methods, hostile request `__class__`, request subclasses and snapshot fallback.
 - **Execution:** D-054 standing delegation applies through CI, second-pass review and verified merge.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
+
+
+## D-062 — P-39 verified implementation and merge closure
+
+- **Date:** 19 December 2026
+- **PR:** #36 squash-merged as `0999fca2527af9622a1c27e9a878b9b70339fbdb`.
+- **Exact PR-head CI:** Run #180 (`50494157939`) passed 206/206 on `c135656b83921f8f7c3608d57d3f8e9c6dd66cd1`.
+- **Post-merge CI:** Run #181 (`50494214132`) passed 206/206 on the merge commit.
+- **Scope:** Three authorized executable files and five directly related documentation/project-control files; second-pass review confirmed no unrelated executable changes.
+- **Disposition:** P37-01 and P37-02 closed. P-40 adversarial review proceeds under D-054.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
