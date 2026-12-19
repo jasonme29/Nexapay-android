@@ -59,6 +59,9 @@ class AuthenticationTest extends TestCase
         $this->withToken($token)->postJson('/api/v1/auth/logout')
             ->assertOk();
 
+        // Each real HTTP request gets a fresh guard instance; reset the test app's cached guard.
+        app('auth')->forgetGuards();
+
         $this->withToken($token)->getJson('/api/v1/auth/me')
             ->assertUnauthorized();
     }
