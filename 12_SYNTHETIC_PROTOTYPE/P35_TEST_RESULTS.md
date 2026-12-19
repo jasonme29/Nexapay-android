@@ -2,7 +2,7 @@
 
 **Document ID:** NXP-PROT-059 v0.1  
 **Date:** 19 December 2026  
-**Status:** VERIFICATION PENDING
+**Status:** INITIAL EXACT-HEAD CI PASSED; FINAL DOCUMENTATION-REFRESH CI PENDING
 
 ## Required checks
 - Focused allocation test module.
@@ -11,6 +11,13 @@
 - Second-pass source/diff review confirming only the two approved executable files changed plus directly related documentation.
 - Verify P-28 `ALLOC-046`/`ALLOC-047`, P-30 exact proposal guard and P-32 metadata behavior remain unchanged.
 
-No passing result is claimed until the exact PR-head workflow completes successfully.
+## Verified result
+- GitHub Actions run #168 (`50493018231`) passed on exact PR head `7802eaf2bf01fb8f7743f37465ac57d2e1842354`.
+- Complete synthetic-prototype suite: **195 tests, 0 failures, 0 errors**, Ubuntu / CPython 3.12.16.
+- New hostile `__class__` property regression and plain unrelated-value regression passed.
+- Existing request-subclass `ALLOC-047` regression passed; P-28/P-30/P-32 coverage remained green.
+- Second-pass compare confirms exactly seven changed files: two authorized executable files and five directly related documentation/project-control files. No other executable paths changed.
+
+A final documentation-only refresh is pending; its resulting exact PR-head CI will be recorded before merge.
 
 D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
