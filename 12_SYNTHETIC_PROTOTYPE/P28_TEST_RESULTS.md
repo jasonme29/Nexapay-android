@@ -2,11 +2,12 @@
 
 **Document ID:** NXP-PROT-047 v0.1  
 **Implementation PR:** #25  
-**Exact tested head:** `27eb819dd146f113a9b2da5d7550b8523937e29c`
+**Executable/test snapshot:** `27eb819dd146f113a9b2da5d7550b8523937e29c`  
+**Final documentation-updated PR head:** `9c3e134b35fb8b597861cacbeb8a1fd156e031e7`
 
 ## Final verification
 
-- GitHub Actions run: **#130** (`50472927532`)
+- GitHub Actions run: **#132** (`50473038569`) on the final documentation-updated PR head
 - Job: `unittest` (`155737428050`)
 - Environment: Ubuntu / CPython 3.12.16
 - Command: `python -m unittest discover -s 12_SYNTHETIC_PROTOTYPE -p "test_*.py" -v`
