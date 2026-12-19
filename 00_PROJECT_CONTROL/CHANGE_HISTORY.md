@@ -90,3 +90,8 @@ For every material update record version, date, editor/agent, artifacts, change,
 | P-64 Stage 6–8 consistency review | 19 Dec 2026 | AI assistant | NXP-DES-002; PR #60 | Internal cross-artifact review recorded two medium and two low findings across Stage 6–8. PR #60 merged as 227ac93ec51e3fe1f12dbc8da8152909eab92447. No existing design or executable files changed. | MERGED; REVIEW ONLY; D-023 retained |
 
 | P-65 Stage 6–8 design clarifications | 19 Dec 2026 | AI assistant | D-083; Stage 6 user journeys; Stage 7 design system; Stage 8 architecture | Clarified authorization of synthetic provider journey and import/storage target behavior, replaced hardcoded ETB display with actual record currency, and separated P-11 from merchant-facing prototype wording. Documentation-only; no implementation authorization. | DOCUMENTATION UPDATE; PR REVIEW PENDING; D-023 retained |
+
+
+| P-66 Stage 8–10 consistency review | 19 Dec 2026 | AI assistant | NXP-ARCH-SEC-002; PR #62 | Desk review of architecture, logical data model and threat model recorded one high, three medium and one low documentation finding. PR #62 merged as 2a4ad2d343b9386a9c2eb915a0aa4d008cb32dc0. Review only; no existing artifact or executable file changed. | MERGED; REVIEW ONLY; D-023 retained |
+
+| P-67 Stage 8–10 data integrity/security clarifications | 19 Dec 2026 | AI assistant | D-084; Stage 8 architecture; Stage 9 data model; Stage 10 threat model | Added tenant-consistent database constraint requirements, end-to-end data lifecycle matrix, data-copy inventory, per-threat risk ownership fields and evidence-based control status definitions. Documentation-only; no implementation authorization. | DOCUMENTATION UPDATE; PR REVIEW PENDING; D-023 retained |
