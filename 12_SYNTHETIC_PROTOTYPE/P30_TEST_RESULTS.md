@@ -29,3 +29,10 @@ The adversarial subclass cases assert zero hostile attribute/descriptor accesses
 The complete repository suite includes all existing reconciliation, settlement, allocation, correction, evidence, replay, malformed-snapshot and P-28 adversarial tests. No production behavior is exercised; all data are invented synthetic fixtures.
 
 D-023 remains controlling. Passing tests are not independent QA, security certification, legal/accounting approval or production readiness.
+
+
+## Exact PR-head verification
+
+- GitHub Actions run #147 (`50487469809`) passed on PR head `817233157865646796c0a0c8510d489ddfe234e5`.
+- Result: **185 tests, 185 passed, 0 failures, 0 errors**; Ubuntu / CPython 3.12.16.
+- A documentation-only verification-record refresh follows; a final run will verify the updated PR head.
