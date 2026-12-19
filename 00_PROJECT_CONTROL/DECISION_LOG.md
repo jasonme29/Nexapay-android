@@ -813,3 +813,12 @@
 - **Changes:** Updated DABLO's public role title and contact route; updated Tilahun Weldie's status at Aman & Partners from Principal Associate to Partner; distinguished directory-listed direct contact from official firm contact routes; refreshed Million Alemu & Partners' official fintech-practice and contact references.
 - **Disposition:** Public-source research only. No RFP, email, call, conflict check, engagement, fee negotiation or legal opinion.
 - **Boundary:** D-023 and D-087 remain controlling; counsel outreach still requires separate founder approval.
+
+
+## D-089 — P-72 public API and pricing evidence refresh
+
+- **Date:** 19 December 2026.
+- **Source:** P-72 / NXP-MKT-005; official AddisPay, Chapa and EthSwitch public materials.
+- **Changes:** Added source-register entries SRC-018–SRC-021; distinguished payment-initiation APIs from read-only merchant reconciliation data; recorded Chapa's public displayed pricing with caveats; left EthSwitch portal availability and third-party access UNKNOWN.
+- **Disposition:** Public-source desk research only. No API call, sandbox access, provider contact, partnership or commercial offer verified.
+- **Boundary:** D-013 and D-023 remain controlling; provider outreach requires separate explicit founder approval.

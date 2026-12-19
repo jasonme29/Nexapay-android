@@ -65,3 +65,10 @@ A provider's consumer app does not prove public API availability. A press releas
 - Counsel candidate conflict checks, proposals, fees and engagement: not completed; no firm contacted.
 
 Do not mark a workstream complete merely because a research plan, questionnaire or outreach template exists. Update this ledger only with dated evidence and a named source.
+
+
+## P-72 public API/pricing research update — 19 December 2026
+
+Completed a limited review of public AddisPay and Chapa developer documentation, Chapa's public pricing page, and EthSwitch's public merchant-portal statements. See P72_PUBLIC_API_AND_PRICING_EVIDENCE_REFRESH.md and SOURCE_REGISTER.md entries SRC-018–SRC-021.
+
+This closes only the task of recording the visible public documentation and pricing display. It does not close provider capability, third-party authorization, read-only data access, negotiated pricing, API/sandbox, legal or commercial verification. No external contact or API request occurred.

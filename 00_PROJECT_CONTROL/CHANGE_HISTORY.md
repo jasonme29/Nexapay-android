@@ -107,3 +107,6 @@ For every material update record version, date, editor/agent, artifacts, change,
 
 
 | P-71 counsel candidate public-source refresh | 19 Dec 2026 | AI assistant | NXP-LGL-004; counsel candidate shortlist; D-088 | Refreshed public firm/practitioner role, practice and contact information; corrected Tilahun Weldie's role to Partner and distinguished official general contact from directory-listed direct contact. No outreach or engagement occurred. | DOCUMENTATION UPDATE; PR REVIEW PENDING; D-023/D-087 retained |
+
+
+| P-72 public API and pricing evidence refresh | 19 Dec 2026 | AI assistant | NXP-MKT-005; SRC-018–SRC-021; competitor matrix; P-60 diligence plan; D-089 | Recorded public AddisPay/Chapa API documentation, Chapa displayed payment-acceptance pricing and EthSwitch merchant-portal statements. Distinguished payment APIs from read-only reconciliation data access. No API calls or provider contact. | DOCUMENTATION UPDATE; PR REVIEW PENDING; D-013/D-023 retained |
