@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
+use Throwable;
 
 class PaymentController extends Controller
 {
@@ -116,7 +117,7 @@ class PaymentController extends Controller
                 'provider_expires_at' => isset($checkout['expires_at']) ? $checkout['expires_at'] : null,
                 'updated_at' => now(),
             ]);
-        } catch (RuntimeException $exception) {
+        } catch (Throwable $exception) {
             DB::table('payment_intents')->where('id', $id)->update([
                 'status' => 'initialization_failed',
                 'safe_error' => mb_substr($exception->getMessage(), 0, 240),
@@ -177,7 +178,7 @@ class PaymentController extends Controller
         if (($event['event'] ?? null) === 'payment.success' && ($event['status'] ?? null) === 'success') {
             try {
                 $verified = $chapa->verify($event['chapa_reference'] ?? $reference);
-            } catch (RuntimeException) {
+            } catch (Throwable) {
                 return response()->json(['message' => 'Payment verification is temporarily unavailable.'], 503);
             }
 
