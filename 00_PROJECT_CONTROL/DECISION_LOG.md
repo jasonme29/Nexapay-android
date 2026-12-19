@@ -395,3 +395,15 @@
 - **Disposition:** P-28 implementation and merge gate closed. This does not constitute independent security certification, legal/accounting approval, provider validation or production readiness.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs; no real data, persistence, network, integrations, payment initiation, custody, settlement, funds movement, pilot or production.
 
+
+
+## D-048 — P-29 adversarial review of P-28
+
+- **Date:** 19 December 2026
+- **Classification:** INTERNAL ADVERSARIAL SOURCE REVIEW; DOCUMENTATION ONLY.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P29_ADVERSARIAL_REVIEW_OF_P28.md` (NXP-PROT-048 v0.1).
+- **Baseline:** P-28 squash merge commit `d65aaeed72aea6679e9b4daa9d1b3a3ed5857289`.
+- **Finding:** P29-01 — MEDIUM. `accept_allocation` checks `isinstance(proposal, AllocationProposal)` and reads `proposal.request` before establishing an exact proposal runtime type. A subclass can override attribute access or a request descriptor and raise before the P-28 request preflight executes.
+- **Disposition:** P-29 is documentation-only. No executable code, tests, workflows, dependencies or product behavior changed.
+- **Next:** Prepare P-30 narrow corrective implementation proposal for P29-01 only. No code changes until separately authorized.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs; no real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
