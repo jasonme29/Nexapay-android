@@ -159,7 +159,7 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - Proposed executable scope is limited to `settlement_validation.py` and `test_settlement.py`.
 - Approved under D-037 and implemented in `settlement_validation.py` with adversarial coverage in `test_settlement.py`.
 - GitHub Actions run #96 (`50467404286`) passed **171/171** on the implementation head; documentation-updated run #99 (`50467532847`) also passed **171/171** on Ubuntu / CPython 3.12.16. Final report/control-head run #102 (`50467590198`) passed **171/171** on the exact tested head.
-- Merge requires separate founder approval. D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
+- PR #19 was squash-merged to `main` as `17bf695848bbfe7d285296c2b6bff133ae47bf64` after separate founder approval. D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
 
 
 ## P-23 — bounded settlement validator inputs
