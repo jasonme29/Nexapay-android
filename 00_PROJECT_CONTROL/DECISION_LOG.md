@@ -570,3 +570,14 @@
 - **Required correction:** Safe exact runtime type dispatch and preflight of SettlementBatch, SettlementLine and DeclaredBatchEquation fields before any downstream operations; preserve exact tuple/list input contract, 10,000 cap and existing findings.
 - **Next:** P-42 proposal limited to `settlement_validation.py` and `test_settlement.py`; implement and merge under D-054.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
+
+
+## D-064 — P-42 settlement element runtime-contract corrective scope
+
+- **Date:** 19 December 2026
+- **Source:** P41-01, documented in NXP-PROT-066 v0.1.
+- **Scope:** P-42 / NXP-PROT-067 v0.1 authorizes executable changes only to `settlement_validation.py` and `test_settlement.py`.
+- **Required correction:** Exact SettlementBatch, SettlementLine and DeclaredBatchEquation types; preflight exact built-in text/currency/integer/tuple fields before any hashing, dictionary/set operations, comparisons, arithmetic, traversal or sorting.
+- **Compatibility:** Preserve P-23 exact built-in tuple/list outer containers, 10,000 cap, invalid_input_element, valid observation preservation, duplicate semantics, deterministic findings and all existing settlement behavior.
+- **Execution:** D-054 standing delegation applies through implementation, CI, second-pass review and verified merge.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs; no real data, integrations, payment initiation, custody, settlement, funds movement, pilot or production.

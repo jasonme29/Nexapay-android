@@ -532,3 +532,14 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Finding:** P41-01 MEDIUM — `validate_settlements` accepts model subclasses through `isinstance` and assumes model constructor validation remains authoritative; hostile subclasses or corrupted exact records can raise during dictionary, comparison or sorting operations.
 - **Next:** P-42 narrow proposal for exact settlement record types and runtime field validation, limited to `settlement_validation.py` and `test_settlement.py`.
 - **Boundary:** D-023 remains controlling; D-054 standing execution delegation applies.
+
+
+## P-42 — settlement element runtime-contract corrective proposal — PREPARED
+
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P42_SETTLEMENT_ELEMENT_RUNTIME_PROPOSAL.md` (NXP-PROT-067 v0.1).
+- **Source:** P41-01, NXP-PROT-066 v0.1.
+- **Executable scope:** `settlement_validation.py` and `test_settlement.py` only.
+- **Correction:** Exact model type dispatch and runtime field preflight for SettlementBatch, SettlementLine and DeclaredBatchEquation before hashing, traversal, arithmetic, comparisons or sorting.
+- **Compatibility:** Preserve P-23 exact tuple/list inputs, 10,000 cap, invalid_input_element behavior, duplicate preservation, deterministic sorting and existing settlement findings.
+- **Execution:** D-054 authorizes implementation, tests, review and verified merge without repeated approval.
+- **Boundary:** D-023 remains controlling; synthetic-only scope unchanged.
