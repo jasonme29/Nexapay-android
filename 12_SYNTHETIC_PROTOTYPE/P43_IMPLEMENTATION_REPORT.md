@@ -2,7 +2,7 @@
 
 **Document ID:** NXP-PROT-068 v0.1  
 **Date:** 19 December 2026  
-**Status:** IMPLEMENTED ON PR BRANCH — VERIFICATION PENDING  
+**Status:** IMPLEMENTED; INITIAL EXACT-HEAD CI PASSED; FINAL DOCUMENTATION-REFRESH CI PENDING  
 **Source:** P-42 / NXP-PROT-067 v0.1; P41-01 / NXP-PROT-066 v0.1.
 
 ## Implementation
@@ -23,7 +23,7 @@
 Only `settlement_validation.py` and `test_settlement.py` are executable changes. No settlement models, allocation files, dependencies, workflows, APIs, UI, persistence, network or other product-system files changed.
 
 ## Verification
-Focused and full-suite exact PR-head CI, post-merge CI and second-pass diff review are pending.
+GitHub Actions run #188 (`50494747438`) passed on exact code PR head `965c4dd0a3852a1f3f6a493c8dead4e00e2372e0`: **212 tests, 0 failures, 0 errors**, Ubuntu / CPython 3.12.16. All six new P-43 adversarial tests passed. Second-pass diff review confirms exactly seven changed files: two authorized executable files and five directly related documentation/project-control files. No other executable paths changed. A final documentation-only refresh will receive exact-head CI before merge.
 
 ## Boundary
 D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs. No real data, provider integrations, payment initiation, custody, settlement, funds movement, pilot or production.
