@@ -65,3 +65,6 @@ For every material update record version, date, editor/agent, artifacts, change,
 
 
 | P-20 proposal | 19 Dec 2026 | AI assistant | NXP-PROT-030; `P20_SYNTHETIC_EVIDENCE_RECORD_RESOLUTION_PROPOSAL.md`; project status and decision log draft D-032 | Prepared a bounded proposal for immutable typed synthetic evidence records and exact in-memory reference resolution, including trust limitations, migration, adversarial tests and verification gates. No executable code or tests changed. | PROPOSAL ONLY; FOUNDER APPROVAL REQUIRED BEFORE IMPLEMENTATION; D-023 retained |
+
+
+| P-20 authorization and implementation | 19 Dec 2026 | Founder / AI assistant | D-033; NXP-PROT-030 v0.1; allocation models, validator, engine and tests | Founder authorized the exact bounded P-20 proposal. Added immutable synthetic evidence records, exact source-scoped reference resolution, fail-closed relationship binding, historical assertion resolution and ordered snapshot fingerprinting. Verification and merge gates remain open. | IMPLEMENTATION AUTHORIZED; D-023 retained; MERGE NOT AUTHORIZED |
