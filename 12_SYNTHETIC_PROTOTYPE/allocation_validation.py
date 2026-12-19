@@ -7,7 +7,7 @@ from collections import Counter
 from dataclasses import asdict, dataclass
 
 from allocation_models import (
-    AllocationEntry, AllocationFinding, AllocationRequest, AllocationSnapshot, LineEligibility,
+    AllocationEntry, AllocationFinding, AllocationRequest, AllocationSnapshot, EvidenceAssertion, LineEligibility,
     PaymentObligation, SyntheticEvidenceRecord,
 )
 from settlement_models import SettlementBatch, SettlementLine
