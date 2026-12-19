@@ -898,7 +898,9 @@ class P28AdversarialRequestRuntimeTests(unittest.TestCase):
                 else:
                     object.__setattr__(req.evidence_assertion, field, value)
                 result = propose_allocation(fixture(), req)
+                repeated = propose_allocation(fixture(), req)
                 self.assertEqual(tuple(f.code for f in result.findings), ("ALLOC-047",))
+                self.assertEqual(result.findings, repeated.findings)
                 self.assertEqual(self.HostileString.calls, 0)
                 with self.assertRaises(ValueError):
                     request_payload_fingerprint(req)
