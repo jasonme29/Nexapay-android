@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\LedgerController;
 use App\Http\Controllers\Api\V1\StaffController;
 use Illuminate\Support\Facades\Route;
 
@@ -28,5 +29,11 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/staff', [StaffController::class, 'index']);
         Route::post('/staff/invitations', [StaffController::class, 'invite'])->middleware('throttle:10,1');
         Route::patch('/staff/{userId}/status', [StaffController::class, 'updateStatus']);
+
+        Route::get('/ledger/accounts', [LedgerController::class, 'accounts']);
+        Route::post('/ledger/accounts', [LedgerController::class, 'createAccount']);
+        Route::get('/ledger/transactions', [LedgerController::class, 'transactions']);
+        Route::get('/ledger/balances', [LedgerController::class, 'balances']);
+        Route::post('/ledger/journals', [LedgerController::class, 'postJournal']);
     });
 });
