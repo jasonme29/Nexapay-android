@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-16 review completed and P-17 corrective synthetic implementation completed; PR #12 full CI passed (148/148); merge approval pending.  
-**Next gate:** Founder review and separate merge approval for P-17 PR #12. After merge, prepare the next milestone proposal; do not expand beyond D-023.  
+**Current phase:** P-17 corrective synthetic implementation merged to main; P-18 adversarial review completed (documentation only).  
+**Next gate:** Review P-18 and authorize a narrowly scoped P-19 documentation-only contract clarification; do not expand beyond D-023.  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
