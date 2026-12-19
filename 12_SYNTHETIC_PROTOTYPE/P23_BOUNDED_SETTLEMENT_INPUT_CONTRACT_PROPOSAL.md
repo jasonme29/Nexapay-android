@@ -3,7 +3,7 @@
 **Document ID:** NXP-PROT-036  
 **Version:** 0.1  
 **Date:** 19 December 2026  
-**Status:** PROPOSAL — DOCUMENTATION ONLY; IMPLEMENTATION NOT YET AUTHORIZED  
+**Status:** APPROVED FOR LIMITED IMPLEMENTATION — founder approval received 19 December 2026  
 **Source finding:** NXP-PROT-033 P21-02 (MEDIUM)  
 **Baseline:** P-22 merged to `main` as `80286cd6d8ed8bcee6cc199530b34621419b4833`
 
