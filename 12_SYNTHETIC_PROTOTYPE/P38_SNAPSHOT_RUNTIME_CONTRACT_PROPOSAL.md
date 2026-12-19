@@ -2,7 +2,7 @@
 
 **Document ID:** NXP-PROT-062 v0.1  
 **Date:** 19 December 2026  
-**Status:** Prepared under standing founder delegation D-054  
+**Status:** IMPLEMENTED ON P-39 PR BRANCH — VERIFICATION PENDING  
 **Sources:** P37-01 and P37-02, NXP-PROT-061 v0.1  
 **Baseline:** P-35 merge commit `5618961866541fa09e0640e989d5b4842abe7825`
 
@@ -61,4 +61,4 @@ Run focused allocation tests and the complete synthetic-prototype suite. Verify 
 
 Preserve all existing allocation/settlement semantics and stable finding codes. No financial calculations, evidence authority, settlement determinations, external provider behavior, real data, imports, database, persistence, APIs, UI, authentication, network, cloud, payment initiation, custody, settlement, funds movement, pilot or production.
 
-Preserve all 12 product systems and 136 feature IDs. D-023 remains controlling. D-054 authorizes routine implementation, testing, documentation, review and verified merge without repeated approval.
+Preserve all 12 product systems and 136 feature IDs. D-023 remains controlling. P-39 implements this proposal. D-054 authorizes routine implementation, testing, documentation, review and verified merge without repeated approval.
