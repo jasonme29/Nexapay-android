@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-44 review is complete; P-45 cross-component integration review is in progress. P-32, P-35, P-39 and P-43 are implemented, merged and verified. Latest full-suite CI: 212/212 on P-43 PR head and post-merge commit.  
-**Next gate:** Complete P-45 integration review, then continue the bounded synthetic prototype roadmap under standing delegation D-054.  
+**Current phase:** P-57 post-prototype stage-gate reconciliation completed; P-56 confirmed the approved P-11 synthetic core has no outstanding coverage finding. The approved P-11 synthetic allocation scope and P-08 settlement validation are implemented, merged and verified. The latest verified executable suite is 226/226 (P-54 exact-head and post-merge CI); P-55 and P-56 were documentation-only reviews.  
+**Next gate:** The currently approved synthetic core has no outstanding P-11 coverage finding. Continue with Stage 1–3 evidence and feasibility work; do not infer customer validation, legal clearance, provider access or permission to process real data.  
 **Implementation authorization:** D-054 authorizes routine in-scope implementation, documentation, tests, CI, GitHub operations and verified PR merges without repeated approvals. D-023 remains controlling: offline, local, in-memory, invented synthetic data only; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
@@ -24,9 +24,9 @@
 | Security/privacy/operations | REQUIREMENTS AND DESIGN DRAFTS | No controls claimed implemented, tested or certified. |
 | Cross-stage readiness review | INTERNAL DESK REVIEW COMPLETED | NXP-REV-001 identifies blockers; not an independent audit. |
 | Implemented prototype | LIMITED SYNTHETIC ENGINE | P-01 through P-05, P-08 settlement grouping/validation, and P-11 allocation engine with P-13/P-15/P-17 corrections; Python standard library, offline, in-memory, invented records. |
-| Combined CI test evidence | 78 PASSED, 0 FAILED | GitHub Actions run 50398892476; commit `d0ec15a785fc531be7643e6b5c9b4bd9f1c56044`; CPython 3.12.16; 43 engine + 35 settlement tests. No independent QA. |
-| P-06 / P-07 | DOCUMENTATION ONLY | Conceptual settlement/event model and adversarial test specification; no settlement/allocation implementation. |
-| P-08 / P-09 | IMPLEMENTED; VERIFIED BY CI | Immutable in-memory batch/line models and validator; P-09 fixes verified in combined 78-test CI run. See NXP-PROT-013. |
+| Combined CI test evidence | 226 PASSED, 0 FAILED | P-54 exact-head run #214 and post-merge run #215; CPython 3.12.16. P-49 exact-head and post-merge runs passed 224/224 before P-54's two scenario tests. No independent QA. |
+| P-06 / P-07 | DOCUMENTATION ONLY | Conceptual event model and adversarial test specification; these artifacts are not runtime modules. P-08 settlement validation and P-11 synthetic allocation are implemented separately. |
+| P-08 / P-09 | IMPLEMENTED; VERIFIED BY CI | Immutable in-memory batch/line models and validator; P-09's original corrective closure passed the historical 78-test suite. The current 226-test baseline includes subsequent P-11 coverage. See NXP-PROT-013 and later milestone records. |
 | Integrations | NOT STARTED | No live integration or provider access. |
 | Production deployment | NOT STARTED | No production service. |
 | Licenses/approvals | NONE CONFIRMED | Must not be represented as obtained. |
@@ -52,7 +52,7 @@
 | 13 | iOS application | NOT STARTED |
 | 14 | Web dashboards and administration | NOT STARTED |
 | 15 | External integrations and partner certification | NOT STARTED |
-| 16 | Quality assurance and testing | AUTOMATED UNIT TESTS PASS (78/78); independent QA pending |
+| 16 | Quality assurance and testing | AUTOMATED SYNTHETIC UNIT TESTS PASS (226/226); independent QA pending |
 | 17 | Deployment and production operations | NOT STARTED |
 | 18 | Pilot, launch and continuous improvement | NOT STARTED |
 
@@ -664,3 +664,13 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - Result: No new finding in the currently approved P-11 core scope. P-54 closes the remaining multi-batch/multi-line scenario gaps; exact-head and post-merge CI each passed 226/226.
 - Intentional exclusions remain unchanged: provider-specific semantics, fees, accounting, refunds/reversals, late-event processing, manual override, persistence, network and integrations.
 - Boundary: D-023 remains controlling; D-054 applies.
+
+
+## P-57 — post-prototype stage-gate and status reconciliation — COMPLETED
+
+- **Artifact:** `11_READINESS_REVIEW/P57_POST_PROTOTYPE_STAGE_GATE_RECONCILIATION.md` (NXP-REV-002 v0.1).
+- **Purpose:** Reconcile the historical pre-prototype readiness documents with the later founder decisions D-027 and D-054, and the verified P-49/P-54 implementation evidence.
+- **Result:** The synthetic-only prototype is authorized and complete within its narrow scope; the older NXP-REV-001/NXP-CLP-001 statements that no synthetic prototype was authorized are historical and superseded only to that extent. Their real-data, legal, security, provider and production blockers remain open.
+- **Current next work:** Stage 1 customer discovery remains unvalidated (interviews waived for now under D-013); Stage 2 is desk research only; Stage 3 requires qualified Ethiopian legal/privacy review. No further P-11 core code expansion is justified by the current P-56 review.
+- **Verification:** Documentation-only; no executable changes. P-54 exact-head and post-merge CI each passed 226/226.
+- **Boundary:** D-023 and D-054 remain controlling.

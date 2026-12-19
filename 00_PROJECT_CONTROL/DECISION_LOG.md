@@ -706,3 +706,13 @@
 - P-54 closes the two missing positive scenario topologies: one obligation across multiple batches and multiple obligations/lines within one batch.
 - Intentional exclusions remain out of scope and require separate provider/accounting decisions before any future implementation.
 - Boundary: D-023 remains controlling; D-054 standing delegation applies. Preserve all 12 systems and 136 feature IDs.
+
+
+## D-077 — P-57 post-prototype stage-gate reconciliation
+
+- **Date:** 19 December 2026.
+- **Review:** P-57 / NXP-REV-002 v0.1, documentation-only reconciliation of the pre-prototype readiness review, closure packet, current status, D-027/D-054 and P-49/P-54/P-56 evidence.
+- **Decision record:** D-027 approved only the bounded synthetic P-11 scope; D-054 later authorized routine in-scope implementation, tests, review and verified merges. P-49 and P-54 are merged and verified; P-54 exact-head and post-merge CI each passed 226/226.
+- **Correction:** NXP-REV-001 and NXP-CLP-001 remain valid historical reviews, but their statements that no synthetic prototype was authorized are superseded by D-027. Their restrictions on real-data use, provider integration, production, legal/privacy clearance and independent specialist reviews remain unchanged.
+- **Next-stage disposition:** P-11 approved synthetic core has no outstanding P-56 coverage finding. Customer discovery remains unvalidated; interviews remain waived for now under D-013. Stage 2 is desk research only; Stage 3 legal/privacy review remains open. No real data, integrations, payment initiation, custody, settlement execution, funds movement, pilot or production is authorized.
+- **Boundary:** D-023 remains controlling; preserve all 12 systems and 136 feature IDs.
