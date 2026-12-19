@@ -2,7 +2,7 @@ import unittest
 from dataclasses import replace
 
 from allocation_models import (
-    AllocationEntry, AllocationRequest, AllocationSnapshot, LineEligibility, PaymentObligation,
+    AllocationEntry, AllocationRequest, AllocationSnapshot, EvidenceAssertion, LineEligibility, PaymentObligation,
 )
 from allocation_engine import accept_allocation, propose_allocation, snapshot_fingerprint, _payload_fingerprint
 from allocation_validation import validate_snapshot
@@ -23,13 +23,58 @@ def fixture(eligible=1000, allocatable=1000, amount=1000, original=1000):
 def request(amount=500, **overrides):
     values = dict(obligation_id="PAY-1", source_namespace="SRC-A",
                   batch_id="B-1", line_id="L-1", amount_minor=amount,
-                  currency="ETB", evidence_reference="SYNTH-EVIDENCE-1",
+                  currency="ETB", evidence_assertion=EvidenceAssertion(
+                      "PAY-1", "B-1", "L-1", "SRC-A", "ETB", 1, "SYNTH-EVIDENCE-1"),
                   allocation_id="A-1", idempotency_key="KEY-1")
     values.update(overrides)
     return AllocationRequest(**values)
 
 
 class AllocationModelTests(unittest.TestCase):
+    def test_unknown_decision_reason_code_rejected(self):
+        with self.assertRaises(ValueError):
+            request(decision_reason="free-form explanation")
+
+    def test_accepted_entry_preserves_obligation_record_version(self):
+        base = fixture()
+        obligation = replace(base.obligations[0], record_version=7)
+        snapshot = replace(base, obligations=(obligation,))
+        assertion = EvidenceAssertion("PAY-1", "B-1", "L-1", "SRC-A", "ETB", 7, "SYNTH-EVIDENCE-7")
+        accepted = accept_allocation(snapshot, propose_allocation(snapshot, request(evidence_assertion=assertion)))
+        self.assertTrue(accepted.accepted, accepted.findings)
+        self.assertEqual(accepted.entry.obligation_record_version, 7)
+        self.assertEqual(accepted.entry.evidence_assertion.obligation_record_version, 7)
+
+
+    def test_evidence_assertion_must_match_every_relationship_dimension(self):
+        snapshot = fixture()
+        assertions = (
+            EvidenceAssertion("PAY-1", "OTHER-BATCH", "L-1", "SRC-A", "ETB", 1, "E-1"),
+            EvidenceAssertion("PAY-1", "B-1", "OTHER-LINE", "SRC-A", "ETB", 1, "E-1"),
+            EvidenceAssertion("PAY-1", "B-1", "L-1", "OTHER-SOURCE", "ETB", 1, "E-1"),
+            EvidenceAssertion("PAY-1", "B-1", "L-1", "SRC-A", "USD", 1, "E-1"),
+            EvidenceAssertion("PAY-1", "B-1", "L-1", "SRC-A", "ETB", 2, "E-1"),
+        )
+        for assertion in assertions:
+            with self.subTest(assertion=assertion):
+                proposal = propose_allocation(snapshot, request(evidence_assertion=assertion))
+                self.assertTrue(any(f.code == "ALLOC-040" for f in proposal.findings))
+
+    def test_future_historical_obligation_version_is_rejected(self):
+        accepted = accept_allocation(fixture(), propose_allocation(fixture(), request()))
+        self.assertTrue(accepted.accepted, accepted.findings)
+        entry = accepted.entry
+        future = replace(entry, obligation_record_version=2,
+                         evidence_assertion=EvidenceAssertion(
+                             "PAY-1", "B-1", "L-1", "SRC-A", "ETB", 2, "SYNTH-EVIDENCE-2"))
+        invalid = replace(fixture(), allocations=(future,))
+        self.assertTrue(any(f.code == "ALLOC-041" for f in validate_snapshot(invalid).findings))
+
+    def test_evidence_assertion_rejects_unsupported_basis(self):
+        with self.assertRaises(ValueError):
+            EvidenceAssertion("PAY-1", "B-1", "L-1", "SRC-A", "ETB", 1,
+                              "SYNTH-EVIDENCE-1", "external_verified")
+
     def test_bool_amount_rejected(self):
         with self.assertRaises(TypeError):
             request(amount=True)
@@ -84,10 +129,11 @@ class AllocationEngineTests(unittest.TestCase):
         proposal = propose_allocation(snapshot, request(500))
         self.assertTrue(any(f.code == "ALLOC-009" for f in proposal.findings))
 
-    def test_missing_relationship_evidence_is_reviewed(self):
+    def test_misbound_relationship_evidence_is_rejected(self):
         snapshot = fixture()
-        proposal = propose_allocation(snapshot, request(evidence_reference=" "))
-        self.assertTrue(proposal.findings)
+        assertion = EvidenceAssertion("OTHER", "B-1", "L-1", "SRC-A", "ETB", 1, "SYNTH-EVIDENCE-1")
+        proposal = propose_allocation(snapshot, request(evidence_assertion=assertion))
+        self.assertTrue(any(f.code == "ALLOC-040" for f in proposal.findings))
 
     def test_missing_eligible_amount_requires_review(self):
         base = fixture()
@@ -227,14 +273,14 @@ class AllocationEngineTests(unittest.TestCase):
 
 
 class P13CorrectiveTests(unittest.TestCase):
-    def test_non_string_evidence_rejected(self):
+    def test_non_string_evidence_reference_rejected(self):
         for value in (None, 7, b"bytes", [], object()):
-            with self.subTest(value=type(value).__name__), self.assertRaises(TypeError):
-                request(evidence_reference=value)
+            with self.subTest(value=type(value).__name__), self.assertRaises(ValueError):
+                EvidenceAssertion("PAY-1", "B-1", "L-1", "SRC-A", "ETB", 1, value)
 
-    def test_empty_evidence_remains_review(self):
-        self.assertTrue(any(f.code == "ALLOC-010" for f in
-                            propose_allocation(fixture(), request(evidence_reference=" ")).findings))
+    def test_empty_evidence_reference_rejected_at_assertion_boundary(self):
+        with self.assertRaises(ValueError):
+            EvidenceAssertion("PAY-1", "B-1", "L-1", "SRC-A", "ETB", 1, " ")
 
     def test_forged_payload_fingerprint_rejected(self):
         snapshot = fixture()
@@ -394,7 +440,7 @@ class P15CorrectionAndHistoryIntegrityTests(unittest.TestCase):
             obligation_id=changed.obligation_id, source_namespace=changed.source_namespace,
             batch_id=changed.batch_id, line_id=changed.line_id,
             amount_minor=changed.amount_minor, currency=changed.currency,
-            evidence_reference=changed.evidence_reference, allocation_id=changed.allocation_id,
+            evidence_assertion=changed.evidence_assertion, allocation_id=changed.allocation_id,
             idempotency_key=changed.idempotency_key,
             supersedes_allocation_id=changed.supersedes_allocation_id,
             decision_reason=changed.decision_reason)
@@ -456,6 +502,25 @@ class P15CorrectionAndHistoryIntegrityTests(unittest.TestCase):
         active_ids = {x.allocation_id for x in
                       __import__("allocation_validation").active_allocations(second.snapshot)}
         self.assertNotIn(replay.entry.allocation_id, active_ids)
+
+
+    def test_active_allocations_rejects_invalid_history_when_called_directly(self):
+        entry = replace(self._accepted_entry(), payload_fingerprint="forged")
+        invalid = replace(fixture(), allocations=(entry,))
+        with self.assertRaises(ValueError):
+            __import__("allocation_validation").active_allocations(invalid)
+
+    def test_obligation_version_change_changes_snapshot_fingerprint(self):
+        base = fixture()
+        changed_obligation = replace(base.obligations[0], record_version=2)
+        changed = replace(base, obligations=(changed_obligation,))
+        self.assertNotEqual(snapshot_fingerprint(base), snapshot_fingerprint(changed))
+
+    def test_historical_entry_version_must_match_bound_assertion_version(self):
+        entry = self._accepted_entry()
+        changed = replace(entry, obligation_record_version=2)
+        invalid = replace(fixture(), allocations=(changed,))
+        self.assertTrue(any(f.code == "ALLOC-038" for f in validate_snapshot(invalid).findings))
 
     def test_repeated_validation_and_fingerprints_are_deterministic(self):
         first = self._accepted_entry()

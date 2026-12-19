@@ -103,3 +103,13 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No real data, persistence, APIs, UI, network, provider integration, payment initiation, funds movement, pilot or production.
 
 - P-16 review PR #10 was approved for merge by the founder and squash-merged to `main` as `ff39211ec7aae541e8228c943796aa1a220f0fd7`. GitHub Actions run #45 (`50409046895`) on PR head `3562172c3a4f1c2cc0693f6c4a8ae53c1af9c6ac` passed the complete existing suite: 135 passed, 0 failed, Ubuntu runner / CPython 3.12.16. This was a regression check of unchanged executable code, not validation of P-16 findings. P-17 proposal is the next gate; implementation is not authorized. D-023 remains in force.
+
+
+## P-17 — corrective implementation for P-16 findings
+
+- Implemented immutable caller-supplied EvidenceAssertion objects bound to the exact obligation, batch, line, namespace, currency and obligation record version. This is an internal binding check only; it does not prove external evidence authenticity, truth or authority. The settlement-line model has no source-version field, so none was invented.
+- Allocation decision reasons now use a controlled allowlist (explicit_evidence only).
+- Accepted allocation history preserves the obligation record version and validates it against the evidence assertion and current source version.
+- Standalone settlement validation returns controlled findings for malformed collections/elements; active allocation history derivation rejects structurally invalid snapshots.
+- Full GitHub Actions verification on PR #12 head 4b27183f9fa88b078a38bdeb6cf3561b3f6418f7: run #52 (50411836804), Ubuntu 26.04.1 / CPython 3.12.16, **148 passed, 0 failed**. See P17_TEST_RESULTS.md and P17_IMPLEMENTATION_REPORT.md.
+- P-17 implementation is complete and verified; PR #12 merge awaits separate founder approval. D-023 remains controlling.

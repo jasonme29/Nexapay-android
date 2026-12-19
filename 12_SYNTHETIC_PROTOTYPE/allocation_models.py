@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from enum import Enum
 from typing import Optional
 
 from settlement_models import _currency, _required_text
@@ -20,6 +21,39 @@ def _positive_int(value: object, field: str) -> int:
     if result == 0:
         raise ValueError(f"{field} must be greater than zero")
     return result
+
+
+class AllocationDecisionReason(str, Enum):
+    EXPLICIT_EVIDENCE = "explicit_evidence"
+
+
+@dataclass(frozen=True)
+class EvidenceAssertion:
+    """Caller-supplied synthetic claim bound to one exact obligation/line pair.
+
+    Binding checks do not establish external authenticity, truth or authority.
+    SettlementLine currently has no source record-version field; none is invented.
+    """
+    obligation_id: str
+    batch_id: str
+    line_id: str
+    source_namespace: str
+    currency: str
+    obligation_record_version: int
+    evidence_reference: str
+    assertion_basis: str = "synthetic_explicit_reference"
+
+    def __post_init__(self) -> None:
+        for name in ("obligation_id", "batch_id", "line_id", "source_namespace",
+                     "evidence_reference"):
+            _required_text(getattr(self, name), name)
+        object.__setattr__(self, "currency", _currency(self.currency))
+        if (isinstance(self.obligation_record_version, bool)
+                or not isinstance(self.obligation_record_version, int)
+                or self.obligation_record_version < 1):
+            raise ValueError("obligation_record_version must be a positive integer")
+        if self.assertion_basis != "synthetic_explicit_reference":
+            raise ValueError("unsupported synthetic evidence assertion basis")
 
 
 @dataclass(frozen=True)
@@ -74,21 +108,26 @@ class AllocationEntry:
     source_namespace: str
     amount_minor: int
     currency: str
-    evidence_reference: str
+    evidence_assertion: EvidenceAssertion
+    obligation_record_version: int
     decision_sequence: int
     idempotency_key: str
     payload_fingerprint: str
     supersedes_allocation_id: Optional[str] = None
-    decision_reason: str = "explicit_evidence"
+    decision_reason: str = AllocationDecisionReason.EXPLICIT_EVIDENCE.value
 
     def __post_init__(self) -> None:
-        if not isinstance(self.evidence_reference, str):
-            raise TypeError("evidence_reference must be a string")
         for name in ("allocation_id", "obligation_id", "batch_id", "line_id",
-                     "source_namespace", "evidence_reference", "idempotency_key",
-                     "payload_fingerprint", "decision_reason"):
+                     "source_namespace", "idempotency_key",
+                     "payload_fingerprint"):
             _required_text(getattr(self, name), name)
         _positive_int(self.amount_minor, "amount_minor")
+        if not isinstance(self.evidence_assertion, EvidenceAssertion):
+            raise TypeError("evidence_assertion must be an EvidenceAssertion")
+        if isinstance(self.obligation_record_version, bool) or not isinstance(self.obligation_record_version, int) or self.obligation_record_version < 1:
+            raise ValueError("obligation_record_version must be a positive integer")
+        if self.decision_reason not in {item.value for item in AllocationDecisionReason}:
+            raise ValueError("decision_reason must be an allowed AllocationDecisionReason code")
         object.__setattr__(self, "currency", _currency(self.currency))
         if isinstance(self.decision_sequence, bool) or not isinstance(self.decision_sequence, int) or self.decision_sequence < 1:
             raise ValueError("decision_sequence must be a positive integer")
@@ -120,20 +159,21 @@ class AllocationRequest:
     line_id: str
     amount_minor: int
     currency: str
-    evidence_reference: str
+    evidence_assertion: EvidenceAssertion
     allocation_id: str
     idempotency_key: str
     supersedes_allocation_id: Optional[str] = None
-    decision_reason: str = "explicit_evidence"
+    decision_reason: str = AllocationDecisionReason.EXPLICIT_EVIDENCE.value
 
     def __post_init__(self) -> None:
-        if not isinstance(self.evidence_reference, str):
-            raise TypeError("evidence_reference must be a string")
         for name in ("obligation_id", "source_namespace", "batch_id", "line_id",
-                     "allocation_id", "idempotency_key",
-                     "decision_reason"):
+                     "allocation_id", "idempotency_key"):
             _required_text(getattr(self, name), name)
         _positive_int(self.amount_minor, "amount_minor")
+        if not isinstance(self.evidence_assertion, EvidenceAssertion):
+            raise TypeError("evidence_assertion must be an EvidenceAssertion")
+        if self.decision_reason not in {item.value for item in AllocationDecisionReason}:
+            raise ValueError("decision_reason must be an allowed AllocationDecisionReason code")
         object.__setattr__(self, "currency", _currency(self.currency))
         if self.supersedes_allocation_id is not None:
             _required_text(self.supersedes_allocation_id, "supersedes_allocation_id")
