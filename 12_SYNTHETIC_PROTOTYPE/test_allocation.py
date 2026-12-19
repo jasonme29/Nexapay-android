@@ -197,7 +197,7 @@ class P20SyntheticEvidenceResolutionTests(unittest.TestCase):
         accepted = accept_allocation(snapshot, propose_allocation(snapshot, request()))
         tampered = replace(accepted.snapshot,
                            evidence_records=(replace(snapshot.evidence_records[0], line_id="OTHER"),))
-        self.assertTrue(any(f.code == "ALLOC-043" for validate_snapshot(tampered).findings))
+        self.assertTrue(any(f.code == "ALLOC-043" for f in validate_snapshot(tampered).findings))
 
 
 class AllocationEngineTests(unittest.TestCase):
