@@ -1061,10 +1061,13 @@ class P32AdversarialProposalMetadataTests(unittest.TestCase):
                 object.__setattr__(proposal, "findings", (finding,))
                 self._assert_metadata_rejected(snapshot, proposal)
 
-    def test_exact_proposal_rejects_non_exact_request_container(self):
+    def test_exact_proposal_preserves_p28_request_subclass_classification(self):
         snapshot, proposal = self._proposal()
         object.__setattr__(proposal, "request", object.__new__(self.RequestSubclass))
-        self._assert_metadata_rejected(snapshot, proposal)
+        result = accept_allocation(snapshot, proposal)
+        self.assertEqual(result.outcome, "rejected")
+        self.assertEqual(tuple(f.code for f in result.findings), ("ALLOC-047",))
+        self.assertIs(result.snapshot, snapshot)
 
     def test_well_typed_forged_metadata_and_stale_snapshot_keep_controlled_outcomes(self):
         snapshot, forged = self._proposal()
