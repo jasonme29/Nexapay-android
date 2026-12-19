@@ -1,0 +1,31 @@
+# P-23 Implementation Report
+
+**Document ID:** NXP-PROT-037  
+**Date:** 19 December 2026  
+**Status:** IMPLEMENTED — exact-head CI verification in progress  
+**Proposal:** NXP-PROT-036 v0.1  
+**Authorization:** D-037
+
+## Delivered
+
+- Restricted `batches`, `lines` and `declared_equations` to exact built-in `tuple` and `list` containers.
+- Unsupported inputs, including iterators, generators, sets, mappings, strings, bytes, bytearrays, custom iterables and tuple/list subclasses, receive controlled `invalid_input_collection` findings without iteration.
+- Each supported collection's `len` is checked before traversal. More than 10,000 elements produces one `input_collection_too_large` error for that collection and no elements from that collection are processed.
+- Accepted bounded inputs retain existing invalid-element diagnostics, valid-element preservation, duplicate retention, normalized deterministic ordering and findings.
+- Updated public type annotations to the accepted container contract.
+
+## Scope
+
+Executable changes are limited to:
+- `settlement_validation.py`
+- `test_settlement.py`
+
+Directly related proposal, report, test results, README and project-control documentation are updated. No models, allocation code, workflows, dependencies, APIs, persistence or financial behavior changed.
+
+## Safeguards
+
+P-08 remains structural validation only. D-023 remains controlling: offline, local, in-memory, invented synthetic data only. This work does not authorize real data, imports, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
+
+## Verification
+
+Final exact-head CI result will be recorded in `P23_TEST_RESULTS.md`. Merge requires separate explicit founder approval.
