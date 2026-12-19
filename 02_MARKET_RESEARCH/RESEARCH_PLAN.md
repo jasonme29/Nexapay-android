@@ -1,6 +1,6 @@
 # Ethiopia Payment Ecosystem Research Plan
 
-**Status:** DRAFT — research not yet completed  
+**Status:** PARTIALLY COMPLETED — P-58 primary-source refresh and P-60 provider diligence preparation completed; customer, pricing, provider/API and commercial verification remain outstanding  
 **Purpose:** Produce dated, source-backed evidence about the Ethiopian payment ecosystem relevant to NEXAPAY. This plan is not a claim that any provider API, partnership or regulatory route is available.
 
 ## Research workstreams
@@ -47,3 +47,21 @@ Do not infer API access from the existence of a mobile app or merchant QR. Confi
 
 ## Integrity rules
 A provider's consumer app does not prove public API availability. A press release does not prove production readiness. Do not claim a partnership, API, integration, certification or regulatory approval without direct evidence. Record contradictory and unavailable information explicitly.
+
+## Current completion ledger — 19 December 2026
+
+### Completed desk-research artifacts
+- P-58: dated NBE register, EthSwitch/ENA ecosystem and PDP 1321/2024 primary-source refresh. Claims and limitations are recorded in SOURCE_REGISTER.md.
+- P-60: provider diligence order, questionnaire and tracker refresh. This is preparation only; no provider has been contacted.
+- Initial competitor/partner matrix: public claims and verification gaps recorded; no independent product test or commercial validation.
+
+### Outstanding work
+- Customer interviews and workflow observation: waived for now under D-013; demand and willingness to pay remain unvalidated.
+- Provider outreach, API/sandbox access, data rights, technical documentation, fees, SLA and onboarding: not verified; all tracker statuses remain Not contacted.
+- Current provider product capabilities and merchant portal status: require direct attributable confirmation.
+- Competitor pricing and hands-on product comparison: not completed.
+- Formal NDPS status discrepancy: remains open between the NBE page's draft label and the ENA launch report.
+- Ethiopian legal/privacy opinion: not obtained; P-59 is a counsel brief only.
+- Counsel candidate conflict checks, proposals, fees and engagement: not completed; no firm contacted.
+
+Do not mark a workstream complete merely because a research plan, questionnaire or outreach template exists. Update this ledger only with dated evidence and a named source.
