@@ -1,6 +1,7 @@
 # Ethiopia Competitor and Partner Matrix — Initial
 
-**Snapshot date:** 17 December 2026  
+**Initial baseline snapshot:** 17 December 2026  
+**P-58 register/interoperability refresh:** 19 December 2026  
 **Status:** Desk research leads only. No outreach, demo, API test, pricing verification or partnership is claimed.
 
 | Organization / product | Publicly evidenced category or claim | Potential relevance | What must be verified |
