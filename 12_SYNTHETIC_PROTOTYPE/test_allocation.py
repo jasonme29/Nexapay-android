@@ -124,6 +124,7 @@ class P20SyntheticEvidenceResolutionTests(unittest.TestCase):
         changed = replace(snapshot, evidence_records=snapshot.evidence_records + (duplicate,))
         proposal = propose_allocation(changed, request())
         self.assertTrue(any(f.code == "ALLOC-042" for f in proposal.findings))
+        self.assertTrue(any(f.code == "ALLOC-044" for f in validate_snapshot(changed).findings))
 
     def test_duplicate_evidence_record_identity_fails_snapshot_validation(self):
         snapshot = fixture()
@@ -164,6 +165,14 @@ class P20SyntheticEvidenceResolutionTests(unittest.TestCase):
         changed_record = replace(snapshot.evidence_records[0], evidence_kind="different_fixture")
         changed = replace(snapshot, evidence_records=(changed_record,))
         self.assertNotEqual(snapshot_fingerprint(snapshot), snapshot_fingerprint(changed))
+
+    def test_evidence_record_order_is_fingerprinted(self):
+        snapshot = fixture()
+        second = replace(snapshot.evidence_records[0], evidence_record_id="ER-2",
+                         evidence_reference="SYNTH-EVIDENCE-2")
+        ordered = replace(snapshot, evidence_records=(snapshot.evidence_records[0], second))
+        reversed_order = replace(snapshot, evidence_records=(second, snapshot.evidence_records[0]))
+        self.assertNotEqual(snapshot_fingerprint(ordered), snapshot_fingerprint(reversed_order))
 
     def test_evidence_record_is_immutable(self):
         record = fixture().evidence_records[0]
