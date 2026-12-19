@@ -277,14 +277,26 @@
 - **Boundaries:** D-023 remains controlling. Offline, local, in-memory, invented synthetic data only. No real data, imports, persistence, database, API, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, custody, settlement, funds movement, pilot or production. Preserve all 12 systems and 136 feature IDs.
 
 
-## D-036 — P-23 bounded settlement validator input contract (PROPOSED)
+## D-036 — P-23 bounded settlement validator input contract
 
 - **Date:** 19 December 2026
-- **Status:** PROPOSAL ONLY; founder decision pending.
+- **Status:** APPROVED FOR LIMITED IMPLEMENTATION following explicit founder approval on 19 December 2026.
 - **Artifact:** `12_SYNTHETIC_PROTOTYPE/P23_BOUNDED_SETTLEMENT_INPUT_CONTRACT_PROPOSAL.md` (NXP-PROT-036 v0.1).
 - **Source:** P21-02 in NXP-PROT-033: arbitrary iterable inputs are eagerly materialized and may be infinite or excessively large.
 - **Decision requested:** Accept exact built-in tuple/list containers only; reject arbitrary iterables, iterators, sets, mappings, strings/bytes, and subclasses; enforce maximum 10,000 elements independently for batches, lines and declared equations before traversal; reject oversized collections whole with stable `input_collection_too_large`; retain `invalid_input_collection` for unsupported types.
 - **Proposed executable files:** `12_SYNTHETIC_PROTOTYPE/settlement_validation.py` and `test_settlement.py` only, plus directly related docs/reports.
 - **Safeguards:** Preserve current bounded-input diagnostics, valid-element preservation, duplicate retention, deterministic output and all existing finding codes. No broad exception swallowing.
-- **Founder approval required before executable changes.**
+- **Founder decision:** YES. The founder approved NXP-PROT-036 v0.1 exactly as proposed on 19 December 2026. This authorizes only the bounded contract and file scope recorded above; merge still requires separate explicit approval.
 - **Boundary:** D-023 remains controlling; offline, local, in-memory, invented synthetic data only. No real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
+
+
+## D-037 — P-23 bounded settlement validator implementation authorization
+
+- **Date:** 19 December 2026
+- **Founder instruction:** “Yes I approve” in response to the exact NXP-PROT-036 v0.1 proposal and its 10,000-element finite-input contract.
+- **Classification:** APPROVED FOUNDER DECISION — LIMITED SCOPE.
+- **Authorized executable files:** `12_SYNTHETIC_PROTOTYPE/settlement_validation.py` and `12_SYNTHETIC_PROTOTYPE/test_settlement.py` only.
+- **Authorized contract:** Exact built-in tuple/list containers only for batches, lines and declared equations; reject subclasses and arbitrary iterables without probing or traversal; check each collection length before traversal; reject more than 10,000 elements as a whole with stable `input_collection_too_large`; preserve `invalid_input_collection` for unsupported types; preserve accepted-input diagnostics, duplicates and deterministic outputs.
+- **Required verification:** Boundary and adversarial tests; full repository suite on exact final PR head; second-pass source/diff review confirming only the authorized executable files changed. Merge requires separate explicit founder approval.
+- **Boundaries:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No real data, imports, persistence, APIs, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, custody, settlement, funds movement, pilot or production. Preserve all 12 product systems and 136 feature IDs.
+- **Related artifact:** `12_SYNTHETIC_PROTOTYPE/P23_BOUNDED_SETTLEMENT_INPUT_CONTRACT_PROPOSAL.md` (NXP-PROT-036 v0.1).
