@@ -593,3 +593,14 @@
 - **Tests:** Hostile class spoofing, hostile model subclasses, corrupted exact records, hostile text methods and inner tuple iteration.
 - **Execution:** D-054 standing delegation applies through CI, second-pass review and verified merge.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
+
+
+## D-066 — P-43 verified settlement runtime hardening and merge closure
+
+- **Date:** 19 December 2026
+- **PR:** #40 squash-merged as `e21adbacaa467c40f4f67920932f3cc8c202ba8a`.
+- **Exact PR-head CI:** Run #189 (`50494851157`) passed 212/212 on `47ae13002839eeecc010adddbbf2c720870f3079`.
+- **Post-merge CI:** Run #190 (`50494904493`) passed 212/212 on the merge commit.
+- **Scope:** Exactly two executable files and five directly related documentation/project-control files changed; second-pass review confirmed no unrelated paths.
+- **Disposition:** P41-01 closed. P-44 adversarial review proceeds under D-054.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
