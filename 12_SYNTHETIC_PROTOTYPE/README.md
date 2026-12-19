@@ -194,4 +194,4 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - Proposal NXP-PROT-041 v0.1 approved by founder; authorization recorded as D-040.
 - Authorized executable scope: `allocation_validation.py`, `allocation_engine.py`, `test_allocation.py`.
 - Defensive runtime preflight for AllocationRequest and nested EvidenceAssertion; deterministic `ALLOC-046`; `INVALID_REQUEST` markers distinct from `INVALID_SNAPSHOT`; acceptance rejection preserves original snapshot identity.
-- Implementation and full-suite verification in progress. D-023 remains controlling.
+- Implementation complete; GitHub Actions run #116 passed 177/177 on final PR head `ebba7cae4b71abe0af72e033a918c7a1cf58bfdf`. Report: `P26_IMPLEMENTATION_REPORT.md` (NXP-PROT-042); test results: `P26_TEST_RESULTS.md` (NXP-PROT-043). PR #22 awaits separate merge approval. D-023 remains controlling.
