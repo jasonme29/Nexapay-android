@@ -395,3 +395,23 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Reports:** `12_SYNTHETIC_PROTOTYPE/P30_IMPLEMENTATION_REPORT.md` (NXP-PROT-050 v0.1); `P30_TEST_RESULTS.md` (NXP-PROT-051 v0.1).
 - **Merge gate:** Separate explicit founder merge authorization remains required after exact final PR-head CI passes.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs; no real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
+
+
+## P-30 — merge and closure
+
+- **Status:** IMPLEMENTED, VERIFIED BY AUTOMATED CI, SECOND-PASS REVIEWED AND MERGED TO `main`.
+- **PR:** #26, squash-merged on 19 December 2026; merge commit `d4477ead3c97f8adcd828d2c0d2dcc0290d3e341`.
+- **Exact-head verification:** GitHub Actions run #149 (`50487539782`) passed on PR head `3c605438404cc5881a36b542fcd29a6962ab0038`: **185 passed, 0 failed, 0 errors**, Ubuntu / CPython 3.12.16.
+- **Scope:** Two authorized executable files changed: `allocation_engine.py` and `test_allocation.py`; five directly related documents updated. P-30 closes P29-01.
+- **Disposition:** P-30 implementation and merge gate closed. This is not independent security certification, legal/accounting approval, provider validation or production readiness.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
+
+## P-31 — adversarial review of merged P-30 — COMPLETED
+
+- **Status:** INTERNAL SOURCE REVIEW COMPLETED; DOCUMENTATION ONLY.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P31_ADVERSARIAL_REVIEW_OF_P30.md` (NXP-PROT-052 v0.1).
+- **Baseline:** P-30 squash merge commit `d4477ead3c97f8adcd828d2c0d2dcc0290d3e341`.
+- **Finding:** P31-01 — MEDIUM. An exact `AllocationProposal` instance can contain malformed metadata field values. Acceptance compares the snapshot fingerprint before validating the proposal-field contract; hostile comparison methods can raise before controlled rejection.
+- **Code changes:** None. P-31 is documentation-only.
+- **Next milestone:** P-32 — prepare a narrow proposal to validate all proposal metadata field types before any comparison or other behavior-sensitive operation. No code changes until separately approved.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs; no real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.

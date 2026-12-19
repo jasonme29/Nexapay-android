@@ -420,3 +420,25 @@
 - **Review:** Compare against main confirms exactly two changed executable files, both explicitly authorized. Second-pass review confirms the exact-type guard occurs before any proposal attribute access.
 - **Merge:** Not authorized by implementation approval. Separate explicit founder authorization is required.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs; no real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
+
+
+## D-050 — P-30 squash-merge authorization and closure
+
+- **Date:** 19 December 2026
+- **Founder decision:** Explicit “Yes” authorizing squash-merge of verified PR #26.
+- **Merge:** PR #26 successfully squash-merged to `main`; merge commit `d4477ead3c97f8adcd828d2c0d2dcc0290d3e341`.
+- **GitHub confirmation:** PR #26 is closed with `merged=true`; merge timestamp recorded by GitHub.
+- **Verification basis:** Exact final PR-head GitHub Actions run #149 (`50487539782`) passed **185/185**, 0 failures, 0 errors, Ubuntu / CPython 3.12.16 on `3c605438404cc5881a36b542fcd29a6962ab0038`.
+- **Disposition:** P-30 implementation and merge gate closed. This does not constitute independent security certification, legal/accounting approval, provider validation or production readiness.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
+
+## D-051 — P-31 adversarial review of P-30
+
+- **Date:** 19 December 2026
+- **Classification:** INTERNAL ADVERSARIAL SOURCE REVIEW; DOCUMENTATION ONLY.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P31_ADVERSARIAL_REVIEW_OF_P30.md` (NXP-PROT-052 v0.1).
+- **Baseline:** P-30 squash merge commit `d4477ead3c97f8adcd828d2c0d2dcc0290d3e341`.
+- **Finding:** P31-01 — MEDIUM. Exact `AllocationProposal` containers do not yet have a complete runtime field contract. Malformed metadata values can execute custom comparison behavior before controlled rejection.
+- **Disposition:** P-31 is documentation-only; no executable code or tests changed.
+- **Next:** Prepare a narrow P-32 implementation proposal for P31-01 only. Implementation requires separate explicit founder approval.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs.
