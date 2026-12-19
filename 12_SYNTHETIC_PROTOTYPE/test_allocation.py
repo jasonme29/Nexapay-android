@@ -2,7 +2,7 @@ import unittest
 from dataclasses import replace
 
 from allocation_models import (
-    AllocationDecisionReason, AllocationEntry, AllocationRequest, AllocationSnapshot, EvidenceAssertion, LineEligibility, PaymentObligation,
+    AllocationDecisionReason, AllocationEntry, AllocationProposal, AllocationRequest, AllocationSnapshot, EvidenceAssertion, LineEligibility, PaymentObligation,
     SyntheticEvidenceRecord,
 )
 from allocation_engine import accept_allocation, propose_allocation, snapshot_fingerprint, _payload_fingerprint
