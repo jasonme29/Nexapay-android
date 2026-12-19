@@ -283,7 +283,7 @@
 - **Status:** APPROVED FOR LIMITED IMPLEMENTATION following explicit founder approval on 19 December 2026.
 - **Artifact:** `12_SYNTHETIC_PROTOTYPE/P23_BOUNDED_SETTLEMENT_INPUT_CONTRACT_PROPOSAL.md` (NXP-PROT-036 v0.1).
 - **Source:** P21-02 in NXP-PROT-033: arbitrary iterable inputs are eagerly materialized and may be infinite or excessively large.
-- **Decision requested:** Accept exact built-in tuple/list containers only; reject arbitrary iterables, iterators, sets, mappings, strings/bytes, and subclasses; enforce maximum 10,000 elements independently for batches, lines and declared equations before traversal; reject oversized collections whole with stable `input_collection_too_large`; retain `invalid_input_collection` for unsupported types.
+- **Approved input contract:** Exact built-in tuple/list containers only; reject arbitrary iterables, iterators, sets, mappings, strings/bytes, and subclasses; enforce maximum 10,000 elements independently for batches, lines and declared equations before traversal; reject oversized collections whole with stable `input_collection_too_large`; retain `invalid_input_collection` for unsupported types.
 - **Proposed executable files:** `12_SYNTHETIC_PROTOTYPE/settlement_validation.py` and `test_settlement.py` only, plus directly related docs/reports.
 - **Safeguards:** Preserve current bounded-input diagnostics, valid-element preservation, duplicate retention, deterministic output and all existing finding codes. No broad exception swallowing.
 - **Founder decision:** YES. The founder approved NXP-PROT-036 v0.1 exactly as proposed on 19 December 2026. This authorizes only the bounded contract and file scope recorded above; merge still requires separate explicit approval.
