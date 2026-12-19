@@ -3,6 +3,7 @@ from dataclasses import replace
 
 from allocation_models import (
     AllocationEntry, AllocationRequest, AllocationSnapshot, EvidenceAssertion, LineEligibility, PaymentObligation,
+    SyntheticEvidenceRecord,
 )
 from allocation_engine import accept_allocation, propose_allocation, snapshot_fingerprint, _payload_fingerprint
 from allocation_validation import validate_snapshot
@@ -17,7 +18,10 @@ def fixture(eligible=1000, allocatable=1000, amount=1000, original=1000):
                           amount, "ETB", "SYNTH-PAY-1")
     eligibility = LineEligibility("L-1", "B-1", "SRC-A", "ETB",
                                    allocatable, "eligible")
-    return AllocationSnapshot((obligation,), (batch,), (line,), (eligibility,), ())
+    evidence = SyntheticEvidenceRecord(
+        "ER-1", "SRC-A", "SYNTH-EVIDENCE-1", "synthetic_fixture",
+        "PAY-1", 1, "B-1", "L-1", "ETB")
+    return AllocationSnapshot((obligation,), (batch,), (line,), (eligibility,), (), (evidence,))
 
 
 def request(amount=500, **overrides):
@@ -38,7 +42,9 @@ class AllocationModelTests(unittest.TestCase):
     def test_accepted_entry_preserves_obligation_record_version(self):
         base = fixture()
         obligation = replace(base.obligations[0], record_version=7)
-        snapshot = replace(base, obligations=(obligation,))
+        evidence = replace(base.evidence_records[0], evidence_record_id="ER-7",
+                           evidence_reference="SYNTH-EVIDENCE-7", obligation_record_version=7)
+        snapshot = replace(base, obligations=(obligation,), evidence_records=(evidence,))
         assertion = EvidenceAssertion("PAY-1", "B-1", "L-1", "SRC-A", "ETB", 7, "SYNTH-EVIDENCE-7")
         accepted = accept_allocation(snapshot, propose_allocation(snapshot, request(evidence_assertion=assertion)))
         self.assertTrue(accepted.accepted, accepted.findings)
@@ -97,6 +103,87 @@ class AllocationModelTests(unittest.TestCase):
     def test_missing_eligible_amount_allowed_as_reviewable_unknown(self):
         item = PaymentObligation("P", "S", "ETB", 100, None, "unknown")
         self.assertIsNone(item.eligible_amount_minor)
+
+
+class P20SyntheticEvidenceResolutionTests(unittest.TestCase):
+    def test_unique_exact_evidence_record_reference_is_accepted(self):
+        snapshot = fixture()
+        result = accept_allocation(snapshot, propose_allocation(snapshot, request()))
+        self.assertTrue(result.accepted, result.findings)
+        self.assertEqual(result.snapshot.evidence_records, snapshot.evidence_records)
+
+    def test_missing_evidence_record_fails_closed(self):
+        snapshot = replace(fixture(), evidence_records=())
+        proposal = propose_allocation(snapshot, request())
+        self.assertTrue(any(f.code == "ALLOC-042" for f in proposal.findings))
+        self.assertFalse(accept_allocation(snapshot, proposal).accepted)
+
+    def test_duplicate_reference_is_ambiguous_and_fails_closed(self):
+        snapshot = fixture()
+        duplicate = replace(snapshot.evidence_records[0], evidence_record_id="ER-2")
+        changed = replace(snapshot, evidence_records=snapshot.evidence_records + (duplicate,))
+        proposal = propose_allocation(changed, request())
+        self.assertTrue(any(f.code == "ALLOC-042" for f in proposal.findings))
+
+    def test_duplicate_evidence_record_identity_fails_snapshot_validation(self):
+        snapshot = fixture()
+        changed = replace(snapshot, evidence_records=snapshot.evidence_records * 2)
+        self.assertTrue(any(f.code == "ALLOC-021" for f in validate_snapshot(changed).findings))
+
+    def test_cross_namespace_record_does_not_resolve(self):
+        snapshot = fixture()
+        record = replace(snapshot.evidence_records[0], source_namespace="SRC-B")
+        changed = replace(snapshot, evidence_records=(record,))
+        proposal = propose_allocation(changed, request())
+        self.assertTrue(any(f.code == "ALLOC-042" for f in proposal.findings))
+
+    def test_wrong_obligation_binding_fails_closed(self):
+        snapshot = fixture()
+        record = replace(snapshot.evidence_records[0], obligation_id="OTHER")
+        changed = replace(snapshot, evidence_records=(record,))
+        proposal = propose_allocation(changed, request())
+        self.assertTrue(any(f.code == "ALLOC-043" for f in proposal.findings))
+
+    def test_wrong_batch_line_currency_or_version_binding_fails_closed(self):
+        base = fixture()
+        mutations = (
+            {"batch_id": "OTHER"},
+            {"line_id": "OTHER"},
+            {"currency": "USD"},
+            {"obligation_record_version": 2},
+        )
+        for mutation in mutations:
+            with self.subTest(mutation=mutation):
+                record = replace(base.evidence_records[0], **mutation)
+                changed = replace(base, evidence_records=(record,))
+                proposal = propose_allocation(changed, request())
+                self.assertTrue(any(f.code == "ALLOC-043" for f in proposal.findings))
+
+    def test_evidence_records_change_snapshot_fingerprint(self):
+        snapshot = fixture()
+        changed_record = replace(snapshot.evidence_records[0], evidence_kind="different_fixture")
+        changed = replace(snapshot, evidence_records=(changed_record,))
+        self.assertNotEqual(snapshot_fingerprint(snapshot), snapshot_fingerprint(changed))
+
+    def test_evidence_record_is_immutable(self):
+        record = fixture().evidence_records[0]
+        with self.assertRaises(Exception):
+            record.evidence_reference = "tampered"
+
+    def test_historical_assertion_must_still_resolve(self):
+        snapshot = fixture()
+        accepted = accept_allocation(snapshot, propose_allocation(snapshot, request()))
+        self.assertTrue(accepted.accepted, accepted.findings)
+        missing_history = replace(accepted.snapshot, evidence_records=())
+        self.assertTrue(any(f.code == "ALLOC-042" for
+                            f in validate_snapshot(missing_history).findings))
+
+    def test_historical_record_binding_tampering_is_detected(self):
+        snapshot = fixture()
+        accepted = accept_allocation(snapshot, propose_allocation(snapshot, request()))
+        tampered = replace(accepted.snapshot,
+                           evidence_records=(replace(snapshot.evidence_records[0], line_id="OTHER"),))
+        self.assertTrue(any(f.code == "ALLOC-043" for validate_snapshot(tampered).findings))
 
 
 class AllocationEngineTests(unittest.TestCase):
