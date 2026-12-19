@@ -484,3 +484,14 @@
 - **Correction:** P-34 / NXP-PROT-057 v0.1 limits executable changes to `allocation_engine.py` and `test_allocation.py`; exact type dispatch must preserve ALLOC-047 for request subclasses and ALLOC-035 for unrelated values.
 - **Execution:** D-054 standing founder delegation applies; implement, test, review and merge without another routine approval.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
+
+
+## D-056 — P-35 implementation of P-34 request-field exact-type correction
+
+- **Date:** 19 December 2026
+- **Source:** P33-01, reviewed in NXP-PROT-056 v0.1; scope specified in NXP-PROT-057 v0.1.
+- **Implementation:** Removed the `isinstance` check on untrusted `AllocationProposal.request` values. Exact `type()` dispatch now safely distinguishes exact requests, AllocationRequest subclasses (`ALLOC-047`) and unrelated objects (`ALLOC-035`).
+- **Tests:** Added hostile `__class__` property and plain unrelated-object regression coverage. Existing P-28/P-30/P-32 protections remain in scope.
+- **Executable scope:** Only `12_SYNTHETIC_PROTOTYPE/allocation_engine.py` and `12_SYNTHETIC_PROTOTYPE/test_allocation.py`.
+- **Execution:** Per D-054, proceed through CI, second-pass review and verified merge without another routine approval.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.

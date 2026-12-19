@@ -989,6 +989,13 @@ class P32AdversarialProposalMetadataTests(unittest.TestCase):
             type(self).calls += 1
             raise AssertionError("hostile string hashing executed")
 
+    class HostileClassValue:
+        calls = 0
+        @property
+        def __class__(self):
+            type(self).calls += 1
+            raise AssertionError("hostile __class__ property executed")
+
     class TupleSubclass(tuple):
         pass
 
@@ -1068,6 +1075,34 @@ class P32AdversarialProposalMetadataTests(unittest.TestCase):
         self.assertEqual(result.outcome, "rejected")
         self.assertEqual(tuple(f.code for f in result.findings), ("ALLOC-047",))
         self.assertIs(result.snapshot, snapshot)
+
+    def test_unrelated_request_with_hostile_class_property_is_rejected_safely(self):
+        snapshot, proposal = self._proposal()
+        hostile = self.HostileClassValue()
+        self.HostileClassValue.calls = 0
+        object.__setattr__(proposal, "request", hostile)
+        result = accept_allocation(snapshot, proposal)
+        self.assertEqual(result.outcome, "rejected")
+        self.assertIs(result.snapshot, snapshot)
+        self.assertIsNone(result.proposal)
+        self.assertIsNone(result.entry)
+        self.assertIsNone(result.obligation_remaining_minor)
+        self.assertIsNone(result.line_remaining_minor)
+        self.assertEqual(len(result.findings), 1)
+        self.assertEqual(result.findings[0].code, "ALLOC-035")
+        self.assertEqual(result.findings[0].entity_id, "proposal")
+        self.assertEqual(result.findings[0].message,
+                         "A valid AllocationProposal with a valid request is required.")
+        self.assertEqual(self.HostileClassValue.calls, 0)
+
+    def test_unrelated_plain_request_value_keeps_alloc035(self):
+        snapshot, proposal = self._proposal()
+        object.__setattr__(proposal, "request", object())
+        result = accept_allocation(snapshot, proposal)
+        self.assertEqual(result.outcome, "rejected")
+        self.assertIs(result.snapshot, snapshot)
+        self.assertIsNone(result.proposal)
+        self.assertEqual(tuple(f.code for f in result.findings), ("ALLOC-035",))
 
     def test_well_typed_forged_metadata_and_stale_snapshot_keep_controlled_outcomes(self):
         snapshot, forged = self._proposal()
