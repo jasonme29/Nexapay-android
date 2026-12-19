@@ -771,3 +771,11 @@
 - **Source:** P-64 / NXP-DES-002 v0.1.
 - **Changes:** Stage 6 now labels synthetic provider import as dormant until separate merchant-facing prototype authorization and qualifies import/storage behavior as a future target only. Stage 7 requires the actual source currency code rather than hardcoding ETB. Stage 8 explicitly distinguishes the completed D-027 P-11 synthetic engine from the unapproved merchant-facing application prototype.
 - **Disposition:** Documentation-only. No application, UI, backend, schema, persistence or prototype scope is authorized. D-023, D-027, D-081 and D-082 remain controlling.
+
+
+## D-084 — P-67 Stage 8–10 data integrity and security evidence clarifications
+
+- **Date:** 19 December 2026.
+- **Source:** P-66 / NXP-ARCH-SEC-002 v0.1.
+- **Changes:** Stage 8 now requires an end-to-end data-copy inventory and explicit control-evidence states. Stage 9 specifies tenant-consistent database-enforced relationships and a lifecycle/retention matrix without inventing legal retention periods. Stage 10 adds per-threat ownership/risk fields and distinguishes proposed, unverified and verified controls.
+- **Disposition:** Documentation-only. No schema, code, persistence, real-data handling, prototype, security testing or implementation is authorized. D-023, D-027, D-081, D-082 and D-083 remain controlling.

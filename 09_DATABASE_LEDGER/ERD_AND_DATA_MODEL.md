@@ -127,6 +127,27 @@ Candidate constraints:
 - Posted journal entries and lines cannot be updated/deleted.
 - Reversal entries reference the original and follow approved accounting policy.
 
+### 6.1 Tenant-consistent relational constraints
+
+For every tenant-owned relationship, the eventual relational schema must enforce that the parent and child belong to the same tenant. Use tenant-scoped composite foreign keys and unique constraints, or an equivalent database-enforced mechanism; do not rely only on application-layer checks. Apply this to MatchLink and its source/sales records, ExceptionCase and evidence references, ReconciliationRun inputs, CloseoutReport inputs, ExportJob/report references, and any other cross-aggregate link. Global reference data may omit tenant scope only when explicitly classified as global and read-only or otherwise governed by a documented ownership rule.
+
+Negative tests must attempt cross-tenant links through direct writes, joins, background jobs, imports, exports, object-storage references and support tooling. The database must reject invalid relationships even if an application authorization check is accidentally bypassed.
+
+### 6.2 Data lifecycle and retention inventory
+
+Maintain a lifecycle matrix for each data class and every copy/derivative. Retention periods and lawful bases are intentionally unresolved until qualified Ethiopian legal/privacy review; do not invent durations.
+
+| Data class / copy | Owner and purpose | Location / recipients | Retention trigger | Deletion / legal-hold behavior | Evidence |
+|---|---|---|---|---|---|
+| Original source artifacts and uploaded files | TBD | Primary object store, replicas and backups TBD | TBD | Define deletion of originals and backup expiry; preserve only under documented lawful hold | TBD |
+| Raw parsed records and normalized derivatives | TBD | Transaction store, caches and derived stores TBD | TBD | Define lineage-aware deletion, including dependent normalized versions and derived indexes | TBD |
+| Reconciliation runs, exceptions and close-out reports | TBD | Transaction store and report/export stores TBD | TBD | Define treatment of immutable audit references and corrected/superseded report versions | TBD |
+| Exports and temporary download copies | TBD | Object store, user device and delivery channel TBD | TBD | Expiry/revocation and downstream-copy limits TBD | TBD |
+| Audit/security events and support records | TBD | Logging/SIEM/support systems TBD | TBD | Define restricted access, minimization, retention and lawful preservation | TBD |
+| Replicas, backups, analytics and disaster-recovery copies | TBD | Each region/provider/location TBD | TBD | Define backup expiry, restore-time deletion replay and processor deletion evidence | TBD |
+
+A legal hold must identify scope, authority, owner, start/release event and affected copies. A hold must not silently convert into indefinite retention for unrelated data. Deletion completion must account for replicas, caches, exports and backup expiry; record any technically delayed deletion and its reason.
+
 ## 7. Open design questions
 
 1. What legal entity, if any, would operate a future ledger?
