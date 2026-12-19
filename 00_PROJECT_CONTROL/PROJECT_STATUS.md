@@ -300,4 +300,4 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **P-22 verification:** Exact tested head `62c3b6b7bde509a4119e8ba0ecae0de0e1bb5634`; GitHub Actions run #86 (`50466749823`) passed **164/164** on Ubuntu / CPython 3.12.16.
 - **P-22 reports:** `12_SYNTHETIC_PROTOTYPE/P22_IMPLEMENTATION_REPORT.md` and `P22_TEST_RESULTS.md`.
 - **Scope boundary:** P21-02 iterable semantics remain deferred. P21-03/P21-04 were not changed. D-023 remains controlling; synthetic/offline/in-memory only.
-- **Next gate:** Final second-pass review and separate founder merge decision for PR #18.
+- **Next gate:** Separate founder merge decision for verified PR #18; the exact changed-file scope and second-pass source/diff review are complete.
