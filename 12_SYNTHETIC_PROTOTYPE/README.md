@@ -157,8 +157,9 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - Proposes exact built-in tuple/list inputs only and a 10,000-element maximum per collection, checked before traversal.
 - Proposes stable `input_collection_too_large` errors for oversized collections and retains `invalid_input_collection` for unsupported input types.
 - Proposed executable scope is limited to `settlement_validation.py` and `test_settlement.py`.
-- Documentation only; implementation requires founder approval of the exact finite input contract and limit.
-- D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
+- Approved under D-037 and implemented in `settlement_validation.py` with adversarial coverage in `test_settlement.py`.
+- Exact-head GitHub Actions run #96 (`50467404286`) passed **171/171** tests on Ubuntu / CPython 3.12.16.
+- Merge requires separate founder approval. D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
 
 
 ## P-23 — bounded settlement validator inputs
