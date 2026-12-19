@@ -30,6 +30,7 @@ def snapshot_fingerprint(snapshot: AllocationSnapshot) -> str:
         "lines": [asdict(x) for x in sorted(snapshot.lines, key=lambda x: x.line_id)],
         "eligibilities": [asdict(x) for x in sorted(snapshot.line_eligibilities, key=lambda x: x.line_id)],
         "allocations": [asdict(x) for x in snapshot.allocations],
+        "evidence_records": [asdict(x) for x in sorted(snapshot.evidence_records, key=lambda x: x.evidence_record_id)],
     }
     return hashlib.sha256(_canonical(payload).encode("utf-8")).hexdigest()
 
@@ -96,6 +97,21 @@ def _base_findings(snapshot: AllocationSnapshot, request: AllocationRequest) -> 
                 or assertion.obligation_record_version != obligation.record_version):
             add("error", "ALLOC-040", request.line_id,
                 "Synthetic evidence assertion does not bind the exact current obligation/line snapshot.")
+        matches = [record for record in snapshot.evidence_records
+                   if record.source_namespace == assertion.source_namespace
+                   and record.evidence_reference == assertion.evidence_reference]
+        if len(matches) != 1:
+            add("error", "ALLOC-042", request.line_id,
+                "Evidence reference must resolve to exactly one record in the synthetic snapshot.")
+        else:
+            record = matches[0]
+            expected = (obligation.obligation_id, obligation.record_version,
+                        line.batch_id, line.line_id, obligation.currency)
+            actual = (record.obligation_id, record.obligation_record_version,
+                      record.batch_id, record.line_id, record.currency)
+            if (record.source_namespace != obligation.source_namespace or actual != expected):
+                add("error", "ALLOC-043", request.line_id,
+                    "Resolved synthetic evidence record does not match the exact obligation/batch/line/currency/version binding.")
     return result
 
 
@@ -232,6 +248,7 @@ def accept_allocation(snapshot: AllocationSnapshot, proposal: AllocationProposal
     new_snapshot = AllocationSnapshot(
         obligations=snapshot.obligations, batches=snapshot.batches, lines=snapshot.lines,
         line_eligibilities=snapshot.line_eligibilities, allocations=snapshot.allocations + (entry,),
+        evidence_records=snapshot.evidence_records,
     )
     post_validation = validate_snapshot(new_snapshot)
     if post_validation.has_errors or post_validation.requires_review:
