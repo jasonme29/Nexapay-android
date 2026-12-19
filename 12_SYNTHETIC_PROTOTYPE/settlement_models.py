@@ -10,24 +10,24 @@ from typing import Optional
 
 
 def _required_text(value: object, field: str) -> str:
-    if not isinstance(value, str) or not value.strip():
+    if type(value) is not str or not str.strip(value):
         raise ValueError(f"{field} must be a non-empty string")
     return value
 
 
 def _currency(value: object) -> str:
     if (
-        not isinstance(value, str)
+        type(value) is not str
         or len(value) != 3
-        or not value.isascii()
-        or not value.isalpha()
+        or not str.isascii(value)
+        or not str.isalpha(value)
     ):
         raise ValueError("currency must be a three-letter ASCII code")
-    return value.upper()
+    return str.upper(value)
 
 
 def _minor_units(value: object, field: str = "amount_minor") -> int:
-    if isinstance(value, bool) or not isinstance(value, int):
+    if type(value) is not int:
         raise TypeError(f"{field} must be an integer")
     if value < 0:
         raise ValueError(f"{field} cannot be negative")
@@ -50,7 +50,7 @@ class SettlementBatch:
         for field in ("batch_id", "source_namespace", "source_batch_reference"):
             _required_text(getattr(self, field), field)
         object.__setattr__(self, "currency", _currency(self.currency))
-        if not isinstance(self.line_ids, (tuple, list)):
+        if type(self.line_ids) not in (tuple, list):
             raise TypeError("line_ids must be an ordered tuple or list of line ID strings")
         normalized_ids = tuple(
             _required_text(item, "line_id") for item in self.line_ids
@@ -89,7 +89,7 @@ class SettlementLine:
             "line_type",
         ):
             _required_text(getattr(self, field), field)
-        if not isinstance(self.line_type, str) or self.line_type not in self.ALLOWED_TYPES:
+        if type(self.line_type) is not str or self.line_type not in self.ALLOWED_TYPES:
             raise ValueError(f"line_type must be one of: {', '.join(sorted(self.ALLOWED_TYPES))}")
         _minor_units(self.amount_minor)
         object.__setattr__(self, "currency", _currency(self.currency))
@@ -113,5 +113,5 @@ class DeclaredBatchEquation:
         _required_text(self.batch_id, "batch_id")
         for field in ("gross_sign", "fee_sign", "adjustment_sign", "net_sign"):
             value = getattr(self, field)
-            if isinstance(value, bool) or not isinstance(value, int) or value not in (-1, 1):
+            if type(value) is not int or value not in (-1, 1):
                 raise ValueError(f"{field} must be -1 or 1")

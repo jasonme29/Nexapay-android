@@ -584,7 +584,7 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Findings:** P47-01 MEDIUM — string/integer subclasses can execute methods or comparisons during construction; P47-02 MEDIUM — tuple/list subclasses can execute iteration during normalization; P47-03 MEDIUM — nested-model `isinstance` and decision-reason set membership can invoke hostile behavior.
 - **Next:** P-48 proposal to align constructor-time checks with P-39/P-43 exact runtime contracts.
 
-## P-48 — model-constructor runtime-contract corrective proposal — PREPARED
+## P-48 — model-constructor runtime-contract corrective proposal — IMPLEMENTED; VERIFICATION IN PROGRESS
 
 - **Artifact:** `12_SYNTHETIC_PROTOTYPE/P48_MODEL_CONSTRUCTOR_RUNTIME_CONTRACT_PROPOSAL.md` (NXP-PROT-074 v0.1).
 - **Executable scope:** `settlement_models.py`, `allocation_models.py`, `test_settlement.py`, `test_allocation.py` only.
@@ -592,3 +592,13 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Compatibility:** Preserve exact built-in list/tuple acceptance and list-to-tuple normalization, lowercase currency normalization, AllocationDecisionReason enum support, existing invalid-value exception categories and valid fixtures.
 - **Execution:** D-054 authorizes implementation, tests, review and verified merge without further routine approval.
 - **Boundary:** D-023 remains controlling; synthetic-only scope unchanged.
+
+
+## P-49 — model-constructor runtime hardening — IMPLEMENTED; VERIFICATION IN PROGRESS
+
+- Source: P47-01/P47-02/P47-03; scope NXP-PROT-074 v0.1.
+- Executable changes: only settlement_models.py, allocation_models.py, test_settlement.py and test_allocation.py.
+- Correction: exact built-in scalar/container checks before methods, comparisons, hashing or iteration; exact nested EvidenceAssertion; safe string/enum decision-reason validation.
+- Tests added: hostile string/integer/list/tuple subclasses, hostile nested assertion class spoofing, hostile decision reason and assertion basis, plus compatibility for built-in list normalization, currency normalization and enum support.
+- PR branch: p49-model-constructor-runtime-hardening; focused/full CI and second-pass diff review pending.
+- Boundary: D-023 and D-054 remain controlling.

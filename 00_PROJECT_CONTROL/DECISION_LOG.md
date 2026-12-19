@@ -633,3 +633,14 @@
 - **Required behavior:** Exact built-in scalar checks before methods/comparisons; exact built-in containers before iteration; exact EvidenceAssertion type; exact built-in string or supported exact enum decision reason. Preserve documented valid built-in inputs, list normalization, currency normalization and enum compatibility.
 - **Execution:** D-054 applies through implementation, verification, review and verified merge without further routine approval.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs.
+
+
+## D-070 — P-49 model-constructor runtime hardening implementation
+
+- Date: 19 December 2026.
+- Source: P47-01/P47-02/P47-03, reviewed in NXP-PROT-073 v0.1; scope P-48 / NXP-PROT-074 v0.1.
+- Implementation: Settlement/allocation constructors require exact built-in text and integer types before invoking methods or comparisons; exact tuple/list containers before normalization; exact nested EvidenceAssertion; exact string or exact supported decision-reason enum.
+- Compatibility: Preserve exact built-in list/tuple inputs, list-to-tuple normalization, lowercase currency normalization, bool rejection, existing invalid-value exception categories and enum/string support.
+- Executable scope: only settlement_models.py, allocation_models.py, test_settlement.py and test_allocation.py.
+- Execution: D-054 applies through focused/full tests, exact-head CI, second-pass review and verified merge without further routine approval.
+- Boundary: D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs.

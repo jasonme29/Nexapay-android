@@ -1310,5 +1310,133 @@ class P39AdversarialSnapshotRuntimeTests(unittest.TestCase):
         self.assertEqual(self.HostileSnapshot.reads, 0)
 
 
+class P49AllocationConstructorRuntimeTests(unittest.TestCase):
+    class HostileString(str):
+        calls = 0
+        def _hit(self, *args, **kwargs):
+            type(self).calls += 1
+            raise AssertionError("hostile string behavior executed")
+        strip = _hit
+        upper = _hit
+        isascii = _hit
+        isalpha = _hit
+        def __eq__(self, other): return self._hit(other)
+        def __hash__(self): return self._hit()
+
+    class HostileInt(int):
+        calls = 0
+        def __lt__(self, other):
+            type(self).calls += 1
+            raise AssertionError("hostile integer comparison executed")
+
+    class HostileList(list):
+        calls = 0
+        def __iter__(self):
+            type(self).calls += 1
+            raise AssertionError("hostile list iteration executed")
+
+    class HostileTuple(tuple):
+        calls = 0
+        def __iter__(self):
+            type(self).calls += 1
+            raise AssertionError("hostile tuple iteration executed")
+
+    class HostileClassValue:
+        calls = 0
+        @property
+        def __class__(self):
+            type(self).calls += 1
+            raise AssertionError("hostile __class__ property executed")
+
+    class HostileDecision:
+        calls = 0
+        def _hit(self, *args, **kwargs):
+            type(self).calls += 1
+            raise AssertionError("hostile decision comparison/hash executed")
+        def __eq__(self, other): return self._hit(other)
+        def __hash__(self): return self._hit()
+
+    class HostileAssertion(EvidenceAssertion):
+        reads = 0
+        @property
+        def __class__(self):
+            type(self).reads += 1
+            raise AssertionError("hostile assertion __class__ property executed")
+
+    def test_text_and_currency_subclasses_are_rejected_without_methods(self):
+        self.HostileString.calls = 0
+        with self.assertRaises(ValueError):
+            PaymentObligation(self.HostileString("PAY-1"), "SRC-A", "ETB",
+                              100, 100, "eligible")
+        with self.assertRaises(ValueError):
+            EvidenceAssertion("PAY-1", "B-1", "L-1", "SRC-A",
+                              self.HostileString("ETB"), 1, "REF-1")
+        self.assertEqual(self.HostileString.calls, 0)
+
+    def test_integer_subclasses_are_rejected_without_comparison(self):
+        self.HostileInt.calls = 0
+        with self.assertRaises(TypeError):
+            PaymentObligation("PAY-1", "SRC-A", "ETB",
+                              self.HostileInt(100), 100, "eligible")
+        with self.assertRaises(ValueError):
+            EvidenceAssertion("PAY-1", "B-1", "L-1", "SRC-A",
+                              "ETB", self.HostileInt(1), "REF-1")
+        self.assertEqual(self.HostileInt.calls, 0)
+
+    def test_snapshot_container_subclasses_are_rejected_before_iteration(self):
+        for collection in ("obligations", "batches", "lines",
+                           "line_eligibilities", "allocations", "evidence_records"):
+            with self.subTest(collection=collection):
+                self.HostileList.calls = 0
+                self.HostileTuple.calls = 0
+                value = self.HostileList([]) if collection == "obligations" else self.HostileTuple(())
+                with self.assertRaises(TypeError):
+                    AllocationSnapshot(**{collection: value})
+                self.assertEqual(self.HostileList.calls, 0)
+                self.assertEqual(self.HostileTuple.calls, 0)
+
+    def test_exact_builtin_lists_still_normalize_to_tuples(self):
+        snapshot = AllocationSnapshot(obligations=[], batches=[], lines=[],
+                                      line_eligibilities=[], allocations=[],
+                                      evidence_records=[])
+        for name in ("obligations", "batches", "lines", "line_eligibilities",
+                     "allocations", "evidence_records"):
+            self.assertIs(type(getattr(snapshot, name)), tuple)
+
+    def test_nested_assertion_subclass_rejected_without_class_property_access(self):
+        hostile = object.__new__(self.HostileAssertion)
+        self.HostileAssertion.reads = 0
+        with self.assertRaises(TypeError):
+            request(evidence_assertion=hostile)
+        accepted = accept_allocation(fixture(), propose_allocation(fixture(), request()))
+        with self.assertRaises(TypeError):
+            replace(accepted.entry, evidence_assertion=hostile)
+        self.assertEqual(self.HostileAssertion.reads, 0)
+
+    def test_hostile_decision_reason_rejected_without_hash_or_equality(self):
+        self.HostileDecision.calls = 0
+        hostile = self.HostileDecision()
+        with self.assertRaises(ValueError):
+            request(decision_reason=hostile)
+        accepted = accept_allocation(fixture(), propose_allocation(fixture(), request()))
+        with self.assertRaises(ValueError):
+            replace(accepted.entry, decision_reason=hostile)
+        self.assertEqual(self.HostileDecision.calls, 0)
+
+    def test_hostile_assertion_basis_rejected_without_equality(self):
+        self.HostileDecision.calls = 0
+        with self.assertRaises(ValueError):
+            EvidenceAssertion("PAY-1", "B-1", "L-1", "SRC-A",
+                              "ETB", 1, "REF-1",
+                              assertion_basis=self.HostileDecision())
+        self.assertEqual(self.HostileDecision.calls, 0)
+
+    def test_exact_enum_and_builtin_string_decision_reasons_remain_supported(self):
+        self.assertEqual(request(decision_reason=AllocationDecisionReason.EXPLICIT_EVIDENCE).decision_reason,
+                         AllocationDecisionReason.EXPLICIT_EVIDENCE)
+        self.assertEqual(request(decision_reason="explicit_evidence").decision_reason,
+                         "explicit_evidence")
+
+
 if __name__ == "__main__":
     unittest.main()

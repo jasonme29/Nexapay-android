@@ -9,7 +9,7 @@ from settlement_models import _currency, _required_text
 
 
 def _nonnegative_int(value: object, field: str) -> int:
-    if isinstance(value, bool) or not isinstance(value, int):
+    if type(value) is not int:
         raise TypeError(f"{field} must be an integer minor-unit value")
     if value < 0:
         raise ValueError(f"{field} cannot be negative")
@@ -25,6 +25,14 @@ def _positive_int(value: object, field: str) -> int:
 
 class AllocationDecisionReason(str, Enum):
     EXPLICIT_EVIDENCE = "explicit_evidence"
+
+
+def _valid_decision_reason(value: object) -> bool:
+    if type(value) is AllocationDecisionReason:
+        return value is AllocationDecisionReason.EXPLICIT_EVIDENCE
+    if type(value) is str:
+        return str.__eq__(value, AllocationDecisionReason.EXPLICIT_EVIDENCE.value)
+    return False
 
 
 @dataclass(frozen=True)
@@ -48,11 +56,10 @@ class EvidenceAssertion:
                      "evidence_reference"):
             _required_text(getattr(self, name), name)
         object.__setattr__(self, "currency", _currency(self.currency))
-        if (isinstance(self.obligation_record_version, bool)
-                or not isinstance(self.obligation_record_version, int)
-                or self.obligation_record_version < 1):
+        if type(self.obligation_record_version) is not int or self.obligation_record_version < 1:
             raise ValueError("obligation_record_version must be a positive integer")
-        if self.assertion_basis != "synthetic_explicit_reference":
+        if (type(self.assertion_basis) is not str
+                or self.assertion_basis != "synthetic_explicit_reference"):
             raise ValueError("unsupported synthetic evidence assertion basis")
 
 
@@ -73,9 +80,7 @@ class SyntheticEvidenceRecord:
         for name in ("evidence_record_id", "source_namespace", "evidence_reference",
                      "evidence_kind", "obligation_id", "batch_id", "line_id"):
             _required_text(getattr(self, name), name)
-        if (isinstance(self.obligation_record_version, bool)
-                or not isinstance(self.obligation_record_version, int)
-                or self.obligation_record_version < 1):
+        if type(self.obligation_record_version) is not int or self.obligation_record_version < 1:
             raise ValueError("obligation_record_version must be a positive integer")
         object.__setattr__(self, "currency", _currency(self.currency))
 
@@ -102,7 +107,7 @@ class PaymentObligation:
                 raise ValueError("eligible_amount_minor cannot exceed original_amount_minor")
         if self.explicit_reference is not None:
             _required_text(self.explicit_reference, "explicit_reference")
-        if isinstance(self.record_version, bool) or not isinstance(self.record_version, int) or self.record_version < 1:
+        if type(self.record_version) is not int or self.record_version < 1:
             raise ValueError("record_version must be a positive integer")
 
 
@@ -146,14 +151,14 @@ class AllocationEntry:
                      "payload_fingerprint"):
             _required_text(getattr(self, name), name)
         _positive_int(self.amount_minor, "amount_minor")
-        if not isinstance(self.evidence_assertion, EvidenceAssertion):
+        if type(self.evidence_assertion) is not EvidenceAssertion:
             raise TypeError("evidence_assertion must be an EvidenceAssertion")
-        if isinstance(self.obligation_record_version, bool) or not isinstance(self.obligation_record_version, int) or self.obligation_record_version < 1:
+        if type(self.obligation_record_version) is not int or self.obligation_record_version < 1:
             raise ValueError("obligation_record_version must be a positive integer")
-        if self.decision_reason not in {item.value for item in AllocationDecisionReason}:
+        if not _valid_decision_reason(self.decision_reason):
             raise ValueError("decision_reason must be an allowed AllocationDecisionReason code")
         object.__setattr__(self, "currency", _currency(self.currency))
-        if isinstance(self.decision_sequence, bool) or not isinstance(self.decision_sequence, int) or self.decision_sequence < 1:
+        if type(self.decision_sequence) is not int or self.decision_sequence < 1:
             raise ValueError("decision_sequence must be a positive integer")
         if self.supersedes_allocation_id is not None:
             _required_text(self.supersedes_allocation_id, "supersedes_allocation_id")
@@ -171,7 +176,7 @@ class AllocationSnapshot:
     def __post_init__(self) -> None:
         for name in ("obligations", "batches", "lines", "line_eligibilities", "allocations", "evidence_records"):
             value = getattr(self, name)
-            if not isinstance(value, (tuple, list)):
+            if type(value) not in (tuple, list):
                 raise TypeError(f"{name} must be an ordered tuple or list")
             object.__setattr__(self, name, tuple(value))
 
@@ -195,9 +200,9 @@ class AllocationRequest:
                      "allocation_id", "idempotency_key"):
             _required_text(getattr(self, name), name)
         _positive_int(self.amount_minor, "amount_minor")
-        if not isinstance(self.evidence_assertion, EvidenceAssertion):
+        if type(self.evidence_assertion) is not EvidenceAssertion:
             raise TypeError("evidence_assertion must be an EvidenceAssertion")
-        if self.decision_reason not in {item.value for item in AllocationDecisionReason}:
+        if not _valid_decision_reason(self.decision_reason):
             raise ValueError("decision_reason must be an allowed AllocationDecisionReason code")
         object.__setattr__(self, "currency", _currency(self.currency))
         if self.supersedes_allocation_id is not None:
