@@ -187,3 +187,11 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - Finding P25-01 (medium): corrupted expected-class `AllocationRequest` fields are not revalidated before fingerprinting and proposal/acceptance logic; malformed requests may escape as exceptions.
 - P-26 proposal: `P26_ALLOCATION_REQUEST_HARDENING_PROPOSAL.md` (NXP-PROT-041 v0.1), proposing defensive request/assertion validation and controlled `ALLOC-046` findings.
 - Documentation-only review; no executable code or tests changed. Implementation awaits founder decision. D-023 remains controlling.
+
+
+## P-26 — allocation request runtime integrity hardening
+
+- Proposal NXP-PROT-041 v0.1 approved by founder; authorization recorded as D-040.
+- Authorized executable scope: `allocation_validation.py`, `allocation_engine.py`, `test_allocation.py`.
+- Defensive runtime preflight for AllocationRequest and nested EvidenceAssertion; deterministic `ALLOC-046`; `INVALID_REQUEST` markers distinct from `INVALID_SNAPSHOT`; acceptance rejection preserves original snapshot identity.
+- Implementation complete; GitHub Actions run #116 passed 177/177 on implementation source commit `ebba7cae4b71abe0af72e033a918c7a1cf58bfdf`. Report: `P26_IMPLEMENTATION_REPORT.md` (NXP-PROT-042); test results: `P26_TEST_RESULTS.md` (NXP-PROT-043). PR #22 awaits separate merge approval. D-023 remains controlling.

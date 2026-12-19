@@ -323,3 +323,26 @@
 - **Recommended correction:** P-26 proposal NXP-PROT-041 v0.1 adds a defensive request and nested assertion field-contract check, controlled `ALLOC-046` findings, fail-closed proposal/acceptance and adversarial tests.
 - **Executable status:** No code or tests changed. P-26 implementation is not authorized pending founder decision on exact proposal and scope.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs.
+
+
+## D-040 — P-26 allocation request runtime integrity implementation authorization
+
+- **Date:** 19 December 2026
+- **Founder decision:** Approved NXP-PROT-041 v0.1 exactly as proposed.
+- **Source finding:** P25-01 (medium), documented in NXP-PROT-040 v0.1.
+- **Authorized executable files:** `12_SYNTHETIC_PROTOTYPE/allocation_validation.py`, `12_SYNTHETIC_PROTOTYPE/allocation_engine.py`, and `12_SYNTHETIC_PROTOTYPE/test_allocation.py` only.
+- **Required contract:** Preflight AllocationRequest and nested EvidenceAssertion runtime fields before hashing, comparisons, lookup or proposal/acceptance logic; malformed requests return deterministic `ALLOC-046`; proposal markers are `INVALID_REQUEST` distinct from `INVALID_SNAPSHOT`; acceptance rejects before recomputation/entry construction and returns the exact original snapshot unchanged.
+- **Exclusions:** No change to allocation policy, evidence trust, decision vocabulary, amount semantics, settlement semantics, integrations, persistence, APIs, network, custody, settlement, funds movement, pilot or production.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs.
+
+
+## D-041 — P-26 implementation and verification result
+
+- **Date:** 19 December 2026
+- **Authorization:** D-040; founder approved NXP-PROT-041 v0.1 exactly as proposed.
+- **Implementation:** P-26 completed in PR #22. Malformed expected-class allocation requests and nested assertions now fail closed with deterministic `ALLOC-046`; `INVALID_REQUEST` is distinct from `INVALID_SNAPSHOT`; acceptance preserves the original snapshot object.
+- **Executable scope:** Only `allocation_validation.py`, `allocation_engine.py`, and `test_allocation.py` changed.
+- **Verification:** GitHub Actions run #116 (`50469080143`) passed **177/177** on implementation source commit `ebba7cae4b71abe0af72e033a918c7a1cf58bfdf`, Ubuntu / CPython 3.12.16.
+- **Review:** Second-pass diff review confirms only the three authorized executable files changed; remaining changes are related documentation/project controls.
+- **Merge:** PR #22 awaits separate founder merge approval; not merged.
+- **Boundary:** D-023 remains controlling. Offline, local, in-memory, invented synthetic data only; preserve all 12 systems and 136 feature IDs.

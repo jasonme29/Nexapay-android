@@ -16,6 +16,8 @@ from settlement_validation import validate_settlements
 
 def request_payload_fingerprint(request: AllocationRequest) -> str:
     """Canonical SHA-256 fingerprint shared by new and historical requests."""
+    if not _well_formed_request(request):
+        raise ValueError("Cannot fingerprint a malformed AllocationRequest")
     payload = json.dumps(asdict(request), sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
@@ -47,6 +49,49 @@ def _valid_currency(value: object) -> bool:
 def _valid_int(value: object, *, optional: bool = False, minimum: int = 0) -> bool:
     return ((optional and value is None) or
             (type(value) is int and value >= minimum))
+
+
+
+def _request_text(value: object, *, optional: bool = False) -> bool:
+    return ((optional and value is None)
+            or (isinstance(value, str) and bool(str.strip(value))))
+
+
+def _request_currency(value: object) -> bool:
+    return (type(value) is str and len(value) == 3 and value.isascii()
+            and value.isalpha() and value == value.upper())
+
+
+def _well_formed_request(request: object) -> bool:
+    """Preflight request and nested assertion fields before hashing or decision logic."""
+    if not isinstance(request, AllocationRequest):
+        return False
+    if not all(_request_text(getattr(request, name)) for name in (
+            "obligation_id", "source_namespace", "batch_id", "line_id",
+            "allocation_id", "idempotency_key")):
+        return False
+    if type(request.amount_minor) is not int or request.amount_minor <= 0:
+        return False
+    if not _request_currency(request.currency):
+        return False
+    if request.supersedes_allocation_id is not None and not _request_text(
+            request.supersedes_allocation_id):
+        return False
+    if not isinstance(request.decision_reason, str) or request.decision_reason != "explicit_evidence":
+        return False
+    assertion = request.evidence_assertion
+    if not isinstance(assertion, EvidenceAssertion):
+        return False
+    if not all(_request_text(getattr(assertion, name)) for name in (
+            "obligation_id", "batch_id", "line_id", "source_namespace",
+            "evidence_reference")):
+        return False
+    if not _request_currency(assertion.currency):
+        return False
+    if type(assertion.obligation_record_version) is not int or assertion.obligation_record_version < 1:
+        return False
+    return (isinstance(assertion.assertion_basis, str)
+            and assertion.assertion_basis == "synthetic_explicit_reference")
 
 
 def _well_formed_record(item: object, expected: type) -> bool:
