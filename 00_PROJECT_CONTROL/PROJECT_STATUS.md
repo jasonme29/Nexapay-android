@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-26 allocation request runtime integrity hardening merged to `main`; exact PR-head CI passed 177/177; PR #22 closed and merged.  
-**Next gate:** Continue the approved synthetic-only roadmap. P-26 is closed; inspect the current roadmap/review artifacts to identify the next milestone. D-023 remains controlling.  
+**Current phase:** P-26 merged and verified; P-27 independent adversarial source review completed as documentation-only review. One medium-priority subclass/runtime-type boundary finding is documented; no executable changes authorized by P-27.  
+**Next gate:** Prepare P-28 narrow corrective implementation proposal for P27-01; obtain explicit founder approval before executable changes. D-023 remains controlling.  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
@@ -330,3 +330,14 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - Exact PR head `8c70ce9a0f2c8963086d698dfe3f658c4e0a6880` passed GitHub Actions run #120 (`50469233414`): 177 passed, 0 failed, 0 errors; Ubuntu / CPython 3.12.16.
 - P-26 implementation, documentation, second-pass scope review and exact-head CI are complete. Only the three D-040-authorized executable files changed.
 - D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No real data, persistence, integrations, payment initiation, custody, settlement, funds movement, pilot or production.
+
+
+## P-27 — independent adversarial review of P-26
+
+- **Status:** SOURCE REVIEW COMPLETED; DOCUMENTATION ONLY.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P27_ADVERSARIAL_REVIEW_OF_P26.md` (NXP-PROT-044 v0.1).
+- Reviewed the merged P-26 request preflight, request fingerprint helper, proposal/acceptance boundaries, model runtime types and adversarial tests.
+- **P27-01 — MEDIUM:** `isinstance` permits subclasses of `AllocationRequest` and `EvidenceAssertion`; overridden attribute access can raise during preflight instead of returning deterministic `ALLOC-046`. Accepted string subclasses may also override equality/hash behavior.
+- No executable code or tests were changed. P-26's 177/177 CI result remains valid for its tested commit; this review identifies a new uncovered edge case.
+- **Next gate:** Prepare P-28 proposal for P27-01 only. Do not modify executable code until explicitly approved.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No real data, persistence, API/UI, network, cloud, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
