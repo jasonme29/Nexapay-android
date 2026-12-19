@@ -25,8 +25,8 @@
 | Cross-stage readiness review | INTERNAL DESK REVIEW COMPLETED | NXP-REV-001 identifies blockers; not an independent audit. |
 | Implemented prototype | LIMITED SYNTHETIC ENGINE | P-01 through P-05, P-08 settlement grouping/validation, and P-11 allocation engine with P-13/P-15/P-17 corrections; Python standard library, offline, in-memory, invented records. |
 | Combined CI test evidence | 226 PASSED, 0 FAILED | P-54 exact-head run #214 and post-merge run #215; CPython 3.12.16. P-49 exact-head and post-merge runs passed 224/224 before P-54's two scenario tests. No independent QA. |
-| P-06 / P-07 | DOCUMENTATION ONLY | Conceptual settlement/event model and adversarial test specification; no settlement/allocation implementation. |
-| P-08 / P-09 | IMPLEMENTED; VERIFIED BY CI | Immutable in-memory batch/line models and validator; P-09 fixes verified in combined 78-test CI run. See NXP-PROT-013. |
+| P-06 / P-07 | DOCUMENTATION ONLY | Conceptual event model and adversarial test specification; these artifacts are not runtime modules. P-08 settlement validation and P-11 synthetic allocation are implemented separately. |
+| P-08 / P-09 | IMPLEMENTED; VERIFIED BY CI | Immutable in-memory batch/line models and validator; P-09's original corrective closure passed the historical 78-test suite. The current 226-test baseline includes subsequent P-11 coverage. See NXP-PROT-013 and later milestone records. |
 | Integrations | NOT STARTED | No live integration or provider access. |
 | Production deployment | NOT STARTED | No production service. |
 | Licenses/approvals | NONE CONFIRMED | Must not be represented as obtained. |
