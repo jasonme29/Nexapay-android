@@ -641,18 +641,16 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - Scope: test-only addition in test_allocation.py.
 - P-54 adds end-to-end coverage for P-10 S-02 and S-01; no production code changed.
 
-## P-54 — P-10 scenario coverage tests — IMPLEMENTED; VERIFICATION IN PROGRESS
+## P-54 — P-10 scenario coverage tests — COMPLETED; VERIFIED AND MERGED
 
-- Source: P52-01/P52-02; scope NXP-PROT-080 v0.1.
-- Executable change: only 12_SYNTHETIC_PROTOTYPE/test_allocation.py.
-- Tests: one obligation partially allocated across two batches; two obligations independently allocated to two lines in one batch.
-- Focused/full CI, exact-head verification and second-pass review pending.
-- Boundary: D-023/D-054 remain controlling.
+- PR #50 squash-merged as b7f4e4f965abe6c0b77693593ab9d132a61240cf.
+- Exact final PR-head run #214 (50498087305) passed 226/226 on 86f18643b2c364a276c81e9190158da6f89fb09b, Ubuntu / CPython 3.12.16.
+- Post-merge run #215 (50498175084) passed 226/226 on the merge commit.
+- Second-pass review confirms one authorized executable file and five directly related documentation/project-control files only; no production code changed.
 
+## P-55 — adversarial review of P-54 scenario coverage — COMPLETED
 
-## P-54 — P-10 scenario coverage tests — IMPLEMENTED; INITIAL CI PASSED; FINAL PR-HEAD CI PENDING
-
-- PR #50 branch p54-p10-allocation-scenario-coverage.
-- Exact code/test-head run #212 passed 226/226 on 8fb49251b1e4a9cfaeeaee5d86ac91199f672eee.
-- Second-pass review confirms one authorized executable file and five related documentation/project-control files only.
-- Final documentation-refresh CI pending.
+- Review type: Internal source/test review; documentation-only.
+- Artifact: 12_SYNTHETIC_PROTOTYPE/P55_ADVERSARIAL_REVIEW_OF_P54.md (NXP-PROT-083 v0.1).
+- Result: No new finding. Both new tests use exact synthetic evidence bindings, separate line ceilings, and preserve existing obligation/line accounting invariants.
+- Boundary: D-023 remains controlling; D-054 applies.
