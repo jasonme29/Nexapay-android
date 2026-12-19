@@ -170,3 +170,12 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - Accepted bounded inputs retain existing invalid-element diagnostics, duplicate preservation and deterministic sorting.
 - Implementation and exact-head CI verification are in progress; merge requires separate founder approval.
 - D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
+
+
+## P-24 — P-21 low-priority finding disposition
+
+- Artifact: `P24_P21_FINDING_DISPOSITION.md` (NXP-PROT-039 v0.1).
+- P21-03 retained without code change: `evidence_kind` remains descriptive and non-authoritative; current engine logic does not branch on it.
+- P21-04 resolved in P-23: redundant `Iterable` imports are absent from the settlement validator.
+- P21-01 and P21-02 were addressed in P-22 and P-23.
+- Documentation-only review; no executable files or tests changed. D-023 remains controlling.
