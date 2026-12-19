@@ -2,7 +2,7 @@
 
 **Last updated:** 19 December 2026  
 **Current phase:** P-23 bounded settlement validator input contract merged to `main`; full-suite CI and second-pass scope/source review passed.  
-**Next gate:** P-24 dispositions the remaining P-21 low-priority observations; continue with a broader bounded adversarial review of the merged synthetic prototype. P-22 and P-23 are merged to `main`.  
+**Next gate:** P-25 identified P25-01, a malformed AllocationRequest runtime-field gap. P-26 proposal NXP-PROT-041 v0.1 is prepared; founder decision required before executable changes. P-22 and P-23 are merged to `main`.  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline

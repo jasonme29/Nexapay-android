@@ -312,3 +312,14 @@
 - **P21-01/P21-02:** Addressed in P-22/P-23 respectively.
 - **Executable scope:** None. No runtime code, tests, workflows, dependencies or product behavior changed.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs.
+
+
+## D-039 — P-25 allocation request runtime integrity review
+
+- **Date:** 19 December 2026
+- **Classification:** INTERNAL ADVERSARIAL SOURCE REVIEW; DOCUMENTATION ONLY.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P25_ALLOCATION_REQUEST_RUNTIME_INTEGRITY_REVIEW.md` (NXP-PROT-040 v0.1).
+- **Finding:** P25-01 — MEDIUM. `propose_allocation` checks only that the request is an `AllocationRequest` instance; it does not preflight its runtime fields. A deliberately corrupted frozen dataclass request can reach unsafe field access/serialization/comparison, and a bool amount can reach `AllocationEntry` construction where the strict constructor may raise.
+- **Recommended correction:** P-26 proposal NXP-PROT-041 v0.1 adds a defensive request and nested assertion field-contract check, controlled `ALLOC-046` findings, fail-closed proposal/acceptance and adversarial tests.
+- **Executable status:** No code or tests changed. P-26 implementation is not authorized pending founder decision on exact proposal and scope.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs.
