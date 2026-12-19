@@ -2,7 +2,7 @@
 
 **Document ID:** NXP-PROT-067 v0.1  
 **Date:** 19 December 2026  
-**Status:** IMPLEMENTED ON P-43 PR BRANCH — VERIFICATION PENDING  
+**Status:** IMPLEMENTED, VERIFIED AND MERGED  
 **Source:** P41-01, NXP-PROT-066 v0.1  
 **Baseline:** Current `main` after P-41 review merge.
 
@@ -58,4 +58,4 @@ Run focused settlement tests and the complete synthetic-prototype suite. Verify 
 
 No model constructor changes, financial interpretation, inferred balancing, settlement determination, accounting, allocation behavior, external data, provider integrations, APIs, UI, authentication, persistence, database, network, cloud, payment initiation, custody, settlement, funds movement, pilot or production.
 
-Preserve all 12 product systems and 136 feature IDs. D-023 remains controlling. P-43 implements this proposal. D-054 authorizes routine in-scope implementation and verified merge without repeated approval.
+Preserve all 12 product systems and 136 feature IDs. D-023 remains controlling. P-43 / PR #40 implements this proposal and is merged; exact PR-head and post-merge CI each passed 212/212. D-054 authorizes routine in-scope implementation and verified merge without repeated approval.
