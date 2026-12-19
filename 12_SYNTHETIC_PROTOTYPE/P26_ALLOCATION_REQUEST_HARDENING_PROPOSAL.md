@@ -20,8 +20,8 @@ The normal dataclass constructors remain the primary validation boundary. This p
 - Evidence assertion must be an `EvidenceAssertion` instance with valid non-empty string identifiers/reference, valid normalized currency, exact positive integer obligation version and the supported assertion basis.
 - Decision reason must equal the currently supported `explicit_evidence` value.
 - Invalid expected-class request fields must produce a deterministic `ALLOC-046` error finding, not an uncaught exception.
-- `propose_allocation` must return an invalid proposal with the existing `INVALID_SNAPSHOT` marker only if that marker's semantics are deliberately extended and documented; preferred behavior is a request-specific invalid proposal marker or deterministic finding without conflating request invalidity with snapshot invalidity.
-- `accept_allocation` must reject malformed requests before any recomputation or entry construction and return the exact original snapshot unchanged.
+- `propose_allocation` must return a deterministic invalid proposal with `snapshot_fingerprint="INVALID_REQUEST"`, `payload_fingerprint="INVALID_REQUEST"`, no remaining-balance values and exactly the controlled `ALLOC-046` finding. This keeps request invalidity distinct from the existing `INVALID_SNAPSHOT` marker.
+- `accept_allocation` must preflight the proposal request before snapshot fingerprinting/recomputation or entry construction. A malformed request must be rejected with `ALLOC-046` and return the exact original snapshot unchanged.
 - Do not broadly catch exceptions or conceal programming errors.
 
 ## 3. Authorized implementation scope requested
