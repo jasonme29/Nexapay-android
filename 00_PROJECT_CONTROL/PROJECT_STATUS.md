@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-23 bounded settlement validator input contract merged to `main`; full-suite CI and second-pass scope/source review passed.  
-**Next gate:** P-26 implementation authorized by founder under D-040; defensive request validation, adversarial tests and exact-head CI verification in progress. P-22 and P-23 are merged to `main`.  
+**Current phase:** P-26 allocation request runtime integrity hardening implemented; final PR-head CI passed 177/177; PR #22 awaits separate merge approval.  
+**Next gate:** Separate founder merge approval for PR #22. P-26 implementation and exact-head verification are complete; P-22 and P-23 are merged to `main`.  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
