@@ -442,7 +442,7 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Boundary:** D-023 remains controlling; synthetic-only scope unchanged.
 
 
-## P-34 — request-field exact runtime-type corrective proposal — IMPLEMENTED; VERIFICATION IN PROGRESS
+## P-34 — request-field exact runtime-type corrective proposal — COMPLETED
 
 - **Status:** Implemented on P-35 PR branch; exact-head verification pending.
 - **Artifact:** `12_SYNTHETIC_PROTOTYPE/P34_REQUEST_FIELD_EXACT_TYPE_PROPOSAL.md` (NXP-PROT-057 v0.1).
@@ -453,7 +453,7 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Boundary:** D-023 remains controlling; synthetic-only scope unchanged.
 
 
-## P-35 — hostile request-class dispatch hardening — IMPLEMENTED; VERIFICATION IN PROGRESS
+## P-35 — hostile request-class dispatch hardening — COMPLETED
 
 - **Source:** P33-01 / NXP-PROT-056 v0.1; scope defined in P-34 / NXP-PROT-057 v0.1.
 - **Executable changes:** Only `allocation_engine.py` and `test_allocation.py`.
@@ -461,3 +461,11 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Tests added:** Hostile `__class__` property and plain unrelated request value; existing P-28/P-30/P-32 adversarial tests retained.
 - **PR:** #32 implementation branch `p35-hostile-request-class-dispatch`; initial exact PR-head run #168 passed 195/195; second-pass diff review confirms two authorized executable files and five directly related documentation files. Final documentation-refresh CI pending.
 - **Boundary:** D-023 and D-054 remain controlling.
+
+
+## P-36 — adversarial review of merged P-35 — IN PROGRESS
+
+- **Review type:** Internal source review; documentation-only.
+- **Baseline:** P-35 squash merge commit `5618961866541fa09e0640e989d5b4842abe7825`.
+- **Review focus:** Request-value dispatch, hostile `__class__` behavior, subclass `ALLOC-047` preservation, unrelated-value `ALLOC-035`, P-28 request/assertion preflight, P-30/P-32 guards and regression adequacy.
+- **Boundary:** D-023 remains controlling; D-054 standing execution delegation applies.
