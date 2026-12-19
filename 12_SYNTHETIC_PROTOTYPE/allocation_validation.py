@@ -38,11 +38,11 @@ class SnapshotValidation:
 def _valid_text(value: object, *, optional: bool = False) -> bool:
     if value is None:
         return optional
-    return isinstance(value, str) and bool(value.strip())
+    return type(value) is str and bool(value.strip())
 
 
 def _valid_currency(value: object) -> bool:
-    return (isinstance(value, str) and len(value) == 3
+    return (type(value) is str and len(value) == 3
             and value.isascii() and value.isalpha())
 
 
@@ -127,8 +127,8 @@ def _well_formed_request(request: object) -> bool:
 
 
 def _well_formed_record(item: object, expected: type) -> bool:
-    """Validate runtime field contracts before downstream structural operations."""
-    if not isinstance(item, expected):
+    """Validate exact model and field runtime contracts before any dynamic behavior."""
+    if type(item) is not expected:
         return False
     if expected is PaymentObligation:
         return (all(_valid_text(getattr(item, n)) for n in
@@ -142,7 +142,7 @@ def _well_formed_record(item: object, expected: type) -> bool:
         return (all(_valid_text(getattr(item, n)) for n in
                     ("batch_id", "source_namespace", "source_batch_reference"))
                 and _valid_currency(item.currency)
-                and isinstance(item.line_ids, tuple)
+                and type(item.line_ids) is tuple
                 and all(_valid_text(x) for x in item.line_ids)
                 and all(_valid_int(getattr(item, n), optional=True) for n in
                         ("reported_gross_minor", "reported_fee_minor",
@@ -151,7 +151,7 @@ def _well_formed_record(item: object, expected: type) -> bool:
         return (all(_valid_text(getattr(item, n)) for n in
                     ("line_id", "batch_id", "source_namespace",
                      "source_line_reference", "line_type"))
-                and isinstance(item.line_type, str)
+                and type(item.line_type) is str
                 and item.line_type in SettlementLine.ALLOWED_TYPES
                 and _valid_int(item.amount_minor)
                 and _valid_currency(item.currency)
@@ -168,14 +168,19 @@ def _well_formed_record(item: object, expected: type) -> bool:
                 and _valid_int(item.obligation_record_version, minimum=1)
                 and _valid_currency(item.currency))
     if expected is AllocationEntry:
-        assertion = item.evidence_assertion
-        assertion_ok = (isinstance(assertion, EvidenceAssertion)
+        assertion = object.__getattribute__(item, "evidence_assertion")
+        assertion_ok = (type(assertion) is EvidenceAssertion
                         and all(_valid_text(getattr(assertion, n)) for n in
                                 ("obligation_id", "batch_id", "line_id",
                                  "source_namespace", "evidence_reference"))
                         and _valid_currency(assertion.currency)
                         and _valid_int(assertion.obligation_record_version, minimum=1)
+                        and type(assertion.assertion_basis) is str
                         and assertion.assertion_basis == "synthetic_explicit_reference")
+        reason = object.__getattribute__(item, "decision_reason")
+        reason_ok = ((type(reason) is str and reason == "explicit_evidence")
+                     or (type(reason) is AllocationDecisionReason
+                         and reason is AllocationDecisionReason.EXPLICIT_EVIDENCE))
         return (all(_valid_text(getattr(item, n)) for n in
                     ("allocation_id", "obligation_id", "batch_id", "line_id",
                      "source_namespace", "idempotency_key", "payload_fingerprint"))
@@ -185,9 +190,8 @@ def _well_formed_record(item: object, expected: type) -> bool:
                 and _valid_int(item.obligation_record_version, minimum=1)
                 and _valid_int(item.decision_sequence, minimum=1)
                 and _valid_text(item.supersedes_allocation_id, optional=True)
-                and item.decision_reason == "explicit_evidence")
+                and reason_ok)
     return False
-
 
 def validate_snapshot(snapshot: AllocationSnapshot) -> SnapshotValidation:
     findings: list[AllocationFinding] = []
@@ -195,7 +199,7 @@ def validate_snapshot(snapshot: AllocationSnapshot) -> SnapshotValidation:
     def add(severity: str, code: str, entity: str, message: str) -> None:
         findings.append(AllocationFinding(severity, code, entity, message))
 
-    if not isinstance(snapshot, AllocationSnapshot):
+    if type(snapshot) is not AllocationSnapshot:
         return SnapshotValidation((AllocationFinding(
             "error", "ALLOC-030", "snapshot", "Snapshot must be an AllocationSnapshot."
         ),))
@@ -210,19 +214,21 @@ def validate_snapshot(snapshot: AllocationSnapshot) -> SnapshotValidation:
     )
     valid_by_label = {}
     for label, items, expected, id_field in specs:
-        if not isinstance(items, tuple):
+        if type(items) is not tuple:
             add("error", "ALLOC-030", label, f"{label} collection must be an ordered tuple.")
             valid_by_label[label] = []
             continue
         valid = []
+        has_invalid_expected_model = False
         for index, item in enumerate(items):
             if not _well_formed_record(item, expected):
                 add("error", "ALLOC-045", f"{label}[{index}]",
                     f"{label} object has malformed runtime field values.")
+                if issubclass(type(item), expected):
+                    has_invalid_expected_model = True
                 continue
             valid.append(item)
-        if len(valid) != len(items) and not any(
-                isinstance(x, expected) for x in items if not _well_formed_record(x, expected)):
+        if len(valid) != len(items) and not has_invalid_expected_model:
             add("error", "ALLOC-020", label, f"Snapshot contains a non-{label} object.")
         counts = Counter(getattr(x, id_field) for x in valid)
         for identity, count in counts.items():
@@ -309,7 +315,7 @@ def validate_snapshot(snapshot: AllocationSnapshot) -> SnapshotValidation:
                     "Historical evidence record bindings differ from the stored assertion.")
 
     # Validate settlement objects only after their types and containers are known.
-    if isinstance(snapshot.batches, tuple) and isinstance(snapshot.lines, tuple):
+    if type(snapshot.batches) is tuple and type(snapshot.lines) is tuple:
         settlement_result = validate_settlements(valid_by_label["batch"], valid_by_label["line"])
         for item in settlement_result.findings:
             if item.severity in ("error", "review"):
@@ -420,10 +426,10 @@ def active_allocations(snapshot: AllocationSnapshot) -> tuple[AllocationEntry, .
     superseded = {
         item.supersedes_allocation_id
         for item in snapshot.allocations
-        if isinstance(item, AllocationEntry) and item.supersedes_allocation_id
+        if type(item) is AllocationEntry and item.supersedes_allocation_id
     }
     return tuple(sorted(
         (item for item in snapshot.allocations
-         if isinstance(item, AllocationEntry) and item.allocation_id not in superseded),
+         if type(item) is AllocationEntry and item.allocation_id not in superseded),
         key=lambda item: (item.decision_sequence, item.allocation_id),
     ))

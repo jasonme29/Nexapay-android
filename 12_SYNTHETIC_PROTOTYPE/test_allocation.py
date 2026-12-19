@@ -1127,5 +1127,188 @@ class P32AdversarialProposalMetadataTests(unittest.TestCase):
                       proposal.request.evidence_assertion)
 
 
+
+class P39AdversarialSnapshotRuntimeTests(unittest.TestCase):
+    class HostileSnapshot(AllocationSnapshot):
+        reads = 0
+        def __getattribute__(self, name):
+            type(self).reads += 1
+            raise AssertionError("hostile snapshot attribute read")
+
+    class HostileClassValue:
+        calls = 0
+        @property
+        def __class__(self):
+            type(self).calls += 1
+            raise AssertionError("hostile request __class__ property executed")
+
+    class HostileTuple(tuple):
+        iterations = 0
+        def __iter__(self):
+            type(self).iterations += 1
+            raise AssertionError("hostile tuple iteration executed")
+
+    class HostileString(str):
+        calls = 0
+        def strip(self, *args, **kwargs):
+            type(self).calls += 1
+            raise AssertionError("hostile strip executed")
+        def isascii(self):
+            type(self).calls += 1
+            raise AssertionError("hostile isascii executed")
+        def isalpha(self):
+            type(self).calls += 1
+            raise AssertionError("hostile isalpha executed")
+        def __eq__(self, other):
+            type(self).calls += 1
+            raise AssertionError("hostile string equality executed")
+        def __hash__(self):
+            type(self).calls += 1
+            raise AssertionError("hostile string hashing executed")
+
+    def _hostile_subclass(self, base):
+        class HostileRecord(base):
+            reads = 0
+            def __getattribute__(self, name):
+                type(self).reads += 1
+                raise AssertionError("hostile record attribute read")
+        return HostileRecord
+
+    def test_snapshot_subclass_is_rejected_without_attribute_reads(self):
+        hostile = object.__new__(self.HostileSnapshot)
+        self.HostileSnapshot.reads = 0
+        result = validate_snapshot(hostile)
+        self.assertEqual(tuple(f.code for f in result.findings), ("ALLOC-030",))
+        self.assertEqual(self.HostileSnapshot.reads, 0)
+
+        proposal = propose_allocation(hostile, request())
+        self.assertEqual(proposal.snapshot_fingerprint, "INVALID_SNAPSHOT")
+        self.assertIn("ALLOC-030", tuple(f.code for f in proposal.findings))
+        self.assertEqual(self.HostileSnapshot.reads, 0)
+
+    def test_all_snapshot_record_subclasses_rejected_before_attribute_reads(self):
+        cases = (
+            ("obligations", PaymentObligation),
+            ("batches", SettlementBatch),
+            ("lines", SettlementLine),
+            ("line_eligibilities", LineEligibility),
+            ("allocations", AllocationEntry),
+            ("evidence_records", SyntheticEvidenceRecord),
+        )
+        for collection, model in cases:
+            with self.subTest(collection=collection):
+                snapshot = fixture()
+                hostile_type = self._hostile_subclass(model)
+                hostile = object.__new__(hostile_type)
+                hostile_type.reads = 0
+                object.__setattr__(snapshot, collection, (hostile,))
+                result = validate_snapshot(snapshot)
+                self.assertIn("ALLOC-045", tuple(f.code for f in result.findings))
+                self.assertEqual(hostile_type.reads, 0)
+
+    def test_nested_evidence_assertion_subclass_rejected_without_reads(self):
+        snapshot = fixture()
+        accepted = accept_allocation(snapshot, propose_allocation(snapshot, request()))
+        entry = accepted.entry
+        hostile_type = self._hostile_subclass(EvidenceAssertion)
+        hostile_assertion = object.__new__(hostile_type)
+        hostile_type.reads = 0
+        corrupted_entry = object.__new__(AllocationEntry)
+        for name, value in vars(entry).items():
+            object.__setattr__(corrupted_entry, name, value)
+        object.__setattr__(corrupted_entry, "evidence_assertion", hostile_assertion)
+        object.__setattr__(accepted.snapshot, "allocations", (corrupted_entry,))
+        result = validate_snapshot(accepted.snapshot)
+        self.assertIn("ALLOC-045", tuple(f.code for f in result.findings))
+        self.assertEqual(hostile_type.reads, 0)
+
+    def test_snapshot_collection_tuple_subclass_rejected_before_iteration(self):
+        snapshot = fixture()
+        self.HostileTuple.iterations = 0
+        hostile = tuple.__new__(self.HostileTuple, snapshot.obligations)
+        object.__setattr__(snapshot, "obligations", hostile)
+        result = validate_snapshot(snapshot)
+        self.assertIn("ALLOC-030", tuple(f.code for f in result.findings))
+        self.assertEqual(self.HostileTuple.iterations, 0)
+
+    def test_settlement_batch_line_ids_tuple_subclass_rejected_before_iteration(self):
+        snapshot = fixture()
+        self.HostileTuple.iterations = 0
+        hostile = tuple.__new__(self.HostileTuple, snapshot.batches[0].line_ids)
+        object.__setattr__(snapshot.batches[0], "line_ids", hostile)
+        result = validate_snapshot(snapshot)
+        self.assertIn("ALLOC-045", tuple(f.code for f in result.findings))
+        self.assertEqual(self.HostileTuple.iterations, 0)
+
+    def test_hostile_snapshot_text_and_currency_subclasses_are_not_called(self):
+        for field, value in (
+            ("obligation_id", self.HostileString("PAY-1")),
+            ("currency", self.HostileString("ETB")),
+        ):
+            with self.subTest(field=field):
+                snapshot = fixture()
+                self.HostileString.calls = 0
+                object.__setattr__(snapshot.obligations[0], field, value)
+                result = validate_snapshot(snapshot)
+                self.assertIn("ALLOC-045", tuple(f.code for f in result.findings))
+                self.assertEqual(self.HostileString.calls, 0)
+
+    def test_hostile_line_type_and_assertion_basis_are_not_called(self):
+        snapshot = fixture()
+        self.HostileString.calls = 0
+        object.__setattr__(snapshot.lines[0], "line_type", self.HostileString("payment"))
+        result = validate_snapshot(snapshot)
+        self.assertIn("ALLOC-045", tuple(f.code for f in result.findings))
+        self.assertEqual(self.HostileString.calls, 0)
+
+        snapshot = fixture()
+        accepted = accept_allocation(snapshot, propose_allocation(snapshot, request()))
+        assertion = accepted.entry.evidence_assertion
+        object.__setattr__(assertion, "assertion_basis",
+                           self.HostileString("synthetic_explicit_reference"))
+        object.__setattr__(accepted.snapshot, "allocations", (accepted.entry,))
+        result = validate_snapshot(accepted.snapshot)
+        self.assertIn("ALLOC-045", tuple(f.code for f in result.findings))
+        self.assertEqual(self.HostileString.calls, 0)
+
+    def test_hostile_entry_decision_reason_is_rejected_and_enum_compatibility_remains(self):
+        snapshot = fixture()
+        accepted = accept_allocation(snapshot, propose_allocation(snapshot, request()))
+        self.HostileString.calls = 0
+        object.__setattr__(accepted.entry, "decision_reason", self.HostileString("explicit_evidence"))
+        result = validate_snapshot(accepted.snapshot)
+        self.assertIn("ALLOC-045", tuple(f.code for f in result.findings))
+        self.assertEqual(self.HostileString.calls, 0)
+
+        base = fixture()
+        enum_accepted = accept_allocation(base, propose_allocation(base, request()))
+        enum_entry = replace(enum_accepted.entry,
+                             decision_reason=AllocationDecisionReason.EXPLICIT_EVIDENCE)
+        enum_snapshot = replace(enum_accepted.snapshot, allocations=(enum_entry,))
+        self.assertFalse(validate_snapshot(enum_snapshot).has_errors)
+
+    def test_propose_allocation_rejects_hostile_class_spoof_without_invoking_it(self):
+        self.HostileClassValue.calls = 0
+        with self.assertRaisesRegex(TypeError, "request must be an AllocationRequest"):
+            propose_allocation(fixture(), self.HostileClassValue())
+        self.assertEqual(self.HostileClassValue.calls, 0)
+
+    def test_propose_allocation_preserves_request_subclass_alloc047_without_reads(self):
+        hostile_type = self._hostile_subclass(AllocationRequest)
+        hostile = object.__new__(hostile_type)
+        hostile_type.reads = 0
+        proposal = propose_allocation(fixture(), hostile)
+        self.assertEqual(tuple(f.code for f in proposal.findings), ("ALLOC-047",))
+        self.assertEqual(hostile_type.reads, 0)
+
+    def test_accept_wrong_proposal_does_not_inspect_hostile_snapshot_class(self):
+        hostile = object.__new__(self.HostileSnapshot)
+        self.HostileSnapshot.reads = 0
+        result = accept_allocation(hostile, object())
+        self.assertEqual(result.outcome, "rejected")
+        self.assertIs(type(result.snapshot), AllocationSnapshot)
+        self.assertEqual(self.HostileSnapshot.reads, 0)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -127,7 +127,10 @@ def _base_findings(snapshot: AllocationSnapshot, request: AllocationRequest) -> 
 
 
 def propose_allocation(snapshot: AllocationSnapshot, request: AllocationRequest) -> AllocationProposal:
-    if not isinstance(request, AllocationRequest):
+    request_type = type(request)
+    if request_type is not AllocationRequest:
+        if issubclass(request_type, AllocationRequest):
+            return _invalid_request_proposal(request, "ALLOC-047")
         raise TypeError("request must be an AllocationRequest")
     runtime_issue = request_runtime_issue(request)
     if runtime_issue is not None:
@@ -230,7 +233,7 @@ def accept_allocation(snapshot: AllocationSnapshot, proposal: AllocationProposal
     if type(proposal) is not AllocationProposal:
         finding = AllocationFinding("error", "ALLOC-035", "proposal",
                                     "A valid AllocationProposal with a valid request is required.")
-        return AllocationResult("rejected", snapshot if isinstance(snapshot, AllocationSnapshot) else AllocationSnapshot(),
+        return AllocationResult("rejected", snapshot if type(snapshot) is AllocationSnapshot else AllocationSnapshot(),
                                 None, None, None, None, (finding,))
     if not _proposal_metadata_is_well_formed(proposal):
         finding = AllocationFinding("error", "ALLOC-035", "proposal",

@@ -494,7 +494,7 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Boundary:** D-023 remains controlling; D-054 standing execution delegation applies.
 
 
-## P-38 — snapshot and proposal-entrypoint runtime contract corrective proposal — PREPARED
+## P-38 — snapshot and proposal-entrypoint runtime contract corrective proposal — IMPLEMENTED; VERIFICATION IN PROGRESS
 
 - **Artifact:** `12_SYNTHETIC_PROTOTYPE/P38_SNAPSHOT_RUNTIME_CONTRACT_PROPOSAL.md` (NXP-PROT-062 v0.1).
 - **Sources:** P37-01 and P37-02 from NXP-PROT-061 v0.1.
@@ -503,3 +503,13 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Compatibility:** Preserve ALLOC-030/020/045 classifications, ALLOC-046/047 request behavior, AllocationDecisionReason enum compatibility, settlement input contract and all allocation invariants.
 - **Execution:** D-054 authorizes implementation, tests, review and verified merge without another routine approval.
 - **Boundary:** D-023 remains controlling; synthetic-only scope unchanged.
+
+
+## P-39 — exact snapshot and proposal-entrypoint runtime hardening — IMPLEMENTED; VERIFICATION IN PROGRESS
+
+- **Source:** P37-01/P37-02, NXP-PROT-061 v0.1; scope P-38/NXP-PROT-062 v0.1.
+- **Executable changes:** Only `allocation_validation.py`, `allocation_engine.py`, and `test_allocation.py`.
+- **Correction:** Exact snapshot/record/nested assertion types, exact stored tuple/text contracts, safe `propose_allocation` request dispatch, and exact-type snapshot fallback in `accept_allocation`.
+- **Tests:** Hostile snapshot/record subclasses, nested assertion subclass, tuple iterator, hostile text methods, enum compatibility, hostile request `__class__`, request-subclass `ALLOC-047`, and invalid-proposal snapshot fallback.
+- **PR:** #36 branch `p39-exact-snapshot-runtime-hardening`; initial exact-head run #178 passed 206/206; second-pass review confirms three authorized executable files and five directly related documentation files. Final documentation-refresh CI pending.
+- **Boundary:** D-023/D-054 remain controlling.
