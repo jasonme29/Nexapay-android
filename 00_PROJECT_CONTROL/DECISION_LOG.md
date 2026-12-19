@@ -407,3 +407,16 @@
 - **Disposition:** P-29 is documentation-only. No executable code, tests, workflows, dependencies or product behavior changed.
 - **Next:** Prepare P-30 narrow corrective implementation proposal for P29-01 only. No code changes until separately authorized.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs; no real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
+
+
+## D-049 — P-30 allocation proposal container runtime hardening implementation
+
+- **Date:** 19 December 2026
+- **Founder decision:** Explicit approval of NXP-PROT-049 v0.1 exactly as written, authorizing implementation in `allocation_engine.py` and `test_allocation.py` only.
+- **Implementation:** PR #26, branch `p30-allocation-proposal-runtime-hardening`.
+- **Contract:** `accept_allocation` now requires exact `AllocationProposal` runtime type before reading proposal fields; unsupported proposal subclasses return existing `ALLOC-035` without invoking custom attribute behavior.
+- **Regression tests:** Hostile `__getattribute__`, hostile `request` descriptor, and ordinary wrong-type input. Rejection preserves exact original snapshot identity.
+- **Verification:** GitHub Actions run #145 (`50487347421`) passed 185/185 on code commit `e366bc83351566b9fcd399ea8bba6f3fc5e8b3f2`, Ubuntu / CPython 3.12.16. Run #144 failed at test import because the new test omitted `AllocationProposal`; the missing import was corrected before run #145. Final exact PR-head verification remains pending.
+- **Review:** Compare against main confirms exactly two changed executable files, both explicitly authorized. Second-pass review confirms the exact-type guard occurs before any proposal attribute access.
+- **Merge:** Not authorized by implementation approval. Separate explicit founder authorization is required.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs; no real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.

@@ -201,7 +201,15 @@ def propose_allocation(snapshot: AllocationSnapshot, request: AllocationRequest)
 
 
 def accept_allocation(snapshot: AllocationSnapshot, proposal: AllocationProposal) -> AllocationResult:
-    if not isinstance(proposal, AllocationProposal) or not isinstance(proposal.request, AllocationRequest):
+    # Establish the exact outer container type before reading any proposal
+    # attribute. A subclass may override __getattribute__ or expose a hostile
+    # request descriptor, so isinstance() followed by proposal.request is unsafe.
+    if type(proposal) is not AllocationProposal:
+        finding = AllocationFinding("error", "ALLOC-035", "proposal",
+                                    "A valid AllocationProposal with a valid request is required.")
+        return AllocationResult("rejected", snapshot if isinstance(snapshot, AllocationSnapshot) else AllocationSnapshot(),
+                                None, None, None, None, (finding,))
+    if not isinstance(proposal.request, AllocationRequest):
         finding = AllocationFinding("error", "ALLOC-035", "proposal",
                                     "A valid AllocationProposal with a valid request is required.")
         return AllocationResult("rejected", snapshot if isinstance(snapshot, AllocationSnapshot) else AllocationSnapshot(),
