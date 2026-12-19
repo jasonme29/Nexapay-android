@@ -3,7 +3,7 @@
 **Document ID:** NXP-PRD-001  
 **Version:** 0.1  
 **Date:** 18 December 2026  
-**Status:** DRAFT FOR FOUNDER REVIEW — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** DRAFT FOR FOUNDER REVIEW — NOT APPROVED FOR MERCHANT-FACING PRODUCT IMPLEMENTATION  
 **Product scope:** Proposed merchant reconciliation software wedge  
 **Market context:** Ethiopia-first  
 **Controlling source:** `MASTER_PROJECT_BLUEPRINT.md` and the project control registers
@@ -14,7 +14,7 @@
 
 This PRD translates the current, unvalidated product hypothesis into testable product requirements. It defines a candidate first-release scope for a merchant reconciliation product while preserving the full NEXAPAY long-term vision and all feature IDs in the master blueprint.
 
-This is not approval to build, process real financial data, connect to payment providers or launch a financial service. The founder has waived merchant interviews for now under D-013. Therefore customer demand, usability, willingness to pay and the problem's prevalence remain unvalidated.
+This is not approval to build the merchant-facing product, process real financial data, connect to payment providers or launch a financial service. D-027 separately approved only the bounded synthetic P-11 allocation-engine component; it did not approve this PRD's organization/user/import/reconciliation application prototype. The founder has waived merchant interviews for now under D-013. Therefore customer demand, usability, willingness to pay and the problem's prevalence remain unvalidated.
 
 ## 2. Product summary
 
@@ -86,7 +86,8 @@ One person may hold multiple roles in a small business. Permissions must be assi
 
 ### 4.2 Release stages
 
-- **Prototype:** synthetic data only; no real merchant records, production credentials or live provider connections. Requires explicit founder approval.
+- **P-11 synthetic allocation engine:** separately approved and completed under D-027. This is a limited engine/test artifact, not the merchant-facing product prototype.
+- **Merchant-facing PRD prototype:** not approved or implemented. Any future prototype must use synthetic data only, no real merchant records, production credentials or live provider connections, and requires a separate explicit founder scope decision.
 - **Controlled pilot:** only after written legal classification, provider/data permissions, privacy and security review, contracts, and explicit owner approval.
 - **Production:** separate release gate including operational readiness, independent security review, support, incident response, backups, monitoring and applicable regulatory/partner approvals.
 
@@ -313,9 +314,11 @@ The product must explicitly handle:
 - Re-imported source files and corrections.
 - Provider status vocabulary changes.
 
-## 12. Acceptance criteria for synthetic prototype
+## 12. Acceptance criteria for the future merchant-facing synthetic prototype
 
-A prototype can be considered functionally reviewable only when all of the following are demonstrated with synthetic fixtures:
+These criteria apply to the merchant-facing application described by this PRD. They are not satisfied by the separate P-11 allocation-engine component. The merchant-facing prototype remains unapproved and unimplemented.
+
+A future prototype can be considered functionally reviewable only when all of the following are demonstrated with synthetic fixtures:
 
 1. An organization can create two locations and assign users different roles.
 2. A sales CSV can be previewed, validated and imported.
@@ -335,12 +338,14 @@ A prototype can be considered functionally reviewable only when all of the follo
 
 ## 13. Dependencies and external gates
 
-### Required before synthetic prototype implementation
-- Founder review and explicit approval of PRD scope.
-- Explicit approval for synthetic-data prototype.
+### Required before merchant-facing PRD prototype implementation
+- Founder review and explicit approval of this PRD's scope.
+- Separate explicit approval for the merchant-facing synthetic-data prototype.
 - Architecture and security design review.
 - Synthetic data fixtures and test cases.
 - Technology stack decision with documented rationale.
+
+D-027's P-11 allocation-engine approval is not approval for this application prototype.
 
 ### Required before real-data pilot
 - Written Ethiopian counsel classification of exact workflow and data flows.
@@ -390,3 +395,8 @@ All other long-term product families — Universal Money, consumer payments, Sma
 | Production authorization | NOT GRANTED |
 
 **Next milestone after approval:** User journeys and service design (Stage 6), followed by UX/UI and design system (Stage 7). Do not start implementation merely because this PRD exists.
+
+
+## P-61 authorization-boundary clarification — 19 December 2026
+
+The P-11 synthetic allocation engine and this merchant-facing reconciliation PRD are separate work products. P-11 is implemented and verified within D-027's narrow offline/in-memory scope. This PRD's proposed organization, user roles, imports, exception queue, audit history and report workflows remain draft requirements; the merchant-facing prototype has not been authorized or built. No PRD priority label (P0/P1/P2) authorizes implementation. Real-data pilot and production remain separate, unapproved gates.
