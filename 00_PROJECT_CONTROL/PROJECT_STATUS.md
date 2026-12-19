@@ -1,7 +1,7 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-60 provider diligence pack refreshed; no outreach sent. P-59 Ethiopian counsel brief and regulatory issue map refreshed; P-58 primary-source market/regulatory refresh completed; P-57 post-prototype stage-gate reconciliation completed; P-56 confirmed the approved P-11 synthetic core has no outstanding coverage finding. The approved P-11 synthetic allocation scope and P-08 settlement validation are implemented, merged and verified. The latest verified executable suite is 226/226 (P-54 exact-head and post-merge CI); P-55 and P-56 were documentation-only reviews.  
+**Current phase:** P-61 business-model/PRD authorization boundary clarified; P-60 provider diligence pack refreshed; no outreach sent. P-59 Ethiopian counsel brief and regulatory issue map refreshed; P-58 primary-source market/regulatory refresh completed; P-57 post-prototype stage-gate reconciliation completed; P-56 confirmed the approved P-11 synthetic core has no outstanding coverage finding. The approved P-11 synthetic allocation scope and P-08 settlement validation are implemented, merged and verified. The latest verified executable suite is 226/226 (P-54 exact-head and post-merge CI); P-55 and P-56 were documentation-only reviews.  
 **Next gate:** The currently approved synthetic core has no outstanding P-11 coverage finding. Continue with Stage 1–3 evidence and feasibility work; do not infer customer validation, legal clearance, provider access or permission to process real data.  
 **Implementation authorization:** D-054 authorizes routine in-scope implementation, documentation, tests, CI, GitHub operations and verified PR merges without repeated approvals. D-023 remains controlling: offline, local, in-memory, invented synthetic data only; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
@@ -40,7 +40,7 @@
 | 2 | Market and competitor research | P-58 source refresh and P-60 provider diligence pack complete; no provider outreach or API verification |
 | 3 | Regulatory/legal/compliance feasibility | P-59 counsel brief updated against PDP 1321/2024 and current NBE register; qualified counsel interpretation and engagement still pending |
 | 4 | Business model and financial feasibility | PRELIMINARY DESK-BASED MODEL DRAFTED |
-| 5 | Product requirements and scope | PRD v0.1 DRAFTED; implementation not authorized |
+| 5 | Product requirements and scope | PRD v0.1 DRAFTED; merchant-facing prototype/implementation not authorized; P-11 engine is separate |
 | 6 | User journeys and service design | DRAFT v0.1 PREPARED; review pending |
 | 7 | UX/UI and design system | DRAFT v0.1 PREPARED; review pending |
 | 8 | System architecture | DRAFT v0.1 PREPARED; specialist review pending |
@@ -706,3 +706,13 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Status:** No outreach sent; all tracker rows remain `Not contacted`. No provider API, merchant data right, fee, SLA or partnership is confirmed.
 - **Verification:** Documentation-only; no executable changes.
 - **Boundary:** D-023 remains controlling. No real data, live integration, payment initiation, custody, settlement execution, funds movement, pilot or production.
+
+
+## P-61 — Business-model and PRD authorization-boundary reconciliation — COMPLETED
+
+- **Artifact:** `05_PRODUCT_REQUIREMENTS/P61_PRD_PROTOTYPE_AUTHORIZATION_BOUNDARY_REVIEW.md` (NXP-PRD-002 v0.1).
+- **Finding:** The business model and PRD could be read as conflating D-027's completed P-11 synthetic allocation-engine component with the separate merchant-facing reconciliation application prototype.
+- **Correction:** Both documents now explicitly distinguish the approved P-11 engine from the unapproved merchant-facing PRD prototype. The PRD remains a draft; its P0/P1/P2 labels do not authorize implementation.
+- **Boundary:** No merchant-facing UI, API, backend, imports, real data, provider integration, payment initiation, custody, settlement execution, pilot or production is authorized by P-11/D-027.
+- **Verification:** Documentation-only; no executable changes.
+- **D-023 remains controlling.**
