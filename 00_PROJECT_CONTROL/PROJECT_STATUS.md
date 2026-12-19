@@ -1,9 +1,9 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-28 implementation is complete; prior exact documentation-updated head `3e92557f3a1e3fffa93cd9c6338972a657fa67d8` passed GitHub Actions run #134 (182/182). Branch divergence has been reconciled with current `main`; updated PR head `8ace74557a3a891beb489ed381b82efc8fa2b75d` awaits fresh exact-head CI.  
-**Next gate:** Separate founder authorization to squash-merge PR #25. D-023 remains controlling.  
-**Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
+**Current phase:** P-44 review is complete; P-45 cross-component integration review is in progress. P-32, P-35, P-39 and P-43 are implemented, merged and verified. Latest full-suite CI: 212/212 on P-43 PR head and post-merge commit.  
+**Next gate:** Complete P-45 integration review, then continue the bounded synthetic prototype roadmap under standing delegation D-054.  
+**Implementation authorization:** D-054 authorizes routine in-scope implementation, documentation, tests, CI, GitHub operations and verified PR merges without repeated approvals. D-023 remains controlling: offline, local, in-memory, invented synthetic data only; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
 
@@ -555,9 +555,19 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Boundary:** D-023/D-054 remain controlling.
 
 
-## P-44 — adversarial review of merged P-43 settlement validation — IN PROGRESS
+## P-44 — adversarial review of merged P-43 settlement validation — COMPLETED
 
 - **Review type:** Internal source/diff review; documentation-only.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P44_ADVERSARIAL_REVIEW_OF_P43.md` (NXP-PROT-070 v0.1).
+- **Result:** No new finding; P41-01 closed.
 - **Baseline:** P-43 squash merge commit `e21adbacaa467c40f4f67920932f3cc8c202ba8a`.
 - **Review focus:** Exact element dispatch, field contracts, hostile class/string/tuple behavior, P-23 outer collection bounds, invalid element findings, duplicate preservation and equation semantics.
+- **Boundary:** D-023 remains controlling; D-054 standing execution delegation applies.
+
+
+## P-45 — settlement/allocation validator integration review — IN PROGRESS
+
+- **Review type:** Internal cross-component source review; documentation-only.
+- **Baseline:** P-39 merge `0999fca2527af9622a1c27e9a878b9b70339fbdb` and P-43 merge `e21adbacaa467c40f4f67920932f3cc8c202ba8a`.
+- **Review focus:** Allocation snapshot record preflight, P-43 settlement element contract, list handoff between validators, ALLOC-025 mapping, P-23 10,000-element cap interaction, and valid settlement/allocation semantics.
 - **Boundary:** D-023 remains controlling; D-054 standing execution delegation applies.
