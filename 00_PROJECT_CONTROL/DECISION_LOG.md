@@ -675,3 +675,13 @@
 - **Compatibility:** Use only explicit synthetic evidence and declared eligible/allocatable amounts. Preserve currency isolation, dual ceilings, immutable history and deterministic acceptance.
 - **Execution:** D-054 applies through tests, CI, review and verified merge without further routine approval.
 - **Boundary:** D-023 remains controlling; no real data, integrations, persistence, network, payment initiation, custody, settlement, funds movement, pilot or production.
+
+
+## D-074 — P-54 P-10 scenario coverage tests
+
+- Date: 19 December 2026.
+- Source: P52-01/P52-02; proposal P-53 / NXP-PROT-080 v0.1.
+- Implementation: Added two end-to-end synthetic allocation tests for one obligation across two batches (S-02) and two obligations across distinct lines in one batch (S-01).
+- Executable scope: only test_allocation.py; no production code changed.
+- Execution: D-054 applies through exact-head CI, second-pass review and verified merge without further routine approval.
+- Boundary: D-023 remains controlling; no provider-specific behavior, real data, integrations, persistence, network or funds movement.
