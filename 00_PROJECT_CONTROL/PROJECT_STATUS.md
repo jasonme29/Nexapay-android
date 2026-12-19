@@ -492,3 +492,14 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Findings:** P37-01 MEDIUM — snapshot validation accepts subclasses and dynamic field/container behavior before safe rejection; P37-02 MEDIUM — `propose_allocation` still uses `isinstance` on untrusted requests before P-28 runtime preflight.
 - **Next:** P-38 narrow corrective proposal for exact snapshot/record/container/text contracts and safe request dispatch in `propose_allocation`.
 - **Boundary:** D-023 remains controlling; D-054 standing execution delegation applies.
+
+
+## P-38 — snapshot and proposal-entrypoint runtime contract corrective proposal — PREPARED
+
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P38_SNAPSHOT_RUNTIME_CONTRACT_PROPOSAL.md` (NXP-PROT-062 v0.1).
+- **Sources:** P37-01 and P37-02 from NXP-PROT-061 v0.1.
+- **Executable scope:** `allocation_validation.py`, `allocation_engine.py`, and `test_allocation.py` only.
+- **Correction:** Exact runtime-type preflight for snapshots, stored record models, nested evidence assertions, tuple collections and built-in text fields; safe request dispatch in `propose_allocation`; safe snapshot fallback in `accept_allocation`.
+- **Compatibility:** Preserve ALLOC-030/020/045 classifications, ALLOC-046/047 request behavior, AllocationDecisionReason enum compatibility, settlement input contract and all allocation invariants.
+- **Execution:** D-054 authorizes implementation, tests, review and verified merge without another routine approval.
+- **Boundary:** D-023 remains controlling; synthetic-only scope unchanged.
