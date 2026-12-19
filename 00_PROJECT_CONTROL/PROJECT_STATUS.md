@@ -2,7 +2,7 @@
 
 **Last updated:** 19 December 2026  
 **Current phase:** P-23 bounded settlement validator input contract implemented; full-suite CI and second-pass scope/source review passed.  
-**Next gate:** Final report/control commit regression CI and separate founder merge decision for PR #19. P-22 is merged to `main`.  
+**Next gate:** Separate founder merge decision for PR #19. P-22 is merged to `main`.  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
