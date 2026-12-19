@@ -91,6 +91,15 @@ internal class NexaApi(baseUrl: String) {
         )
     }
 
+    suspend fun paymentStatus(token: String, paymentId: String): PaymentCheckout = request {
+        val payment = get("payments/$paymentId", token).getJSONObject("payment")
+        PaymentCheckout(
+            id = payment.getString("id"),
+            status = payment.getString("status"),
+            checkoutUrl = payment.optString("checkout_url").takeIf { it.startsWith("https://") }
+        )
+    }
+
     private suspend fun <T> request(block: () -> T): T = withContext(Dispatchers.IO) { block() }
 
     private fun get(path: String, token: String): JSONObject = execute(
