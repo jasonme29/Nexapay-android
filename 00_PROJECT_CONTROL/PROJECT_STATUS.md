@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-16 review completed and P-17 corrective synthetic implementation completed; PR #12 full CI passed (148/148); merge approval pending.  
-**Next gate:** Founder review and separate merge approval for P-17 PR #12. After merge, prepare the next milestone proposal; do not expand beyond D-023.  
+**Current phase:** P-17 corrective synthetic implementation merged to main; P-18 adversarial review completed (documentation only).  
+**Next gate:** Review P-18 and authorize a narrowly scoped P-19 documentation-only contract clarification; do not expand beyond D-023.  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
@@ -236,7 +236,7 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 ## P-17 milestone — corrective implementation for P-16 findings
 
 - **Founder approval:** D-031 approves exact proposal NXP-PROT-025 v0.1 for bounded synthetic implementation.
-- **Implementation PR:** #12, branch p17-corrective-implementation; merge approval remains separate and pending.
+- **Implementation PR:** #12, squash-merged to `main` as `606b847ac17eb9e17cd6ef241d273c5dfbad18f7`.
 - **P16-01:** Added immutable EvidenceAssertion binding obligation, batch, line, namespace, currency and obligation record version. It remains a caller assertion; external evidence authenticity/truth/authority is not verified. No settlement-line source version exists in the current model.
 - **P16-02:** Added a controlled reason-code allowlist; only explicit_evidence is currently permitted.
 - **P16-03:** Accepted allocation entries preserve obligation record version; fingerprints and historical validation bind it to the evidence assertion.
@@ -246,3 +246,14 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Review:** Changed-file scope is limited to six synthetic prototype files plus the decision log; no inline review threads. This is internal source review and automated unit-test evidence, not independent QA or production assurance.
 - **Artifacts:** P17_CORRECTIVE_IMPLEMENTATION_PROPOSAL.md, P17_IMPLEMENTATION_REPORT.md, P17_TEST_RESULTS.md.
 - **Boundary:** D-023 unchanged. No real data, persistence, external evidence verification, network, provider integration, API/UI/service, authentication, fees, accounting, payment initiation, funds movement, external pilot or production.
+
+
+## P-18 — adversarial review of merged P-17
+
+- **Status:** INTERNAL SOURCE REVIEW COMPLETED; documentation only.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P18_ADVERSARIAL_REVIEW_OF_P17.md` (NXP-PROT-028 v0.1).
+- **Baseline:** P-17 merge commit `606b847ac17eb9e17cd6ef241d273c5dfbad18f7`.
+- **Outcome:** Confirmed the five P-17 corrections and preservation of P-13/P-15 safeguards in reviewed paths. No P-17 regression was identified.
+- **Residual limitations:** Evidence reference remains opaque to the engine and caller-asserted, not independently verified; redundant Iterable import; controlled decision vocabulary currently contains one value. No code changes authorized or made.
+- **Next:** P-19 documentation-only contract clarification of synthetic evidence assertions and decision-reason semantics.
+- **Boundary:** D-023 unchanged. No real data, persistence, external evidence verification, network, provider integration, payment initiation, funds movement, pilot or production.
