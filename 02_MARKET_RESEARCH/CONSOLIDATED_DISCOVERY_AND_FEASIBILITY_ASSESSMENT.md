@@ -422,3 +422,13 @@ The public-source scan in NXP-MKT-006 and SRC-022–SRC-027 materially raises th
 - Public prices are visible for some products, but are not independently quoted and may change.
 
 This does not establish that any product solves neutral cross-provider transaction-level reconciliation. It does establish that NEXAPAY cannot claim a general merchant reporting or cash-up gap from desk research alone. D-013 interviews remain waived; no demos or provider contacts have occurred. The cross-provider wedge remains unvalidated and no merchant-facing prototype is authorized.
+
+
+## P-76 Stage 1–3 gate assessment addendum — 19 December 2026
+
+NXP-REV-004 confirms:
+- Stage 1 remains OPEN: no interviews under D-013; customer demand and willingness to pay unvalidated.
+- Stage 2 remains PARTIAL: public-source desk research exists, but no hands-on competitor tests, provider contact, API verification or read-only data-rights evidence.
+- Stage 3 remains OPEN: counsel brief and candidate shortlist exist, but no counsel engagement, legal opinion or regulator clarification.
+
+No merchant-facing prototype or implementation is authorized. External interviews/outreach remain subject to their separate decision gates. D-023 remains controlling.

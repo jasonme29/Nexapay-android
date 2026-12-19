@@ -2,7 +2,7 @@
 
 NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to build a secure, intelligent and interoperable financial experience connecting people, businesses, banks and payment providers.
 
-> **Current phase: P-74 README/source-of-truth refresh. P-73 merchant competitor evidence, P-72 public API/pricing evidence, P-71 counsel candidate source refresh and P-69–P-70 Stage 1–3 gate corrections are merged. The bounded offline, in-memory synthetic settlement/allocation prototype remains implemented and verified; the current verified executable suite is 226/226.**
+> **Current phase: P-76 Stage 1–3 evidence and feasibility gate assessment. P-75 business-model price benchmarks and P-71–P-73 research updates are merged. P-74 README/source-of-truth refresh. P-73 merchant competitor evidence, P-72 public API/pricing evidence, P-71 counsel candidate source refresh and P-69–P-70 Stage 1–3 gate corrections are merged. The bounded offline, in-memory synthetic settlement/allocation prototype remains implemented and verified; the current verified executable suite is 226/226.**
 > **This is synthetic unit-test evidence only—not customer validation, independent QA, legal/accounting approval, provider certification, security assurance or production readiness.**
 > **D-023 remains controlling: no real data, persistence, provider integration, payment initiation, custody, settlement execution, funds movement, pilot or production.**
 
@@ -47,7 +47,7 @@ NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to bui
 8. Never collect customer passwords, PINs, OTPs or unnecessary sensitive information.
 
 ## Current gate
-P-56 confirmed that the approved P-11 synthetic core had no outstanding coverage finding. P-62–P-67 completed documentation-only PRD/design/architecture/data/security reviews. P-69 corrected the provider tracker; P-70 aligned discovery and outreach instructions with D-013/P-60; P-71 refreshed counsel candidate public sources; P-72 recorded public API/pricing evidence; P-73 refreshed merchant competitor evidence. These are desk-research and documentation outputs, not customer validation, provider access, legal advice or implemented controls. The next work remains Stage 1–3 evidence and feasibility closure. Merchant interviews remain waived under D-013; provider and counsel outreach require separate founder approval; the merchant-facing prototype remains unapproved. Any expansion beyond D-023 requires a separate scope decision.
+P-56 confirmed that the approved P-11 synthetic core had no outstanding coverage finding. P-62–P-67 completed documentation-only PRD/design/architecture/data/security reviews. P-69 corrected the provider tracker; P-70 aligned discovery and outreach instructions with D-013/P-60; P-71 refreshed counsel candidate public sources; P-72 recorded public API/pricing evidence; P-73 refreshed merchant competitor evidence. These are desk-research and documentation outputs, not customer validation, provider access, legal advice or implemented controls. P-76 confirms Stage 1 is an unvalidated hypothesis, Stage 2 is partial desk research, and Stage 3 remains open pending qualified counsel opinion. Merchant interviews remain waived under D-013; provider and counsel outreach require separate founder approval; the merchant-facing prototype remains unapproved. Any expansion beyond D-023 requires a separate scope decision.
 
 
 ## Latest verified prototype milestones
@@ -74,3 +74,5 @@ P-56 confirmed that the approved P-11 synthetic core had no outstanding coverage
 - [P-71 — counsel candidate public-source refresh](03_REGULATORY_FEASIBILITY/P71_COUNSEL_CANDIDATE_PUBLIC_SOURCE_REFRESH.md)
 - [P-72 — public API and pricing evidence refresh](02_MARKET_RESEARCH/P72_PUBLIC_API_AND_PRICING_EVIDENCE_REFRESH.md)
 - [P-73 — merchant competitor evidence refresh](02_MARKET_RESEARCH/P73_MERCHANT_COMPETITOR_EVIDENCE_REFRESH.md)
+
+- [P-76 — Stage 1–3 evidence and feasibility gate assessment](11_READINESS_REVIEW/P76_STAGE1_TO_STAGE3_EVIDENCE_GATE_ASSESSMENT.md)

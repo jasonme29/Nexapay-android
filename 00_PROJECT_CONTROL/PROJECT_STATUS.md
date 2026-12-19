@@ -1,7 +1,7 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-75 business model and public price benchmark update completed; P-74 README/source-of-truth refresh completed; P-73 merchant competitor evidence refresh completed; P-72 public API and pricing evidence refresh completed; P-71 counsel candidate public-source refresh completed; P-70 discovery and outreach gate alignment completed; P-69 Stage 1–3 research evidence and tracker QA completed; P-68 readiness/status reconciliation completed; P-67 Stage 8–10 data integrity/security clarifications completed; P-66 Stage 8–10 consistency review completed; P-65 Stage 6–8 design clarifications completed; P-64 design consistency review completed; P-63 PRD terminology and stage-gate clarification completed; P-62 PRD consistency review completed; P-61 business-model/PRD authorization boundary clarified; P-60 provider diligence pack refreshed; no outreach sent. P-59 Ethiopian counsel brief and regulatory issue map refreshed; P-58 primary-source market/regulatory refresh completed; P-57 post-prototype stage-gate reconciliation completed; P-56 confirmed the approved P-11 synthetic core has no outstanding coverage finding. The approved P-11 synthetic allocation scope and P-08 settlement validation are implemented, merged and verified. The latest verified executable suite is 226/226 (P-54 exact-head and post-merge CI); P-55 and P-56 were documentation-only reviews.  
+**Current phase:** P-76 Stage 1–3 evidence and feasibility gate assessment completed; P-75 business model and public price benchmark update completed; P-74 README/source-of-truth refresh completed; P-73 merchant competitor evidence refresh completed; P-72 public API and pricing evidence refresh completed; P-71 counsel candidate public-source refresh completed; P-70 discovery and outreach gate alignment completed; P-69 Stage 1–3 research evidence and tracker QA completed; P-68 readiness/status reconciliation completed; P-67 Stage 8–10 data integrity/security clarifications completed; P-66 Stage 8–10 consistency review completed; P-65 Stage 6–8 design clarifications completed; P-64 design consistency review completed; P-63 PRD terminology and stage-gate clarification completed; P-62 PRD consistency review completed; P-61 business-model/PRD authorization boundary clarified; P-60 provider diligence pack refreshed; no outreach sent. P-59 Ethiopian counsel brief and regulatory issue map refreshed; P-58 primary-source market/regulatory refresh completed; P-57 post-prototype stage-gate reconciliation completed; P-56 confirmed the approved P-11 synthetic core has no outstanding coverage finding. The approved P-11 synthetic allocation scope and P-08 settlement validation are implemented, merged and verified. The latest verified executable suite is 226/226 (P-54 exact-head and post-merge CI); P-55 and P-56 were documentation-only reviews.  
 **Next gate:** The currently approved synthetic core has no outstanding P-11 coverage finding. Continue with Stage 1–3 evidence and feasibility work; do not infer customer validation, legal clearance, provider access or permission to process real data.  
 **Implementation authorization:** D-054 authorizes routine in-scope implementation, documentation, tests, CI, GitHub operations and verified PR merges without repeated approvals. D-023 remains controlling: offline, local, in-memory, invented synthetic data only; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
@@ -36,9 +36,9 @@
 | Stage | Name | Status |
 |---:|---|---|
 | 0 | Project initialization and governance | BASELINE ESTABLISHED; owner review open |
-| 1 | Product discovery | DESK RESEARCH ONLY — interviews waived; hypothesis unvalidated |
-| 2 | Market and competitor research | P-58 source refresh and P-60 provider diligence pack complete; no provider outreach or API verification |
-| 3 | Regulatory/legal/compliance feasibility | P-59 counsel brief updated against PDP 1321/2024 and current NBE register; qualified counsel interpretation and engagement still pending |
+| 1 | Product discovery | OPEN — desk hypothesis only; D-013 interviews waived; demand and willingness to pay unvalidated |
+| 2 | Market and competitor research | PARTIAL — P-58/P-60/P-72/P-73 desk evidence; no hands-on competitor tests, provider outreach, read-only data rights or API verification |
+| 3 | Regulatory/legal/compliance feasibility | OPEN — P-59 counsel brief and P-71 shortlist prepared; no counsel engaged, legal opinion or regulator clarification |
 | 4 | Business model and financial feasibility | PRELIMINARY DESK-BASED MODEL DRAFTED |
 | 5 | Product requirements and scope | PRD v0.1 DRAFTED; merchant-facing prototype/implementation not authorized; P-11 engine is separate |
 | 6 | User journeys and service design | DRAFT v0.1 PREPARED; review pending |
@@ -807,3 +807,11 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - Calculated simple monthly equivalents for annual Ethiopos plans; clearly labelled as arithmetic, not monthly billing.
 - NEXAPAY pricing, customer demand, conversion, CAC, churn, costs and revenue forecasts remain TBD.
 - No price or financial forecast was approved. D-013/D-023 remain controlling.
+
+
+## P-76 — Stage 1–3 evidence and feasibility gate assessment
+
+- NXP-REV-004 confirms Stage 1 is an unvalidated hypothesis, Stage 2 is partial desk research, and Stage 3 remains open pending qualified counsel opinion.
+- D-013 interviews remain waived; P-60 provider outreach and counsel RFP/engagement remain behind separate founder-approval gates.
+- Public competitor evidence raises the differentiation bar; cross-provider transaction-level reconciliation remains unvalidated.
+- No merchant-facing prototype or implementation gate is opened. D-023 remains controlling.
