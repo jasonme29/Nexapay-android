@@ -145,7 +145,7 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - Malformed expected-class records now produce deterministic `ALLOC-045` findings before unsafe hashing, sorting, dictionary/counter use or historical request reconstruction.
 - Proposal generation fails closed with the existing `INVALID_SNAPSHOT` marker; acceptance rejects and preserves the original snapshot without mutation.
 - P21-02 iterable semantics remain deferred; P21-03 and P21-04 were not changed.
-- **Exact-head full-suite verification passed:** PR #18 head `79e52c2ea3d98fe57094e0ed572312be92e6eca6`; Actions run #80 (`50466635927`); Ubuntu / CPython 3.12.16; **164 passed, 0 failed**.
+- **Exact-head full-suite verification passed:** PR #18 head `62c3b6b7bde509a4119e8ba0ecae0de0e1bb5634`; Actions run #86 (`50466749823`); Ubuntu / CPython 3.12.16; **164 passed, 0 failed**.
 - Reports: `P22_IMPLEMENTATION_REPORT.md` and `P22_TEST_RESULTS.md`.
 - PR #18 awaits final review and separate founder merge decision.
 - D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
