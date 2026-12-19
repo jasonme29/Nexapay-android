@@ -186,8 +186,8 @@ Even if these criteria are met, only a separate explicit founder decision can au
 - Operations/reliability review: not obtained.
 - Fintech accounting review: not obtained.
 - P0 closure evidence: not yet established.
-- Synthetic prototype authorization: NOT GRANTED.
-- Backend implementation authorization: NOT GRANTED.
+- Synthetic prototype authorization at the time this packet was issued: NOT GRANTED; subsequently superseded for the bounded synthetic P-11 scope by D-027.
+- Production backend implementation authorization: NOT GRANTED.
 
 
 ## Addendum — 19 December 2026 (P-57 / NXP-REV-002)
