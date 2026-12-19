@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-26 merged and verified; P-27 independent adversarial source review completed as documentation-only review. One medium-priority subclass/runtime-type boundary finding is documented; no executable changes authorized by P-27.  
-**Next gate:** Prepare P-28 narrow corrective implementation proposal for P27-01; obtain explicit founder approval before executable changes. D-023 remains controlling.  
+**Current phase:** P-27 adversarial review merged to `main`; P-28 narrow implementation proposal prepared for P27-01. No P-28 executable changes authorized yet.  
+**Next gate:** Founder review and explicit approval of exact P-28 proposal NXP-PROT-045 v0.1 before implementation; merge of P-27 documentation PR #23 is complete. D-023 remains controlling.  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
@@ -341,3 +341,15 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - No executable code or tests were changed. P-26's 177/177 CI result remains valid for its tested commit; this review identifies a new uncovered edge case.
 - **Next gate:** Prepare P-28 proposal for P27-01 only. Do not modify executable code until explicitly approved.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No real data, persistence, API/UI, network, cloud, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
+
+
+## P-27 merge closure and P-28 proposal
+
+- PR #23, documentation-only P-27 review, was squash-merged to `main` on 19 December 2026 as `24b0fe868ae15b6560e7e999be35ea5a389e1677`.
+- Exact P-27 PR head `faa6035b281c330e20e310d205293f168571b1d9` passed GitHub Actions run #125 (`50470478098`): **177 passed, 0 failed, 0 errors**. No executable files changed.
+- P-27 finding P27-01 remains open for corrective implementation: model subclasses and string subclasses can escape deterministic request preflight.
+- **P-28 proposal:** `12_SYNTHETIC_PROTOTYPE/P28_REQUEST_SUBCLASS_HARDENING_PROPOSAL.md` (NXP-PROT-045 v0.1).
+- P-28 requests authorization for exactly three executable files: `allocation_validation.py`, `allocation_engine.py`, and `test_allocation.py`.
+- Proposed stable finding: `ALLOC-047` for unsupported/adversarial request runtime types; preserve P-26 `ALLOC-046` for malformed ordinary fields.
+- **Status:** Proposal only. No P-28 executable code or tests have been changed. Founder approval is required before implementation.
+- D-023 remains controlling: offline, local, in-memory, invented synthetic data only; preserve all 12 systems and 136 feature IDs.
