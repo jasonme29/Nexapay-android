@@ -644,3 +644,14 @@
 - Executable scope: only settlement_models.py, allocation_models.py, test_settlement.py and test_allocation.py.
 - Execution: D-054 applies through focused/full tests, exact-head CI, second-pass review and verified merge without further routine approval.
 - Boundary: D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs.
+
+
+## D-071 — P-49 verified merge closure and P-50 review
+
+- **Date:** 19 December 2026
+- **PR:** #46 squash-merged as `a27cef07d47667f2dee944e1e1a867ad80642ba3`.
+- **Exact PR-head CI:** Run #203 (`50497191506`) passed 224/224 on `bae6d51f30c96d9a09311671e256a14addce3cd4`.
+- **Post-merge CI:** Run #204 (`50497261718`) passed 224/224 on the merge commit.
+- **Scope:** Four authorized executable files and five related documentation/project-control files; second-pass review found no out-of-scope paths.
+- **P-50:** NXP-PROT-077 v0.1 completed; no new finding. P47-01/P47-02/P47-03 closed.
+- **Boundary:** D-023 remains controlling; D-054 standing delegation applies.
