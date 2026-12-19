@@ -61,13 +61,13 @@ The design preserves the complete NEXAPAY long-term vision and all 12 systems / 
 7. Confirm import.
 8. Show completion summary, import ID and source provenance.
 
-**Success:** source batch is stored with immutable provenance and valid records are available for reconciliation.  
+**Target success behavior, only if a future merchant-facing synthetic application prototype is separately authorized:** the source batch is represented with immutable provenance and valid synthetic records are available for reconciliation. This is a proposed journey outcome, not a current import or storage capability.  
 **Failure/recovery:** interrupted upload resumes or restarts safely; duplicate file is detected; changed schema is rejected with a clear explanation.  
 **Do not:** silently skip invalid rows or alter original values.
 
 ## 6. Journey 3 — Synthetic provider data import
 
-**Trigger:** user has a synthetic provider fixture during approved prototype testing.
+**Trigger:** a synthetic provider fixture is available for a future merchant-facing application prototype test, but this journey remains dormant unless that prototype receives separate written founder authorization.
 
 1. Select the clearly marked synthetic source format.
 2. Review a persistent “SYNTHETIC TEST DATA — NOT REAL PAYMENT DATA” label.

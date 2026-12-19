@@ -15,7 +15,7 @@ This document establishes a technology-neutral target architecture and records o
 
 Stage 8 is architecture documentation only. It does not authorize:
 - frontend, backend, mobile or infrastructure implementation;
-- a functioning or synthetic-data prototype;
+- the merchant-facing synthetic application prototype (the separately approved P-11 synthetic allocation engine is a distinct, completed offline/in-memory component);
 - real merchant/customer data processing;
 - provider API access, live integrations or credential collection;
 - payment initiation, custody, settlement, money movement or production deployment.
@@ -263,4 +263,4 @@ Before architecture baseline, reviewers must verify:
 | Privacy / data residency | Qualified Ethiopian counsel and privacy reviewer | PENDING |
 | Provider / regulated boundary | Qualified counsel and relevant providers/authorities | PENDING |
 
-**Current decision:** Architecture overview v0.1 is a draft for review only. No code, prototype, real-data processing, integration or production activity is authorized.
+**Current decision:** Architecture overview v0.1 is a draft for review only. The bounded P-11 synthetic allocation engine is separately approved and implemented under D-027. This architecture document does not authorize the distinct merchant-facing synthetic application prototype, real-data processing, persistence, provider integration or production activity.

@@ -85,3 +85,8 @@ For every material update record version, date, editor/agent, artifacts, change,
 | P-62 PRD consistency review | 19 Dec 2026 | AI assistant | NXP-PRD-003; PR #58 | Internal documentation-only review of NXP-PRD-001 recorded two medium and two low clarity/testability findings. PR #58 merged as 5ae8f95687d336badc170bede761294ad50634d6. No executable or existing product files changed. | MERGED; DOCUMENTATION REVIEW ONLY; D-023 retained |
 
 | P-63 PRD clarity revisions | 19 Dec 2026 | AI assistant | D-082; NXP-PRD-001; NXP-PRD-003 | Clarified P0/P1/P2 priority semantics, separated engine/prototype/pilot/production stages, qualified the provisional performance target and reconciled Stage 6–7 sequencing. Documentation only; no product implementation authorization. | DOCUMENTATION UPDATE; PR REVIEW PENDING; D-023 retained |
+
+
+| P-64 Stage 6–8 consistency review | 19 Dec 2026 | AI assistant | NXP-DES-002; PR #60 | Internal cross-artifact review recorded two medium and two low findings across Stage 6–8. PR #60 merged as 227ac93ec51e3fe1f12dbc8da8152909eab92447. No existing design or executable files changed. | MERGED; REVIEW ONLY; D-023 retained |
+
+| P-65 Stage 6–8 design clarifications | 19 Dec 2026 | AI assistant | D-083; Stage 6 user journeys; Stage 7 design system; Stage 8 architecture | Clarified authorization of synthetic provider journey and import/storage target behavior, replaced hardcoded ETB display with actual record currency, and separated P-11 from merchant-facing prototype wording. Documentation-only; no implementation authorization. | DOCUMENTATION UPDATE; PR REVIEW PENDING; D-023 retained |

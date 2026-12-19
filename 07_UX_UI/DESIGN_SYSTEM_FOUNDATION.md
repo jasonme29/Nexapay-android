@@ -137,7 +137,7 @@ Borders should carry most component separation. Use shadows sparingly and consis
 
 ## 9. Financial content rules
 
-- Always show currency code (ETB) when displaying monetary values.
+- Always show the actual source/record currency code for every monetary value. ETB is the expected initial-market currency, not a hardcoded substitute for another source currency.
 - Use exact decimal/integer arithmetic in data; display formatting must not imply precision absent from source.
 - Separate gross, fee, net, refund/reversal and settlement values.
 - Never label a transaction “settled” unless the authoritative source says so.
@@ -174,7 +174,7 @@ Avoid words such as “fraud,” “stolen,” “guaranteed,” or “money rec
 - [ ] Contrast verified to WCAG 2.2 AA.
 - [ ] Keyboard focus visible and logical.
 - [ ] All status meaning communicated in text, not color alone.
-- [ ] Monetary values show ETB and source context.
+- [ ] Monetary values show the applicable source currency code and provenance (ETB where the record is ETB).
 - [ ] Provider transaction and settlement statuses are separate.
 - [ ] Amharic and Afaan Oromo text expansion tested.
 - [ ] Mobile data tables have an accessible alternative.
