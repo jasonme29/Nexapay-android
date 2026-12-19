@@ -594,11 +594,22 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Boundary:** D-023 remains controlling; synthetic-only scope unchanged.
 
 
-## P-49 — model-constructor runtime hardening — IMPLEMENTED; VERIFICATION IN PROGRESS
+## P-49 — model-constructor runtime hardening — COMPLETED; VERIFIED AND MERGED
 
 - Source: P47-01/P47-02/P47-03; scope NXP-PROT-074 v0.1.
 - Executable changes: only settlement_models.py, allocation_models.py, test_settlement.py and test_allocation.py.
 - Correction: exact built-in scalar/container checks before methods, comparisons, hashing or iteration; exact nested EvidenceAssertion; safe string/enum decision-reason validation.
-- Tests added: hostile string/integer/list/tuple subclasses, hostile nested assertion class spoofing, hostile decision reason and assertion basis, plus compatibility for built-in list normalization, currency normalization and enum support.
-- PR branch: p49-model-constructor-runtime-hardening; focused/full CI and second-pass diff review pending.
+- Tests added: hostile string/integer/list/tuple subclasses, hostile nested assertion class spoofing, hostile decision reason and assertion basis; built-in list normalization, lowercase currency normalization and enum compatibility retained.
+- PR: #46 squash-merged as a27cef07d47667f2dee944e1e1a867ad80642ba3.
+- Exact final PR-head CI: run #203 (50497191506) passed 224/224 on bae6d51f30c96d9a09311671e256a14addce3cd4, Ubuntu / CPython 3.12.16.
+- Post-merge CI: run #204 (50497261718) passed 224/224 on merge commit a27cef07d47667f2dee944e1e1a867ad80642ba3.
+- Second-pass review confirmed exactly four authorized executable files plus five directly related documentation/project-control files; no other executable paths changed.
 - Boundary: D-023 and D-054 remain controlling.
+
+## P-50 — adversarial review of merged P-49 model constructors — COMPLETED
+
+- Review type: Internal source/diff review; documentation-only.
+- Artifact: 12_SYNTHETIC_PROTOTYPE/P50_ADVERSARIAL_REVIEW_OF_P49.md (NXP-PROT-077 v0.1).
+- Result: No new finding; P47-01/P47-02/P47-03 closed.
+- Review focus: exact scalar/container checks, nested EvidenceAssertion type dispatch, decision-reason allowlist safety, constructor exception compatibility, list normalization, currency normalization and enum support.
+- Boundary: D-023 remains controlling; D-054 applies.
