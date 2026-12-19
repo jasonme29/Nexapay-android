@@ -35,8 +35,8 @@ No changes were made to settlement iterable semantics (P21-02), models, engine b
 ## Verification
 
 - PR: #18
-- Tested head: `79e52c2ea3d98fe57094e0ed572312be92e6eca6`
-- GitHub Actions run: #80 / `50466635927`
+- Tested head: `62c3b6b7bde509a4119e8ba0ecae0de0e1bb5634`
+- GitHub Actions run: #86 / `50466749823`
 - Environment: Ubuntu GitHub-hosted runner; CPython 3.12.16
 - Command: `python -m unittest discover -s 12_SYNTHETIC_PROTOTYPE -p "test_*.py" -v`
 - Result: **164 passed, 0 failed**
