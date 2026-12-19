@@ -6,7 +6,7 @@
 **Proposal:** NXP-PROT-041 v0.1  
 **Pull request:** #22 — P-26: harden allocation request runtime validation  
 **Implementation head:** `ebba7cae4b71abe0af72e033a918c7a1cf58bfdf`  
-**Status:** IMPLEMENTED; CI PASSED; MERGE APPROVAL PENDING
+**Status:** IMPLEMENTED; EXACT-HEAD CI PASSED; MERGED TO MAIN
 
 ## 1. Summary
 
@@ -68,4 +68,4 @@ Other changes are directly related project-control and documentation updates. No
 
 ## 6. Review and merge
 
-The PR diff was reviewed against D-040. The three executable files match the authorized scope. The full suite passed on the implementation source commit. Subsequent commits in this PR add only documentation and project-control records; final PR-head verification is pending. PR #22 has not been merged.
+The PR diff was reviewed against D-040. The three executable files match the authorized scope. The final PR head `8c70ce9a0f2c8963086d698dfe3f658c4e0a6880` passed GitHub Actions run #120 (`50469233414`): 177 passed, 0 failed, 0 errors, Ubuntu / CPython 3.12.16. Second-pass scope review confirmed only the three authorized executable files changed. PR #22 was squash-merged to `main` as `c25b61d118ba3a905e09175463ef2a56c61c1028` after separate founder approval. P-26 is closed.
