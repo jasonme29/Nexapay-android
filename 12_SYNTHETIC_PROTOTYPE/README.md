@@ -125,3 +125,23 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - **Exact-head verification passed:** GitHub Actions run #69 (`50464626005`) on PR #16 head `0bb4505c931a56bbd3f3bf2717442b5e283ae2d1`; Ubuntu / CPython 3.12.16; **161 passed, 0 failed**. See `P20_IMPLEMENTATION_REPORT.md` and `P20_TEST_RESULTS.md`.
 - PR #16 remains open pending final-head regression CI after documentation updates and separate founder merge approval.
 - D-023 remains controlling: offline/local/in-memory invented synthetic data only. No real data, persistence, APIs, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, custody, settlement, funds movement, pilot or production.
+
+## P-20 — synthetic evidence record resolution (merged)
+
+- Implemented under D-033 and merged to `main` in PR #16 as `d9047a2b034fad98de42d98597aca9d1ec19121c`.
+- Exact final PR-head GitHub Actions run #74 (`50464813995`): **161 passed, 0 failed**.
+- Evidence records are caller-supplied invented fixtures. Resolution proves in-snapshot referential consistency only, not authenticity, truth, external existence, authority or real settlement.
+
+## P-21 — adversarial integrity review
+
+- Review artifact: `P21_ADVERSARIAL_INTEGRITY_REVIEW.md` (NXP-PROT-033).
+- Findings: corrupted dataclass field values can escape controlled validation; arbitrary settlement iterables are eagerly materialized without a bound; evidence kind is descriptive/unconstrained; redundant import.
+- Documentation only. No executable code or tests changed.
+
+## P-22 — malformed snapshot field hardening proposal
+
+- Proposal: `P22_MALFORMED_SNAPSHOT_HARDENING_PROPOSAL.md` (NXP-PROT-034).
+- Scope proposed: allocation validator and allocation tests only; fail-closed handling of corrupted expected-class object fields.
+- Not authorized for implementation until the exact proposal is approved.
+- P21-02 iterable behavior is deliberately deferred as a separate interface decision.
+- D-023 remains controlling: offline, local, in-memory, invented synthetic data only.

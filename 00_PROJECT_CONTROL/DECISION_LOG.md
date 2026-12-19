@@ -249,3 +249,26 @@
 - **Review:** Internal second-pass source/diff review completed; no out-of-scope executable files or trust claims identified.
 - **Reports:** `12_SYNTHETIC_PROTOTYPE/P20_IMPLEMENTATION_REPORT.md` and `P20_TEST_RESULTS.md`.
 - **Verification gate:** No merge until exact-head full CI succeeds on the final PR head and final changed-file/source review is complete. Merge requires separate explicit founder approval.
+
+## D-034 — P-21 adversarial integrity review
+
+- **Date:** 19 December 2026
+- **Founder instruction:** Proceed according to the established NEXAPAY roadmap without repeated routine confirmation requests.
+- **Classification:** REVIEW / DOCUMENTATION MILESTONE.
+- **Status:** COMPLETED; no executable code or tests changed.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P21_ADVERSARIAL_INTEGRITY_REVIEW.md` (NXP-PROT-033 v0.1).
+- **Baseline:** P-20 merge commit `d9047a2b034fad98de42d98597aca9d1ec19121c`; exact-head CI run #74 passed 161/161.
+- **Findings:** P21-01 malformed dataclass field corruption can escape controlled validation; P21-02 arbitrary iterable materialization is unbounded; P21-03 synthetic evidence kind is descriptive and unconstrained; P21-04 redundant Iterable import.
+- **Decision:** Prepare a narrow P-22 proposal for P21-01. Do not change executable code under this review decision.
+- **Boundaries:** D-023 remains controlling. Offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs.
+
+## DRAFT D-035 — P-22 malformed allocation snapshot field hardening
+
+- **Date:** 19 December 2026
+- **Status:** PROPOSAL ONLY; NOT AUTHORIZED FOR IMPLEMENTATION.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P22_MALFORMED_SNAPSHOT_HARDENING_PROPOSAL.md` (NXP-PROT-034 v0.1).
+- **Purpose:** Close P21-01 by validating corrupted dataclass fields before hashing, sorting, lookup construction or historical request reconstruction, and by returning deterministic fail-closed findings.
+- **Proposed executable files:** `allocation_validation.py` and `test_allocation.py` only, plus directly related reports and project-control documentation.
+- **Required safeguards:** Preserve all P-13/P-15/P-20 evidence, fingerprint, replay, correction-lineage, sequence and dual-ceiling invariants. Do not broadly swallow programming errors.
+- **Deferred:** P21-02 iterable contract/resource bounds are excluded because they require a separate API/behavior decision.
+- **Approval gate:** Explicit founder authorization of the exact NXP-PROT-034 v0.1 proposal is required before code changes. D-023 remains controlling.
