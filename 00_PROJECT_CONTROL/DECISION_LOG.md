@@ -581,3 +581,15 @@
 - **Compatibility:** Preserve P-23 exact built-in tuple/list outer containers, 10,000 cap, invalid_input_element, valid observation preservation, duplicate semantics, deterministic findings and all existing settlement behavior.
 - **Execution:** D-054 standing delegation applies through implementation, CI, second-pass review and verified merge.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs; no real data, integrations, payment initiation, custody, settlement, funds movement, pilot or production.
+
+
+## D-065 — P-43 settlement element runtime hardening
+
+- **Date:** 19 December 2026
+- **Source:** P41-01 / NXP-PROT-066 v0.1; implementation scope P-42 / NXP-PROT-067 v0.1.
+- **Implementation:** Exact model types and runtime field preflight for SettlementBatch, SettlementLine and DeclaredBatchEquation before any dictionary, set, comparison, arithmetic, inner traversal or sorting operations.
+- **Compatibility:** Preserve P-23 exact outer tuple/list contract, 10,000-element cap, invalid_input_element, valid observation/duplicate preservation and deterministic settlement findings.
+- **Executable scope:** Only `settlement_validation.py` and `test_settlement.py`.
+- **Tests:** Hostile class spoofing, hostile model subclasses, corrupted exact records, hostile text methods and inner tuple iteration.
+- **Execution:** D-054 standing delegation applies through CI, second-pass review and verified merge.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
