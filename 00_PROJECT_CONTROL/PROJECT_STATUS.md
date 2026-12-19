@@ -571,3 +571,24 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Baseline:** P-39 merge `0999fca2527af9622a1c27e9a878b9b70339fbdb` and P-43 merge `e21adbacaa467c40f4f67920932f3cc8c202ba8a`.
 - **Review focus:** Allocation snapshot record preflight, P-43 settlement element contract, list handoff between validators, ALLOC-025 mapping, P-23 10,000-element cap interaction, and valid settlement/allocation semantics.
 - **Boundary:** D-023 remains controlling; D-054 standing execution delegation applies.
+
+
+## P-46 — allocation correction, replay and history integrity review — COMPLETED
+
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P46_ALLOCATION_CORRECTION_REPLAY_REVIEW.md` (NXP-PROT-072 v0.1).
+- **Result:** No new finding. Correction lineage, active-history totals, idempotent replay, sequence ordering, historical fingerprints and post-acceptance validation are consistent with existing invariants.
+
+## P-47 — model-constructor runtime-boundary review — COMPLETED
+
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P47_MODEL_CONSTRUCTOR_RUNTIME_REVIEW.md` (NXP-PROT-073 v0.1).
+- **Findings:** P47-01 MEDIUM — string/integer subclasses can execute methods or comparisons during construction; P47-02 MEDIUM — tuple/list subclasses can execute iteration during normalization; P47-03 MEDIUM — nested-model `isinstance` and decision-reason set membership can invoke hostile behavior.
+- **Next:** P-48 proposal to align constructor-time checks with P-39/P-43 exact runtime contracts.
+
+## P-48 — model-constructor runtime-contract corrective proposal — PREPARED
+
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P48_MODEL_CONSTRUCTOR_RUNTIME_CONTRACT_PROPOSAL.md` (NXP-PROT-074 v0.1).
+- **Executable scope:** `settlement_models.py`, `allocation_models.py`, `test_settlement.py`, `test_allocation.py` only.
+- **Correction:** Exact built-in scalar/container checks before operations; exact nested EvidenceAssertion checks; safe exact string/enum decision-reason validation.
+- **Compatibility:** Preserve exact built-in list/tuple acceptance and list-to-tuple normalization, lowercase currency normalization, AllocationDecisionReason enum support, existing invalid-value exception categories and valid fixtures.
+- **Execution:** D-054 authorizes implementation, tests, review and verified merge without further routine approval.
+- **Boundary:** D-023 remains controlling; synthetic-only scope unchanged.
