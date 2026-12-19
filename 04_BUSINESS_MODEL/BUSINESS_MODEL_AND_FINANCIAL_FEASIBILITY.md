@@ -94,11 +94,11 @@ Keep spending low: founder-led research, synthetic-data workflow planning, no la
 
 ## 13. Decision gates
 A. Documentary feasibility: competitor review, provider responses and counsel issue list.  
-B. Owner scope approval: approve a narrowly scoped software-only PRD and explicitly authorize a synthetic-data prototype.  
+B. Owner scope approval: approve a narrowly scoped software-only PRD and separately authorize a merchant-facing synthetic-data prototype. D-027's P-11 allocation-engine approval does not satisfy this product-prototype gate.  
 C. Real-data readiness: legal opinion, provider permissions, privacy/security controls and contracts.  
 D. Commercial validation: paid usage, retention, support cost and measured unit economics.
 
-**Current decision:** No production implementation. This document does not authorize a synthetic prototype; that requires a separate explicit founder decision after Gate A.
+**Current decision:** No production or merchant-facing PRD implementation. D-027 separately approved the bounded P-11 synthetic allocation engine only; that is not the merchant-facing product prototype described by this business model. A separate explicit founder decision after Gate A is required before implementing that product prototype.
 
 ## 14. Founder review
 1. Is B2B subscription software an acceptable first commercial model while preserving the wider 12-system vision?
@@ -107,3 +107,8 @@ D. Commercial validation: paid usage, retention, support cost and measured unit 
 
 ---
 Unknown values are intentionally marked TBD. Do not present this as a validated investor forecast.
+
+
+## P-61 authorization clarification — 19 December 2026
+
+D-027's approved P-11 work is a bounded synthetic allocation-engine component and its tests. It is not the merchant-facing reconciliation product prototype described in this business-model document. This document still does not authorize building the merchant-facing prototype, implementing the PRD, processing real data or connecting to providers. A separate owner scope decision is required for the merchant-facing prototype after documentary feasibility and the PRD review gates are satisfied.
