@@ -149,3 +149,13 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - Reports: `P22_IMPLEMENTATION_REPORT.md` and `P22_TEST_RESULTS.md`.
 - PR #18 awaits final review and separate founder merge decision.
 - D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
+
+
+## P-23 — bounded settlement validator input contract (proposal)
+
+- Proposal: `P23_BOUNDED_SETTLEMENT_INPUT_CONTRACT_PROPOSAL.md` (NXP-PROT-036 v0.1), addressing P21-02 from the P-21 adversarial review.
+- Proposes exact built-in tuple/list inputs only and a 10,000-element maximum per collection, checked before traversal.
+- Proposes stable `input_collection_too_large` errors for oversized collections and retains `invalid_input_collection` for unsupported input types.
+- Proposed executable scope is limited to `settlement_validation.py` and `test_settlement.py`.
+- Documentation only; implementation requires founder approval of the exact finite input contract and limit.
+- D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
