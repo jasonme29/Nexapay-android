@@ -311,8 +311,8 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **P-23:** NXP-PROT-036 v0.1 proposal created for P21-02, the unbounded arbitrary-iterable input issue in the P-08 settlement validator.
 - **Proposed contract:** exact built-in tuple/list inputs only; maximum 10,000 elements per each of batches, lines and declared equations; reject unsupported and oversized collections before traversal; retain current valid-element diagnostic behavior within the bound.
 - **Proposed executable scope:** `settlement_validation.py` and `test_settlement.py` only.
-- **Status:** Proposal/documentation only. The 10,000 cap and input-contract choice require founder decision before executable implementation.
-- **Next gate:** Founder decision on exact NXP-PROT-036 v0.1. D-023 remains controlling.
+- **Status:** Founder-approved under D-037; implementation is complete and exact-head full-suite CI passed 171/171. Second-pass scope/source review completed; merge requires separate founder approval.
+- **Next gate:** Founder merge decision for PR #19. D-023 remains controlling.
 
 
 ## P-23 implementation authorization
