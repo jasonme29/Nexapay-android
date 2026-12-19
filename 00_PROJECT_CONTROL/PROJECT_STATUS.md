@@ -359,3 +359,14 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - Review scope: exact-type preflight, all affected request/assertion text fields, proposal and acceptance fail-closed behavior, fingerprint behavior, deterministic findings, snapshot identity, and regression-test adequacy.
 - No executable changes are authorized by the review. Any finding requiring code changes must receive a narrow proposal and separate founder approval.
 - D-023 remains controlling; preserve all 12 product systems and 136 feature IDs.
+
+
+## P-29 — adversarial review of merged P-28 — COMPLETED
+
+- **Status:** INTERNAL SOURCE REVIEW COMPLETED; DOCUMENTATION ONLY.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P29_ADVERSARIAL_REVIEW_OF_P28.md` (NXP-PROT-048 v0.1).
+- **Baseline:** P-28 merge commit `d65aaeed72aea6679e9b4daa9d1b3a3ed5857289`.
+- **Finding:** P29-01 — MEDIUM. The outer `AllocationProposal` object is accepted using `isinstance` and its `request` attribute is read before exact proposal runtime type is established. A hostile proposal subclass can raise during acceptance preflight.
+- **Code changes:** None. P-29 does not authorize implementation.
+- **Next milestone:** P-30 — prepare a narrow corrective implementation proposal for P29-01 only, with exact file scope, stable rejection contract and adversarial tests. Separate founder approval is required before code.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs; no real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
