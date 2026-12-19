@@ -119,3 +119,6 @@ For every material update record version, date, editor/agent, artifacts, change,
 
 
 | P-75 business model and public price benchmark update | 19 Dec 2026 | AI assistant | NXP-BIZ-001; business model; SRC-024–SRC-026; D-091 | Added dated Ethiopos/Suke/JijigaPOS published plan prices as non-equivalent reference benchmarks; retained NEXAPAY price and forecast inputs as TBD. No financial forecast or pricing decision made. | DOCUMENTATION UPDATE; PR REVIEW PENDING; D-013/D-023 retained |
+
+
+| P-76 Stage 1–3 evidence and feasibility gate assessment | 19 Dec 2026 | AI assistant | NXP-REV-004; project status; consolidated discovery assessment; D-092 | Recorded Stage 1 as open/unvalidated, Stage 2 as partial desk research, and Stage 3 as open pending qualified counsel opinion. Preserved D-013/P-60 outreach restrictions and D-023 implementation boundary. | GATE REVIEW; DOCUMENTATION ONLY; NO IMPLEMENTATION AUTHORIZED |
