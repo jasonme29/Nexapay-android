@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-19 contract clarification merged; P-20 synthetic evidence record resolution implementation in progress under approved D-033.  
-**Next gate:** Obtain separate founder merge approval after review of PR #16; exact-head full-suite CI passed on documentation-updated head `47d096908597c80eb1eb2d3a53c85382b36e6d83` (run #72 / 50464736194: 161 passed, 0 failed).  
+**Current phase:** P-22 malformed allocation snapshot field hardening implemented and full-suite verified on PR #18; merge pending founder decision.  
+**Next gate:** Final review and founder merge decision for PR #18. P-22 exact-head CI passed on `62c3b6b7bde509a4119e8ba0ecae0de0e1bb5634` (run #80 / 50466635927: 164 passed, 0 failed).  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
@@ -291,12 +291,13 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Merge:** Separate explicit founder approval required.
 - **Boundary:** D-023 unchanged. No real data, imports, persistence, APIs, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, pilot or production.
 
-## P-20 merge closure and P-21 review
+## P-20 merge closure, P-21 review and P-22 implementation
 
-- **P-20:** PR #16 squash-merged to `main` as `d9047a2b034fad98de42d98597aca9d1ec19121c`.
-- **Final exact-head verification:** GitHub Actions run #74 (`50464813995`) on `f5a966c273bda13f452f880950f022868cfa89ea`: **161 passed, 0 failed**.
-- **P-21:** Internal adversarial source review completed; artifact `12_SYNTHETIC_PROTOTYPE/P21_ADVERSARIAL_INTEGRITY_REVIEW.md` (NXP-PROT-033 v0.1).
-- **P-21 findings:** P21-01 medium — corrupted dataclass field values can escape controlled snapshot validation as exceptions; P21-02 medium — settlement validator eagerly materializes arbitrary iterables without a size/finite-input bound; P21-03 low — descriptive synthetic evidence kind is unconstrained but unused in decisions; P21-04 low — duplicate Iterable import.
-- **P-21 scope:** Documentation only; no executable code, tests or workflows changed. The P-20 161-test result does not test or fix the newly documented P-21 findings.
-- **P-22 proposal:** NXP-PROT-034 v0.1 prepared for P21-01 only, limited to allocation validation and tests. P21-02 remains deferred as a separate API/behavior decision.
-- **Next gate:** Exact P-22 implementation proposal requires founder authorization before executable changes. D-023 remains controlling; synthetic/offline/in-memory only.
+- **P-20:** PR #16 squash-merged to `main` as `d9047a2b034fad98de42d98597aca9d1ec19121c`; final exact-head CI run #74 passed 161/161.
+- **P-21:** Internal adversarial source review completed in NXP-PROT-033 v0.1. Findings: P21-01 medium — corrupted dataclass field values can escape controlled validation; P21-02 medium — arbitrary settlement iterable materialization is unbounded; P21-03 low — descriptive evidence kind is unconstrained but unused in decisions; P21-04 low — redundant import.
+- **P-22 authorization:** Founder directed implementation of the exact NXP-PROT-034 v0.1 proposal. Recorded as D-035.
+- **P-22 implementation:** PR #18 changes only `allocation_validation.py` and `test_allocation.py`. Added field-contract preflight validation and deterministic `ALLOC-045` findings for malformed expected-class records; proposal/acceptance paths fail closed and preserve the original snapshot.
+- **P-22 verification:** Exact tested head `62c3b6b7bde509a4119e8ba0ecae0de0e1bb5634`; GitHub Actions run #86 (`50466749823`) passed **164/164** on Ubuntu / CPython 3.12.16.
+- **P-22 reports:** `12_SYNTHETIC_PROTOTYPE/P22_IMPLEMENTATION_REPORT.md` and `P22_TEST_RESULTS.md`.
+- **Scope boundary:** P21-02 iterable semantics remain deferred. P21-03/P21-04 were not changed. D-023 remains controlling; synthetic/offline/in-memory only.
+- **Next gate:** Separate founder merge decision for verified PR #18; the exact changed-file scope and second-pass source/diff review are complete.

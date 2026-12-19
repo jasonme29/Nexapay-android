@@ -262,13 +262,16 @@
 - **Decision:** Prepare a narrow P-22 proposal for P21-01. Do not change executable code under this review decision.
 - **Boundaries:** D-023 remains controlling. Offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs.
 
-## DRAFT D-035 — P-22 malformed allocation snapshot field hardening
+## D-035 — P-22 malformed allocation snapshot field hardening
 
 - **Date:** 19 December 2026
-- **Status:** PROPOSAL ONLY; NOT AUTHORIZED FOR IMPLEMENTATION.
+- **Founder instruction:** Continue the roadmap and implement P-22; the founder explicitly directed the next step as P-22 implementation after the exact NXP-PROT-034 v0.1 proposal was documented.
+- **Classification:** APPROVED FOUNDER DECISION — LIMITED SCOPE.
 - **Artifact:** `12_SYNTHETIC_PROTOTYPE/P22_MALFORMED_SNAPSHOT_HARDENING_PROPOSAL.md` (NXP-PROT-034 v0.1).
-- **Purpose:** Close P21-01 by validating corrupted dataclass fields before hashing, sorting, lookup construction or historical request reconstruction, and by returning deterministic fail-closed findings.
-- **Proposed executable files:** `allocation_validation.py` and `test_allocation.py` only, plus directly related reports and project-control documentation.
-- **Required safeguards:** Preserve all P-13/P-15/P-20 evidence, fingerprint, replay, correction-lineage, sequence and dual-ceiling invariants. Do not broadly swallow programming errors.
-- **Deferred:** P21-02 iterable contract/resource bounds are excluded because they require a separate API/behavior decision.
-- **Approval gate:** Explicit founder authorization of the exact NXP-PROT-034 v0.1 proposal is required before code changes. D-023 remains controlling.
+- **Authorized executable files:** `12_SYNTHETIC_PROTOTYPE/allocation_validation.py` and `12_SYNTHETIC_PROTOTYPE/test_allocation.py` only.
+- **Authorized behavior:** Validate runtime field types and shapes for all snapshot record classes and nested historical evidence assertions before hashing, sorting, lookup construction, counters or historical request reconstruction. Emit deterministic structural findings for malformed expected-class records. Ensure proposal generation fails closed and acceptance rejects without mutating the original snapshot.
+- **Required safeguards:** Preserve P-13/P-15/P-20 evidence, fingerprint, replay, correction-lineage, sequence and dual-ceiling invariants. Do not broadly swallow programming errors. Preserve stable finding codes; add `ALLOC-045` for malformed expected-class record fields.
+- **Deferred:** P21-02 iterable contract/resource bounds remain excluded as a separate API/behavior decision. P21-03 and P21-04 remain observations without immediate changes.
+- **Verification:** PR #18 head `62c3b6b7bde509a4119e8ba0ecae0de0e1bb5634`; GitHub Actions run #86 (`50466749823`) passed the full suite: 164 passed, 0 failed, Ubuntu / CPython 3.12.16.
+- **Reports:** `12_SYNTHETIC_PROTOTYPE/P22_IMPLEMENTATION_REPORT.md` and `P22_TEST_RESULTS.md`.
+- **Boundaries:** D-023 remains controlling. Offline, local, in-memory, invented synthetic data only. No real data, imports, persistence, database, API, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, custody, settlement, funds movement, pilot or production. Preserve all 12 systems and 136 feature IDs.

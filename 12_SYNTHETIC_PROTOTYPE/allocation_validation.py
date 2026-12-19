@@ -7,7 +7,7 @@ from collections import Counter
 from dataclasses import asdict, dataclass
 
 from allocation_models import (
-    AllocationEntry, AllocationFinding, AllocationRequest, AllocationSnapshot, LineEligibility,
+    AllocationEntry, AllocationFinding, AllocationRequest, AllocationSnapshot, EvidenceAssertion, LineEligibility,
     PaymentObligation, SyntheticEvidenceRecord,
 )
 from settlement_models import SettlementBatch, SettlementLine
@@ -31,6 +31,85 @@ class SnapshotValidation:
     @property
     def requires_review(self) -> bool:
         return any(f.severity == "review" for f in self.findings)
+
+
+def _valid_text(value: object, *, optional: bool = False) -> bool:
+    if value is None:
+        return optional
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _valid_currency(value: object) -> bool:
+    return (isinstance(value, str) and len(value) == 3
+            and value.isascii() and value.isalpha())
+
+
+def _valid_int(value: object, *, optional: bool = False, minimum: int = 0) -> bool:
+    return ((optional and value is None) or
+            (type(value) is int and value >= minimum))
+
+
+def _well_formed_record(item: object, expected: type) -> bool:
+    """Validate runtime field contracts before downstream structural operations."""
+    if not isinstance(item, expected):
+        return False
+    if expected is PaymentObligation:
+        return (all(_valid_text(getattr(item, n)) for n in
+                    ("obligation_id", "source_namespace", "evidence_status"))
+                and _valid_currency(item.currency)
+                and _valid_int(item.original_amount_minor)
+                and _valid_int(item.eligible_amount_minor, optional=True)
+                and _valid_text(item.explicit_reference, optional=True)
+                and _valid_int(item.record_version, minimum=1))
+    if expected is SettlementBatch:
+        return (all(_valid_text(getattr(item, n)) for n in
+                    ("batch_id", "source_namespace", "source_batch_reference"))
+                and _valid_currency(item.currency)
+                and isinstance(item.line_ids, tuple)
+                and all(_valid_text(x) for x in item.line_ids)
+                and all(_valid_int(getattr(item, n), optional=True) for n in
+                        ("reported_gross_minor", "reported_fee_minor",
+                         "reported_adjustment_minor", "reported_net_minor")))
+    if expected is SettlementLine:
+        return (all(_valid_text(getattr(item, n)) for n in
+                    ("line_id", "batch_id", "source_namespace",
+                     "source_line_reference", "line_type"))
+                and isinstance(item.line_type, str)
+                and item.line_type in SettlementLine.ALLOWED_TYPES
+                and _valid_int(item.amount_minor)
+                and _valid_currency(item.currency)
+                and _valid_text(item.transaction_reference, optional=True))
+    if expected is LineEligibility:
+        return (all(_valid_text(getattr(item, n)) for n in
+                    ("line_id", "batch_id", "source_namespace", "evidence_status"))
+                and _valid_currency(item.currency)
+                and _valid_int(item.allocatable_amount_minor, optional=True))
+    if expected is SyntheticEvidenceRecord:
+        return (all(_valid_text(getattr(item, n)) for n in
+                    ("evidence_record_id", "source_namespace", "evidence_reference",
+                     "evidence_kind", "obligation_id", "batch_id", "line_id"))
+                and _valid_int(item.obligation_record_version, minimum=1)
+                and _valid_currency(item.currency))
+    if expected is AllocationEntry:
+        assertion = item.evidence_assertion
+        assertion_ok = (isinstance(assertion, EvidenceAssertion)
+                        and all(_valid_text(getattr(assertion, n)) for n in
+                                ("obligation_id", "batch_id", "line_id",
+                                 "source_namespace", "evidence_reference"))
+                        and _valid_currency(assertion.currency)
+                        and _valid_int(assertion.obligation_record_version, minimum=1)
+                        and assertion.assertion_basis == "synthetic_explicit_reference")
+        return (all(_valid_text(getattr(item, n)) for n in
+                    ("allocation_id", "obligation_id", "batch_id", "line_id",
+                     "source_namespace", "idempotency_key", "payload_fingerprint"))
+                and _valid_int(item.amount_minor, minimum=1)
+                and _valid_currency(item.currency)
+                and assertion_ok
+                and _valid_int(item.obligation_record_version, minimum=1)
+                and _valid_int(item.decision_sequence, minimum=1)
+                and _valid_text(item.supersedes_allocation_id, optional=True)
+                and item.decision_reason == "explicit_evidence")
+    return False
 
 
 def validate_snapshot(snapshot: AllocationSnapshot) -> SnapshotValidation:
@@ -58,8 +137,15 @@ def validate_snapshot(snapshot: AllocationSnapshot) -> SnapshotValidation:
             add("error", "ALLOC-030", label, f"{label} collection must be an ordered tuple.")
             valid_by_label[label] = []
             continue
-        valid = [x for x in items if isinstance(x, expected)]
-        if len(valid) != len(items):
+        valid = []
+        for index, item in enumerate(items):
+            if not _well_formed_record(item, expected):
+                add("error", "ALLOC-045", f"{label}[{index}]",
+                    f"{label} object has malformed runtime field values.")
+                continue
+            valid.append(item)
+        if len(valid) != len(items) and not any(
+                isinstance(x, expected) for x in items if not _well_formed_record(x, expected)):
             add("error", "ALLOC-020", label, f"Snapshot contains a non-{label} object.")
         counts = Counter(getattr(x, id_field) for x in valid)
         for identity, count in counts.items():
