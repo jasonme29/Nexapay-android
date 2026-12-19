@@ -1,7 +1,7 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-67 Stage 8–10 data integrity/security clarifications completed; P-66 Stage 8–10 consistency review completed; P-65 Stage 6–8 design clarifications completed; P-64 design consistency review completed; P-63 PRD terminology and stage-gate clarification completed; P-62 PRD consistency review completed; P-61 business-model/PRD authorization boundary clarified; P-60 provider diligence pack refreshed; no outreach sent. P-59 Ethiopian counsel brief and regulatory issue map refreshed; P-58 primary-source market/regulatory refresh completed; P-57 post-prototype stage-gate reconciliation completed; P-56 confirmed the approved P-11 synthetic core has no outstanding coverage finding. The approved P-11 synthetic allocation scope and P-08 settlement validation are implemented, merged and verified. The latest verified executable suite is 226/226 (P-54 exact-head and post-merge CI); P-55 and P-56 were documentation-only reviews.  
+**Current phase:** P-68 readiness/status reconciliation completed; P-67 Stage 8–10 data integrity/security clarifications completed; P-66 Stage 8–10 consistency review completed; P-65 Stage 6–8 design clarifications completed; P-64 design consistency review completed; P-63 PRD terminology and stage-gate clarification completed; P-62 PRD consistency review completed; P-61 business-model/PRD authorization boundary clarified; P-60 provider diligence pack refreshed; no outreach sent. P-59 Ethiopian counsel brief and regulatory issue map refreshed; P-58 primary-source market/regulatory refresh completed; P-57 post-prototype stage-gate reconciliation completed; P-56 confirmed the approved P-11 synthetic core has no outstanding coverage finding. The approved P-11 synthetic allocation scope and P-08 settlement validation are implemented, merged and verified. The latest verified executable suite is 226/226 (P-54 exact-head and post-merge CI); P-55 and P-56 were documentation-only reviews.  
 **Next gate:** The currently approved synthetic core has no outstanding P-11 coverage finding. Continue with Stage 1–3 evidence and feasibility work; do not infer customer validation, legal clearance, provider access or permission to process real data.  
 **Implementation authorization:** D-054 authorizes routine in-scope implementation, documentation, tests, CI, GitHub operations and verified PR merges without repeated approvals. D-023 remains controlling: offline, local, in-memory, invented synthetic data only; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
@@ -740,3 +740,12 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **P-67:** Stage 8 now requires complete data-copy inventory and evidence-based control states. Stage 9 adds tenant-consistent database constraints and a data lifecycle/retention matrix with unresolved periods left TBD. Stage 10 adds a per-threat risk/ownership/evidence register; no risk ratings or owners were invented.
 - **Status:** Architecture, data model and threat model remain drafts. No implementation, real-data processing, persistence, security certification or pilot is authorized.
 - **Boundary:** D-023 remains controlling; preserve all 12 systems and 136 feature IDs. No provider integration, payment initiation, custody, settlement execution, funds movement, pilot or production.
+
+
+## P-68 — Readiness and source-of-truth reconciliation
+
+- Reconciled the root README's milestone and current-gate statements with merged P-62–P-67 work.
+- Added NXP-REV-003 to the historical readiness review without erasing the original findings or P-57 history.
+- Confirmed Stage 5–10 artifacts remain drafts; P-67 controls are design requirements, not implemented or verified controls.
+- Confirmed the next gate remains Stage 1–3 evidence and feasibility closure; interviews remain waived under D-013 and demand remains unvalidated.
+- No product scope, implementation authorization or release gate changed. D-023 remains controlling.
