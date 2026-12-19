@@ -58,8 +58,15 @@ def validate_snapshot(snapshot: AllocationSnapshot) -> SnapshotValidation:
             add("error", "ALLOC-030", label, f"{label} collection must be an ordered tuple.")
             valid_by_label[label] = []
             continue
-        valid = [x for x in items if isinstance(x, expected)]
-        if len(valid) != len(items):
+        valid = []
+        for index, item in enumerate(items):
+            if not _well_formed_record(item, expected):
+                add("error", "ALLOC-045", f"{label}[{index}]",
+                    f"{label} object has malformed runtime field values.")
+                continue
+            valid.append(item)
+        if len(valid) != len(items) and not any(
+                isinstance(x, expected) for x in items if not _well_formed_record(x, expected)):
             add("error", "ALLOC-020", label, f"Snapshot contains a non-{label} object.")
         counts = Counter(getattr(x, id_field) for x in valid)
         for identity, count in counts.items():
