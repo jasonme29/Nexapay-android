@@ -136,9 +136,9 @@ private fun HomeScreen(onAction: () -> Unit) {
         item { SectionTitle("Quick actions") }
         item {
             Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                QuickAction("Sales", Icons.Default.PointOfSale) { onAction() }
-                QuickAction("Reconcile", Icons.Default.CompareArrows) { onAction() }
-                QuickAction("Reports", Icons.Default.Assessment) { onAction() }
+                QuickAction("Sales", Icons.Default.PointOfSale, Modifier.weight(1f)) { onAction() }
+                QuickAction("Reconcile", Icons.Default.CompareArrows, Modifier.weight(1f)) { onAction() }
+                QuickAction("Reports", Icons.Default.Assessment, Modifier.weight(1f)) { onAction() }
             }
         }
         item { SectionTitle("Recent activity") }
@@ -172,8 +172,8 @@ private fun MetricCard(label: String, value: String, detail: String, bg: Color, 
 }
 
 @Composable
-private fun QuickAction(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit) {
-    Column(Modifier.weight(1f).background(Color.White, RoundedCornerShape(15.dp)).clickable(onClick = onClick).padding(vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+private fun QuickAction(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Column(modifier.background(Color.White, RoundedCornerShape(15.dp)).clickable(onClick = onClick).padding(vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Icon(icon, null, tint = Teal, modifier = Modifier.size(23.dp))
         Spacer(Modifier.height(7.dp))
         Text(label, color = Ink, fontSize = 11.sp, fontWeight = FontWeight.Medium)
