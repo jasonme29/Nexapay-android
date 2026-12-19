@@ -1,9 +1,18 @@
-provider_id,provider_name,provider_type,official_contact_source,contact_person_role,date_contacted,channel,status,response_date,read_only_merchant_data_available,merchant_authorization_required,available_fields,export_or_api_method,commercial_terms,geographic_or_customer_eligibility,data_hosting_and_subprocessors,third_party_use_restrictions,documentation_received,follow_up_date,evidence_file,notes
-P-001,EthSwitch,National switch / system operator,,,,Not contacted,,,,,,,,,,,,,,
-P-002,Premier Switch,Switch operator,,,,Not contacted,,,,,,,,,,,,,,
-P-003,ArifPay,POS / payment gateway operator,,,,Not contacted,,,,,,,,,,,,,,
-P-004,AfroPay,Payment gateway lead — verify current status and permitted scope,,,,Not contacted,,,,,,,,,,,,,,
-P-005,AddisPay,Payment service / developer portal lead,,,,Not contacted,,,,,,,,,,,,,,
-P-006,PayNow,Payment service lead,,,,Not contacted,,,,,,,,,,,,,,
-P-007,Merchant's acquiring bank (identify during interviews),Bank / acquiring participant,,,,Not contacted,,,,,,,,,,,,,,
-P-008,Other provider identified through fieldwork,To classify after verification,,,,Not contacted,,,,,,,,,,,,,,
+provider_id,provider_name,provider_type,official_contact_source,contact_person_role,date_contacted,channel,status,response_date,read_only_merchant_data_available,merchant_authorization_required,available_fields,export_or_api_method,commercial_terms,geographic_or_customer_eligibility,data_hosting_and_subprocessors,third_party_use_restrictions,documentation_received,follow_up_date,evidence_file,notes,nbe_register_category,nbe_register_status,nbe_snapshot_date
+P-001,EthSwitch,National switch / system operator,,,,Not contacted,,,,,,,,,,,,,,,Payment System Operator — National Switch Operator,Commercialized,19 Dec 2026
+P-002,Premier Switch,Switch operator,,,,Not contacted,,,,,,,,,,,,,,,Payment System Operator — Switch Operator,Commercialized,19 Dec 2026
+P-003,ArifPay,POS / payment gateway operator,,,,Not contacted,,,,,,,,,,,,,,,Payment System Operator — POS & Payment Gateway Operator,Commercialized,19 Dec 2026
+P-004,AfroPay,Payment gateway lead — verify current status and permitted scope,,,,Not contacted,,,,,,,,,,,,,,,Payment System Operator — Payment Gateway Operator,Pilot phase,19 Dec 2026
+P-005,AddisPay,Payment service / developer portal lead,,,,Not contacted,,,,,,,,,,,,,,,Payment System Operator — POS & Payment Gateway Operator,Commercialized,19 Dec 2026
+P-006,PayNow,Payment service lead,,,,Not contacted,,,,,,,,,,,,,,,Not located by name in current NBE register snapshot,Not located — verify legal entity/category; not a licensing conclusion,19 Dec 2026
+P-007,Merchant's acquiring bank (identify during interviews),Bank / acquiring participant,,,,Not contacted,,,,,,,,,,,,,,,To identify from merchant's actual acquiring bank,Not yet checked,19 Dec 2026
+P-008,Other provider identified through fieldwork,To classify after verification,,,,Not contacted,,,,,,,,,,,,,,,To classify after verification,Not yet checked,19 Dec 2026
+P-009,Telebirr,Payment instrument issuer,,,,,Not contacted,,,,,,,,,,,,,,Payment Instrument Issuer,Commercialized,19 Dec 2026
+P-010,Kacha Digital Financial Services,Payment instrument issuer,,,,,Not contacted,,,,,,,,,,,,,,Payment Instrument Issuer,Commercialized,19 Dec 2026
+P-011,Safaricom Ethiopia / M-PESA,Payment instrument issuer,,,,,Not contacted,,,,,,,,,,,,,,Payment Instrument Issuer,Commercialized,19 Dec 2026
+P-012,Yaya Payment Instrument Issuer,Payment instrument issuer,,,,,Not contacted,,,,,,,,,,,,,,Payment Instrument Issuer,Commercialized,19 Dec 2026
+P-013,Chapa,POS / payment gateway operator,,,,,Not contacted,,,,,,,,,,,,,,Payment System Operator — POS & Payment Gateway Operator,Commercialized,19 Dec 2026
+P-014,SantimPay,POS / payment gateway operator,,,,,Not contacted,,,,,,,,,,,,,,Payment System Operator — POS & Payment Gateway Operator,Commercialized,19 Dec 2026
+P-015,YagoutPay,POS / payment gateway operator,,,,,Not contacted,,,,,,,,,,,,,,Payment System Operator — POS & Payment Gateway Operator,Commercialized,19 Dec 2026
+P-016,FenanPay,Payment gateway operator,,,,,Not contacted,,,,,,,,,,,,,,Payment System Operator — Payment Gateway Operator,Commercialized,19 Dec 2026
+P-017,StarPay,Payment gateway operator,,,,,Not contacted,,,,,,,,,,,,,,Payment System Operator — Payment Gateway Operator,Commercialized,19 Dec 2026
