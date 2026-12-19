@@ -1,7 +1,7 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-28 implementation is complete and verified on PR #25 exact head `27eb819dd146f113a9b2da5d7550b8523937e29c`; GitHub Actions run #130 passed 182/182 and second-pass scope review is complete.  
+**Current phase:** P-28 implementation is complete; prior exact documentation-updated head `3e92557f3a1e3fffa93cd9c6338972a657fa67d8` passed GitHub Actions run #134 (182/182). Branch divergence has been reconciled with current `main`; updated PR head `8ace74557a3a891beb489ed381b82efc8fa2b75d` awaits fresh exact-head CI.  
 **Next gate:** Separate founder authorization to squash-merge PR #25. D-023 remains controlling.  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
