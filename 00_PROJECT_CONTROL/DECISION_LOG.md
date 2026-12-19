@@ -746,3 +746,12 @@
 - **Priority:** EthSwitch first for portal/participant model; commercialized PSOs and PIIs next; pilot-phase providers not treated as production-ready; PayNow not located in the NBE snapshot but absence is not treated as proof of unlicensed status.
 - **Governance:** No external contact, fee commitment, data sharing, API request or partnership representation was made. External outreach remains unperformed.
 - **Boundary:** D-023 remains controlling; no real data, integrations, payment initiation, custody, settlement execution, funds movement, pilot or production.
+
+
+## D-081 — P-61 business-model / PRD authorization-boundary clarification
+
+- **Date:** 19 December 2026.
+- **Finding:** P-61 / NXP-PRD-002 v0.1 identified potential ambiguity between D-027's approved P-11 synthetic allocation-engine component and the separate merchant-facing reconciliation product prototype described in NXP-PRD-001.
+- **Correction:** D-027 authorizes only the bounded P-11 engine and tests. It does not authorize the merchant-facing PRD prototype, UI, application, imports, backend, or real-data workflow. The PRD remains a draft; P0/P1/P2 labels are requirement priorities, not implementation authorization.
+- **Business model:** The merchant-facing prototype still requires separate scope approval after documentary feasibility; real-data pilot and production remain separate gates.
+- **Boundary:** D-023 remains controlling; no real data, provider integration, payment initiation, custody, settlement execution, funds movement, pilot or production.
