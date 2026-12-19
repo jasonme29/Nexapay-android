@@ -375,10 +375,10 @@
 
 - **Date:** 19 December 2026
 - **Authorization:** D-045; founder approved NXP-PROT-045 v0.1 exactly.
-- **Implementation PR:** #25, branch `p28-allocation-request-subclass-hardening`; exact final head `27eb819dd146f113a9b2da5d7550b8523937e29c`.
+- **Implementation PR:** #25, branch `p28-allocation-request-subclass-hardening`; executable/test snapshot `27eb819dd146f113a9b2da5d7550b8523937e29c`; final documentation-updated PR head `9c3e134b35fb8b597861cacbeb8a1fd156e031e7`.
 - **P27-01 correction:** Exact request/assertion model types are checked before field access. String subclasses are rejected before custom equality/hash behavior. Exact built-in `"explicit_evidence"` and exact `AllocationDecisionReason.EXPLICIT_EVIDENCE` remain compatible. Unsupported types produce deterministic `ALLOC-047`; malformed ordinary values retain `ALLOC-046`.
 - **Tests:** Adversarial coverage includes request/assertion subclasses overriding attribute access, an overriding property descriptor, hostile string subclasses across request/assertion fields (including currency, assertion basis and decision reason), repeated deterministic findings, proposal/acceptance rejection, snapshot identity and direct fingerprint failure.
-- **Verification:** GitHub Actions run #130 (`50472927532`) passed the full suite on the exact final PR head: **182 passed, 0 failed, 0 errors**, Ubuntu / CPython 3.12.16.
+- **Verification:** GitHub Actions run #132 (`50473038569`) passed the full suite on final PR head `9c3e134b35fb8b597861cacbeb8a1fd156e031e7`: **182 passed, 0 failed, 0 errors**, Ubuntu / CPython 3.12.16.
 - **Second-pass scope review:** PR #25 changes exactly six files: the three D-045-authorized executable files, decision log, project status and implementation report. No other executable files, dependencies, workflows or product scope changed.
 - **Merge:** PR #25 remains open and mergeable. Separate founder merge authorization is required; implementation approval did not authorize merge.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs; no real data, persistence, network, integrations, payment initiation, custody, settlement, funds movement, pilot or production.
