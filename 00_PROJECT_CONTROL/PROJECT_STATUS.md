@@ -2,7 +2,7 @@
 
 **Last updated:** 19 December 2026  
 **Current phase:** P-18 adversarial review merged; P-19 synthetic evidence assertion contract clarification prepared (documentation only).  
-**Next gate:** Review P-19 documentation PR and verify exact-head regression CI; no executable scope expansion beyond D-023.  
+**Next gate:** Review P-19 documentation PR; exact-head regression CI run #61 passed; no executable scope expansion beyond D-023.  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
@@ -263,7 +263,7 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 
 - **P-18 PR:** #13, squash-merged to `main` as `e7a0a35f3cf37587d3651a6f610a177151e03628` on 19 December 2026 after exact-head GitHub Actions run #59 succeeded.
 - **P-18 artifact:** `12_SYNTHETIC_PROTOTYPE/P18_ADVERSARIAL_REVIEW_OF_P17.md` (NXP-PROT-028 v0.1).
-- **P-19 status:** Documentation-only contract clarification prepared on branch `p19-evidence-contract-clarification`; PR and exact-head CI pending.
+- **P-19 status:** Documentation-only contract clarification prepared on branch `p19-evidence-contract-clarification`; PR #14 open; exact-head CI run #61 passed on head 519ce5fff7afeb96b546657d5e44c61152c0f7e2.
 - **P-19 artifact:** `12_SYNTHETIC_PROTOTYPE/P19_SYNTHETIC_EVIDENCE_ASSERTION_CONTRACT.md` (NXP-PROT-029 v0.1).
 - **Contract:** Defines accepted evidence as a caller-supplied synthetic assertion with modeled bindings; explicitly states that the opaque evidence reference is not independently resolved or verified; documents the sole current reason code `explicit_evidence`; lists future real-data provenance, authority, integrity, lifecycle, audit, privacy, legal and independent-review prerequisites.
 - **No runtime changes:** No executable code or tests changed. P-19 does not add evidence objects, reason codes, actor identities, integrations, persistence, or external verification.
