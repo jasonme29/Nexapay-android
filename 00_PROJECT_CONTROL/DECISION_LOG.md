@@ -560,3 +560,13 @@
 - **Scope:** Three authorized executable files and five directly related documentation/project-control files; second-pass review confirmed no unrelated executable changes.
 - **Disposition:** P37-01 and P37-02 closed. P-40 adversarial review proceeds under D-054.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
+
+
+## D-063 — P-41 settlement validator runtime-integrity finding
+
+- **Date:** 19 December 2026
+- **Review:** P-41 / NXP-PROT-066 v0.1, documentation-only source review of `settlement_validation.py`, `settlement_models.py` and `test_settlement.py`.
+- **Finding:** P41-01 — MEDIUM. `collect()` uses `isinstance(item, expected)` and retains subclasses; later logic assumes constructor-validated fields and uses them in hashing, dictionaries, comparisons and sorting. A hostile subclass or corrupted exact record can escape the controlled `invalid_input_element` path.
+- **Required correction:** Safe exact runtime type dispatch and preflight of SettlementBatch, SettlementLine and DeclaredBatchEquation fields before any downstream operations; preserve exact tuple/list input contract, 10,000 cap and existing findings.
+- **Next:** P-42 proposal limited to `settlement_validation.py` and `test_settlement.py`; implement and merge under D-054.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
