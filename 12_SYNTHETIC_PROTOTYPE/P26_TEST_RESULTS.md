@@ -3,9 +3,9 @@
 **Document ID:** NXP-PROT-043 v0.1  
 **Date:** 19 December 2026  
 **PR:** #22  
-**Tested head:** `ebba7cae4b71abe0af72e033a918c7a1cf58bfdf`  
+**Tested PR head:** `8c70ce9a0f2c8963086d698dfe3f658c4e0a6880`  
 **Workflow:** Synthetic prototype tests  
-**Run:** #116 / `50469080143`  
+**Final exact-head run:** #120 / `50469233414`  
 **Environment:** GitHub Actions, Ubuntu 26.04.1, CPython 3.12.16  
 **Result:** PASS
 
@@ -18,7 +18,7 @@ python -m unittest discover -s 12_SYNTHETIC_PROTOTYPE -p "test_*.py" -v
 ## 2. Result
 
 ```
-Ran 177 tests in 0.282s
+Ran 177 tests in 0.154s
 
 OK
 ```
@@ -51,4 +51,4 @@ Only the three authorized executable files changed. No new dependency, workflow 
 
 ## 6. Verification limitation
 
-This is automated unit-test evidence on the synthetic prototype, not independent security certification, accounting/legal validation, provider integration testing or production readiness.
+PR #22 was squash-merged to `main` as `c25b61d118ba3a905e09175463ef2a56c61c1028` after the final exact-head run passed. This is automated unit-test evidence on the synthetic prototype, not independent security certification, accounting/legal validation, provider integration testing or production readiness.
