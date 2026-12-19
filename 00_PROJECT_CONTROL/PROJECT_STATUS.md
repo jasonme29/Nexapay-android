@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-19 synthetic evidence assertion contract clarification merged; P-20 synthetic evidence record resolution proposal prepared (approval pending).  
-**Next gate:** Founder decision on exact NXP-PROT-030 v0.1 proposal; no P-20 executable changes are authorized until explicit approval.  
+**Current phase:** P-19 contract clarification merged; P-20 synthetic evidence record resolution implementation in progress under approved D-033.  
+**Next gate:** Complete P-20 adversarial and full-suite verification on the exact PR head; merge remains a separate founder decision.  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
@@ -279,10 +279,12 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Boundary:** D-023 remains controlling; synthetic/offline/in-memory only.
 
 ## P-20 — synthetic evidence record resolution proposal
-- **Status:** PROPOSAL PREPARED; FOUNDER APPROVAL REQUIRED BEFORE IMPLEMENTATION.
+- **Status:** IMPLEMENTATION AUTHORIZED under D-033; verification and merge gates remain open.
 - **Artifact:** `12_SYNTHETIC_PROTOTYPE/P20_SYNTHETIC_EVIDENCE_RECORD_RESOLUTION_PROPOSAL.md` (NXP-PROT-030 v0.1).
 - **Purpose:** Propose typed, immutable synthetic evidence records and deterministic reference resolution inside the in-memory snapshot, to replace opaque-reference-only validation with referential integrity.
 - **Trust limitation:** A synthetic record is still caller-supplied invented fixture data. Resolution does not establish authenticity, truth, authority, external existence, provider verification or real-world settlement.
 - **Proposed executable surface:** allocation models, allocation validation, allocation engine only if needed for complete fingerprinting, and allocation tests.
-- **Next gate:** Explicit founder approval of the exact proposal before any executable change.
+- **Implementation:** Immutable typed synthetic evidence records, exact namespace/reference resolution, fail-closed binding validation, ordered snapshot fingerprints and historical assertion resolution.
+- **Verification:** Focused adversarial tests and exact-head full repository CI; second-pass source/diff review required before merge.
+- **Merge:** Separate explicit founder approval required.
 - **Boundary:** D-023 unchanged. No real data, imports, persistence, APIs, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, pilot or production.
