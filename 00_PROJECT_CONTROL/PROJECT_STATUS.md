@@ -515,9 +515,20 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Boundary:** D-023/D-054 remain controlling.
 
 
-## P-40 — adversarial review of merged P-39 — IN PROGRESS
+## P-40 — adversarial review of merged P-39 — COMPLETED
 
 - **Review type:** Internal source/diff review; documentation-only.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P40_ADVERSARIAL_REVIEW_OF_P39.md` (NXP-PROT-065 v0.1).
+- **Result:** No new finding; P37-01 and P37-02 closed.
 - **Baseline:** P-39 squash merge commit `0999fca2527af9622a1c27e9a878b9b70339fbdb`.
 - **Review focus:** Exact snapshot/record checks, nested evidence assertion, tuple/text validation, stable finding-code compatibility, proposal request dispatch, invalid-proposal snapshot fallback, enum compatibility and regression coverage.
 - **Boundary:** D-023 remains controlling; D-054 standing delegation applies.
+
+
+## P-41 — adversarial review of settlement validator element runtime contracts — COMPLETED
+
+- **Status:** Internal source review completed; documentation-only.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P41_SETTLEMENT_VALIDATION_RUNTIME_REVIEW.md` (NXP-PROT-066 v0.1).
+- **Finding:** P41-01 MEDIUM — `validate_settlements` accepts model subclasses through `isinstance` and assumes model constructor validation remains authoritative; hostile subclasses or corrupted exact records can raise during dictionary, comparison or sorting operations.
+- **Next:** P-42 narrow proposal for exact settlement record types and runtime field validation, limited to `settlement_validation.py` and `test_settlement.py`.
+- **Boundary:** D-023 remains controlling; D-054 standing execution delegation applies.
