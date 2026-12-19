@@ -346,3 +346,14 @@
 - **Review:** Second-pass diff review confirms only the three authorized executable files changed; remaining changes are related documentation/project controls.
 - **Merge:** PR #22 awaits separate founder merge approval; not merged.
 - **Boundary:** D-023 remains controlling. Offline, local, in-memory, invented synthetic data only; preserve all 12 systems and 136 feature IDs.
+
+
+## D-042 — P-26 merge authorization and closure
+
+- **Date:** 19 December 2026
+- **Founder decision:** Explicit approval to squash-merge PR #22.
+- **Merge:** PR #22 merged to `main`; merge commit `c25b61d118ba3a905e09175463ef2a56c61c1028`; tested PR head `8c70ce9a0f2c8963086d698dfe3f658c4e0a6880`.
+- **Verification:** Exact PR-head GitHub Actions run #120 (`50469233414`) passed the complete synthetic prototype suite: 177 passed, 0 failed, 0 errors, Ubuntu / CPython 3.12.16.
+- **Scope review:** Only the three D-040-authorized executable files changed; remaining changes were directly related documentation and project-control updates.
+- **Disposition:** P-26 closed and merged. This does not constitute independent security certification, legal/accounting approval, provider validation or production readiness.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs; no real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
