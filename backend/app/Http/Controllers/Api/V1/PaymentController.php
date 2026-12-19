@@ -108,7 +108,6 @@ class PaymentController extends Controller
                 'amount' => $data['amount_minor'],
                 'currency' => $data['currency'],
                 'merchant_reference' => $reference,
-                'preferred_payment_methods' => ['telebirr', 'mpesa'],
                 'customer' => $data['customer'],
                 'meta' => ['nexapay_payment_id' => $id, 'organization_id' => $organizationId],
                 'customization' => [
@@ -120,6 +119,7 @@ class PaymentController extends Controller
                 $payload['return_url'] = $data['return_url'];
             }
 
+            $payload['preferred_payment_methods'] = $chapa->availableEtbPaymentMethods();
             $checkout = $chapa->createHostedCheckout($payload, $data['idempotency_key']);
             DB::table('payment_intents')->where('id', $id)->update([
                 'status' => 'checkout_pending',
