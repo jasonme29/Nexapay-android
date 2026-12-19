@@ -382,3 +382,16 @@
 - **Second-pass scope review:** PR #25 changes exactly six files: the three D-045-authorized executable files, decision log, project status and implementation report. No other executable files, dependencies, workflows or product scope changed.
 - **Merge:** PR #25 remains open and mergeable. Separate founder merge authorization is required; implementation approval did not authorize merge.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs; no real data, persistence, network, integrations, payment initiation, custody, settlement, funds movement, pilot or production.
+
+
+## D-047 — P-28 squash-merge authorization and closure
+
+- **Date:** 19 December 2026
+- **Founder decision:** Explicit “Yes” authorizing squash-merge of verified PR #25.
+- **Merge:** PR #25 successfully squash-merged to `main`; merge commit `d65aaeed72aea6679e9b4daa9d1b3a3ed5857289`.
+- **GitHub confirmation:** PR #25 is closed with `merged=true`; merge timestamp recorded by GitHub.
+- **Verification basis:** GitHub Actions run #137 (`50486501198`) passed 182/182 on reconciled merge-tree commit `8ace74557a3a891beb489ed381b82efc8fa2b75d`. Final PR head `7ec5af11972b4c02af3c7ee11b8ae1cc102e2188` differed only by a project-status documentation update; all three executable files were unchanged.
+- **CI precision:** No separate push-triggered workflow run was returned for the squash merge commit. Run #137 is not represented as having executed on the merge commit.
+- **Disposition:** P-28 implementation and merge gate closed. This does not constitute independent security certification, legal/accounting approval, provider validation or production readiness.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs; no real data, persistence, network, integrations, payment initiation, custody, settlement, funds movement, pilot or production.
+
