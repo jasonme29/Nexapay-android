@@ -1,12 +1,12 @@
 <?php
 
-namespace Tests\\Feature;
+namespace Tests\Feature;
 
-use App\\Models\\Organization;
-use App\\Models\\User;
-use Illuminate\\Foundation\\Testing\\RefreshDatabase;
-use Illuminate\\Support\\Facades\\DB;
-use Tests\\TestCase;
+use App\Models\Organization;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Tests\TestCase;
 
 class LedgerApiTest extends TestCase
 {
@@ -33,7 +33,7 @@ class LedgerApiTest extends TestCase
 
     private function account(User $user, string $code, string $type): string
     {
-        $id = (string) \\Illuminate\\Support\\Str::uuid();
+        $id = (string) \Illuminate\Support\Str::uuid();
         DB::table('ledger_accounts')->insert([
             'id' => $id,
             'organization_id' => $user->organization_id,
