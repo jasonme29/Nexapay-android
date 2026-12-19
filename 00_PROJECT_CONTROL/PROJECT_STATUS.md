@@ -442,12 +442,22 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Boundary:** D-023 remains controlling; synthetic-only scope unchanged.
 
 
-## P-34 — request-field exact runtime-type corrective proposal — PREPARED
+## P-34 — request-field exact runtime-type corrective proposal — IMPLEMENTED; VERIFICATION IN PROGRESS
 
-- **Status:** Narrow implementation proposal; executable changes not yet made.
+- **Status:** Implemented on P-35 PR branch; exact-head verification pending.
 - **Artifact:** `12_SYNTHETIC_PROTOTYPE/P34_REQUEST_FIELD_EXACT_TYPE_PROPOSAL.md` (NXP-PROT-057 v0.1).
 - **Source:** P33-01, unsafe `isinstance` dispatch on an untrusted request field.
 - **Executable scope:** `12_SYNTHETIC_PROTOTYPE/allocation_engine.py` and `12_SYNTHETIC_PROTOTYPE/test_allocation.py` only.
 - **Correction:** Replace `isinstance` on the untrusted request value with exact `type()` dispatch; preserve `ALLOC-047` for AllocationRequest subclasses and existing `ALLOC-035` for unrelated values; preserve P-28/P-30/P-32 behavior.
 - **Verification:** Hostile `__class__` property regression, focused and full test suites, exact-head CI, second-pass diff review. D-054 authorizes routine implementation and verified merge without further approval.
 - **Boundary:** D-023 remains controlling; synthetic-only scope unchanged.
+
+
+## P-35 — hostile request-class dispatch hardening — IMPLEMENTED; VERIFICATION IN PROGRESS
+
+- **Source:** P33-01 / NXP-PROT-056 v0.1; scope defined in P-34 / NXP-PROT-057 v0.1.
+- **Executable changes:** Only `allocation_engine.py` and `test_allocation.py`.
+- **Correction:** Removed `isinstance` from the untrusted request-field dispatch. Exact `type()` dispatch now rejects unrelated values with `ALLOC-035` and preserves `ALLOC-047` for AllocationRequest subclasses.
+- **Tests added:** Hostile `__class__` property and plain unrelated request value; existing P-28/P-30/P-32 adversarial tests retained.
+- **PR:** Implementation branch `p35-hostile-request-class-dispatch`; exact PR-head CI and second-pass diff review pending.
+- **Boundary:** D-023 and D-054 remain controlling.
