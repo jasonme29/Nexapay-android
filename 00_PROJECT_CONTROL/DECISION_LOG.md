@@ -685,3 +685,14 @@
 - Executable scope: only test_allocation.py; no production code changed.
 - Execution: D-054 applies through exact-head CI, second-pass review and verified merge without further routine approval.
 - Boundary: D-023 remains controlling; no provider-specific behavior, real data, integrations, persistence, network or funds movement.
+
+
+## D-075 — P-54 verified merge closure and P-55 review
+
+- Date: 19 December 2026.
+- PR #50 squash-merged as b7f4e4f965abe6c0b77693593ab9d132a61240cf.
+- Exact PR-head CI run #214 (50498087305) passed 226/226 on 86f18643b2c364a276c81e9190158da6f89fb09b.
+- Post-merge CI run #215 (50498175084) passed 226/226 on the merge commit.
+- Scope: only test_allocation.py changed as executable code plus five directly related documentation/project-control files.
+- P-55 / NXP-PROT-083 v0.1 completed; no new finding.
+- Boundary: D-023 remains controlling; D-054 standing delegation applies.
