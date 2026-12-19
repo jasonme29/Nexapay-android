@@ -237,13 +237,21 @@ def accept_allocation(snapshot: AllocationSnapshot, proposal: AllocationProposal
                                     "AllocationProposal metadata contains unsupported runtime fields.")
         return AllocationResult("rejected", snapshot, None, None, None, None, (finding,))
 
-    if not isinstance(proposal.request, AllocationRequest):
-        finding = AllocationFinding("error", "ALLOC-035", "proposal",
-                                    "A valid AllocationProposal with a valid request is required.")
-        return AllocationResult("rejected", snapshot, None, None, None, None, (finding,))
+    request_value = object.__getattribute__(proposal, "request")
+    request_type = type(request_value)
+    if request_type is not AllocationRequest:
+        if issubclass(request_type, AllocationRequest):
+            # Preserve P-28's unsupported request-subclass classification
+            # without invoking the untrusted object's __class__ attribute.
+            runtime_issue = "ALLOC-047"
+        else:
+            finding = AllocationFinding("error", "ALLOC-035", "proposal",
+                                        "A valid AllocationProposal with a valid request is required.")
+            return AllocationResult("rejected", snapshot, None, None, None, None, (finding,))
+    else:
+        runtime_issue = request_runtime_issue(request_value)
 
-    runtime_issue = request_runtime_issue(proposal.request)
-    if runtime_issue is not None or not _well_formed_request(proposal.request):
+    if runtime_issue is not None or not _well_formed_request(request_value):
         code = runtime_issue or "ALLOC-046"
         message = ("Allocation request contains an unsupported runtime type."
                    if code == "ALLOC-047" else
