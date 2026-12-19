@@ -2,7 +2,7 @@
 
 **Document ID:** NXP-PROT-069 v0.1  
 **Date:** 19 December 2026  
-**Status:** INITIAL EXACT-HEAD CI PASSED; FINAL DOCUMENTATION-REFRESH CI PENDING
+**Status:** VERIFIED AND MERGED
 
 ## Required checks
 - Focused settlement test module and complete synthetic-prototype suite.
@@ -17,6 +17,9 @@
 - All six P-43 adversarial tests passed, covering hostile `__class__`, hostile model subclasses, corrupted exact records, inner tuple subclasses and hostile strings.
 - Second-pass compare confirms exactly seven changed files: two authorized executable files and five directly related documentation/project-control files; no other executable paths changed.
 
-The final documentation-only refresh still requires exact-head CI before merge.
+## Final verification
+- Exact final PR-head run #189 (`50494851157`): **212/212 passed** on `47ae13002839eeecc010adddbbf2c720870f3079`.
+- Post-merge run #190 (`50494904493`): **212/212 passed** on merge commit `e21adbacaa467c40f4f67920932f3cc8c202ba8a`.
+- Runtime: Ubuntu / CPython 3.12.16; 0 failures, 0 errors.
 
 D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
