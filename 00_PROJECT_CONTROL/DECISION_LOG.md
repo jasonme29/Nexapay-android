@@ -515,3 +515,14 @@
 - **P-35 verification:** Exact PR-head run #170 and post-merge run #171 each passed 195/195 tests.
 - **Next:** P-37 broad adversarial review of P-22 snapshot validation and cross-component allocation invariants. Documentation-only review first; any necessary code correction will be narrowly scoped and executed under D-054.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs.
+
+
+## D-059 — P-37 cross-component allocation validation findings
+
+- **Date:** 19 December 2026
+- **Review:** P-37 / NXP-PROT-061 v0.1, source review of merged allocation snapshot validation and request proposal entrypoints.
+- **P37-01 — MEDIUM:** `validate_snapshot` and `_well_formed_record` use `isinstance`, dynamic attribute reads, tuple-subclass traversal and string-subclass operations for snapshot containers and nested records. Hostile subclasses can raise before stable ALLOC-030/ALLOC-045 findings.
+- **P37-02 — MEDIUM:** `propose_allocation` still uses `isinstance(request, AllocationRequest)` before P-28's exact runtime preflight; an unrelated object can execute a hostile `__class__` property.
+- **Next:** P-38 proposal limited to `allocation_validation.py`, `allocation_engine.py` and `test_allocation.py`, preserving existing finding codes, enum compatibility, snapshot invariants and proposal semantics.
+- **Execution:** D-054 standing founder delegation authorizes implementation, verification and merge of the bounded correction without repeated approvals.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
