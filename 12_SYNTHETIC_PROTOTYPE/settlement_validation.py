@@ -2,8 +2,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from collections.abc import Iterable, Mapping
-from typing import Iterable
 
 from settlement_models import (
     DeclaredBatchEquation,
@@ -41,9 +39,9 @@ class SettlementValidationResult:
 
 
 def validate_settlements(
-    batches: Iterable[SettlementBatch],
-    lines: Iterable[SettlementLine],
-    declared_equations: Iterable[DeclaredBatchEquation] = (),
+    batches: tuple[SettlementBatch, ...] | list[SettlementBatch],
+    lines: tuple[SettlementLine, ...] | list[SettlementLine],
+    declared_equations: tuple[DeclaredBatchEquation, ...] | list[DeclaredBatchEquation] = (),
 ) -> SettlementValidationResult:
     """Validate structure only; malformed collections fail with controlled findings.
 
@@ -53,20 +51,19 @@ def validate_settlements(
     findings: list[ValidationFinding] = []
 
     def collect(value: object, expected: type, label: str) -> tuple:
-        if value is None or isinstance(value, (str, bytes, bytearray, Mapping)) or not isinstance(value, Iterable):
+        if type(value) not in (tuple, list):
             findings.append(ValidationFinding(
                 "error", "invalid_input_collection", label,
-                f"{label} must be a non-null iterable collection of {expected.__name__} values."
+                f"{label} must be an exact built-in tuple or list of {expected.__name__} values."
             ))
             return ()
-        try:
-            raw = tuple(value)
-        except Exception:
+        if len(value) > 10_000:
             findings.append(ValidationFinding(
-                "error", "invalid_input_collection", label,
-                f"{label} could not be read as a stable collection."
+                "error", "input_collection_too_large", label,
+                f"{label} exceeds the maximum of 10000 elements."
             ))
             return ()
+        raw = value
         valid = []
         for index, item in enumerate(raw):
             if isinstance(item, expected):
