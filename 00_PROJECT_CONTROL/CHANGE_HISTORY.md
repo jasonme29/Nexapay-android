@@ -113,3 +113,6 @@ For every material update record version, date, editor/agent, artifacts, change,
 
 
 | P-73 merchant competitor evidence refresh | 19 Dec 2026 | AI assistant | NXP-MKT-006; SRC-022–SRC-027; competitor matrix; consolidated assessment; D-090 | Recorded public features/pricing for Arif Merchant, M-PESA Business, Ethiopos, Suke, JijigaPOS and Yegna POS; raised the differentiation threshold for the cross-provider hypothesis. No demos, interviews or provider contact. | DOCUMENTATION UPDATE; PR REVIEW PENDING; D-013/D-023 retained |
+
+
+| P-74 README/source-of-truth refresh | 19 Dec 2026 | AI assistant | README; project status; P-69–P-73 research artifacts | Updated top-level milestone, current-gate summary and links to current research/review artifacts. Preserved D-013, P-60 and D-023 restrictions. Documentation-only; no project scope or authorization changed. | DOCUMENTATION UPDATE; PR REVIEW PENDING; D-023 retained |
