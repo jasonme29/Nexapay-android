@@ -736,3 +736,13 @@
 - **Governance correction:** D-027 approved and the project completed a bounded synthetic P-11 prototype. This does not authorize real-data processing, provider integration, payment initiation, custody, settlement execution, production backend, pilot or production. The counsel brief now requests legal review for future real-data and regulated activities, not retroactive authorization for the synthetic prototype.
 - **Open items:** No counsel contacted or retained, no fee authorized, no legal opinion, no NBE clarification and no provider agreement obtained.
 - **Boundary:** D-023 remains controlling; no real data, integrations or funds movement.
+
+
+## D-080 — P-60 provider diligence pack refresh
+
+- **Date:** 19 December 2026.
+- **Source:** P-58 / NXP-MKT-001 v0.1 and current NBE PII/PSO register snapshot.
+- **Update:** Provider outreach questionnaire now includes EthSwitch Interoperable Merchant Portal and National Payment Gateway questions. Tracker now records NBE register category/status as of 19 December 2026 for current candidate providers and remains `Not contacted` for every row.
+- **Priority:** EthSwitch first for portal/participant model; commercialized PSOs and PIIs next; pilot-phase providers not treated as production-ready; PayNow not located in the NBE snapshot but absence is not treated as proof of unlicensed status.
+- **Governance:** No external contact, fee commitment, data sharing, API request or partnership representation was made. External outreach remains unperformed.
+- **Boundary:** D-023 remains controlling; no real data, integrations, payment initiation, custody, settlement execution, funds movement, pilot or production.

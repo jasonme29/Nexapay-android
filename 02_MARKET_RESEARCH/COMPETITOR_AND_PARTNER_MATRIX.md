@@ -64,3 +64,17 @@ NBE's live page places FinPay and AdmasPay under the PSO heading but shows licen
 EthSwitch's published FY 2025/26 results report 387 million interoperable transactions worth ETB 1.26 trillion, including 3.9 million POS and 551.5 thousand ETHQR transactions. The network's P2P migration to EthioPay IPS is reported complete. ENA separately reports the EthioPay rollout and strategic initiatives including an Interoperable Merchant Portal and National Payment Gateway. Treat these as network/provider-level developments, not evidence that NEXAPAY can connect or that merchant-side cross-provider reconciliation is unsolved.
 
 **Updated competitive implication:** The possible NEXAPAY wedge is not payment interoperability itself. It would need to prove a distinct merchant-controlled cross-provider reconciliation/exception workflow that complements, rather than duplicates, provider and national-switch reporting. Customer interviews remain waived for now and demand is unvalidated; no provider outreach or API test is claimed.
+
+
+## P-60 — Provider diligence priority after P-58 register refresh
+
+The following is a research order, not a partner endorsement or contact authorization:
+
+1. **EthSwitch (commercialized National Switch Operator):** first diligence target because its public statements describe EthioPay IPS, an Interoperable Merchant Portal and a National Payment Gateway rollout. Establish what is live, who can use it, whether transaction/settlement exports exist, and whether independent read-only access is permitted.
+2. **Commercialized payment gateways/PSOs:** ArifPay, Chapa, SantimPay, AddisPay, YagoutPay, FenanPay and StarPay. Confirm exact legal entity, product scope, data fields, merchant export options, third-party rights, fees and onboarding requirements.
+3. **Commercialized PIIs:** Telebirr, Kacha, M-PESA and Yaya. Ask whether merchants can obtain transaction/settlement statements and authorize a third-party read-only workflow.
+4. **Premier Switch:** assess participant/sponsor model and whether its services add relevant merchant reporting beyond EthSwitch's national infrastructure.
+5. **Pilot-phase entities:** AfroPay and others shown as pilot phase are not prioritized for production dependency until current status and permitted activity are verified.
+6. **PayNow:** not located by name in the NBE live register snapshot dated 19 Dec 2026. Verify exact legal entity and regulatory category before relying on public claims; absence from this page is not a finding of unlicensed activity.
+
+No provider has been contacted. The tracker records only regulator-page status and all entries remain `Not contacted`. Do not send outreach, share data or request credentials until the founder authorizes external contact and legal/privacy controls are confirmed.
