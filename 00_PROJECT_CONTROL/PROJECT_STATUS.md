@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-18 adversarial review merged; P-19 synthetic evidence assertion contract clarification prepared (documentation only).  
-**Next gate:** Review P-19 documentation PR; exact-head regression CI run #61 passed; no executable scope expansion beyond D-023.  
+**Current phase:** P-19 synthetic evidence assertion contract clarification merged; P-20 synthetic evidence record resolution proposal prepared (approval pending).  
+**Next gate:** Founder decision on exact NXP-PROT-030 v0.1 proposal; no P-20 executable changes are authorized until explicit approval.  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
@@ -268,3 +268,21 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Contract:** Defines accepted evidence as a caller-supplied synthetic assertion with modeled bindings; explicitly states that the opaque evidence reference is not independently resolved or verified; documents the sole current reason code `explicit_evidence`; lists future real-data provenance, authority, integrity, lifecycle, audit, privacy, legal and independent-review prerequisites.
 - **No runtime changes:** No executable code or tests changed. P-19 does not add evidence objects, reason codes, actor identities, integrations, persistence, or external verification.
 - **Boundary:** D-023 remains controlling: offline/local/in-memory invented synthetic data only. No real data, imports, persistence, APIs, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, pilot or production.
+
+
+## P-19 — synthetic evidence assertion contract clarification — CLOSED
+- **Status:** MERGED to `main` as documentation-only PR #14.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P19_SYNTHETIC_EVIDENCE_ASSERTION_CONTRACT.md` (NXP-PROT-029 v0.1).
+- **Merge commit:** `20933a66da145c40ecfa4dace5b46177922fc788`.
+- **Verification:** Exact PR-head GitHub Actions run #62 (50463167837) succeeded on `11dbe3b9ef10c075c89cd3ff0c8ceb565e059303`.
+- **Outcome:** Caller-supplied assertion semantics, opaque reference limitation, single current reason code and future prerequisites are explicitly documented. No executable code or tests changed.
+- **Boundary:** D-023 remains controlling; synthetic/offline/in-memory only.
+
+## P-20 — synthetic evidence record resolution proposal
+- **Status:** PROPOSAL PREPARED; FOUNDER APPROVAL REQUIRED BEFORE IMPLEMENTATION.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P20_SYNTHETIC_EVIDENCE_RECORD_RESOLUTION_PROPOSAL.md` (NXP-PROT-030 v0.1).
+- **Purpose:** Propose typed, immutable synthetic evidence records and deterministic reference resolution inside the in-memory snapshot, to replace opaque-reference-only validation with referential integrity.
+- **Trust limitation:** A synthetic record is still caller-supplied invented fixture data. Resolution does not establish authenticity, truth, authority, external existence, provider verification or real-world settlement.
+- **Proposed executable surface:** allocation models, allocation validation, allocation engine only if needed for complete fingerprinting, and allocation tests.
+- **Next gate:** Explicit founder approval of the exact proposal before any executable change.
+- **Boundary:** D-023 unchanged. No real data, imports, persistence, APIs, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, pilot or production.

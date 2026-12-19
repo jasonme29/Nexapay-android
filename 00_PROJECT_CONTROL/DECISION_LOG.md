@@ -220,3 +220,14 @@
 - **Boundaries:** D-023 remains controlling. Offline, local, in-memory, Python standard library, invented synthetic data only. No real data, imports, persistence, database, API, UI, authentication, multi-user service, network, cloud, provider integration, external evidence verification, fees, accounting, payment initiation, funds movement, external pilot or production. Preserve the 12-system/136-feature baseline.
 - **Related proposal:** `12_SYNTHETIC_PROTOTYPE/P17_CORRECTIVE_IMPLEMENTATION_PROPOSAL.md` (NXP-PROT-025 v0.1), PR #11.
 - **Status:** IMPLEMENTED AND VERIFIED on PR #12 head 4b27183f9fa88b078a38bdeb6cf3561b3f6418f7; GitHub Actions run #52 (50411836804) passed 148/148 tests. Merge requires separate explicit founder approval.
+
+
+## DRAFT D-032 — P-20 synthetic evidence record resolution proposal
+- **Date:** 19 December 2026
+- **Status:** PROPOSAL ONLY — NOT APPROVED FOR IMPLEMENTATION.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P20_SYNTHETIC_EVIDENCE_RECORD_RESOLUTION_PROPOSAL.md` (NXP-PROT-030 v0.1).
+- **Purpose:** Define a narrow synthetic-only typed evidence-record model and exact in-memory reference resolution for allocation assertions.
+- **Proposed safeguards:** Immutable records; unique identities; exact namespace/reference resolution; exact obligation/batch/line/currency/version binding; fail-closed missing/duplicate/mismatched evidence; complete snapshot fingerprinting; historical validation; stale-proposal rejection; preserved idempotency, correction lineage and amount ceilings.
+- **Trust boundary:** Evidence records remain caller-supplied invented fixtures. Resolution proves only referential consistency inside a synthetic snapshot, not authenticity, truth, authority, external evidence existence or real-world settlement.
+- **Decision requested:** Founder approval of exact NXP-PROT-030 v0.1 before code changes. No implementation is authorized by this draft.
+- **Boundaries:** D-023 remains controlling: offline/local/in-memory invented synthetic data only. No real data, imports, persistence, APIs, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, pilot or production.
