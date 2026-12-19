@@ -204,9 +204,6 @@ def propose_allocation(snapshot: AllocationSnapshot, request: AllocationRequest)
 
 def _proposal_metadata_is_well_formed(proposal: AllocationProposal) -> bool:
     """Validate exact proposal metadata types before any value-sensitive operation."""
-    request_value = object.__getattribute__(proposal, "request")
-    if type(request_value) is not AllocationRequest:
-        return False
     for field in ("snapshot_fingerprint", "payload_fingerprint"):
         if type(object.__getattribute__(proposal, field)) is not str:
             return False
@@ -238,6 +235,11 @@ def accept_allocation(snapshot: AllocationSnapshot, proposal: AllocationProposal
     if not _proposal_metadata_is_well_formed(proposal):
         finding = AllocationFinding("error", "ALLOC-035", "proposal",
                                     "AllocationProposal metadata contains unsupported runtime fields.")
+        return AllocationResult("rejected", snapshot, None, None, None, None, (finding,))
+
+    if not isinstance(proposal.request, AllocationRequest):
+        finding = AllocationFinding("error", "ALLOC-035", "proposal",
+                                    "A valid AllocationProposal with a valid request is required.")
         return AllocationResult("rejected", snapshot, None, None, None, None, (finding,))
 
     runtime_issue = request_runtime_issue(proposal.request)
