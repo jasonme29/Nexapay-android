@@ -3,7 +3,7 @@
 **Last updated:** 19 December 2026  
 **Current phase:** P-76 Stage 1–3 evidence and feasibility gate assessment completed; P-75 business model and public price benchmark update completed; P-74 README/source-of-truth refresh completed; P-73 merchant competitor evidence refresh completed; P-72 public API and pricing evidence refresh completed; P-71 counsel candidate public-source refresh completed; P-70 discovery and outreach gate alignment completed; P-69 Stage 1–3 research evidence and tracker QA completed; P-68 readiness/status reconciliation completed; P-67 Stage 8–10 data integrity/security clarifications completed; P-66 Stage 8–10 consistency review completed; P-65 Stage 6–8 design clarifications completed; P-64 design consistency review completed; P-63 PRD terminology and stage-gate clarification completed; P-62 PRD consistency review completed; P-61 business-model/PRD authorization boundary clarified; P-60 provider diligence pack refreshed; no outreach sent. P-59 Ethiopian counsel brief and regulatory issue map refreshed; P-58 primary-source market/regulatory refresh completed; P-57 post-prototype stage-gate reconciliation completed; P-56 confirmed the approved P-11 synthetic core has no outstanding coverage finding. The approved P-11 synthetic allocation scope and P-08 settlement validation are implemented, merged and verified. The latest verified executable suite is 226/226 (P-54 exact-head and post-merge CI); P-55 and P-56 were documentation-only reviews.  
 **Next gate:** The currently approved synthetic core has no outstanding P-11 coverage finding. Continue with Stage 1–3 evidence and feasibility work; do not infer customer validation, legal clearance, provider access or permission to process real data.  
-**Implementation authorization:** D-054 authorizes routine in-scope implementation, documentation, tests, CI, GitHub operations and verified PR merges without repeated approvals. D-023 remains controlling: offline, local, in-memory, invented synthetic data only; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
+**Implementation authorization:** D-093 authorizes full application development across all 12 systems and 136 feature IDs. It supersedes D-023's blanket internal restriction on UI, backend and persistence. External legal, regulatory, provider, security and production-funds gates remain in force.
 
 ## Verified baseline
 
@@ -831,3 +831,13 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - Identified the mismatch between merged merchant-facing/backend application code and D-023/P-63/P-76 restrictions. No retroactive authorization or rollback is inferred.
 - No feature IDs were removed or redefined. No real-data, provider, payment, custody, settlement, pilot or production gate was opened.
 - See `P78_FULL_SCOPE_AND_GOVERNANCE_RECONCILIATION.md`. Documentation-only; no code changes.
+
+
+## D-093 — Full application implementation authorization
+
+- Founder explicitly authorized complete NEXAPAY application development across all 12 systems and 136 feature IDs.
+- D-093 supersedes D-023's blanket internal restriction on UI, backend, persistence and merchant-facing application development. Full Android, backend/API, web/admin, database, financial-domain, security, test and deployment engineering are now in scope.
+- External gates remain: no live money movement, custody, production provider connection, customer financial-data processing or public financial production release without applicable Ethiopian legal/regulatory clearance, provider agreements/credentials, certifications and independent security/accounting review.
+- Synthetic data remains the default for development and CI. No fabricated real-person records or live credentials in source control.
+- Work proceeds by feature traceability and dependency-aware milestones; all 136 IDs remain preserved. Do not label work complete without test evidence.
+- Next execution: inspect the current Android/backend foundations, define the implementation baseline and build the next vertical feature slice with tests and CI.
