@@ -2,7 +2,7 @@ import unittest
 from dataclasses import replace
 
 from allocation_models import (
-    AllocationDecisionReason, AllocationEntry, AllocationProposal, AllocationRequest, AllocationSnapshot, EvidenceAssertion, LineEligibility, PaymentObligation,
+    AllocationDecisionReason, AllocationEntry, AllocationFinding, AllocationProposal, AllocationRequest, AllocationSnapshot, EvidenceAssertion, LineEligibility, PaymentObligation,
     SyntheticEvidenceRecord,
 )
 from allocation_engine import accept_allocation, propose_allocation, snapshot_fingerprint, _payload_fingerprint
@@ -966,6 +966,131 @@ class P30AdversarialProposalContainerTests(unittest.TestCase):
         self.assertEqual(result.outcome, "rejected")
         self.assertIs(result.snapshot, snapshot)
         self.assertEqual(tuple(f.code for f in result.findings), ("ALLOC-035",))
+
+
+class P32AdversarialProposalMetadataTests(unittest.TestCase):
+    class HostileValue:
+        calls = 0
+        def _hit(self):
+            type(self).calls += 1
+            raise AssertionError("hostile behavior executed")
+        def __eq__(self, other): return self._hit()
+        def __ne__(self, other): return self._hit()
+        def __hash__(self): return self._hit()
+        def __str__(self): return self._hit()
+        def __iter__(self): return self._hit()
+
+    class HostileString(str):
+        calls = 0
+        def __eq__(self, other):
+            type(self).calls += 1
+            raise AssertionError("hostile string equality executed")
+        def __hash__(self):
+            type(self).calls += 1
+            raise AssertionError("hostile string hashing executed")
+
+    class TupleSubclass(tuple):
+        pass
+
+    class RequestSubclass(AllocationRequest):
+        pass
+
+    def _proposal(self):
+        snapshot = fixture()
+        return snapshot, propose_allocation(snapshot, request())
+
+    def _assert_metadata_rejected(self, snapshot, proposal):
+        self.HostileValue.calls = 0
+        self.HostileString.calls = 0
+        result = accept_allocation(snapshot, proposal)
+        self.assertEqual(result.outcome, "rejected")
+        self.assertIs(result.snapshot, snapshot)
+        self.assertIsNone(result.proposal)
+        self.assertIsNone(result.entry)
+        self.assertIsNone(result.obligation_remaining_minor)
+        self.assertIsNone(result.line_remaining_minor)
+        self.assertEqual(len(result.findings), 1)
+        self.assertEqual(result.findings[0].code, "ALLOC-035")
+        self.assertEqual(result.findings[0].entity_id, "proposal")
+        self.assertEqual(result.findings[0].message,
+                         "AllocationProposal metadata contains unsupported runtime fields.")
+        self.assertEqual(self.HostileValue.calls, 0)
+        self.assertEqual(self.HostileString.calls, 0)
+
+    def test_hostile_objects_in_each_scalar_metadata_field_are_not_touched(self):
+        for field in ("snapshot_fingerprint", "payload_fingerprint",
+                      "obligation_remaining_before_minor", "line_remaining_before_minor"):
+            with self.subTest(field=field):
+                snapshot, proposal = self._proposal()
+                object.__setattr__(proposal, field, self.HostileValue())
+                self._assert_metadata_rejected(snapshot, proposal)
+
+    def test_remaining_balances_require_nonnegative_exact_int_or_none(self):
+        for field in ("obligation_remaining_before_minor", "line_remaining_before_minor"):
+            for value in (True, -1, 1.5):
+                with self.subTest(field=field, value=value):
+                    snapshot, proposal = self._proposal()
+                    object.__setattr__(proposal, field, value)
+                    result = accept_allocation(snapshot, proposal)
+                    self.assertEqual(tuple(f.code for f in result.findings), ("ALLOC-035",))
+                    self.assertIs(result.snapshot, snapshot)
+                    self.assertIsNone(result.proposal)
+
+    def test_findings_must_be_exact_tuple(self):
+        for value in ([], self.TupleSubclass()):
+            with self.subTest(value_type=type(value).__name__):
+                snapshot, proposal = self._proposal()
+                object.__setattr__(proposal, "findings", value)
+                self._assert_metadata_rejected(snapshot, proposal)
+
+    def test_findings_reject_wrong_entry_and_finding_subclasses(self):
+        class FindingSubclass(AllocationFinding):
+            pass
+        for value in ((object(),), (FindingSubclass("error", "X", "E", "M"),)):
+            with self.subTest(value_type=type(value[0]).__name__):
+                snapshot, proposal = self._proposal()
+                object.__setattr__(proposal, "findings", value)
+                self._assert_metadata_rejected(snapshot, proposal)
+
+    def test_exact_finding_rejects_hostile_fields_without_invoking_them(self):
+        for field in ("severity", "code", "entity_id", "message"):
+            with self.subTest(field=field):
+                snapshot, proposal = self._proposal()
+                finding = AllocationFinding("error", "X", "E", "M")
+                object.__setattr__(finding, field, self.HostileString("hostile"))
+                object.__setattr__(proposal, "findings", (finding,))
+                self._assert_metadata_rejected(snapshot, proposal)
+
+    def test_exact_proposal_preserves_p28_request_subclass_classification(self):
+        snapshot, proposal = self._proposal()
+        object.__setattr__(proposal, "request", object.__new__(self.RequestSubclass))
+        result = accept_allocation(snapshot, proposal)
+        self.assertEqual(result.outcome, "rejected")
+        self.assertEqual(tuple(f.code for f in result.findings), ("ALLOC-047",))
+        self.assertIs(result.snapshot, snapshot)
+
+    def test_well_typed_forged_metadata_and_stale_snapshot_keep_controlled_outcomes(self):
+        snapshot, forged = self._proposal()
+        object.__setattr__(forged, "payload_fingerprint", "forged-but-well-typed")
+        result = accept_allocation(snapshot, forged)
+        self.assertEqual(result.outcome, "rejected")
+        self.assertEqual(tuple(f.code for f in result.findings), ("ALLOC-035",))
+        self.assertIs(result.snapshot, snapshot)
+
+        snapshot, stale = self._proposal()
+        accepted = accept_allocation(snapshot, propose_allocation(snapshot, request()))
+        self.assertEqual(accepted.outcome, "accepted")
+        stale_result = accept_allocation(accepted.snapshot, stale)
+        self.assertEqual(stale_result.outcome, "review_required")
+        self.assertEqual(tuple(f.code for f in stale_result.findings), ("ALLOC-013",))
+
+    def test_valid_exact_proposal_remains_accepted(self):
+        snapshot, proposal = self._proposal()
+        result = accept_allocation(snapshot, proposal)
+        self.assertEqual(result.outcome, "accepted")
+        self.assertIs(result.snapshot.allocations[0].evidence_assertion,
+                      proposal.request.evidence_assertion)
+
 
 if __name__ == "__main__":
     unittest.main()

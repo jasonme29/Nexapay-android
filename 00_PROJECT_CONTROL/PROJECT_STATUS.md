@@ -419,10 +419,14 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 
 ## P-32 — allocation proposal metadata runtime contract
 
-- **Status:** PROPOSAL PREPARED; NOT IMPLEMENTED.
+- **Status:** APPROVED; IMPLEMENTED; PR-HEAD CI PASSED; FINAL TEST-RECORD COMMIT CI PENDING.
 - **Artifact:** `12_SYNTHETIC_PROTOTYPE/P32_ALLOCATION_PROPOSAL_METADATA_RUNTIME_CONTRACT_PROPOSAL.md` (NXP-PROT-053 v0.1).
 - **Source:** P31-01, medium-priority finding from P-31.
 - **Scope requested:** Only `allocation_engine.py` and `test_allocation.py` as executable files; directly related documentation/project-control records only.
 - **Required correction:** Validate exact runtime types of every `AllocationProposal` field and nested finding fields before any comparison or behavior-sensitive operation. Malformed metadata returns controlled `ALLOC-035`, preserves exact snapshot identity and does not invoke hostile methods.
-- **Approval:** Founder approval of NXP-PROT-053 v0.1 is required before implementation. Implementation PR merge remains a separate gate.
+- **Approval:** Founder explicitly approved NXP-PROT-053 v0.1 on 19 December 2026. Implementation PR merge remains a separate gate.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs.
+
+- **Implementation report:** 12_SYNTHETIC_PROTOTYPE/P32_IMPLEMENTATION_REPORT.md (NXP-PROT-054 v0.1).
+- **Test record:** 12_SYNTHETIC_PROTOTYPE/P32_TEST_RESULTS.md (NXP-PROT-055 v0.1); initial exact-head CI passed 193/193; final documentation-refresh CI pending.
+- **PR branch:** p32-allocation-proposal-metadata-contract; merge remains unauthorized until separate explicit founder approval.

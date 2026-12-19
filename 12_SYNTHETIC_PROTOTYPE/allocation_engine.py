@@ -200,6 +200,29 @@ def propose_allocation(snapshot: AllocationSnapshot, request: AllocationRequest)
     )
 
 
+
+
+def _proposal_metadata_is_well_formed(proposal: AllocationProposal) -> bool:
+    """Validate exact proposal metadata types before any value-sensitive operation."""
+    for field in ("snapshot_fingerprint", "payload_fingerprint"):
+        if type(object.__getattribute__(proposal, field)) is not str:
+            return False
+    for field in ("obligation_remaining_before_minor", "line_remaining_before_minor"):
+        value = object.__getattribute__(proposal, field)
+        if value is not None and (type(value) is not int or value < 0):
+            return False
+    findings = object.__getattribute__(proposal, "findings")
+    if type(findings) is not tuple:
+        return False
+    for finding in findings:
+        if type(finding) is not AllocationFinding:
+            return False
+        for field in ("severity", "code", "entity_id", "message"):
+            if type(object.__getattribute__(finding, field)) is not str:
+                return False
+    return True
+
+
 def accept_allocation(snapshot: AllocationSnapshot, proposal: AllocationProposal) -> AllocationResult:
     # Establish the exact outer container type before reading any proposal
     # attribute. A subclass may override __getattribute__ or expose a hostile
@@ -209,11 +232,15 @@ def accept_allocation(snapshot: AllocationSnapshot, proposal: AllocationProposal
                                     "A valid AllocationProposal with a valid request is required.")
         return AllocationResult("rejected", snapshot if isinstance(snapshot, AllocationSnapshot) else AllocationSnapshot(),
                                 None, None, None, None, (finding,))
+    if not _proposal_metadata_is_well_formed(proposal):
+        finding = AllocationFinding("error", "ALLOC-035", "proposal",
+                                    "AllocationProposal metadata contains unsupported runtime fields.")
+        return AllocationResult("rejected", snapshot, None, None, None, None, (finding,))
+
     if not isinstance(proposal.request, AllocationRequest):
         finding = AllocationFinding("error", "ALLOC-035", "proposal",
                                     "A valid AllocationProposal with a valid request is required.")
-        return AllocationResult("rejected", snapshot if isinstance(snapshot, AllocationSnapshot) else AllocationSnapshot(),
-                                None, None, None, None, (finding,))
+        return AllocationResult("rejected", snapshot, None, None, None, None, (finding,))
 
     runtime_issue = request_runtime_issue(proposal.request)
     if runtime_issue is not None or not _well_formed_request(proposal.request):
