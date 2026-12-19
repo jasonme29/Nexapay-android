@@ -233,10 +233,18 @@ Before architecture baseline, reviewers must verify:
 - [ ] Tenant isolation strategy is testable.
 - [ ] Monetary precision, provenance, idempotency and audit controls are specified.
 - [ ] Privacy/data-residency implications cover all data stores and subprocessors.
+- [ ] A data-flow inventory maps each data category through primary storage, replicas, backups, logs, analytics, support tools, AI services and subprocessors, including location, access, retention and deletion behavior.
+- [ ] Every security control is labelled proposed, implemented-but-unverified, or verified with an evidence reference; design prose alone is never proof of effectiveness.
 - [ ] Failure, retry, stale-data and recovery behavior are documented.
 - [ ] Technology and hosting decisions include evidence and trade-offs.
 - [ ] Architecture review includes experienced backend, security, privacy and Ethiopian legal input.
 - [ ] No implementation authorization is inferred.
+
+### 13.1 Data-copy and control-evidence inventory
+
+Before any real-data gate, maintain a data-flow inventory for each data category and each copy or downstream processor. At minimum record: data owner, purpose, classification, lawful-basis decision owner, system/processor, storage and backup location, access roles, transfer path, retention trigger, deletion/hold behavior and evidence reference. Include primary stores, replicas, backups, logs, analytics, support tools, exports, AI services and subprocessors. Unknown locations, periods or legal conclusions remain explicitly TBD pending qualified review.
+
+For every security control, distinguish **proposed/not implemented**, **implemented but not verified**, and **verified**. A verified status requires a dated evidence reference, test scope, result and reviewer; architecture documentation alone cannot establish it.
 
 ## 14. Open architecture questions
 
