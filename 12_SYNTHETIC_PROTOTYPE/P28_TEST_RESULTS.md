@@ -7,6 +7,8 @@
 
 ## Final verification
 
+Final branch snapshot is being re-run after the final project-control commits to confirm the adversarial test file remains present on the current PR head.
+
 - GitHub Actions run: **#132** (`50473038569`) on the final documentation-updated PR head
 - Job: `unittest` (`155737428050`)
 - Environment: Ubuntu / CPython 3.12.16
