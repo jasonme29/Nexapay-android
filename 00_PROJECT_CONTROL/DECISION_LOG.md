@@ -463,3 +463,14 @@
 - **Implementation branch:** p32-allocation-proposal-metadata-contract.
 - **Merge boundary:** This approval authorizes implementation only. The resulting PR must pass exact-head CI and second-pass review; a separate explicit founder authorization is required before merge.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs; no real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
+
+
+## D-054 — Standing founder delegation for routine NEXAPAY engineering execution and verified merges
+
+- **Date:** 19 December 2026
+- **Founder instruction:** Proceed autonomously through the approved technical roadmap. Do not repeatedly request routine implementation or merge approvals. Take responsibility for implementation, documentation, testing, CI, source/diff review, GitHub operations and merging verified in-scope PRs.
+- **Operational authority:** This standing instruction authorizes routine in-scope engineering changes and squash-merging PRs after exact-head CI passes and second-pass scope review. Do not pause for a separate approval at each ordinary technical milestone.
+- **Continuing limits:** Do not treat this as authorization for real financial data, external provider connections, authentication, APIs, persistence, cloud/network activity, payment initiation, custody, settlement, funds movement, external pilots, production deployment, legal/regulatory representations or any action outside the synthetic-only D-023 boundary. Escalate only if a genuinely consequential external authorization or a material scope expansion is required.
+- **P-32 closure:** Founder approved merge of PR #29. It was squash-merged to `main` as `37bd68b9de287529202b05aecd850f4b2c955257`. Exact PR-head run #161 and post-merge run #162 each passed 193/193 tests.
+- **Execution rule:** Continue sequentially without repeated routine approval requests; document material decisions and verify every claimed result.
+- **Boundary:** D-023 remains controlling. Preserve all 12 product systems and 136 feature IDs.
