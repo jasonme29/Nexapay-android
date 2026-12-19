@@ -2,7 +2,7 @@
 
 **Last updated:** 19 December 2026  
 **Current phase:** P-19 contract clarification merged; P-20 synthetic evidence record resolution implementation in progress under approved D-033.  
-**Next gate:** Re-run full-suite CI on the final documentation-updated PR head, complete final changed-file review, then obtain separate founder merge approval.  
+**Next gate:** Obtain separate founder merge approval after review of PR #16; exact-head full-suite CI passed on documentation-updated head `47d096908597c80eb1eb2d3a53c85382b36e6d83` (run #72 / 50464736194: 161 passed, 0 failed).  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
@@ -285,7 +285,7 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Trust limitation:** A synthetic record is still caller-supplied invented fixture data. Resolution does not establish authenticity, truth, authority, external existence, provider verification or real-world settlement.
 - **Proposed executable surface:** allocation models, allocation validation, allocation engine only if needed for complete fingerprinting, and allocation tests.
 - **Implementation:** Immutable typed synthetic evidence records, exact namespace/reference resolution, fail-closed binding validation, ordered snapshot fingerprints and historical assertion resolution.
-- **Verification:** Exact PR head `0bb4505c931a56bbd3f3bf2717442b5e283ae2d1`; GitHub Actions run #69 (`50464626005`) succeeded: 161 passed, 0 failed on Ubuntu / CPython 3.12.16. Final documentation-updated head still requires CI rerun.
+- **Verification:** Exact PR head `0bb4505c931a56bbd3f3bf2717442b5e283ae2d1`; GitHub Actions run #69 (`50464626005`) succeeded: 161 passed, 0 failed on Ubuntu / CPython 3.12.16. Documentation-updated head also passed run #72 (`50464736194`): 161 passed, 0 failed.
 - **Reports:** `12_SYNTHETIC_PROTOTYPE/P20_IMPLEMENTATION_REPORT.md` and `P20_TEST_RESULTS.md`.
 - **Review:** Second-pass source/diff review completed; no scope expansion identified. Merge remains pending separate founder approval.
 - **Merge:** Separate explicit founder approval required.
