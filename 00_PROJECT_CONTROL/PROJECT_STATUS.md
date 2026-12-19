@@ -301,3 +301,15 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **P-22 reports:** `12_SYNTHETIC_PROTOTYPE/P22_IMPLEMENTATION_REPORT.md` and `P22_TEST_RESULTS.md`.
 - **Scope boundary:** P21-02 iterable semantics remain deferred. P21-03/P21-04 were not changed. D-023 remains controlling; synthetic/offline/in-memory only.
 - **Next gate:** Separate founder merge decision for verified PR #18; the exact changed-file scope and second-pass source/diff review are complete.
+
+
+## P-22 merge closure and P-23 proposal
+
+- **P-22:** PR #18 squash-merged to `main` as `80286cd6d8ed8bcee6cc199530b34621419b4833` after founder approval.
+- **P-22 final verification:** Final PR head `ec968415b3b5d89a494a7eee2ec7fcdd925541fa`; GitHub Actions run #90 (`50466839677`) passed **164/164** tests on Ubuntu / CPython 3.12.16.
+- **P-22 scope:** Only `allocation_validation.py` and `test_allocation.py` changed as executable files; reports and project controls were updated. D-023 retained.
+- **P-23:** NXP-PROT-036 v0.1 proposal created for P21-02, the unbounded arbitrary-iterable input issue in the P-08 settlement validator.
+- **Proposed contract:** exact built-in tuple/list inputs only; maximum 10,000 elements per each of batches, lines and declared equations; reject unsupported and oversized collections before traversal; retain current valid-element diagnostic behavior within the bound.
+- **Proposed executable scope:** `settlement_validation.py` and `test_settlement.py` only.
+- **Status:** Proposal/documentation only. The 10,000 cap and input-contract choice require founder decision before executable implementation.
+- **Next gate:** Founder decision on exact NXP-PROT-036 v0.1. D-023 remains controlling.
