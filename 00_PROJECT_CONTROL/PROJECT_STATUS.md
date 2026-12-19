@@ -815,3 +815,10 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - D-013 interviews remain waived; P-60 provider outreach and counsel RFP/engagement remain behind separate founder-approval gates.
 - Public competitor evidence raises the differentiation bar; cross-provider transaction-level reconciliation remains unvalidated.
 - No merchant-facing prototype or implementation gate is opened. D-023 remains controlling.
+
+
+## P-77 — Superseded proposal PR cleanup
+
+- Closed stale proposal-only PRs #5 (P-13), #8 (P-15), #11 (P-17) and #24 (P-28) after verifying their corresponding implementation PRs #6, #9, #12 and #25 were merged.
+- Closure notes preserve the original proposal records and link each to its completed implementation.
+- No source code, tests, project scope or decisions changed.

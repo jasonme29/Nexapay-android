@@ -122,3 +122,6 @@ For every material update record version, date, editor/agent, artifacts, change,
 
 
 | P-76 Stage 1–3 evidence and feasibility gate assessment | 19 Dec 2026 | AI assistant | NXP-REV-004; project status; consolidated discovery assessment; D-092 | Recorded Stage 1 as open/unvalidated, Stage 2 as partial desk research, and Stage 3 as open pending qualified counsel opinion. Preserved D-013/P-60 outreach restrictions and D-023 implementation boundary. | GATE REVIEW; DOCUMENTATION ONLY; NO IMPLEMENTATION AUTHORIZED |
+
+
+| P-77 superseded proposal PR cleanup | 19 Dec 2026 | AI assistant | GitHub PRs #5, #8, #11, #24 and implementation PRs #6, #9, #12, #25 | Closed four stale proposal-only PRs after confirming each corresponding implementation PR had merged. Added closure notes linking proposals to completed implementations. No code or project scope changed. | REPOSITORY HYGIENE; CLOSED AS SUPERSEDED |
