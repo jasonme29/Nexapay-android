@@ -48,3 +48,19 @@
 - Contract / onboarding / approval:
 - Evidence date and reviewer:
 - Decision / next action:
+
+
+## P-58 — NBE register and interoperability refresh (19 December 2026)
+
+The live NBE register snapshot lists the following relevant entities and displayed statuses:
+
+| Register category | Commercialized | Pilot phase | Revoked |
+|---|---|---|---|
+| Payment instrument issuers | Telebirr; Kacha; M-PESA; Yaya | Vitabirr; ToloPay | — |
+| Payment system operators | EthSwitch; Premier Switch; ArifPay; Chapa; SantimPay; AddisPay; YagoutPay; FenanPay; StarPay | PawaPay; Cashflow; LakiPay; BirrLink; KisPay; Timeless Pay; AfroPay; Beqelal; EPay; FinPay; AdmasPay | Sunpay |
+
+NBE's live page places FinPay and AdmasPay under the PSO heading but shows license numbers with the `NPS-PII` prefix; clarify with NBE/counsel before relying on category. Status is copied from the regulator's live page as accessed 19 December 2026; it does not prove actual service availability, API access, third-party data rights, partnership eligibility, fees or SLA.
+
+EthSwitch's published FY 2025/26 results report 387 million interoperable transactions worth ETB 1.26 trillion, including 3.9 million POS and 551.5 thousand ETHQR transactions. The network's P2P migration to EthioPay IPS is reported complete. ENA separately reports the EthioPay rollout and strategic initiatives including an Interoperable Merchant Portal and National Payment Gateway. Treat these as network/provider-level developments, not evidence that NEXAPAY can connect or that merchant-side cross-provider reconciliation is unsolved.
+
+**Updated competitive implication:** The possible NEXAPAY wedge is not payment interoperability itself. It would need to prove a distinct merchant-controlled cross-provider reconciliation/exception workflow that complements, rather than duplicates, provider and national-switch reporting. Customer interviews remain waived for now and demand is unvalidated; no provider outreach or API test is claimed.

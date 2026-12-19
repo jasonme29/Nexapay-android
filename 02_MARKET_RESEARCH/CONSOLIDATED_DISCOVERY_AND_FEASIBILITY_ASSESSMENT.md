@@ -381,3 +381,16 @@ The legal source verification confirms the existence and wording of the cited do
 **Recommended decision:** Continue Stage 1 discovery under the narrowed cross-provider reconciliation hypothesis. Do not authorize production payment functionality or real financial-data processing.
 
 This report does not itself change D-012 or approve a build. The founder must review the evidence after fieldwork and decide whether to continue, narrow, pivot or stop.
+
+
+## P-58 — Primary-source refresh addendum (19 December 2026)
+
+The current NBE register snapshot now shows 6 PIIs and 21 PSOs, including commercialized, pilot-phase and revoked entries. This reinforces that the ecosystem is more developed than a generic “unserved payments” narrative suggests. The register does not establish that any listed provider offers NEXAPAY a third-party API, merchant-authorized read-only data access, sandbox or commercial partnership.
+
+EthSwitch's FY 2025/26 results report 387 million interoperable transactions worth ETB 1.26 trillion; EthSwitch says P2P migration to EthioPay IPS was completed. ENA also reports the rollout of an Interoperable Merchant Portal and National Payment Gateway. Accordingly, the initial wedge must be tested against existing network/provider reconciliation and merchant portals. The only plausible differentiator to investigate is a neutral cross-provider merchant close-out and exception workflow, not payment interoperability or another generic POS/gateway.
+
+The Ministry of Justice lists PDP Proclamation No. 1321/2024 as in force. The Gazette text includes local-storage and cross-border transfer provisions in Articles 18, 21 and 22. No hosting, vendor or real-data architecture decision should be made until qualified Ethiopian counsel interprets these provisions against the complete data flow, including backups, logs, support access and subprocessors.
+
+The NBE NDPS page still labels BRIDGE 2030 / NDPS 2026–2030 as draft, although ENA reported a launch in December 2025. Formal final-document status remains unresolved. No customer interviews, provider outreach, API tests, pricing verification or legal advice were completed by this refresh. Stage 1 demand remains unvalidated.
+
+See `P58_ETHIOPIA_PAYMENT_ECOSYSTEM_PRIMARY_SOURCE_REFRESH.md` and source-register entries SRC-011 through SRC-017.

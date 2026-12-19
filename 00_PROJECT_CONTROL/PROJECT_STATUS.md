@@ -1,7 +1,7 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-57 post-prototype stage-gate reconciliation completed; P-56 confirmed the approved P-11 synthetic core has no outstanding coverage finding. The approved P-11 synthetic allocation scope and P-08 settlement validation are implemented, merged and verified. The latest verified executable suite is 226/226 (P-54 exact-head and post-merge CI); P-55 and P-56 were documentation-only reviews.  
+**Current phase:** P-58 primary-source market/regulatory refresh completed; P-57 post-prototype stage-gate reconciliation completed; P-56 confirmed the approved P-11 synthetic core has no outstanding coverage finding. The approved P-11 synthetic allocation scope and P-08 settlement validation are implemented, merged and verified. The latest verified executable suite is 226/226 (P-54 exact-head and post-merge CI); P-55 and P-56 were documentation-only reviews.  
 **Next gate:** The currently approved synthetic core has no outstanding P-11 coverage finding. Continue with Stage 1–3 evidence and feasibility work; do not infer customer validation, legal clearance, provider access or permission to process real data.  
 **Implementation authorization:** D-054 authorizes routine in-scope implementation, documentation, tests, CI, GitHub operations and verified PR merges without repeated approvals. D-023 remains controlling: offline, local, in-memory, invented synthetic data only; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
@@ -37,8 +37,8 @@
 |---:|---|---|
 | 0 | Project initialization and governance | BASELINE ESTABLISHED; owner review open |
 | 1 | Product discovery | DESK RESEARCH ONLY — interviews waived; hypothesis unvalidated |
-| 2 | Market and competitor research | INITIAL DESK RESEARCH; primary verification pending |
-| 3 | Regulatory/legal/compliance feasibility | INITIAL ISSUE-SPOTTING; validation pending |
+| 2 | Market and competitor research | P-58 primary-source refresh completed; provider/API and commercial verification still pending |
+| 3 | Regulatory/legal/compliance feasibility | PDP Proclamation 1321/2024 source confirmed in force; qualified counsel interpretation still pending |
 | 4 | Business model and financial feasibility | PRELIMINARY DESK-BASED MODEL DRAFTED |
 | 5 | Product requirements and scope | PRD v0.1 DRAFTED; implementation not authorized |
 | 6 | User journeys and service design | DRAFT v0.1 PREPARED; review pending |
@@ -674,3 +674,14 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Current next work:** Stage 1 customer discovery remains unvalidated (interviews waived for now under D-013); Stage 2 is desk research only; Stage 3 requires qualified Ethiopian legal/privacy review. No further P-11 core code expansion is justified by the current P-56 review.
 - **Verification:** Documentation-only; no executable changes. P-54 exact-head and post-merge CI each passed 226/226.
 - **Boundary:** D-023 and D-054 remain controlling.
+
+
+## P-58 — Ethiopia payment ecosystem primary-source refresh — COMPLETED
+
+- **Artifact:** `02_MARKET_RESEARCH/P58_ETHIOPIA_PAYMENT_ECOSYSTEM_PRIMARY_SOURCE_REFRESH.md` (NXP-MKT-001 v0.1).
+- **Sources refreshed:** NBE live PII/PSO register; EthSwitch FY 2025/26 published results; ENA 11 Dec 2026 ecosystem report; NBE NDPS page; ENA NDPS/IPS launch report; Ministry of Justice PDP law listing; Federal Negarit Gazette PDP Proclamation 1321/2024.
+- **Key result:** The current NBE register displays 6 PIIs and 21 PSOs, including pilot and revoked entries. EthSwitch reports 387m interoperable transactions / ETB 1.26tn for FY 2025/26. NBE's NDPS page still labels BRIDGE 2030 as draft despite ENA's launch report. PDP Proclamation 1321/2024 is listed in force and includes local-storage / cross-border transfer provisions requiring counsel interpretation.
+- **Product implication:** Do not position NEXAPAY as creating wallet interoperability, instant payments or national QR. Any merchant reconciliation wedge must prove a distinct cross-provider workflow beyond existing network/provider capabilities.
+- **Limitations:** No interviews, provider outreach, API tests, price checks, legal advice or regulator guidance. Demand and NEXAPAY access remain unverified.
+- **Verification:** Documentation/research only; no executable changes. Sources and limitations recorded in SRC-011–SRC-017.
+- **Boundary:** D-023 remains controlling; no real data, integrations, payment initiation, custody, settlement execution, funds movement, pilot or production.
