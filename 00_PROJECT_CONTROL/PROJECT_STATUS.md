@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-26 allocation request runtime integrity hardening implemented; source-level full suite passed 177/177; final PR-head CI verification pending; PR #22 awaits separate merge approval.  
-**Next gate:** Separate founder merge approval for PR #22. P-26 implementation and exact-head verification are complete; P-22 and P-23 are merged to `main`.  
+**Current phase:** P-26 allocation request runtime integrity hardening merged to `main`; exact PR-head CI passed 177/177; PR #22 closed and merged.  
+**Next gate:** Continue the approved synthetic-only roadmap. P-26 is closed; inspect the current roadmap/review artifacts to identify the next milestone. D-023 remains controlling.  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
@@ -322,3 +322,11 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - Authorized executable scope: `settlement_validation.py` and `test_settlement.py` only.
 - Contract: exact built-in tuple/list inputs; 10,000 elements maximum per collection; pre-traversal size check; stable whole-collection rejection; preserve existing behavior for accepted bounded inputs.
 - Implementation and second-pass review completed. Final PR-head run #104 passed 171/171. PR #19 was squash-merged to `main` as `17bf695848bbfe7d285296c2b6bff133ae47bf64` after separate founder approval.
+
+
+## P-26 — merge and closure
+
+- PR #22 squash-merged to `main` on 19 December 2026; merge commit `c25b61d118ba3a905e09175463ef2a56c61c1028`.
+- Exact PR head `8c70ce9a0f2c8963086d698dfe3f658c4e0a6880` passed GitHub Actions run #120 (`50469233414`): 177 passed, 0 failed, 0 errors; Ubuntu / CPython 3.12.16.
+- P-26 implementation, documentation, second-pass scope review and exact-head CI are complete. Only the three D-040-authorized executable files changed.
+- D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No real data, persistence, integrations, payment initiation, custody, settlement, funds movement, pilot or production.
