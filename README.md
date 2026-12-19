@@ -2,7 +2,7 @@
 
 NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to build a secure, intelligent and interoperable financial experience connecting people, businesses, banks and payment providers.
 
-> **Current phase: P-68 readiness/status reconciliation. P-62–P-67 documentation reviews and corrections are merged. The bounded offline, in-memory synthetic settlement/allocation prototype remains implemented and verified; the current verified executable suite is 226/226.**
+> **Current phase: P-70 discovery and outreach gate alignment. P-69 research tracker QA and P-68 readiness/status reconciliation. P-62–P-67 documentation reviews and corrections are merged. The bounded offline, in-memory synthetic settlement/allocation prototype remains implemented and verified; the current verified executable suite is 226/226.**
 > **This is synthetic unit-test evidence only—not customer validation, independent QA, legal/accounting approval, provider certification, security assurance or production readiness.**
 > **D-023 remains controlling: no real data, persistence, provider integration, payment initiation, custody, settlement execution, funds movement, pilot or production.**
 
@@ -66,3 +66,6 @@ P-56 confirmed that the approved P-11 synthetic core had no outstanding coverage
 - P-66 / PR #62: Stage 8–10 architecture/data/security consistency review — merged.
 - P-67 / PR #63: tenant-consistent data constraints, lifecycle/retention matrix and threat/control evidence register — merged.
 - P-68: reconciled this README and the readiness review with the current P-62–P-67 state; documentation only.
+
+- P-69 / PR #65: Stage 1–3 research evidence and tracker QA — merged.
+- P-70: aligned discovery/interview and provider/counsel outreach plans with D-013 and P-60; no external contact authorized.
