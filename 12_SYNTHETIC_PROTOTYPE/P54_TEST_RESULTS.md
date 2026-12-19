@@ -2,7 +2,7 @@
 
 **Document ID:** NXP-PROT-082 v0.1  
 **Date:** 19 December 2026  
-**Status:** INITIAL EXACT-HEAD CI PASSED; FINAL DOCUMENTATION-REFRESH CI PENDING
+**Status:** VERIFIED AND MERGED
 
 ## Required checks
 - Focused allocation test module.
@@ -17,6 +17,8 @@
 - Both new P-54 scenario tests passed: one obligation across two batches; two obligations across distinct lines in one batch.
 - Second-pass compare confirms exactly six changed files: test_allocation.py and five directly related documentation/project-control files. No production code or other executable paths changed.
 
-The final documentation-refresh commit will receive one exact-head CI run before merge.
+- Exact final PR-head run #214 (`50498087305`): **226/226 passed** on `86f18643b2c364a276c81e9190158da6f89fb09b`.
+- Post-merge run #215 (`50498175084`): **226/226 passed** on merge commit `b7f4e4f965abe6c0b77693593ab9d132a61240cf`.
+- PR #50 was squash-merged after exact-head CI and second-pass review.
 
 D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
