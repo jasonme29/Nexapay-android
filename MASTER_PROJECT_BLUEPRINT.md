@@ -2384,3 +2384,9 @@ Test failure cases. Release only what is genuinely ready.
 
 **This document is the map. The project status and evidence show where
 we actually are.**
+
+# 14. Founder authorization update — D-093 (19 December 2026)
+
+The founder has explicitly authorized full NEXAPAY application development across the complete 12-system / 136-feature vision. D-093 supersedes the earlier synthetic-only internal restriction on UI, backend, persistence and merchant-facing application development. Android, backend/API, web/admin, persistent data architecture, financial-domain services, security engineering, tests, CI and deployment engineering are in scope. The product must not be reduced to the proposed merchant-reconciliation wedge.
+
+This authorization is not a financial-services license, regulator approval, provider contract, API credential, certification or permission to move real funds. Real-money execution, custody/safeguarding, production provider connectivity, live customer financial-data processing and public production release remain gated by applicable Ethiopian legal/regulatory advice and approvals, provider agreements/technical access, certifications and independent security/accounting review. Synthetic data remains the default for development and CI. See D-093 in the Decision Log for the controlling detail.
