@@ -631,7 +631,7 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Artifact:** `12_SYNTHETIC_PROTOTYPE/P52_P10_SCENARIO_TEST_COVERAGE_REVIEW.md` (NXP-PROT-079 v0.1).
 - **Findings:** P52-01 MEDIUM — no end-to-end test for one obligation receiving evidenced partial allocations across multiple batches (P-10 S-02). P52-02 LOW — no end-to-end allocation test for multiple distinct obligations/lines in one batch (P-10 S-01).
 - **Intentional exclusions:** Fee distribution, refunds/reversals, late/out-of-order events, manual overrides and aggregate-line splitting remain unsupported; no provider-specific semantics are inferred.
-- **Next:** P-53 test-only proposal limited to test_allocation.py.
+- **Disposition:** P-53/P-54 closed both coverage gaps; no production code changed.
 - **Boundary:** D-023 remains controlling; D-054 applies.
 
 
@@ -653,4 +653,14 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - Review type: Internal source/test review; documentation-only.
 - Artifact: 12_SYNTHETIC_PROTOTYPE/P55_ADVERSARIAL_REVIEW_OF_P54.md (NXP-PROT-083 v0.1).
 - Result: No new finding. Both new tests use exact synthetic evidence bindings, separate line ceilings, and preserve existing obligation/line accounting invariants.
+- Boundary: D-023 remains controlling; D-054 applies.
+
+
+## P-56 — P-11 approved-scope invariant coverage review — COMPLETED
+
+- Review type: Internal requirements/test traceability review; documentation-only.
+- Artifact: 12_SYNTHETIC_PROTOTYPE/P56_P11_APPROVED_SCOPE_COVERAGE_REVIEW.md (NXP-PROT-084 v0.1).
+- Baseline: P-54 merge commit b7f4e4f965abe6c0b77693593ab9d132a61240cf.
+- Result: No new finding in the currently approved P-11 core scope. P-54 closes the remaining multi-batch/multi-line scenario gaps; exact-head and post-merge CI each passed 226/226.
+- Intentional exclusions remain unchanged: provider-specific semantics, fees, accounting, refunds/reversals, late-event processing, manual override, persistence, network and integrations.
 - Boundary: D-023 remains controlling; D-054 applies.
