@@ -158,7 +158,7 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - Proposes stable `input_collection_too_large` errors for oversized collections and retains `invalid_input_collection` for unsupported input types.
 - Proposed executable scope is limited to `settlement_validation.py` and `test_settlement.py`.
 - Approved under D-037 and implemented in `settlement_validation.py` with adversarial coverage in `test_settlement.py`.
-- Exact-head GitHub Actions run #96 (`50467404286`) passed **171/171** tests on Ubuntu / CPython 3.12.16.
+- GitHub Actions run #96 (`50467404286`) passed **171/171** on the implementation head; documentation-updated run #99 (`50467532847`) also passed **171/171** on Ubuntu / CPython 3.12.16. Final report/control commit receives a final regression run.
 - Merge requires separate founder approval. D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
 
 
