@@ -18,9 +18,8 @@ Unsupported runtime types map to deterministic `ALLOC-047`; malformed ordinary b
 
 ## Verification status
 
-- Exact PR head: `27eb819dd146f113a9b2da5d7550b8523937e29c`.
-- GitHub Actions run #130 (`50472927532`), job `155737428050`: **182 passed, 0 failed, 0 errors**; Ubuntu / CPython 3.12.16.
-- A prior exact-head run #129 (`50472872110`) passed 182/182 before a final deterministic-repeat assertion was added; run #130 covers the final head.
+- Final executable/test snapshot: `27eb819dd146f113a9b2da5d7550b8523937e29c`; final documentation-updated PR head: `9c3e134b35fb8b597861cacbeb8a1fd156e031e7`.
+- GitHub Actions run #132 (`50473038569`) on final PR head `9c3e134b35fb8b597861cacbeb8a1fd156e031e7`: **182 passed, 0 failed, 0 errors**; Ubuntu / CPython 3.12.16. The executable/test snapshot is `27eb819dd146f113a9b2da5d7550b8523937e29c`; commits after that point are documentation-only.
 - Second-pass diff review: exactly three executable files changed, matching D-045; the only other changes are the decision log, project status and this report. No dependencies, workflows or unrelated files changed.
 - Merge: not authorized by this implementation approval; separate founder approval remains required.
 
