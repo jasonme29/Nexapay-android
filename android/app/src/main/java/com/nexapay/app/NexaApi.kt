@@ -11,6 +11,7 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 import java.io.IOException
+import java.util.UUID
 import java.util.concurrent.TimeUnit
 
 internal class SessionStore(context: Context) {
@@ -26,6 +27,9 @@ internal class SessionStore(context: Context) {
     fun save(token: String) { preferences.edit().putString("access_token", token).apply() }
     fun clear() { preferences.edit().remove("access_token").apply() }
 }
+
+internal data class ProviderStatus(val code: String, val enabled: Boolean, val configured: Boolean, val mode: String, val status: String)
+internal data class PaymentCheckout(val id: String, val status: String, val checkoutUrl: String?)
 
 internal class NexaApi(baseUrl: String) {
     private val base = baseUrl.trimEnd('/') + "/"
@@ -55,6 +59,37 @@ internal class NexaApi(baseUrl: String) {
     }
 
     suspend fun logout(token: String) { request { post("auth/logout", "{}", token); Unit } }
+
+    suspend fun providers(token: String): List<ProviderStatus> = request {
+        val response = get("providers", token).getJSONArray("providers")
+        (0 until response.length()).map { index ->
+            val item = response.getJSONObject(index)
+            ProviderStatus(
+                code = item.getString("code"),
+                enabled = item.optBoolean("enabled"),
+                configured = item.optBoolean("configured"),
+                mode = item.optString("mode"),
+                status = item.optString("status")
+            )
+        }
+    }
+
+    suspend fun createCheckout(token: String, amountMinor: Long, firstName: String, lastName: String, email: String): PaymentCheckout = request {
+        val customer = JSONObject().put("first_name", firstName.trim()).put("last_name", lastName.trim()).put("email", email.trim())
+        val body = JSONObject()
+            .put("amount_minor", amountMinor)
+            .put("currency", "ETB")
+            .put("customer", customer)
+            .put("description", "NEXAPAY Android test checkout")
+            .put("idempotency_key", UUID.randomUUID().toString())
+            .toString()
+        val payment = post("payments/checkout", body, token).getJSONObject("payment")
+        PaymentCheckout(
+            id = payment.getString("id"),
+            status = payment.getString("status"),
+            checkoutUrl = payment.optString("checkout_url").takeIf { it.startsWith("https://") }
+        )
+    }
 
     private suspend fun <T> request(block: () -> T): T = withContext(Dispatchers.IO) { block() }
 
