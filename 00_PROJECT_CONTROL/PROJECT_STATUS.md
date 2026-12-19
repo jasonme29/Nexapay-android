@@ -1,7 +1,7 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-58 primary-source market/regulatory refresh completed; P-57 post-prototype stage-gate reconciliation completed; P-56 confirmed the approved P-11 synthetic core has no outstanding coverage finding. The approved P-11 synthetic allocation scope and P-08 settlement validation are implemented, merged and verified. The latest verified executable suite is 226/226 (P-54 exact-head and post-merge CI); P-55 and P-56 were documentation-only reviews.  
+**Current phase:** P-59 Ethiopian counsel brief and regulatory issue map refreshed; P-58 primary-source market/regulatory refresh completed; P-57 post-prototype stage-gate reconciliation completed; P-56 confirmed the approved P-11 synthetic core has no outstanding coverage finding. The approved P-11 synthetic allocation scope and P-08 settlement validation are implemented, merged and verified. The latest verified executable suite is 226/226 (P-54 exact-head and post-merge CI); P-55 and P-56 were documentation-only reviews.  
 **Next gate:** The currently approved synthetic core has no outstanding P-11 coverage finding. Continue with Stage 1–3 evidence and feasibility work; do not infer customer validation, legal clearance, provider access or permission to process real data.  
 **Implementation authorization:** D-054 authorizes routine in-scope implementation, documentation, tests, CI, GitHub operations and verified PR merges without repeated approvals. D-023 remains controlling: offline, local, in-memory, invented synthetic data only; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
@@ -38,7 +38,7 @@
 | 0 | Project initialization and governance | BASELINE ESTABLISHED; owner review open |
 | 1 | Product discovery | DESK RESEARCH ONLY — interviews waived; hypothesis unvalidated |
 | 2 | Market and competitor research | P-58 primary-source refresh completed; provider/API and commercial verification still pending |
-| 3 | Regulatory/legal/compliance feasibility | PDP Proclamation 1321/2024 source confirmed in force; qualified counsel interpretation still pending |
+| 3 | Regulatory/legal/compliance feasibility | P-59 counsel brief updated against PDP 1321/2024 and current NBE register; qualified counsel interpretation and engagement still pending |
 | 4 | Business model and financial feasibility | PRELIMINARY DESK-BASED MODEL DRAFTED |
 | 5 | Product requirements and scope | PRD v0.1 DRAFTED; implementation not authorized |
 | 6 | User journeys and service design | DRAFT v0.1 PREPARED; review pending |
@@ -685,3 +685,14 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Limitations:** No interviews, provider outreach, API tests, price checks, legal advice or regulator guidance. Demand and NEXAPAY access remain unverified.
 - **Verification:** Documentation/research only; no executable changes. Sources and limitations recorded in SRC-011–SRC-017.
 - **Boundary:** D-023 remains controlling; no real data, integrations, payment initiation, custody, settlement execution, funds movement, pilot or production.
+
+
+## P-59 — Ethiopian legal/privacy counsel brief refresh — COMPLETED
+
+- **Artifact:** `03_REGULATORY_FEASIBILITY/P59_COUNSEL_BRIEF_SOURCE_UPDATE.md` (NXP-LGL-003 v0.1).
+- **Updated documents:** NXP-LGL-001 counsel brief and initial regulatory issues map, using P-58 source IDs SRC-011–SRC-017.
+- **Correction:** The bounded synthetic P-11 prototype is already approved and completed under D-027. Counsel review is required before real-data processing, provider integration, regulated activity or production; prior pre-prototype wording was clarified.
+- **Key legal questions:** PDP Proclamation 1321/2024 data localization and cross-border transfer; current NBE PII/PSO classification; boundary between read-only merchant reconciliation and regulated payment activity; EthioPay/network/outsourcing implications.
+- **Limitations:** No lawyer or firm contacted/retained; no fee approved; no legal opinion or regulator guidance obtained. No external outreach performed.
+- **Verification:** Documentation-only; no executable changes.
+- **Boundary:** D-023 remains controlling.

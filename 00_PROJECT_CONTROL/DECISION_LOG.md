@@ -726,3 +726,13 @@
 - **Product interpretation:** National wallet interoperability, instant payment and QR are established ecosystem capabilities. Do not claim NEXAPAY creates them. A neutral cross-provider merchant close-out/exception workflow remains only a hypothesis and must be tested against provider/network reconciliation tools.
 - **Open evidence:** No customer interviews, provider outreach, API access, pricing verification, counsel opinion or regulator guidance was obtained. Provider status is a live-page snapshot and must be rechecked.
 - **Boundary:** D-023 remains controlling. No real data, provider integrations, payment initiation, custody, settlement execution, funds movement, pilot or production.
+
+
+## D-079 — P-59 Ethiopian counsel brief and regulatory issue-map refresh
+
+- **Date:** 19 December 2026.
+- **Source:** P-58 / NXP-MKT-001 v0.1 and source-register entries SRC-011–SRC-017.
+- **Update:** NXP-LGL-001 and the initial regulatory issues map now reflect the current MoJ listing of PDP Proclamation 1321/2024 as in force, the Article 18–22 data-transfer/data-sovereignty provisions, the current NBE PII/PSO register snapshot, and the reported EthioPay IPS rollout.
+- **Governance correction:** D-027 approved and the project completed a bounded synthetic P-11 prototype. This does not authorize real-data processing, provider integration, payment initiation, custody, settlement execution, production backend, pilot or production. The counsel brief now requests legal review for future real-data and regulated activities, not retroactive authorization for the synthetic prototype.
+- **Open items:** No counsel contacted or retained, no fee authorized, no legal opinion, no NBE clarification and no provider agreement obtained.
+- **Boundary:** D-023 remains controlling; no real data, integrations or funds movement.

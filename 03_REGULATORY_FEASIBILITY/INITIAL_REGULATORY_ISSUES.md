@@ -1,7 +1,7 @@
 # NEXAPAY — Initial Ethiopian Regulatory Issues Map
 
 **Status:** Preliminary issue-spotting only — NOT legal advice, legal opinion, license determination or regulator guidance.  
-**Research date:** 17 December 2026  
+**Initial research date:** 17 December 2026; **P-58 source refresh:** 19 December 2026  
 **Required reviewer:** Qualified Ethiopian financial-services counsel; regulator/provider confirmation where needed.
 
 ## 1. Why this workstream is a hard gate
@@ -85,3 +85,12 @@ Until legal advice and partner confirmation are documented:
 - Documented compliance, security and operational controls.
 
 This document is an issue list for counsel, not a substitute for legal review.
+
+## P-58 source refresh — 19 December 2026
+
+- The Ministry of Justice lists Personal Data Protection Proclamation No. 1321/2024 as **In Force**. The Federal Negarit Gazette text includes Article 22(1) local-storage requirements for locally collected/obtained personal data and Article 22(3) prior Authority approval for cross-border transfer of sensitive personal data; Articles 18–21 address transfer conditions and safeguards. Qualified counsel must interpret application to NEXAPAY's actual roles, data categories, backups, logs, support access and subprocessors.
+- The current NBE live register displays 6 PIIs and 21 PSOs. The displayed categories include commercialized, pilot-phase and revoked entries. This is a time-stamped public-register observation, not confirmation of API access or NEXAPAY eligibility. FinPay and AdmasPay appear under the PSO heading with license numbers prefixed NPS-PII; clarify directly rather than infer their classification.
+- EthSwitch reports 387 million interoperable transactions worth ETB 1.26 trillion for FY 2025/26 and completed P2P migration to EthioPay IPS. National interoperability and QR should not be presented as NEXAPAY-created capabilities.
+- NBE's current NDPS page labels BRIDGE 2030 / NDPS 2026–2030 as draft despite ENA's launch announcement in December 2025; formal status remains to be confirmed.
+
+**Updated gate:** The bounded synthetic P-11 prototype is separately approved and completed under D-027. This does not authorize real data, provider integration, payment initiation, custody, settlement execution, production backend, pilot or production. No legal opinion or NBE clarification has been obtained.
