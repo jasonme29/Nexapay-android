@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-28 implementation of approved NXP-PROT-045 v0.1 is on branch `p28-allocation-request-subclass-hardening`; exact-head CI and second-pass review are pending.  
-**Next gate:** Verify focused adversarial tests and full suite on exact PR head, inspect the final diff, then request separate merge authorization. D-023 remains controlling.  
+**Current phase:** P-28 implementation is complete and verified on PR #25 exact head `27eb819dd146f113a9b2da5d7550b8523937e29c`; GitHub Actions run #130 passed 182/182 and second-pass scope review is complete.  
+**Next gate:** Separate founder authorization to squash-merge PR #25. D-023 remains controlling.  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
