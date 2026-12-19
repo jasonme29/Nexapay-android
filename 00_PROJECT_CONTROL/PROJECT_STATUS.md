@@ -415,3 +415,14 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Code changes:** None. P-31 is documentation-only.
 - **Next milestone:** P-32 — prepare a narrow proposal to validate all proposal metadata field types before any comparison or other behavior-sensitive operation. No code changes until separately approved.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs; no real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
+
+
+## P-32 — allocation proposal metadata runtime contract
+
+- **Status:** PROPOSAL PREPARED; NOT IMPLEMENTED.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P32_ALLOCATION_PROPOSAL_METADATA_RUNTIME_CONTRACT_PROPOSAL.md` (NXP-PROT-053 v0.1).
+- **Source:** P31-01, medium-priority finding from P-31.
+- **Scope requested:** Only `allocation_engine.py` and `test_allocation.py` as executable files; directly related documentation/project-control records only.
+- **Required correction:** Validate exact runtime types of every `AllocationProposal` field and nested finding fields before any comparison or behavior-sensitive operation. Malformed metadata returns controlled `ALLOC-035`, preserves exact snapshot identity and does not invoke hostile methods.
+- **Approval:** Founder approval of NXP-PROT-053 v0.1 is required before implementation. Implementation PR merge remains a separate gate.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs.
