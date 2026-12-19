@@ -434,6 +434,8 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 ## P-33 — adversarial review of merged P-32 — COMPLETED
 
 - **Review type:** Internal source review; documentation-only.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P36_ADVERSARIAL_REVIEW_OF_P35.md` (NXP-PROT-060 v0.1).
+- **Result:** No new finding; P33-01 closed.
 - **Artifact:** `12_SYNTHETIC_PROTOTYPE/P33_ADVERSARIAL_REVIEW_OF_P32.md` (NXP-PROT-056 v0.1).
 - **PR:** #30 documentation updates squash-merged as `e6a722024e2d32deb483daa2b7b5f2e835092e22`.
 - **Baseline:** P-32 merge commit `37bd68b9de287529202b05aecd850f4b2c955257`.
@@ -444,7 +446,7 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 
 ## P-34 — request-field exact runtime-type corrective proposal — COMPLETED
 
-- **Status:** Implemented on P-35 PR branch; exact-head verification pending.
+- **Status:** Implemented, verified and merged through PR #32.
 - **Artifact:** `12_SYNTHETIC_PROTOTYPE/P34_REQUEST_FIELD_EXACT_TYPE_PROPOSAL.md` (NXP-PROT-057 v0.1).
 - **Source:** P33-01, unsafe `isinstance` dispatch on an untrusted request field.
 - **Executable scope:** `12_SYNTHETIC_PROTOTYPE/allocation_engine.py` and `12_SYNTHETIC_PROTOTYPE/test_allocation.py` only.
@@ -459,13 +461,23 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Executable changes:** Only `allocation_engine.py` and `test_allocation.py`.
 - **Correction:** Removed `isinstance` from the untrusted request-field dispatch. Exact `type()` dispatch now rejects unrelated values with `ALLOC-035` and preserves `ALLOC-047` for AllocationRequest subclasses.
 - **Tests added:** Hostile `__class__` property and plain unrelated request value; existing P-28/P-30/P-32 adversarial tests retained.
-- **PR:** #32 implementation branch `p35-hostile-request-class-dispatch`; initial exact PR-head run #168 passed 195/195; second-pass diff review confirms two authorized executable files and five directly related documentation files. Final documentation-refresh CI pending.
+- **PR:** #32 squash-merged as `5618961866541fa09e0640e989d5b4842abe7825`.
+- **Verification:** Exact PR-head run #170 and post-merge run #171 both passed 195/195, 0 failures, 0 errors, Ubuntu / CPython 3.12.16.
+- **Second-pass review:** Exactly two authorized executable files and five directly related documentation/project-control files changed.
 - **Boundary:** D-023 and D-054 remain controlling.
 
 
-## P-36 — adversarial review of merged P-35 — IN PROGRESS
+## P-36 — adversarial review of merged P-35 — COMPLETED
 
 - **Review type:** Internal source review; documentation-only.
 - **Baseline:** P-35 squash merge commit `5618961866541fa09e0640e989d5b4842abe7825`.
 - **Review focus:** Request-value dispatch, hostile `__class__` behavior, subclass `ALLOC-047` preservation, unrelated-value `ALLOC-035`, P-28 request/assertion preflight, P-30/P-32 guards and regression adequacy.
+- **Boundary:** D-023 remains controlling; D-054 standing execution delegation applies.
+
+
+## P-37 — cross-component adversarial review of the allocation snapshot validation boundary — IN PROGRESS
+
+- **Review type:** Internal source review; documentation-only.
+- **Baseline:** Current `main` after P-35 merge.
+- **Review focus:** P-22 snapshot hardening, exact runtime type boundaries for snapshot containers and nested records, hostile subclasses/descriptors, tuple/list traversal bounds, text-field behavior, historical allocation reconstruction and preservation of P-13/P-15/P-20/P-22/P-23/P-26 invariants.
 - **Boundary:** D-023 remains controlling; D-054 standing execution delegation applies.
