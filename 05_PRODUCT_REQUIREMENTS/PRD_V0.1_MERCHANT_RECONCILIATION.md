@@ -84,12 +84,16 @@ One person may hold multiple roles in a small business. Permissions must be assi
 | PR-011 | Multi-provider connectors | Deferred | No API or provider access assumed |
 | PR-012 | AI-assisted explanations | Deferred | Not required for core matching |
 
-### 4.2 Release stages
+### 4.2 Release stages and terminology
 
-- **P-11 synthetic allocation engine:** separately approved and completed under D-027. This is a limited engine/test artifact, not the merchant-facing product prototype.
-- **Merchant-facing PRD prototype:** not approved or implemented. Any future prototype must use synthetic data only, no real merchant records, production credentials or live provider connections, and requires a separate explicit founder scope decision.
-- **Controlled pilot:** only after written legal classification, provider/data permissions, privacy and security review, contracts, and explicit owner approval.
-- **Production:** separate release gate including operational readiness, independent security review, support, incident response, backups, monitoring and applicable regulatory/partner approvals.
+The following terms describe distinct work products and gates; they must not be treated as interchangeable:
+
+- **P-11 synthetic allocation engine:** separately approved and completed under D-027. This is a limited offline/in-memory engine and test artifact, not a merchant-facing application.
+- **Merchant-facing synthetic application prototype:** not approved or implemented. If separately authorized, it must use invented synthetic data only, without real merchant records, production credentials, persistence or live provider connections.
+- **Controlled real-data pilot:** not authorized. It requires written legal classification, lawful data authority, provider permissions, privacy/security review, contracts, operational safeguards and explicit founder approval.
+- **Production:** not authorized. It is a separate release gate requiring pilot evidence, operational readiness, independent security review, support, incident response, backups, monitoring and applicable regulatory/partner approvals.
+
+“MVP” is not used as an authorization term in this PRD. It may describe a later agreed product scope only after the founder approves that scope.
 
 ## 5. Core user journeys
 
@@ -141,7 +145,7 @@ One person may hold multiple roles in a small business. Permissions must be assi
 
 ## 6. Functional requirements
 
-Priority meanings: **P0** required for a synthetic prototype; **P1** required before controlled pilot; **P2** later enhancement. Priorities do not authorize implementation.
+Priority meanings within the proposed product requirements only: **P0** highest functional priority, **P1** required before a future controlled pilot, and **P2** later enhancement. These labels do not define or authorize a delivery stage. No merchant-facing prototype is currently authorized. Any synthetic merchant-facing application prototype requires a separate explicit founder scope decision; a real-data pilot and production each require their own later approvals.
 
 ### 6.1 Organization and access
 
@@ -270,7 +274,7 @@ These are proposed minimum targets for design and testing, not claims of existin
 - **NFR-004 Auditability:** Material actions traceable to an authenticated actor and timestamp.
 - **NFR-005 Reliability:** Import/reconciliation operations idempotent; retries must not duplicate records.
 - **NFR-006 Data integrity:** Monetary arithmetic uses exact decimal/integer representation and explicit currency.
-- **NFR-007 Performance:** Synthetic prototype target: common list/report screens under 2 seconds at 95th percentile for a test dataset of 100,000 records on a documented test environment. Validate and revise after architecture testing.
+- **NFR-007 Performance:** Provisional performance hypothesis for a future, separately authorized synthetic application prototype: common list/report screens under 2 seconds at the 95th percentile for a test dataset of 100,000 records. This is not an approved delivery commitment or acceptance threshold. Before testing, document hardware, runtime, dataset shape, concurrency, query mix and measurement method; establish a measured baseline and revise the target through an approved architecture decision.
 - **NFR-008 Scale:** Initial design should support multiple organizations and locations without assuming national-scale throughput.
 - **NFR-009 Availability:** No production SLA is promised at PRD stage. Pilot targets require an operations plan.
 - **NFR-010 Accessibility:** Responsive web UI, keyboard navigation, readable contrast and plain-language labels.
@@ -394,7 +398,7 @@ All other long-term product families — Universal Money, consumer payments, Sma
 | Real-data pilot authorization | NOT GRANTED |
 | Production authorization | NOT GRANTED |
 
-**Next milestone after approval:** User journeys and service design (Stage 6), followed by UX/UI and design system (Stage 7). Do not start implementation merely because this PRD exists.
+**Next documentation step:** review and reconcile the existing Stage 6 user-journey/service-design and Stage 7 UX/UI/design-system drafts against any later founder-approved product scope. These drafts already exist and their review does not authorize implementation. Do not start merchant-facing implementation merely because this PRD or related design artifacts exist.
 
 
 ## P-61 authorization-boundary clarification — 19 December 2026
