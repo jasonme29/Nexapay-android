@@ -604,3 +604,13 @@
 - **Scope:** Exactly two executable files and five directly related documentation/project-control files changed; second-pass review confirmed no unrelated paths.
 - **Disposition:** P41-01 closed. P-44 adversarial review proceeds under D-054.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
+
+
+## D-067 — P-45 settlement/allocation validator integration review
+
+- **Date:** 19 December 2026
+- **Baseline:** P-39 merge `0999fca2527af9622a1c27e9a878b9b70339fbdb`; P-43 merge `e21adbacaa467c40f4f67920932f3cc8c202ba8a`.
+- **Review scope:** Cross-component compatibility between allocation snapshot validation and settlement validation, including exact record contracts, list handoff, ALLOC-025 mapping, outer 10,000-element bounds and preserved business invariants.
+- **Classification:** Internal documentation-only review; no executable changes authorized or required by this review.
+- **Execution:** D-054 standing delegation applies; continue without repeated routine approvals.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
