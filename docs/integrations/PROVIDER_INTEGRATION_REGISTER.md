@@ -69,3 +69,30 @@ These remain provider interfaces/placeholders until a specific vendor and access
 - Do not display aggregated balances as funds held by NEXAPAY.
 - A webhook is a notification, not authoritative settlement proof; verify provider state and reconcile.
 - No production financial data, custody, settlement or live funds movement until applicable legal, regulatory, partner, security and accounting gates are documented.
+
+
+## Identity, notifications and reference-data integrations researched
+
+### Fayda eSignet OIDC — documented sandbox, integration not activated
+- Official authentication overview: https://id.gov.et/authentication
+- Official partner portal and integration docs: https://partner.fayda.et/docs
+- The portal documents OAuth 2.0 / OpenID Connect, authorization-code flow, token exchange, userinfo, signed client assertions and sandbox orientation.
+- Authorization endpoint documented by the partner portal: https://esignet.ida.fayda.et/authorize
+- Token endpoint: https://esignet.ida.fayda.et/v1/esignet/oauth/v2/token
+- Userinfo endpoint: https://esignet.ida.fayda.et/v1/esignet/oidc/userinfo
+- NEXAPAY configuration is disabled by default. Do not accept a Fayda login as KYC approval or account ownership proof without the required consent, verified token claims, partner policy and assurance-level checks.
+- Required before activation: register NEXAPAY PLC in the partner portal, obtain its own client ID/private key and organization validation, register an exact HTTPS redirect URI, confirm sandbox credentials, and complete security/privacy review. Never reuse public sample credentials or another partner's private key.
+
+### Firebase Cloud Messaging
+- Official REST API: https://firebase.google.com/docs/cloud-messaging/send/v1-api
+- Requires a NEXAPAY-owned Firebase project and server-side service identity. No service-account JSON or private key is stored in this repository.
+- Configuration is disabled until project ownership, credentials, Android app registration, notification consent and token lifecycle handling are implemented.
+
+### SMS / OTP delivery
+- Uplink developer documentation: https://bulksms.uplink.et/Developer/Docs
+- No vendor account, API key, sender-ID approval or delivery agreement is available. Adapter configuration remains disabled. SMS delivery must never be treated as proof of identity by itself.
+
+### FX reference rates
+- NBE publishes indicative reference rates, but no directly verified public API contract/schema has been established for this implementation.
+- The FX adapter is intentionally disabled and has no guessed endpoint. Indicative reference rates must not be used as executable customer conversion, quote, remittance or settlement prices.
+- Activation requires a verified official data interface, timestamp/staleness controls, source attribution, fallback policy and separate approved executable pricing from the relevant licensed provider.
