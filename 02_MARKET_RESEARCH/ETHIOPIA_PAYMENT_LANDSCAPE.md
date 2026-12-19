@@ -1,6 +1,6 @@
 # Ethiopia Payment Landscape — Initial Desk Research
 
-**Research snapshot:** 17 December 2026  
+**Initial research snapshot:** 17 December 2026; **P-58 primary-source refresh:** 19 December 2026  
 **Status:** Preliminary desk research; not a legal opinion, partner confirmation or exhaustive market map.  
 **Primary sources:** National Bank of Ethiopia (NBE), Ethiopian News Agency (ENA), World Bank.
 
@@ -107,3 +107,40 @@ For each, request written answers on: legal entity and NBE license/category; exa
 ## 7. Confidence and limitations
 
 This is a desk-research snapshot using public sources available on 17 December 2026. Public register entries and web pages may change. The research does not establish NEXAPAY's eligibility, partner access, legal status, product demand, pricing, or commercial viability. No provider has been contacted as part of this research and no customer interviews have been conducted.
+
+## P-58 — Primary-source refresh (19 December 2026)
+
+### National Bank of Ethiopia register — current page snapshot
+The NBE public register was rechecked on 19 December 2026. It displayed 6 payment instrument issuers and 21 payment system operators:
+
+**Payment instrument issuers (PIIs):**
+- Commercialized: Ethiotelecom / Telebirr; Kacha Digital Financial Services; Safaricom Ethiopia / M-PESA; Yaya Payment Instrument Issuer.
+- Pilot phase: Vitabirr Financial Services; ToloPay Financial Technology.
+
+**Payment system operators (PSOs):**
+- Commercialized: EthSwitch; Premier Switch Solution; ArifPay; Chapa; SantimPay; AddisPay; YagoutPay; FenanPay; StarPay.
+- Pilot phase: PawaPay; Cashflow; LakiPay; BirrLink; KisPay; Timeless Pay; AfroPay; Beqelal; EPay; FinPay; AdmasPay.
+- License revoked: Sunpay Financial Solutions.
+
+This is a transcription of the live NBE page, not independent verification of operating status, current product capabilities, commercial terms or partner eligibility. The NBE page places FinPay and AdmasPay under the PSO heading while their displayed license numbers carry the `NPS-PII` prefix. Treat that as a classification discrepancy to clarify directly with NBE/counsel; do not silently reclassify them.
+
+### Interoperability and market structure
+EthSwitch's FY 2025/26 company-published results report 387 million interoperable transactions worth ETB 1.26 trillion. Its reported channel breakdown is 242.6 million P2P, 131.5 million ATM, 3.9 million POS and 551.5 thousand ETHQR transactions. EthSwitch also reports completing migration of financial institutions' P2P traffic onto EthioPay IPS and describes the EthioPay brand as launched. ENA independently reported the annual aggregate and the rollout of an Interoperable Merchant Portal and National Payment Gateway as strategic initiatives. These are network/provider-level statements; they do not prove NEXAPAY access or a merchant-facing reconciliation gap.
+
+### Strategy document status
+NBE's current NDPS page still labels BRIDGE 2030 / NDPS 2026–2030 as a draft, while ENA reported the strategy and instant payment system launch on 9 December 2025. Preserve the distinction: launch announcement is verified; formal final-document status remains unclear from the NBE page.
+
+### Privacy law — high-priority architecture constraint
+The Ministry of Justice lists Personal Data Protection Proclamation No. 1321/2024 as in force. The Federal Negarit Gazette text states in Article 22(1) that controllers/processors must ensure locally collected or obtained personal data is stored on a server/data centre in Ethiopia; Article 22(3) requires prior Authority approval for cross-border transfer of sensitive personal data. Articles 18 and 21 address transfer conditions and safeguards. This is a source summary, not a legal opinion; qualified Ethiopian counsel must assess scope, definitions, exceptions, transfer scenarios, backups, support access and implementation before any real-data design or vendor selection.
+
+### Product and strategy implications
+1. Do not position NEXAPAY as creating wallet interoperability, national instant payments or national interoperable QR; those capabilities already exist in the regulated ecosystem.
+2. A generic payment gateway, wallet or POS is not a defensible wedge based on this evidence.
+3. Any reconciliation opportunity must be tested narrowly: whether merchants need a neutral cross-provider workflow that joins their own sales/records with authorized evidence from multiple channels, beyond provider/network-level reconciliation and existing merchant portals.
+4. No evidence found here proves API access, third-party data rights, merchant authorization method, fees, SLA, sandbox availability or commercial eligibility for NEXAPAY. Direct provider diligence remains open.
+5. The PDP data-localization and cross-border provisions make the full data-flow/subprocessor map a precondition to any real-data architecture or vendor choice.
+
+### Evidence limitations
+No customer interviews, provider outreach, sandbox tests, pricing verification, legal advice or regulator guidance were performed in this refresh. All provider status and volume figures are time-stamped public-source observations and must be rechecked before commercial decisions.
+
+Sources: NBE PII/PSO register; EthSwitch FY 2025/26 results; ENA report of 11 December 2026; NBE NDPS page; ENA 9 December 2025 launch report; Ministry of Justice law listing; Federal Negarit Gazette PDP Proclamation No. 1321/2024.
