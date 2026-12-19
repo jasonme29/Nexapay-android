@@ -30,7 +30,7 @@ def snapshot_fingerprint(snapshot: AllocationSnapshot) -> str:
         "lines": [asdict(x) for x in sorted(snapshot.lines, key=lambda x: x.line_id)],
         "eligibilities": [asdict(x) for x in sorted(snapshot.line_eligibilities, key=lambda x: x.line_id)],
         "allocations": [asdict(x) for x in snapshot.allocations],
-        "evidence_records": [asdict(x) for x in sorted(snapshot.evidence_records, key=lambda x: x.evidence_record_id)],
+        "evidence_records": [asdict(x) for x in snapshot.evidence_records],
     }
     return hashlib.sha256(_canonical(payload).encode("utf-8")).hexdigest()
 
