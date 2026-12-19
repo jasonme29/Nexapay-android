@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Domain\Ledger;
+namespace App\\Domain\\Ledger;
 
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
+use Illuminate\\Support\\Facades\\DB;
+use Illuminate\\Support\\Str;
 use InvalidArgumentException;
 use RuntimeException;
 
@@ -11,9 +11,6 @@ final class LedgerPostingService
 {
     /**
      * Post an immutable, balanced journal in integer minor units.
-     *
-     * Entries are intentionally append-only. The caller must provide a unique
-     * business reference; retries with an existing reference are rejected.
      *
      * @param array<int, array{account_id:string, side:string, amount_minor:int}> $entries
      */
@@ -28,6 +25,9 @@ final class LedgerPostingService
         if (count($entries) < 2) {
             throw new InvalidArgumentException('A journal requires at least two entries.');
         }
+        if (!preg_match('/^[A-Z]{3}$/', $currency)) {
+            throw new InvalidArgumentException('Currency must be a three-letter uppercase ISO code.');
+        }
 
         $debits = 0;
         $credits = 0;
@@ -36,14 +36,21 @@ final class LedgerPostingService
             if (!in_array($entry['side'] ?? null, ['debit', 'credit'], true)) {
                 throw new InvalidArgumentException('Entry side must be debit or credit.');
             }
-            if (!is_int($entry['amount_minor'] ?? null) || $entry['amount_minor'] <= 0) {
+            $amount = $entry['amount_minor'] ?? null;
+            if (!is_int($amount) || $amount <= 0) {
                 throw new InvalidArgumentException('Entry amounts must be positive integer minor units.');
             }
 
             if ($entry['side'] === 'debit') {
-                $debits += $entry['amount_minor'];
+                if ($debits > PHP_INT_MAX - $amount) {
+                    throw new InvalidArgumentException('Debit total exceeds the supported integer range.');
+                }
+                $debits += $amount;
             } else {
-                $credits += $entry['amount_minor'];
+                if ($credits > PHP_INT_MAX - $amount) {
+                    throw new InvalidArgumentException('Credit total exceeds the supported integer range.');
+                }
+                $credits += $amount;
             }
         }
 
@@ -54,6 +61,15 @@ final class LedgerPostingService
         return DB::transaction(function () use (
             $organizationId, $reference, $description, $currency, $createdBy, $entries
         ): string {
+            $creatorBelongsToOrganization = DB::table('users')
+                ->where('id', $createdBy)
+                ->where('organization_id', $organizationId)
+                ->exists();
+
+            if (!$creatorBelongsToOrganization) {
+                throw new InvalidArgumentException('Journal creator does not belong to this organization.');
+            }
+
             if (DB::table('ledger_transactions')->where('reference', $reference)->exists()) {
                 throw new RuntimeException('Journal reference already exists.');
             }
