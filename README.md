@@ -2,7 +2,7 @@
 
 NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to build a secure, intelligent and interoperable financial experience connecting people, businesses, banks and payment providers.
 
-> **Current phase: P-56 complete. The bounded offline, in-memory synthetic settlement/allocation prototype is implemented and verified; the current verified suite is 226/226.**
+> **Current phase: P-57 complete. The bounded offline, in-memory synthetic settlement/allocation prototype is implemented and verified; the current verified suite is 226/226.**
 > **This is synthetic unit-test evidence only—not customer validation, independent QA, legal/accounting approval, provider certification, security assurance or production readiness.**
 > **D-023 remains controlling: no real data, persistence, provider integration, payment initiation, custody, settlement execution, funds movement, pilot or production.**
 
@@ -42,7 +42,7 @@ NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to bui
 3. Customer demand and willingness to pay remain unvalidated; merchant interviews were waived for now under D-013.
 4. Do not claim provider access, partner agreements, licenses, regulatory approvals or customer validation without evidence.
 5. P-01 through P-05, P-08 and the separately approved P-11 scope authorize only the bounded offline synthetic prototype. P-06 and P-07 are documentation/specification only.
-6. No real data, imports, persistence, UI, backend, network, provider integration, payment initiation, funds movement, external pilot or production is authorized.
+6. No real data, data-import pipeline, persistence, UI, production backend, network, provider integration, payment initiation, custody, settlement execution, funds movement, external pilot or production is authorized.
 7. Ethiopian legal/privacy review is deferred, not waived; it remains mandatory before real-data processing, external pilot, provider integration, regulated activity or public release.
 8. Never collect customer passwords, PINs, OTPs or unnecessary sensitive information.
 
