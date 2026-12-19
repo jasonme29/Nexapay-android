@@ -290,3 +290,13 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Review:** Second-pass source/diff review completed; no scope expansion identified. Merge remains pending separate founder approval.
 - **Merge:** Separate explicit founder approval required.
 - **Boundary:** D-023 unchanged. No real data, imports, persistence, APIs, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, pilot or production.
+
+## P-20 merge closure and P-21 review
+
+- **P-20:** PR #16 squash-merged to `main` as `d9047a2b034fad98de42d98597aca9d1ec19121c`.
+- **Final exact-head verification:** GitHub Actions run #74 (`50464813995`) on `f5a966c273bda13f452f880950f022868cfa89ea`: **161 passed, 0 failed**.
+- **P-21:** Internal adversarial source review completed; artifact `12_SYNTHETIC_PROTOTYPE/P21_ADVERSARIAL_INTEGRITY_REVIEW.md` (NXP-PROT-033 v0.1).
+- **P-21 findings:** P21-01 medium — corrupted dataclass field values can escape controlled snapshot validation as exceptions; P21-02 medium — settlement validator eagerly materializes arbitrary iterables without a size/finite-input bound; P21-03 low — descriptive synthetic evidence kind is unconstrained but unused in decisions; P21-04 low — duplicate Iterable import.
+- **P-21 scope:** Documentation only; no executable code, tests or workflows changed. The P-20 161-test result does not test or fix the newly documented P-21 findings.
+- **P-22 proposal:** NXP-PROT-034 v0.1 prepared for P21-01 only, limited to allocation validation and tests. P21-02 remains deferred as a separate API/behavior decision.
+- **Next gate:** Exact P-22 implementation proposal requires founder authorization before executable changes. D-023 remains controlling; synthetic/offline/in-memory only.
