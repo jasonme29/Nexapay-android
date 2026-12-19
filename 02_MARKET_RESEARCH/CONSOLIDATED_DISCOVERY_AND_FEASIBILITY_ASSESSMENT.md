@@ -28,7 +28,7 @@ The practical sequence is:
 
 | Workstream | Current position | Decision |
 |---|---|---|
-| Merchant problem | Plausible but unvalidated; substitutes already exist. | GO — primary discovery only |
+| Merchant problem | Plausible but unvalidated; interviews waived under D-013. | GO — desk research only |
 | Generic POS / sales ledger | Crowded and weakly differentiated. | NO-GO as initial product |
 | Cross-provider reconciliation | Potential gap; no direct customer evidence yet. | TEST — do not assume demand |
 | Merchant-facing synthetic application prototype | Distinct from completed P-11 engine; not authorized. | NO-GO pending separate explicit founder scope decision |
@@ -102,7 +102,7 @@ Suggested qualitative sample:
 - 2–3 cafes/restaurants or shift-based businesses;
 - 1–2 multi-branch or larger merchants if accessible.
 
-Interview the person who actually closes the till, not only the owner. A sample of 10–15 is for workflow discovery and contradiction-finding; it cannot estimate national demand.
+If D-013 is separately lifted, interview the person who actually closes the till, not only the owner. A sample of 10–15 would support workflow discovery and contradiction-finding only; it cannot estimate national demand.
 
 ---
 
@@ -187,9 +187,11 @@ The register must be rechecked immediately before any partnership decision. A re
 - that NEXAPAY has production permission;
 - that all marketed features are within the provider's approved scope.
 
-### 7.2 Provider shortlist for discovery — not endorsement
+### 7.2 Provider shortlist for future diligence — no outreach authorized
 
-| Priority | Provider / ecosystem | Why contact | Main unresolved questions |
+The following shortlist and the “why contact” descriptions are preparation only. No provider may be contacted, and no API/sandbox request or data exchange may be made, without a separate explicit founder decision.
+
+| Priority | Provider / ecosystem | Potential diligence relevance if authorized | Main unresolved questions |
 |---|---|---|---|
 | 1 | AddisPay | Public developer portal and gateway documentation. | Read-only transaction/settlement data? Merchant export? Third-party vendor access? Pricing and production approval? |
 | 2 | ArifPay | NBE-listed commercialized POS/gateway operator; merchant app advertises transaction and settlement views. | Export/API fields, fees, merchant authorization, reconciliation data, partner terms? |
