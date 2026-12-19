@@ -419,14 +419,22 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 
 ## P-32 — allocation proposal metadata runtime contract
 
-- **Status:** APPROVED; IMPLEMENTED; PR-HEAD CI PASSED; FINAL TEST-RECORD COMMIT CI PENDING.
+- **Status:** IMPLEMENTED, VERIFIED AND MERGED; FOLLOW-UP ADVERSARIAL REVIEW IN PROGRESS.
 - **Artifact:** `12_SYNTHETIC_PROTOTYPE/P32_ALLOCATION_PROPOSAL_METADATA_RUNTIME_CONTRACT_PROPOSAL.md` (NXP-PROT-053 v0.1).
 - **Source:** P31-01, medium-priority finding from P-31.
 - **Scope requested:** Only `allocation_engine.py` and `test_allocation.py` as executable files; directly related documentation/project-control records only.
 - **Required correction:** Validate exact runtime types of every `AllocationProposal` field and nested finding fields before any comparison or behavior-sensitive operation. Malformed metadata returns controlled `ALLOC-035`, preserves exact snapshot identity and does not invoke hostile methods.
-- **Approval:** Founder explicitly approved NXP-PROT-053 v0.1 on 19 December 2026. Implementation PR merge remains a separate gate.
+- **Approval:** Founder approved implementation and subsequently authorized squash-merge of PR #29. Standing execution delegation is recorded in D-054.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs.
 
 - **Implementation report:** 12_SYNTHETIC_PROTOTYPE/P32_IMPLEMENTATION_REPORT.md (NXP-PROT-054 v0.1).
-- **Test record:** 12_SYNTHETIC_PROTOTYPE/P32_TEST_RESULTS.md (NXP-PROT-055 v0.1); initial exact-head CI passed 193/193; final documentation-refresh CI pending.
-- **PR branch:** p32-allocation-proposal-metadata-contract; merge remains unauthorized until separate explicit founder approval.
+- **Test record:** 12_SYNTHETIC_PROTOTYPE/P32_TEST_RESULTS.md (NXP-PROT-055 v0.1); exact final PR-head CI run #161 and post-merge run #162 both passed 193/193.
+- **PR:** #29 squash-merged; merge commit `37bd68b9de287529202b05aecd850f4b2c955257`.
+
+## P-33 — adversarial review of merged P-32 — IN PROGRESS
+
+- **Review type:** Internal source review; documentation-only.
+- **Baseline:** P-32 merge commit `37bd68b9de287529202b05aecd850f4b2c955257`.
+- **Finding:** P33-01 — MEDIUM. `isinstance(proposal.request, AllocationRequest)` may execute a hostile non-model object's `__class__` property before the existing exact-type request preflight. This can raise instead of returning a controlled rejection.
+- **Next:** Narrow corrective implementation proposal for request-field exact-type dispatch; preserve P-28 `ALLOC-047` classification for request subclasses and P-30/P-32 guards.
+- **Boundary:** D-023 remains controlling; synthetic-only scope unchanged.
