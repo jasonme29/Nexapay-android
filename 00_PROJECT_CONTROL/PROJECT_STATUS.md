@@ -1,7 +1,7 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-59 Ethiopian counsel brief and regulatory issue map refreshed; P-58 primary-source market/regulatory refresh completed; P-57 post-prototype stage-gate reconciliation completed; P-56 confirmed the approved P-11 synthetic core has no outstanding coverage finding. The approved P-11 synthetic allocation scope and P-08 settlement validation are implemented, merged and verified. The latest verified executable suite is 226/226 (P-54 exact-head and post-merge CI); P-55 and P-56 were documentation-only reviews.  
+**Current phase:** P-60 provider diligence pack refreshed; no outreach sent. P-59 Ethiopian counsel brief and regulatory issue map refreshed; P-58 primary-source market/regulatory refresh completed; P-57 post-prototype stage-gate reconciliation completed; P-56 confirmed the approved P-11 synthetic core has no outstanding coverage finding. The approved P-11 synthetic allocation scope and P-08 settlement validation are implemented, merged and verified. The latest verified executable suite is 226/226 (P-54 exact-head and post-merge CI); P-55 and P-56 were documentation-only reviews.  
 **Next gate:** The currently approved synthetic core has no outstanding P-11 coverage finding. Continue with Stage 1–3 evidence and feasibility work; do not infer customer validation, legal clearance, provider access or permission to process real data.  
 **Implementation authorization:** D-054 authorizes routine in-scope implementation, documentation, tests, CI, GitHub operations and verified PR merges without repeated approvals. D-023 remains controlling: offline, local, in-memory, invented synthetic data only; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
@@ -37,7 +37,7 @@
 |---:|---|---|
 | 0 | Project initialization and governance | BASELINE ESTABLISHED; owner review open |
 | 1 | Product discovery | DESK RESEARCH ONLY — interviews waived; hypothesis unvalidated |
-| 2 | Market and competitor research | P-58 primary-source refresh completed; provider/API and commercial verification still pending |
+| 2 | Market and competitor research | P-58 source refresh and P-60 provider diligence pack complete; no provider outreach or API verification |
 | 3 | Regulatory/legal/compliance feasibility | P-59 counsel brief updated against PDP 1321/2024 and current NBE register; qualified counsel interpretation and engagement still pending |
 | 4 | Business model and financial feasibility | PRELIMINARY DESK-BASED MODEL DRAFTED |
 | 5 | Product requirements and scope | PRD v0.1 DRAFTED; implementation not authorized |
@@ -696,3 +696,13 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Limitations:** No lawyer or firm contacted/retained; no fee approved; no legal opinion or regulator guidance obtained. No external outreach performed.
 - **Verification:** Documentation-only; no executable changes.
 - **Boundary:** D-023 remains controlling.
+
+
+## P-60 — Provider diligence pack refresh — COMPLETED
+
+- **Artifact:** `02_MARKET_RESEARCH/P60_PROVIDER_DILIGENCE_PLAN.md` (NXP-MKT-002 v0.1).
+- **Updated:** provider questionnaire, NBE-status tracker and competitor/partner matrix.
+- **Priority:** EthSwitch portal/gateway capabilities first; then commercialized PSOs and PIIs; pilot-phase providers and unlisted entities require status/category verification before any dependency.
+- **Status:** No outreach sent; all tracker rows remain `Not contacted`. No provider API, merchant data right, fee, SLA or partnership is confirmed.
+- **Verification:** Documentation-only; no executable changes.
+- **Boundary:** D-023 remains controlling. No real data, live integration, payment initiation, custody, settlement execution, funds movement, pilot or production.
