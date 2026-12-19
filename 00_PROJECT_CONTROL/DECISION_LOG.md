@@ -696,3 +696,13 @@
 - Scope: only test_allocation.py changed as executable code plus five directly related documentation/project-control files.
 - P-55 / NXP-PROT-083 v0.1 completed; no new finding.
 - Boundary: D-023 remains controlling; D-054 standing delegation applies.
+
+
+## D-076 — P-56 P-11 approved-scope coverage review
+
+- Date: 19 December 2026.
+- Review: P-56 / NXP-PROT-084 v0.1, requirements-to-test traceability review against D-027 and P-10/P-11 approved synthetic scope.
+- Result: No new finding. The current 226-test suite covers the approved core invariants: immutable synthetic models, explicit evidence binding, declared eligible/allocatable amounts, partial allocations, dual ceilings, proposal/acceptance separation, stale snapshot rejection, idempotency/replay, append-only correction lineage, deterministic outputs, settlement structure and adversarial runtime boundaries.
+- P-54 closes the two missing positive scenario topologies: one obligation across multiple batches and multiple obligations/lines within one batch.
+- Intentional exclusions remain out of scope and require separate provider/accounting decisions before any future implementation.
+- Boundary: D-023 remains controlling; D-054 standing delegation applies. Preserve all 12 systems and 136 feature IDs.
