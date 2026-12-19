@@ -633,5 +633,47 @@ class P15CorrectionAndHistoryIntegrityTests(unittest.TestCase):
         self.assertEqual(one, tuple(sorted(set(one))))
 
 
+
+    def test_corrupted_identity_and_amount_fields_return_deterministic_findings(self):
+        cases = (
+            ("obligation", lambda s: object.__setattr__(s.obligations[0], "obligation_id", [])),
+            ("batch", lambda s: object.__setattr__(s.batches[0], "batch_id", [])),
+            ("line", lambda s: object.__setattr__(s.lines[0], "amount_minor", True)),
+            ("eligibility", lambda s: object.__setattr__(s.line_eligibilities[0], "currency", [])),
+            ("evidence_record", lambda s: object.__setattr__(s.evidence_records[0], "evidence_record_id", [])),
+        )
+        for label, corrupt in cases:
+            with self.subTest(label=label):
+                snapshot = fixture()
+                corrupt(snapshot)
+                first = validate_snapshot(snapshot).findings
+                second = validate_snapshot(snapshot).findings
+                self.assertEqual(first, second)
+                self.assertEqual(first, tuple(sorted(set(first))))
+                self.assertTrue(any(f.code == "ALLOC-045" for f in first))
+
+    def test_corrupted_historical_assertion_is_rejected_without_exception(self):
+        entry = self._accepted_entry()
+        object.__setattr__(entry.evidence_assertion, "evidence_reference", [])
+        snapshot = replace(fixture(), allocations=(entry,))
+        findings = validate_snapshot(snapshot).findings
+        self.assertTrue(any(f.code == "ALLOC-045" for f in findings))
+        proposal = propose_allocation(snapshot, request(50, allocation_id="A-2", idempotency_key="KEY-2"))
+        self.assertEqual(proposal.snapshot_fingerprint, "INVALID_SNAPSHOT")
+        self.assertTrue(any(f.code == "ALLOC-045" for f in proposal.findings))
+        before = snapshot.allocations
+        result = accept_allocation(snapshot, proposal)
+        self.assertEqual(result.outcome, "rejected")
+        self.assertIs(result.snapshot, snapshot)
+        self.assertEqual(snapshot.allocations, before)
+
+    def test_corrupted_historical_request_fields_are_rejected(self):
+        entry = self._accepted_entry()
+        object.__setattr__(entry, "idempotency_key", [])
+        snapshot = replace(fixture(), allocations=(entry,))
+        findings = validate_snapshot(snapshot).findings
+        self.assertTrue(any(f.code == "ALLOC-045" for f in findings))
+        self.assertEqual(findings, validate_snapshot(snapshot).findings)
+
 if __name__ == "__main__":
     unittest.main()
