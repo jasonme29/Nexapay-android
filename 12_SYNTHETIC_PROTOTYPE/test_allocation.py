@@ -989,6 +989,13 @@ class P32AdversarialProposalMetadataTests(unittest.TestCase):
             type(self).calls += 1
             raise AssertionError("hostile string hashing executed")
 
+    class HostileClassValue:
+        calls = 0
+        @property
+        def __class__(self):
+            type(self).calls += 1
+            raise AssertionError("hostile __class__ property executed")
+
     class TupleSubclass(tuple):
         pass
 
