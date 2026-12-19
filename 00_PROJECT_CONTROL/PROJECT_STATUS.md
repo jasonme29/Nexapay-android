@@ -2,7 +2,7 @@
 
 **Last updated:** 19 December 2026  
 **Current phase:** P-22 malformed allocation snapshot field hardening implemented and full-suite verified on PR #18; merge pending founder decision.  
-**Next gate:** Final review and founder merge decision for PR #18. P-22 exact-head CI passed on `79e52c2ea3d98fe57094e0ed572312be92e6eca6` (run #80 / 50466635927: 164 passed, 0 failed).  
+**Next gate:** Final review and founder merge decision for PR #18. P-22 exact-head CI passed on `62c3b6b7bde509a4119e8ba0ecae0de0e1bb5634` (run #80 / 50466635927: 164 passed, 0 failed).  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
@@ -297,7 +297,7 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **P-21:** Internal adversarial source review completed in NXP-PROT-033 v0.1. Findings: P21-01 medium — corrupted dataclass field values can escape controlled validation; P21-02 medium — arbitrary settlement iterable materialization is unbounded; P21-03 low — descriptive evidence kind is unconstrained but unused in decisions; P21-04 low — redundant import.
 - **P-22 authorization:** Founder directed implementation of the exact NXP-PROT-034 v0.1 proposal. Recorded as D-035.
 - **P-22 implementation:** PR #18 changes only `allocation_validation.py` and `test_allocation.py`. Added field-contract preflight validation and deterministic `ALLOC-045` findings for malformed expected-class records; proposal/acceptance paths fail closed and preserve the original snapshot.
-- **P-22 verification:** Exact tested head `79e52c2ea3d98fe57094e0ed572312be92e6eca6`; GitHub Actions run #80 (`50466635927`) passed **164/164** on Ubuntu / CPython 3.12.16.
+- **P-22 verification:** Exact tested head `62c3b6b7bde509a4119e8ba0ecae0de0e1bb5634`; GitHub Actions run #86 (`50466749823`) passed **164/164** on Ubuntu / CPython 3.12.16.
 - **P-22 reports:** `12_SYNTHETIC_PROTOTYPE/P22_IMPLEMENTATION_REPORT.md` and `P22_TEST_RESULTS.md`.
 - **Scope boundary:** P21-02 iterable semantics remain deferred. P21-03/P21-04 were not changed. D-023 remains controlling; synthetic/offline/in-memory only.
 - **Next gate:** Final second-pass review and separate founder merge decision for PR #18.
