@@ -357,3 +357,26 @@
 - **Scope review:** Only the three D-040-authorized executable files changed; remaining changes were directly related documentation and project-control updates.
 - **Disposition:** P-26 closed and merged. This does not constitute independent security certification, legal/accounting approval, provider validation or production readiness.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs; no real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
+
+
+## D-043 — P-27 merge authorization and closure
+
+- **Date:** 19 December 2026
+- **Founder decision:** Explicit authorization to squash-merge P-27 PR #23.
+- **Merge:** PR #23 merged to `main`; merge commit `24b0fe868ae15b6560e7e999be35ea5a389e1677`; tested PR head `faa6035b281c330e20e310d205293f168571b1d9`.
+- **Verification:** GitHub Actions run #125 (`50470478098`) passed the full synthetic prototype suite: 177 passed, 0 failed, 0 errors.
+- **Scope:** Documentation/project-control only; no executable files, tests, dependencies, workflows, APIs, UI, persistence or integrations changed.
+- **Disposition:** P-27 review is merged. P27-01 remains open pending P-28 corrective implementation.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
+
+## D-044 — P-28 request subclass hardening proposal submitted
+
+- **Date:** 19 December 2026
+- **Classification:** PROPOSAL ONLY; NO EXECUTABLE AUTHORIZATION.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P28_REQUEST_SUBCLASS_HARDENING_PROPOSAL.md` (NXP-PROT-045 v0.1).
+- **Source finding:** P27-01 — MEDIUM, from NXP-PROT-044 v0.1.
+- **Requested scope:** Exact runtime-type enforcement for `AllocationRequest` and nested `EvidenceAssertion`; reject hostile string subclasses before custom methods can execute; preserve exact supported `AllocationDecisionReason.EXPLICIT_EVIDENCE` enum compatibility.
+- **Requested executable files if approved:** `allocation_validation.py`, `allocation_engine.py`, and `test_allocation.py` only.
+- **Proposed outcome:** New deterministic `ALLOC-047` for unsupported/adversarial request runtime types; preserve `ALLOC-046` for malformed ordinary fields, `INVALID_REQUEST` markers, direct-fingerprint controlled failure and exact snapshot identity on acceptance rejection.
+- **Founder decision:** Pending. No P-28 executable code or tests may change until explicit approval of NXP-PROT-045 v0.1.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs; no real data, persistence, network, integrations, payment initiation, custody, settlement, funds movement, pilot or production.
