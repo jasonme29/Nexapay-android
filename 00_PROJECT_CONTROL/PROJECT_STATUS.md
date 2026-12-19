@@ -341,3 +341,21 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - No executable code or tests were changed. P-26's 177/177 CI result remains valid for its tested commit; this review identifies a new uncovered edge case.
 - **Next gate:** Prepare P-28 proposal for P27-01 only. Do not modify executable code until explicitly approved.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No real data, persistence, API/UI, network, cloud, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
+
+
+## P-28 — allocation request runtime subclass hardening — CLOSED
+
+- **Status:** IMPLEMENTED, VERIFIED BY AUTOMATED CI, SECOND-PASS REVIEWED AND MERGED TO `main`.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P28_IMPLEMENTATION_REPORT.md` (NXP-PROT-046 v0.1); `P28_TEST_RESULTS.md` (NXP-PROT-047 v0.1).
+- **PR:** #25, squash-merged on 19 December 2026; merge commit `d65aaeed72aea6679e9b4daa9d1b3a3ed5857289`.
+- **Verification:** GitHub Actions run #137 (`50486501198`) passed **182/182** on reconciled merge-tree commit `8ace74557a3a891beb489ed381b82efc8fa2b75d`, Ubuntu / CPython 3.12.16. The final PR-head update was project-status documentation-only; all three executable files were unchanged from the passing run. No separate push-triggered workflow run was returned for the squash merge commit.
+- **Scope:** Exactly three authorized executable files changed: `allocation_validation.py`, `allocation_engine.py`, and `test_allocation.py`, plus directly related project-control and report documentation.
+- **Outcome:** P27-01 closed. Exact request/assertion runtime types and supported text types are enforced before unsafe custom behavior; unsupported types produce deterministic `ALLOC-047`; malformed ordinary values retain `ALLOC-046`.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
+
+## Next milestone
+
+- **P-29:** Documentation-only adversarial source review of the merged P-28 runtime hardening and its interaction with prior P-13/P-15/P-20/P-22/P-26 invariants.
+- Review scope: exact-type preflight, all affected request/assertion text fields, proposal and acceptance fail-closed behavior, fingerprint behavior, deterministic findings, snapshot identity, and regression-test adequacy.
+- No executable changes are authorized by the review. Any finding requiring code changes must receive a narrow proposal and separate founder approval.
+- D-023 remains controlling; preserve all 12 product systems and 136 feature IDs.
