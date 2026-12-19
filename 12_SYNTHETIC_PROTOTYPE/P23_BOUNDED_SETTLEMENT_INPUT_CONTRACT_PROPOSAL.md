@@ -11,7 +11,7 @@
 
 `validate_settlements` currently accepts arbitrary `Iterable` inputs and eagerly executes `tuple(value)`. A generator may be infinite, extremely large, slow, or raise during iteration. Exception handling controls some iterator failures but cannot bound non-terminating work or memory consumption. This is a resource-exhaustion edge at the validator boundary.
 
-## 2. Proposed exact input contract
+## 2. Approved exact input contract
 
 For each of `batches`, `lines`, and optional `declared_equations`:
 
@@ -24,7 +24,7 @@ For each of `batches`, `lines`, and optional `declared_equations`:
 
 The proposed 10,000 cap is a synthetic-prototype engineering bound, not a statement about future production throughput or capacity.
 
-## 3. Proposed findings
+## 3. Approved findings
 
 Retain `invalid_input_collection` for unsupported collection types.
 
@@ -32,7 +32,7 @@ Add stable `input_collection_too_large` error finding for a tuple/list whose len
 
 No existing finding code or severity changes.
 
-## 4. Authorized implementation scope requested
+## 4. Authorized implementation scope
 
 Only:
 - `12_SYNTHETIC_PROTOTYPE/settlement_validation.py`
@@ -61,8 +61,6 @@ No changes to settlement models, allocation models/engine/validation, financial 
 - D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No real data, imports, persistence, APIs, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, custody, settlement, funds movement, pilot or production.
 - Preserve all 12 NEXAPAY product systems and 136 feature IDs.
 
-## 7. Decision requested
+## 7. Founder decision
 
-Founder approval is requested for the exact 10,000-per-collection cap, exact built-in tuple/list-only input contract, proposed finding code, two-file executable scope and test requirements above. No executable changes are authorized until this decision is recorded.
-
-**Recommendation:** Approve as written. It closes the unbounded-iterable edge with a simple, explicit and testable finite-input contract while avoiding ambiguous iterator probing or silent truncation.
+**Decision:** Approved exactly as proposed by the founder on 19 December 2026; recorded under D-037 in the project decision log. The approval authorizes the exact 10,000-per-collection cap, exact built-in tuple/list-only input contract, finding code, two-file executable scope and test requirements above. Merge remains subject to a separate founder decision.
