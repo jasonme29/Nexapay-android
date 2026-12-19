@@ -66,8 +66,8 @@ private fun NexaApp() {
         Column(Modifier.fillMaxSize().padding(padding)) {
             when(selected) {
                 0 -> HomeScreen(onAction = { showNotice = true })
-                1 -> ActivityScreen()
-                2 -> ReviewScreen()
+                1 -> DemoActivityScreen()
+                2 -> DemoReviewScreen()
                 else -> ProfileScreen()
             }
         }
