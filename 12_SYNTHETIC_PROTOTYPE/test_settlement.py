@@ -466,8 +466,6 @@ class P43AdversarialSettlementElementTests(unittest.TestCase):
                 self.assertEqual(result.findings[0].code, "invalid_input_element")
 
 
-
-
 class P49SettlementConstructorRuntimeTests(unittest.TestCase):
     class HostileString(str):
         calls = 0
