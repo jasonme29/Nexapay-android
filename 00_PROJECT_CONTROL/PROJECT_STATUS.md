@@ -419,7 +419,7 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 
 ## P-32 — allocation proposal metadata runtime contract
 
-- **Status:** APPROVED; IMPLEMENTED; INITIAL CI PASSED; FINAL PR-HEAD CI PENDING.
+- **Status:** APPROVED; IMPLEMENTED; PR-HEAD CI PASSED; FINAL TEST-RECORD COMMIT CI PENDING.
 - **Artifact:** `12_SYNTHETIC_PROTOTYPE/P32_ALLOCATION_PROPOSAL_METADATA_RUNTIME_CONTRACT_PROPOSAL.md` (NXP-PROT-053 v0.1).
 - **Source:** P31-01, medium-priority finding from P-31.
 - **Scope requested:** Only `allocation_engine.py` and `test_allocation.py` as executable files; directly related documentation/project-control records only.
