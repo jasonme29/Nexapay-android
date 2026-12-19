@@ -13,12 +13,17 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, HasUuids, Notifiable;
 
+    protected $attributes = [
+        'status' => 'active',
+    ];
+
     protected $fillable = [
         'organization_id',
         'name',
         'email',
         'password',
         'role',
+        'status',
     ];
 
     protected $hidden = [
