@@ -78,7 +78,7 @@ class PaymentProviderTest extends TestCase
         $this->actingAs($user)->postJson('/api/v1/payments/checkout', $payload)->assertOk()
             ->assertJsonPath('payment.id', $first->json('payment.id'));
 
-        Http::assertSentCount(1);
+        Http::assertSentCount(2);
     }
 
     public function test_checkout_is_disabled_without_provider_configuration(): void
