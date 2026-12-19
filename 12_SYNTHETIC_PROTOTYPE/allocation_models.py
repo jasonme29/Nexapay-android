@@ -57,6 +57,30 @@ class EvidenceAssertion:
 
 
 @dataclass(frozen=True)
+class SyntheticEvidenceRecord:
+    """Invented immutable fixture; resolution proves reference consistency only."""
+    evidence_record_id: str
+    source_namespace: str
+    evidence_reference: str
+    evidence_kind: str
+    obligation_id: str
+    obligation_record_version: int
+    batch_id: str
+    line_id: str
+    currency: str
+
+    def __post_init__(self) -> None:
+        for name in ("evidence_record_id", "source_namespace", "evidence_reference",
+                     "evidence_kind", "obligation_id", "batch_id", "line_id"):
+            _required_text(getattr(self, name), name)
+        if (isinstance(self.obligation_record_version, bool)
+                or not isinstance(self.obligation_record_version, int)
+                or self.obligation_record_version < 1):
+            raise ValueError("obligation_record_version must be a positive integer")
+        object.__setattr__(self, "currency", _currency(self.currency))
+
+
+@dataclass(frozen=True)
 class PaymentObligation:
     obligation_id: str
     source_namespace: str
@@ -142,9 +166,10 @@ class AllocationSnapshot:
     lines: tuple = ()
     line_eligibilities: tuple[LineEligibility, ...] = ()
     allocations: tuple[AllocationEntry, ...] = ()
+    evidence_records: tuple[SyntheticEvidenceRecord, ...] = ()
 
     def __post_init__(self) -> None:
-        for name in ("obligations", "batches", "lines", "line_eligibilities", "allocations"):
+        for name in ("obligations", "batches", "lines", "line_eligibilities", "allocations", "evidence_records"):
             value = getattr(self, name)
             if not isinstance(value, (tuple, list)):
                 raise TypeError(f"{name} must be an ordered tuple or list")
