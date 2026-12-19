@@ -511,5 +511,5 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Executable changes:** Only `allocation_validation.py`, `allocation_engine.py`, and `test_allocation.py`.
 - **Correction:** Exact snapshot/record/nested assertion types, exact stored tuple/text contracts, safe `propose_allocation` request dispatch, and exact-type snapshot fallback in `accept_allocation`.
 - **Tests:** Hostile snapshot/record subclasses, nested assertion subclass, tuple iterator, hostile text methods, enum compatibility, hostile request `__class__`, request-subclass `ALLOC-047`, and invalid-proposal snapshot fallback.
-- **PR:** Branch `p39-exact-snapshot-runtime-hardening`; CI and second-pass review pending.
+- **PR:** #36 branch `p39-exact-snapshot-runtime-hardening`; initial exact-head run #178 passed 206/206; second-pass review confirms three authorized executable files and five directly related documentation files. Final documentation-refresh CI pending.
 - **Boundary:** D-023/D-054 remain controlling.
