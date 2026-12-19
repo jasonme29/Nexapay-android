@@ -72,3 +72,10 @@ Do not mark a workstream complete merely because a research plan, questionnaire 
 Completed a limited review of public AddisPay and Chapa developer documentation, Chapa's public pricing page, and EthSwitch's public merchant-portal statements. See P72_PUBLIC_API_AND_PRICING_EVIDENCE_REFRESH.md and SOURCE_REGISTER.md entries SRC-018–SRC-021.
 
 This closes only the task of recording the visible public documentation and pricing display. It does not close provider capability, third-party authorization, read-only data access, negotiated pricing, API/sandbox, legal or commercial verification. No external contact or API request occurred.
+
+
+## P-73 competitor evidence update — 19 December 2026
+
+Public feature/pricing pages and the official M-PESA Business app listing were reviewed for Arif Merchant, M-PESA Business Ethiopia, Ethiopos, Suke, JijigaPOS and Yegna POS. See NXP-MKT-006 and SRC-022–SRC-027.
+
+This is a public-source feature scan only. No demo, trial, download, purchase, customer interview or provider contact occurred. The broad POS/reporting category is demonstrably populated by provider-published claims; neutral cross-provider transaction-level reconciliation remains unvalidated.
