@@ -921,5 +921,51 @@ class P28AdversarialRequestRuntimeTests(unittest.TestCase):
         self.assertEqual(request_payload_fingerprint(enum_req),
                          request_payload_fingerprint(string_req))
 
+
+
+class P30AdversarialProposalContainerTests(unittest.TestCase):
+    class HostileProposal(AllocationProposal):
+        attribute_reads = 0
+
+        def __getattribute__(self, name):
+            type(self).attribute_reads += 1
+            raise AssertionError("hostile proposal attribute access executed")
+
+    class DescriptorProposal(AllocationProposal):
+        descriptor_reads = 0
+
+        @property
+        def request(self):
+            type(self).descriptor_reads += 1
+            raise AssertionError("hostile proposal request descriptor executed")
+
+    def _assert_rejected_without_access(self, proposal, counter_owner, counter_name):
+        snapshot = fixture()
+        result = accept_allocation(snapshot, proposal)
+        self.assertEqual(result.outcome, "rejected")
+        self.assertIs(result.snapshot, snapshot)
+        self.assertIsNone(result.proposal)
+        self.assertEqual(tuple(f.code for f in result.findings), ("ALLOC-035",))
+        self.assertEqual(getattr(counter_owner, counter_name), 0)
+
+    def test_proposal_subclass_getattribute_is_never_invoked(self):
+        self.HostileProposal.attribute_reads = 0
+        hostile = object.__new__(self.HostileProposal)
+        self._assert_rejected_without_access(
+            hostile, self.HostileProposal, "attribute_reads")
+
+    def test_proposal_request_descriptor_is_never_invoked(self):
+        self.DescriptorProposal.descriptor_reads = 0
+        hostile = object.__new__(self.DescriptorProposal)
+        self._assert_rejected_without_access(
+            hostile, self.DescriptorProposal, "descriptor_reads")
+
+    def test_non_proposal_input_keeps_existing_alloc035_contract(self):
+        snapshot = fixture()
+        result = accept_allocation(snapshot, object())
+        self.assertEqual(result.outcome, "rejected")
+        self.assertIs(result.snapshot, snapshot)
+        self.assertEqual(tuple(f.code for f in result.findings), ("ALLOC-035",))
+
 if __name__ == "__main__":
     unittest.main()
