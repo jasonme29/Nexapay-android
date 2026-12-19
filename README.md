@@ -76,3 +76,9 @@ P-56 confirmed that the approved P-11 synthetic core had no outstanding coverage
 - [P-73 — merchant competitor evidence refresh](02_MARKET_RESEARCH/P73_MERCHANT_COMPETITOR_EVIDENCE_REFRESH.md)
 
 - [P-76 — Stage 1–3 evidence and feasibility gate assessment](11_READINESS_REVIEW/P76_STAGE1_TO_STAGE3_EVIDENCE_GATE_ASSESSMENT.md)
+
+
+## Full product scope and governance reconciliation
+
+- **All 12 product systems and 136 feature IDs remain in scope.** NEXAPAY is the complete Financial Operating System vision; merchant reconciliation is only a proposed initial commercial wedge.
+- [P-78 — full scope and repository/governance reconciliation](00_PROJECT_CONTROL/P78_FULL_SCOPE_AND_GOVERNANCE_RECONCILIATION.md) records the permanent feature inventory and distinguishes merged code/CI evidence from project authorization and production readiness.

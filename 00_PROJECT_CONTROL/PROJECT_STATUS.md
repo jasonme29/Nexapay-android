@@ -822,3 +822,12 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - Closed stale proposal-only PRs #5 (P-13), #8 (P-15), #11 (P-17) and #24 (P-28) after verifying their corresponding implementation PRs #6, #9, #12 and #25 were merged.
 - Closure notes preserve the original proposal records and link each to its completed implementation.
 - No source code, tests, project scope or decisions changed.
+
+
+## P-78 — Full product scope and repository/governance reconciliation
+
+- Confirmed the master blueprint retains all 12 product systems and 136 permanent feature IDs; the full product vision is not reduced to the merchant-reconciliation wedge or the current codebase.
+- Recorded PR #78 and its passing post-merge CI as repository facts, while distinguishing them from project authorization and production readiness.
+- Identified the mismatch between merged merchant-facing/backend application code and D-023/P-63/P-76 restrictions. No retroactive authorization or rollback is inferred.
+- No feature IDs were removed or redefined. No real-data, provider, payment, custody, settlement, pilot or production gate was opened.
+- See `P78_FULL_SCOPE_AND_GOVERNANCE_RECONCILIATION.md`. Documentation-only; no code changes.
