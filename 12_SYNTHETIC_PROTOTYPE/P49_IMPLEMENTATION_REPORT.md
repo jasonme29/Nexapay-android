@@ -23,7 +23,7 @@ Added coverage for hostile string and integer subclasses, hostile list/tuple ite
 Executable changes are limited to settlement_models.py, allocation_models.py, test_settlement.py and test_allocation.py. No validators, engines, dependencies, workflows, APIs, UI, persistence, network or other product-system files changed.
 
 ## Verification
-GitHub Actions run #200 (`50496983798`) passed on exact code/test head `ca1bb486b935948ec276dbe39f9f4303a22d77fe`: **224 tests, 0 failures, 0 errors**, Ubuntu / CPython 3.12.16. The second-pass compare confirms exactly nine changed files: the four authorized executable files and five directly related documentation/project-control files. No validators, engines, dependencies, workflows or other executable paths changed. A documentation-only verification-record refresh remains to be checked on its final exact PR head.
+Exact final PR-head GitHub Actions run #203 (`50497191506`) passed on `bae6d51f30c96d9a09311671e256a14addce3cd4`: **224 tests, 0 failures, 0 errors**, Ubuntu / CPython 3.12.16. Post-merge run #204 (`50497261718`) also passed 224/224 on merge commit `a27cef07d47667f2dee944e1e1a867ad80642ba3`. Second-pass compare confirms exactly nine changed files: four authorized executable files and five directly related documentation/project-control files. No validators, engines, dependencies, workflows or other executable paths changed.
 
 ## Boundary
 D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs. No real data, external integrations, payment initiation, custody, settlement, funds movement, pilot or production.
