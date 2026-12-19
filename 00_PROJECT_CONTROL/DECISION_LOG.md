@@ -822,3 +822,12 @@
 - **Changes:** Added source-register entries SRC-018–SRC-021; distinguished payment-initiation APIs from read-only merchant reconciliation data; recorded Chapa's public displayed pricing with caveats; left EthSwitch portal availability and third-party access UNKNOWN.
 - **Disposition:** Public-source desk research only. No API call, sandbox access, provider contact, partnership or commercial offer verified.
 - **Boundary:** D-013 and D-023 remain controlling; provider outreach requires separate explicit founder approval.
+
+
+## D-090 — P-73 merchant competitor evidence refresh
+
+- **Date:** 19 December 2026.
+- **Source:** P-73 / NXP-MKT-006 and official product/app pages.
+- **Changes:** Added SRC-022–SRC-027 for Arif Merchant, M-PESA Business Ethiopia, Ethiopos, Suke, JijigaPOS and Yegna POS. Updated the competitor matrix and consolidated assessment to reflect provider-specific statements/settlement reports, payment-method reporting, close-out and public subscription prices.
+- **Disposition:** Public-source desk research only. No product demo, trial, customer interview, provider contact or independent feature verification.
+- **Boundary:** D-013 interview waiver and D-023 synthetic-only boundary remain controlling. No merchant-facing prototype authorization.
