@@ -3,9 +3,9 @@
 **Document ID:** NXP-CLP-001  
 **Version:** 0.1  
 **Date:** 18 December 2026  
-**Status:** WORKING PACKET — FOR FOUNDER AND SPECIALIST REVIEW  
+**Status:** HISTORICAL PRE-PROTOTYPE CLOSURE PACKET — P-57 ADDENDUM APPLIES  
 **Related:** NXP-REV-001; Stages 5–10; D-020  
-**Authorization:** Review and planning only. No implementation, prototype, real-data processing, live integration or production is authorized.
+**Authorization at issue date:** Review and planning only. Subsequent D-027/D-054 decisions authorized a bounded synthetic-only prototype; no real-data processing, live integration or production is authorized.
 
 ## 1. Purpose
 
@@ -188,3 +188,10 @@ Even if these criteria are met, only a separate explicit founder decision can au
 - P0 closure evidence: not yet established.
 - Synthetic prototype authorization: NOT GRANTED.
 - Backend implementation authorization: NOT GRANTED.
+
+
+## Addendum — 19 December 2026 (P-57 / NXP-REV-002)
+
+This packet predates founder decision D-027 and is retained as the historical pre-prototype specialist-review checklist. D-027 later approved only the bounded offline, local, in-memory synthetic P-11 engine; D-054 authorized routine in-scope implementation, verification and merging. P-49 and P-54 are merged and verified, with the P-54 exact-head and post-merge test suites passing 226/226.
+
+Accordingly, the packet's statements that synthetic-prototype authorization was not granted are historical and superseded only for that bounded synthetic scope. The checklist's P0/P1/P2 requirements remain relevant to any real-data handling, external provider integration, regulated activity, production deployment or scope expansion. None of those capabilities is authorized by D-027 or D-054. No legal opinion, independent security review, accounting sign-off, provider approval or production readiness is implied.
