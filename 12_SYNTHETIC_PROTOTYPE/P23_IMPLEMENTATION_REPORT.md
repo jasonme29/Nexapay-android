@@ -2,7 +2,7 @@
 
 **Document ID:** NXP-PROT-037  
 **Date:** 19 December 2026  
-**Status:** IMPLEMENTED — exact-head CI verification in progress  
+**Status:** IMPLEMENTED — full-suite CI passed; second-pass scope/source review completed  
 **Proposal:** NXP-PROT-036 v0.1  
 **Authorization:** D-037
 
@@ -28,4 +28,4 @@ P-08 remains structural validation only. D-023 remains controlling: offline, loc
 
 ## Verification
 
-Final exact-head CI result will be recorded in `P23_TEST_RESULTS.md`. Merge requires separate explicit founder approval.
+GitHub Actions run #96 passed 171/171 on the initial implementation head; run #99 passed 171/171 on documentation-updated head `4f56f9b4c21fcf6a9333b60f3c8036d1691acb26`. A further final-head regression run is triggered by the final report/control updates. Merge requires separate explicit founder approval.
