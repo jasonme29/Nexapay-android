@@ -2,7 +2,7 @@
 
 **Document ID:** NXP-PROT-063 v0.1  
 **Date:** 19 December 2026  
-**Status:** IMPLEMENTED; INITIAL EXACT-HEAD CI PASSED; FINAL DOCUMENTATION-REFRESH CI PENDING  
+**Status:** IMPLEMENTED, VERIFIED AND MERGED  
 **Source:** P-38 / NXP-PROT-062 v0.1; P37-01 and P37-02 / NXP-PROT-061 v0.1.
 
 ## Implementation
@@ -25,7 +25,7 @@
 Executable changes are limited to allocation_validation.py, allocation_engine.py and test_allocation.py. No models, settlement validator, dependencies, workflows, APIs, UI, persistence, network or other product-system files changed.
 
 ## Verification
-GitHub Actions run #178 (`50494070147`) passed on exact code PR head `6ce07e9a71a4cf56980cd3053d5a35cc5dafdc21`: **206 tests, 0 failures, 0 errors**, Ubuntu / CPython 3.12.16. All 11 new P-39 adversarial tests passed. Second-pass diff review confirms exactly eight changed files: three authorized executable files and five directly related documentation/project-control files. No other executable paths changed. A final documentation-only refresh will receive exact-head CI before merge.
+Exact final PR-head run #180 (`50494157939`) passed on `c135656b83921f8f7c3608d57d3f8e9c6dd66cd1`: **206 tests, 0 failures, 0 errors**, Ubuntu / CPython 3.12.16. Post-merge run #181 (`50494214132`) passed **206/206** on merge commit `0999fca2527af9622a1c27e9a878b9b70339fbdb`. All 11 P-39 adversarial tests passed. Second-pass review confirms exactly eight changed files: three authorized executable files and five directly related documentation/project-control files; no other executable paths changed.
 
 ## Boundary
 D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs. No real data, external integrations, payment initiation, custody, settlement, funds movement, pilot or production.
