@@ -1,0 +1,12 @@
+/vendor
+/.env
+/.env.*
+!/ .env.example
+.phpunit.result.cache
+.phpunit.cache
+/storage/*.key
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+/bootstrap/cache/*.php
