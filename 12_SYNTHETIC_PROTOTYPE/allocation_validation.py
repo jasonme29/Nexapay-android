@@ -75,6 +75,15 @@ def validate_snapshot(snapshot: AllocationSnapshot) -> SnapshotValidation:
     allocations = valid_by_label["allocation"]
     evidence_records = valid_by_label["evidence_record"]
 
+    # A source-scoped reference must identify one record, never an arbitrary first match.
+    evidence_reference_counts = Counter(
+        (item.source_namespace, item.evidence_reference) for item in evidence_records
+    )
+    for (namespace, reference), count in sorted(evidence_reference_counts.items()):
+        if count > 1:
+            add("error", "ALLOC-044", reference,
+                "Synthetic evidence reference is duplicated within its source namespace.")
+
     # Historical idempotency keys are globally unique within this snapshot.
     key_counts = Counter(item.idempotency_key for item in allocations)
     for key, count in sorted(key_counts.items()):
