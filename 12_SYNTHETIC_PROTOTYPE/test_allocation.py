@@ -816,6 +816,11 @@ class P28AdversarialRequestRuntimeTests(unittest.TestCase):
         def __getattribute__(self, name):
             raise AssertionError("hostile assertion attribute access executed")
 
+    class DescriptorRequest(AllocationRequest):
+        @property
+        def obligation_id(self):
+            raise AssertionError("hostile property descriptor executed")
+
     def _hostile_request(self):
         value = object.__new__(self.HostileRequest)
         object.__setattr__(value, "obligation_id", "PAY-1")
@@ -865,6 +870,10 @@ class P28AdversarialRequestRuntimeTests(unittest.TestCase):
         req = request()
         object.__setattr__(req, "evidence_assertion", self._hostile_assertion())
         self._assert_alloc047(req)
+
+    def test_overriding_property_descriptor_is_rejected_before_access(self):
+        value = object.__new__(self.DescriptorRequest)
+        self._assert_alloc047(value)
 
     def test_hostile_string_subclasses_are_rejected_without_custom_equality_or_hash(self):
         fields = (
