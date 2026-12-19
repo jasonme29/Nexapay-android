@@ -126,6 +126,27 @@ High before any pilot: rate limiting, export controls, monitoring/alerting, depe
 
 Owner roles to assign: product owner, security lead, engineering lead, privacy/legal counsel, operations incident commander and independent reviewer. No individual assignment is assumed.
 
+### 10.1 Threat risk assessment and control-evidence register
+
+The STRIDE threat IDs below are not yet risk-rated. Do not infer likelihood, impact or residual risk from their ordering or from the words “Critical” and “High” in the pilot-gate summary. The accountable owner, ratings and risk acceptance remain TBD until assigned and reviewed.
+
+| Threat ID | Accountable owner role | Inherent likelihood | Inherent impact | Control status | Residual risk | Risk decision |
+|---|---|---|---|---|---|---|
+| T-001 | TBD | TBD | TBD | Proposed only; not implemented or verified | TBD | Open |
+| T-002 | TBD | TBD | TBD | Proposed only; not implemented or verified | TBD | Open |
+| T-003 | TBD | TBD | TBD | Proposed only; not implemented or verified | TBD | Open |
+| T-004 | TBD | TBD | TBD | Proposed only; not implemented or verified | TBD | Open |
+| T-005 | TBD | TBD | TBD | Proposed only; not implemented or verified | TBD | Open |
+| T-006 | TBD | TBD | TBD | Proposed only; not implemented or verified | TBD | Open |
+| T-007 | TBD | TBD | TBD | Proposed only; not implemented or verified | TBD | Open |
+| T-008 | TBD | TBD | TBD | Proposed only; not implemented or verified | TBD | Open |
+| T-009 | TBD | TBD | TBD | Proposed only; not implemented or verified | TBD | Open |
+| T-010 | TBD | TBD | TBD | Proposed only; not implemented or verified | TBD | Open |
+| T-011 | TBD | TBD | TBD | Proposed only; not implemented or verified | TBD | Open |
+| T-012 | TBD | TBD | TBD | Proposed only; not implemented or verified | TBD | Open |
+
+Control states must use these meanings: **proposed** = design intent only; **implemented/unverified** = implementation exists but effectiveness has not been evidenced; **verified** = dated test/evidence reference, scope, result and reviewer are recorded. Risk acceptance requires the authorized owner and a documented rationale; no risk is accepted by this draft. Assigning an owner role does not itself establish control effectiveness.
+
 ## 11. Review and acceptance
 
 This threat model is accepted only when:
