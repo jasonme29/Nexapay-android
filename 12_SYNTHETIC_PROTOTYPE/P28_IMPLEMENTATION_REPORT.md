@@ -3,7 +3,7 @@
 **Document ID:** NXP-PROT-046 v0.1  
 **Date:** 19 December 2026  
 **Authorization:** Founder approval of NXP-PROT-045 v0.1; recorded as D-045  
-**Status:** IMPLEMENTED ON PULL REQUEST BRANCH; EXACT-HEAD VERIFICATION PENDING
+**Status:** IMPLEMENTED AND VERIFIED ON EXACT PULL-REQUEST HEAD; MERGE PENDING
 
 ## Scope delivered
 
@@ -18,8 +18,10 @@ Unsupported runtime types map to deterministic `ALLOC-047`; malformed ordinary b
 
 ## Verification status
 
-- Focused adversarial tests and full suite: pending exact-head GitHub Actions.
-- Second-pass source/diff review: pending final PR snapshot.
+- Exact PR head: `27eb819dd146f113a9b2da5d7550b8523937e29c`.
+- GitHub Actions run #130 (`50472927532`), job `155737428050`: **182 passed, 0 failed, 0 errors**; Ubuntu / CPython 3.12.16.
+- A prior exact-head run #129 (`50472872110`) passed 182/182 before a final deterministic-repeat assertion was added; run #130 covers the final head.
+- Second-pass diff review: exactly three executable files changed, matching D-045; the only other changes are the decision log, project status and this report. No dependencies, workflows or unrelated files changed.
 - Merge: not authorized by this implementation approval; separate founder approval remains required.
 
 ## Exclusions and boundary
