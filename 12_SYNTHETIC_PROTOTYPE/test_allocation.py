@@ -989,13 +989,6 @@ class P32AdversarialProposalMetadataTests(unittest.TestCase):
             type(self).calls += 1
             raise AssertionError("hostile string hashing executed")
 
-    class HostileClassValue:
-        calls = 0
-        @property
-        def __class__(self):
-            type(self).calls += 1
-            raise AssertionError("hostile __class__ property executed")
-
     class TupleSubclass(tuple):
         pass
 
@@ -1308,8 +1301,6 @@ class P39AdversarialSnapshotRuntimeTests(unittest.TestCase):
         self.assertEqual(result.outcome, "rejected")
         self.assertIs(type(result.snapshot), AllocationSnapshot)
         self.assertEqual(self.HostileSnapshot.reads, 0)
-
-
 
 
 class P49AllocationConstructorRuntimeTests(unittest.TestCase):
