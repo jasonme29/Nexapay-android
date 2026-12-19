@@ -179,3 +179,11 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - P21-04 resolved in P-23: redundant `Iterable` imports are absent from the settlement validator.
 - P21-01 and P21-02 were addressed in P-22 and P-23.
 - Documentation-only review; no executable files or tests changed. D-023 remains controlling.
+
+
+## P-25 — allocation request runtime integrity review
+
+- Artifact: `P25_ALLOCATION_REQUEST_RUNTIME_INTEGRITY_REVIEW.md` (NXP-PROT-040 v0.1).
+- Finding P25-01 (medium): corrupted expected-class `AllocationRequest` fields are not revalidated before fingerprinting and proposal/acceptance logic; malformed requests may escape as exceptions.
+- P-26 proposal: `P26_ALLOCATION_REQUEST_HARDENING_PROPOSAL.md` (NXP-PROT-041 v0.1), proposing defensive request/assertion validation and controlled `ALLOC-046` findings.
+- Documentation-only review; no executable code or tests changed. Implementation awaits founder decision. D-023 remains controlling.
