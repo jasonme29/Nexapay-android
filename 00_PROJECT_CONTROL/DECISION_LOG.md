@@ -622,3 +622,14 @@
 - **P-45:** NXP-PROT-071 v0.1 completed. Allocation snapshot validation and settlement validation compose as intended: validated records are handed off in built-in lists accepted by the settlement validator; ALLOC-025 mapping and the P-23 10,000-element outer cap remain compatible. No integration finding.
 - **P-46:** NXP-PROT-072 v0.1 completed, documentation-only review of correction lineage, replay, idempotency, history validation, fingerprint recomputation and post-acceptance invariants. No new finding. Existing three-generation correction and exact replay tests support the reviewed invariants.
 - **Boundary:** D-023 remains controlling; D-054 standing execution delegation applies.
+
+
+## D-069 — P-47 model-constructor runtime-boundary findings and P-48 corrective scope
+
+- **Date:** 19 December 2026
+- **Review:** P-47 / NXP-PROT-073 v0.1, documentation-only review of settlement/allocation model constructors and tests.
+- **Findings:** P47-01 — MEDIUM, string/integer subclasses may invoke overridden behavior during construction; P47-02 — MEDIUM, tuple/list subclasses may execute iteration during normalization; P47-03 — MEDIUM, nested `isinstance` and decision-reason set membership may invoke hostile class/hash/equality behavior.
+- **Proposal:** P-48 / NXP-PROT-074 v0.1 limits executable changes to `settlement_models.py`, `allocation_models.py`, `test_settlement.py` and `test_allocation.py`.
+- **Required behavior:** Exact built-in scalar checks before methods/comparisons; exact built-in containers before iteration; exact EvidenceAssertion type; exact built-in string or supported exact enum decision reason. Preserve documented valid built-in inputs, list normalization, currency normalization and enum compatibility.
+- **Execution:** D-054 applies through implementation, verification, review and verified merge without further routine approval.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs.
