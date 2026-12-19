@@ -2,7 +2,7 @@ import unittest
 from dataclasses import replace
 
 from allocation_models import (
-    AllocationDecisionReason, AllocationEntry, AllocationProposal, AllocationRequest, AllocationSnapshot, EvidenceAssertion, LineEligibility, PaymentObligation,
+    AllocationDecisionReason, AllocationEntry, AllocationFinding, AllocationProposal, AllocationRequest, AllocationSnapshot, EvidenceAssertion, LineEligibility, PaymentObligation,
     SyntheticEvidenceRecord,
 )
 from allocation_engine import accept_allocation, propose_allocation, snapshot_fingerprint, _payload_fingerprint
@@ -1075,9 +1075,9 @@ class P32AdversarialProposalMetadataTests(unittest.TestCase):
         self.assertIs(result.snapshot, snapshot)
 
         snapshot, stale = self._proposal()
-        changed_obligation = replace(snapshot.obligations[0], explicit_reference="SYNTH-PAY-CHANGED")
-        changed = replace(snapshot, obligations=(changed_obligation,))
-        stale_result = accept_allocation(changed, stale)
+        accepted = accept_allocation(snapshot, propose_allocation(snapshot, request()))
+        self.assertEqual(accepted.outcome, "accepted")
+        stale_result = accept_allocation(accepted.snapshot, stale)
         self.assertEqual(stale_result.outcome, "review_required")
         self.assertEqual(tuple(f.code for f in stale_result.findings), ("ALLOC-013",))
 
