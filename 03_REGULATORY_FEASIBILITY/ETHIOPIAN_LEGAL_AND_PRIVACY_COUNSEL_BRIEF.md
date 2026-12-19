@@ -3,21 +3,23 @@
 **Document ID:** NXP-LGL-001  
 **Version:** 0.1  
 **Date:** 18 December 2026  
-**Status:** DRAFT FOR QUALIFIED ETHIOPIAN COUNSEL — NOT A LEGAL OPINION  
+**Status:** UPDATED AFTER P-58 SOURCE REFRESH — DRAFT FOR QUALIFIED ETHIOPIAN COUNSEL; NOT A LEGAL OPINION  
 **Related:** NXP-REV-001; NXP-CLP-001; D-020; D-021  
-**Authorization:** Desk research and preparation of counsel questions only. No implementation, prototype, real-data processing, provider integration or production is authorized.
+**Authorization:** Desk research and counsel-question preparation only. The bounded offline synthetic P-11 prototype was separately approved under D-027 and completed. No real-data processing, live provider integration, payment initiation, custody, settlement execution, pilot or production is authorized.
 
 ## 1. Purpose and requested engagement
 
 This brief defines a narrow legal review engagement for the proposed NEXAPAY first product wedge: a merchant-facing software tool that records expected sales, accepts merchant-supplied transaction/settlement exports, compares records, identifies discrepancies and produces reconciliation reports.
 
-The founder needs a written, reasoned Ethiopian legal/privacy assessment before deciding whether any prototype or later pilot is permissible. This document is a question brief, not a conclusion about NEXAPAY's legal status.
+The bounded synthetic P-11 prototype is already authorized and completed under D-027. The founder needs a written, reasoned Ethiopian legal/privacy assessment before any real-data pilot, provider integration, regulated activity or production decision. This document is a question brief, not a conclusion about NEXAPAY's legal status.
 
 **Requested deliverable:** a dated written memorandum from qualified Ethiopian counsel, identifying applicable laws and current amendments, legal classification of each proposed activity, conditions and approvals, data-protection obligations, unresolved facts, and a clear go / conditional-go / no-go recommendation for the exact workflow described below.
 
 Counsel should independently verify the current consolidated legal position as of the date of the opinion. The links below are starting points, not an exhaustive legal register.
 
 ## 2. Proposed first-wedge workflow for classification
+
+The following is a proposed future real-data workflow for legal classification; it is not currently authorized for operation. The separately approved synthetic prototype does not ingest real merchant or provider data.
 
 The current product hypothesis is deliberately narrow:
 
@@ -87,11 +89,11 @@ Counsel should address:
 The Personal Data Protection Proclamation contains distinct provisions addressing cross-border transfer and data sovereignty. Counsel must interpret their interaction for the actual technical architecture.
 
 Please specifically analyze:
-1. Article 20 conditions for transfer to a third-party jurisdiction.
-2. Article 21 safeguards and the Authority's power to request evidence or restrict a transfer.
-3. Article 22(1) local storage of personal data collected or obtained locally.
-4. Article 22(2) categories of critical personal data that may be designated for local-only processing.
-5. Article 22(3) prior approval for cross-border transfer of sensitive personal data.
+1. Articles 18–20: the principle and statutory conditions governing transfer to a third-party jurisdiction; counsel must verify the current text and exact sub-article requirements.
+2. Article 21: safeguards prior to cross-border transfer and the Authority's power to request evidence or restrict a transfer.
+3. Article 22(1): local storage of personal data collected or obtained locally.
+4. Article 22(2): categories of critical personal data that may be designated for local-only processing.
+5. Article 22(3): prior approval for cross-border transfer of sensitive personal data.
 6. Whether storage, replication, backups, logs, telemetry, error monitoring, analytics, customer support, email delivery, remote administrator access or AI services constitute storage, processing or transfer for these purposes.
 7. Whether a foreign cloud control plane, foreign support engineer, overseas subprocessor or foreign key-management service changes the legal analysis even when the primary database is in Ethiopia.
 8. Whether any applicable regulations, directives, Authority decisions or implementation guidance clarify the technical meaning of local storage, processing and transfer.
@@ -212,8 +214,20 @@ No legal opinion has been obtained. No regulatory classification is confirmed. N
 Until a written review is received and assessed:
 - Do not process real merchant or customer transaction records.
 - Do not connect to provider APIs or bank/wallet accounts.
-- Do not initiate, route or execute payments.
+- Do not initiate, route or execute payments, or hold/custody funds.
 - Do not claim that NEXAPAY is licensed, approved, exempt or compliant.
-- Do not start backend implementation or a prototype without a separate founder authorization.
+- Do not expand the synthetic prototype into a production backend, persistence, network, live integration or any excluded financial functionality.
 
-**Next action:** identify and engage qualified Ethiopian counsel with demonstrable technology, privacy and financial-services regulatory experience. Ask for a fixed written scope and deliverable against this brief before sharing further materials.
+**Next action:** obtain a fixed-scope written proposal from qualified Ethiopian counsel. No firm has been contacted or retained, no fee has been approved, and no engagement or payment is authorized by this brief.
+
+
+## P-58 source update — 19 December 2026
+
+The following official-source observations must be incorporated into counsel's analysis:
+
+1. **PDP Proclamation No. 1321/2024:** the Ministry of Justice law listing identifies the proclamation as in force. The Federal Negarit Gazette text includes Articles 18–20 on data transfer, Article 21 on safeguards before cross-border transfer, and Article 22 on data sovereignty. Article 22(1) states that locally collected or obtained personal data must be stored on a server/data centre in Ethiopia; Article 22(3) requires prior Authority approval for cross-border transfer of sensitive personal data. Counsel must interpret scope, definitions, exceptions and actual technical flows.
+2. **NBE live PII/PSO register:** as accessed 19 December 2026, the register displayed 6 PIIs and 21 PSOs, including commercialized, pilot-phase and revoked entries. FinPay and AdmasPay appear under the PSO heading while their displayed license numbers use the `NPS-PII` prefix; clarify the apparent category discrepancy with NBE rather than infer classification.
+3. **EthioPay / interoperability:** EthSwitch reports completion of P2P migration to EthioPay IPS and 387 million interoperable transactions worth ETB 1.26 trillion in FY 2025/26. Counsel should distinguish NEXAPAY's proposed read-only merchant recordkeeping/reconciliation from participation in payment rails, payment initiation, merchant acquiring, switching, settlement and regulated outsourcing.
+4. **NDPS formal status:** NBE's current BRIDGE 2030 page labels the 2026–2030 strategy as a draft, while ENA reported its launch in December 2025. Counsel should identify the operative legal/policy instruments rather than assume the launch announcement is the final instrument.
+
+These are source observations, not legal conclusions. Source IDs SRC-011–SRC-017 are in the project source register. The counsel engagement should require counsel to verify current consolidated law, amendments, Authority decisions and regulator interpretations as of the opinion date.
