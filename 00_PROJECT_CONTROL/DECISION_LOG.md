@@ -442,3 +442,15 @@
 - **Disposition:** P-31 is documentation-only; no executable code or tests changed.
 - **Next:** Prepare a narrow P-32 implementation proposal for P31-01 only. Implementation requires separate explicit founder approval.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs.
+
+
+## D-052 — P-32 allocation proposal metadata runtime contract proposal
+
+- **Date:** 19 December 2026
+- **Classification:** PROPOSAL ONLY; NOT IMPLEMENTED.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P32_ALLOCATION_PROPOSAL_METADATA_RUNTIME_CONTRACT_PROPOSAL.md` (NXP-PROT-053 v0.1).
+- **Source:** P31-01, documented in NXP-PROT-052 v0.1.
+- **Proposed executable files:** `12_SYNTHETIC_PROTOTYPE/allocation_engine.py` and `12_SYNTHETIC_PROTOTYPE/test_allocation.py` only.
+- **Required contract:** Exact runtime validation of every `AllocationProposal` field and nested `AllocationFinding` fields before comparisons or other behavior-sensitive operations; deterministic `ALLOC-035` rejection for malformed proposal metadata; exact original snapshot identity preserved; no hostile methods invoked.
+- **Approval boundary:** No implementation until explicit founder approval of NXP-PROT-053 v0.1. A later implementation PR requires separate explicit merge authorization.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs; no real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
