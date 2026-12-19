@@ -526,3 +526,14 @@
 - **Next:** P-38 proposal limited to `allocation_validation.py`, `allocation_engine.py` and `test_allocation.py`, preserving existing finding codes, enum compatibility, snapshot invariants and proposal semantics.
 - **Execution:** D-054 standing founder delegation authorizes implementation, verification and merge of the bounded correction without repeated approvals.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
+
+
+## D-060 — P-38 snapshot runtime contract corrective scope
+
+- **Date:** 19 December 2026
+- **Sources:** P37-01 and P37-02, documented in NXP-PROT-061 v0.1.
+- **Scope:** P-38 / NXP-PROT-062 v0.1 authorizes a narrow correction limited to `allocation_validation.py`, `allocation_engine.py` and `test_allocation.py`.
+- **Required controls:** Exact AllocationSnapshot and record model types; exact built-in tuple and text contracts; exact nested EvidenceAssertion; safe request dispatch in `propose_allocation`; safe snapshot fallback in `accept_allocation`.
+- **Compatibility:** Preserve stable ALLOC-030/020/045, ALLOC-046/047, AllocationDecisionReason enum compatibility, settlement bounds, all allocation semantics and all 12 systems / 136 feature IDs.
+- **Execution:** D-054 standing delegation applies; implement, verify and merge without another routine approval.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No real data, external integrations, persistence, APIs, network, payment initiation, custody, settlement, funds movement, pilot or production.
