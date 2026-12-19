@@ -1,9 +1,9 @@
 <?php
 
-namespace App\\Domain\\Ledger;
+namespace App\Domain\Ledger;
 
-use Illuminate\\Support\\Facades\\DB;
-use Illuminate\\Support\\Str;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use InvalidArgumentException;
 use RuntimeException;
 
