@@ -45,7 +45,7 @@ The public request fingerprint helper now rejects malformed requests with a cont
 
 Added adversarial tests for malformed numeric fields, every required request and nested assertion text field (empty, whitespace, null, list and mapping), malformed currencies, invalid optional supersession IDs, unsupported decision reason and assertion basis, wrong nested assertion type, malformed version, deterministic proposal findings, acceptance fail-closed behavior, original snapshot identity preservation, direct fingerprint rejection and canonical valid fingerprints.
 
-The complete repository synthetic prototype suite passed **177/177** on GitHub Actions run #116 (run ID `50469080143`), Ubuntu / CPython 3.12.16, against the final PR head `ebba7cae4b71abe0af72e033a918c7a1cf58bfdf`.
+The complete repository synthetic prototype suite passed **177/177** on GitHub Actions run #116 (run ID `50469080143`), Ubuntu / CPython 3.12.16, against implementation source commit `ebba7cae4b71abe0af72e033a918c7a1cf58bfdf`.
 
 ## 4. Scope review
 
@@ -68,4 +68,4 @@ Other changes are directly related project-control and documentation updates. No
 
 ## 6. Review and merge
 
-The PR diff was reviewed against D-040. The three executable files match the authorized scope. The full suite passed on the final PR head. PR #22 is ready for the separate merge decision; it has not been merged.
+The PR diff was reviewed against D-040. The three executable files match the authorized scope. The full suite passed on the implementation source commit. Subsequent commits in this PR add only documentation and project-control records; final PR-head verification is pending. PR #22 has not been merged.
