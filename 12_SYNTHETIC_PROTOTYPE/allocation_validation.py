@@ -65,12 +65,12 @@ def _request_currency(value: object) -> bool:
 def request_runtime_issue(request: object) -> str | None:
     """Classify unsupported runtime types without invoking subclass behavior."""
     if type(request) is not AllocationRequest:
-        return "ALLOC-047" if isinstance(request, AllocationRequest) else "ALLOC-046"
+        return "ALLOC-047" if issubclass(type(request), AllocationRequest) else "ALLOC-046"
 
     # Exact model type is established before reading any request field.
     assertion = request.evidence_assertion
     if type(assertion) is not EvidenceAssertion:
-        return "ALLOC-047" if isinstance(assertion, EvidenceAssertion) else "ALLOC-046"
+        return "ALLOC-047" if issubclass(type(assertion), EvidenceAssertion) else "ALLOC-046"
 
     request_text_fields = (
         request.obligation_id, request.source_namespace, request.batch_id,
@@ -84,11 +84,11 @@ def request_runtime_issue(request: object) -> str | None:
         assertion.source_namespace, assertion.currency,
         assertion.evidence_reference, assertion.assertion_basis,
     )
-    if any(isinstance(value, str) and type(value) is not str
+    if any(type(value) is not str and issubclass(type(value), str)
            for value in request_text_fields + assertion_text_fields):
         return "ALLOC-047"
     reason = request.decision_reason
-    if isinstance(reason, str) and type(reason) is not str and type(reason) is not AllocationDecisionReason:
+    if type(reason) is not AllocationDecisionReason and issubclass(type(reason), str) and type(reason) is not str:
         return "ALLOC-047"
     return None
 
