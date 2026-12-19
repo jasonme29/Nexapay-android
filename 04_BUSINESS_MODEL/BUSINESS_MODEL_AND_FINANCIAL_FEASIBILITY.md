@@ -30,7 +30,7 @@ Exclude wallets, stored value, payment initiation/routing, acquiring, custody, e
 ## 4. Customer and value hypothesis
 Target businesses with cash plus at least two digital payment channels and recurring close-out work. Proposed value: reduce manual collation, expose mismatches, preserve review history and provide a consistent daily report without replacing existing provider accounts or POS tools. Do not claim quantified time savings or loss reduction without evidence.
 
-## 5. Pricing architecture — no prices asserted
+## 5. Pricing architecture — no NEXAPAY prices asserted
 | Tier | Intended customer | Possible pricing meter |
 |---|---|---|
 | Starter | Single-location small merchant | Locations, users, monthly import rows |
@@ -38,7 +38,25 @@ Target businesses with cash plus at least two digital payment channels and recur
 | Multi-location | Chain or operator | Branches, consolidated reporting, permissions |
 | Enterprise | Larger operator/accounting partner | Deployment, support and integration scope |
 
-Do not invent ETB prices. Compare against provider dashboards, POS/accounting products, spreadsheets and bookkeeping costs. Price testing or paid usage is needed to establish willingness to pay.
+Do not invent ETB prices for NEXAPAY. Compare against provider dashboards, POS/accounting products, spreadsheets and bookkeeping costs. Price testing or paid usage is needed to establish willingness to pay.
+
+### 5.1 Public competitor price references (19 December 2026)
+
+| Product | Public plan | Published price | Simple monthly equivalent | Evidence / limitation |
+|---|---|---:|---:|---|
+| Ethiopos | Basic | ETB 13,500/year | ETB 1,125/month | Provider-published page; plan includes one branch/three users and core POS/sales/stock. |
+| Ethiopos | Standard | ETB 18,500/year | About ETB 1,542/month | Provider-published page; broader multi-branch/user and purchasing features. |
+| Ethiopos | Premium | ETB 33,500/year | About ETB 2,792/month | Provider-published page; higher branch/user limits and advanced reports/exports. |
+| Suke | Abol | ETB 399/month | ETB 399/month | Provider-published page; entry shop operations plan. |
+| Suke | Tona | ETB 599/month | ETB 599/month | Provider-published page; adds reports/exports and staff features. |
+| Suke | Bereka | ETB 960/month | ETB 960/month | Provider-published page; adds broader accounting, branch and payroll features. |
+| JijigaPOS | Shop Starter | ETB 1,500/month | ETB 1,500/month | Provider-published page; shop/retail plan. |
+| JijigaPOS | Basic | ETB 2,900/month | ETB 2,900/month | Provider-published page; plan scope includes POS/inventory and tax reporting. |
+| JijigaPOS | Pro | ETB 7,900/month | ETB 7,900/month | Provider-published page; multi-branch and advanced restaurant/operations features. |
+
+These are dated public display prices, not quotes or independently verified paid rates. Annual-to-monthly equivalents are arithmetic only and do not imply monthly billing. VAT, promotions, discounts, plan limits, regional eligibility and later price changes may affect the actual cost. The products are not functionally equivalent to a hypothetical reconciliation-only service. Sources: SRC-024–SRC-026.
+
+**Pricing decision:** NEXAPAY's price remains TBD. Do not infer willingness to pay or a target price from competitor list prices.
 
 ## 6. Cost structure
 Fixed/semi-fixed costs: engineering and maintenance, legal advice, security review, accounting/company administration, support, baseline hosting/monitoring/backups and sales. Variable costs: incremental hosting/storage/processing, support time, subscription collection fees, approved third-party services and onboarding.
@@ -112,3 +130,8 @@ Unknown values are intentionally marked TBD. Do not present this as a validated 
 ## P-61 authorization clarification — 19 December 2026
 
 D-027's approved P-11 work is a bounded synthetic allocation-engine component and its tests. It is not the merchant-facing reconciliation product prototype described in this business-model document. This document still does not authorize building the merchant-facing prototype, implementing the PRD, processing real data or connecting to providers. A separate owner scope decision is required for the merchant-facing prototype after documentary feasibility and the PRD review gates are satisfied.
+
+
+## P-75 price benchmark addendum — 19 December 2026
+
+P-73's public price scan has been incorporated into Section 5. It supplies reference points only for broad POS/business software. No NEXAPAY price, tier, revenue forecast, customer conversion, CAC or churn assumption is approved or inferred. The merchant reconciliation problem remains unvalidated under D-013, and the merchant-facing prototype remains separately unapproved.
