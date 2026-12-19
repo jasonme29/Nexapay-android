@@ -28,4 +28,4 @@ P-08 remains structural validation only. D-023 remains controlling: offline, loc
 
 ## Verification
 
-GitHub Actions run #96 passed 171/171 on the initial implementation head; run #99 passed 171/171 on documentation-updated head `4f56f9b4c21fcf6a9333b60f3c8036d1691acb26`. A further final-head regression run is triggered by the final report/control updates. Merge requires separate explicit founder approval.
+GitHub Actions run #96 passed 171/171 on the initial implementation head; run #99 passed 171/171 on documentation-updated head `4f56f9b4c21fcf6a9333b60f3c8036d1691acb26`. Final report/control-head regression run #102 (`50467590198`) also passed 171/171 on `b35987799605e64844c9e7d7dc900a621ae1a768`. Merge requires separate explicit founder approval.
