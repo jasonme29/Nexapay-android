@@ -13,8 +13,9 @@
 | EthSwitch | NBE lists as National Switch Operator; World Bank profile describes national switch infrastructure. | National interoperability / instant payment infrastructure. | Access model for fintechs, participant sponsorship, scheme rules, API availability and certification. |
 | Premier Switch Solution | NBE lists as switch operator. | Payment switching ecosystem. | Current service scope, licensing boundaries and NEXAPAY eligibility. |
 | ArifPay | NBE lists as POS & payment gateway operator. | Merchant payment acceptance and gateway integration lead. | Exact services, license scope, API docs, sandbox, payout and settlement. |
+| Chapa | NBE lists as a commercialized PSO; public developer docs describe transaction initialization, direct charges and split payments. | Merchant payment-acceptance provider; potentially relevant as a source system only if merchant exports/read-only access are available. | Exact merchant statement/export fields, read-only access, third-party authorization, pricing terms, settlement evidence, refunds/reversals and onboarding. Public payment APIs do not prove read-only reconciliation access. |
 | StarPay | NBE lists as payment gateway operator. | Merchant gateway lead. | Exact services, APIs, partner onboarding, pricing and settlement. |
-| AddisPay | Public developer portal advertises APIs, SDKs, hosted checkout and webhooks. | Potential checkout integration lead. | Legal entity/license, NBE register status, supported rails, contract, sandbox, security and settlement. |
+| AddisPay | Public API v2 reference lists order creation, payment initiation, customer withdrawal, refund, reversal, order/receipt details and payment-status checks. | Merchant payment-acceptance provider; possible source system only if read-only transaction/settlement exports and merchant authorization are confirmed. | Legal entity/license, merchant statement/export fields, third-party read-only access, source freshness, contract, sandbox, security and settlement. Payment endpoints are not proof of a reconciliation-data API. |
 | AfroPay | Public website advertises collection, payouts, merchant tools and developer APIs; site states it is NBE licensed. | Potential merchant and payout integration lead. | Confirm exact legal entity and NBE license record; verify every advertised flow, API, sandbox and partner eligibility. |
 | PayNow | Public website advertises a unified payment API and claims NBE licensing. | Potential checkout integration lead. | Confirm legal entity/license/category in NBE primary register; validate payment methods, fees, settlement, API and service reliability. |
 
@@ -79,3 +80,11 @@ The following is a research order, not a partner endorsement or contact authoriz
 6. **PayNow:** not located by name in the NBE live register snapshot dated 19 Dec 2026. Verify exact legal entity and regulatory category before relying on public claims; absence from this page is not a finding of unlicensed activity.
 
 No provider has been contacted. The tracker records only regulator-page status and all entries remain `Not contacted`. Do not send outreach, share data or request credentials until the founder authorizes external contact and legal/privacy controls are confirmed.
+
+
+## P-72 public API and pricing evidence refresh — 19 December 2026
+
+- AddisPay's public API reference was checked. It exposes payment-oriented operations and transaction details/status endpoints. No endpoint was called and no credentials were used.
+- Chapa's public developer documentation was checked for transaction initialization/direct charge/split-payment flows. Its pricing page displays 2% domestic and 1% international per successful transaction, subject to change and special-volume terms. This is not a NEXAPAY data-access price or quote.
+- EthSwitch's 23 October 2026 CBE discussion and ENA's 11 December 2026 report support that the Interoperable Merchant Portal is an initiative being discussed/rolled out. Current operational availability and third-party access remain unknown.
+- Source IDs SRC-018–SRC-021 are in SOURCE_REGISTER.md. No provider contact, sandbox use, API call or data exchange occurred.
