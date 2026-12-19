@@ -614,3 +614,11 @@
 - **Classification:** Internal documentation-only review; no executable changes authorized or required by this review.
 - **Execution:** D-054 standing delegation applies; continue without repeated routine approvals.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
+
+
+## D-068 — P-45 integration review closure and P-46 correction/replay review
+
+- **Date:** 19 December 2026
+- **P-45:** NXP-PROT-071 v0.1 completed. Allocation snapshot validation and settlement validation compose as intended: validated records are handed off in built-in lists accepted by the settlement validator; ALLOC-025 mapping and the P-23 10,000-element outer cap remain compatible. No integration finding.
+- **P-46:** NXP-PROT-072 v0.1 completed, documentation-only review of correction lineage, replay, idempotency, history validation, fingerprint recomputation and post-acceptance invariants. No new finding. Existing three-generation correction and exact replay tests support the reviewed invariants.
+- **Boundary:** D-023 remains controlling; D-054 standing execution delegation applies.
