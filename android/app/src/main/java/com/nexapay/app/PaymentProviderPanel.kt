@@ -26,6 +26,8 @@ internal fun PaymentProviderPanel(
     var email by remember { mutableStateOf(profile.email) }
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
+    var lastPaymentId by remember { mutableStateOf<String?>(null) }
+    var lastPaymentStatus by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val chapaReady = providers.firstOrNull { it.code == "chapa" }?.let { it.enabled && it.mode == "test" } == true
 
@@ -94,6 +96,24 @@ internal fun PaymentProviderPanel(
         Text(message!!, color = MaterialTheme.colorScheme.error, fontSize = 11.sp)
     }
     Spacer(Modifier.height(10.dp))
+    if (lastPaymentId != null) {
+        Spacer(Modifier.height(12.dp))
+        Text("Payment status: " + (lastPaymentStatus ?: "unknown"), color = Color(0xFF173B63), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+        OutlinedButton(
+            onClick = {
+                scope.launch {
+                    try {
+                        val latest = api.paymentStatus(token, lastPaymentId!!)
+                        lastPaymentStatus = latest.status
+                        message = "Payment status refreshed."
+                    } catch (e: Exception) {
+                        message = e.message ?: "Unable to refresh payment status."
+                    }
+                }
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) { Text("Refresh payment status") }
+    }
     Button(
         onClick = {
             val minor = try { amount.toBigDecimal().movePointRight(2).longValueExact() } catch (_: Exception) { null }
@@ -105,6 +125,8 @@ internal fun PaymentProviderPanel(
                 scope.launch {
                     try {
                         val checkout = api.createCheckout(token, minor, firstName, lastName, email)
+                        lastPaymentId = checkout.id
+                        lastPaymentStatus = checkout.status
                         if (checkout.checkoutUrl != null) onOpenCheckout(checkout.checkoutUrl)
                         else message = "Checkout created (${checkout.status}); waiting for provider checkout URL."
                     } catch (e: Exception) {
