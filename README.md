@@ -82,3 +82,8 @@ P-56 confirmed that the approved P-11 synthetic core had no outstanding coverage
 
 - **All 12 product systems and 136 feature IDs remain in scope.** NEXAPAY is the complete Financial Operating System vision; merchant reconciliation is only a proposed initial commercial wedge.
 - [P-78 — full scope and repository/governance reconciliation](00_PROJECT_CONTROL/P78_FULL_SCOPE_AND_GOVERNANCE_RECONCILIATION.md) records the permanent feature inventory and distinguishes merged code/CI evidence from project authorization and production readiness.
+
+
+## Founder authorization — D-093
+
+The founder has authorized full NEXAPAY application development across all 12 product systems and 136 feature IDs, including Android, backend/API, web/admin, persistence, financial-domain services, testing and deployment engineering. D-093 supersedes the earlier synthetic-only implementation restriction. Live payment execution, custody, production provider connections, customer financial-data processing and public production release remain subject to applicable legal/regulatory clearance, provider agreements and credentials, certifications and independent assurance. See [D-093](00_PROJECT_CONTROL/DECISION_LOG.md) and [project status](00_PROJECT_CONTROL/PROJECT_STATUS.md).
