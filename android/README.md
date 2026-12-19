@@ -1,6 +1,21 @@
-# NEXAPAY Android demo
+# NEXAPAY Android application
 
-Native Android app built with Kotlin and Jetpack Compose.
+Native Android application built with Kotlin and Jetpack Compose.
+
+## Authentication milestone
+- Organization registration and sign-in against the Laravel API.
+- Authenticated profile retrieval and session logout.
+- Bearer token persisted with Android encrypted shared preferences.
+- API errors from Laravel validation are surfaced in the UI.
+
+## API configuration
+The default debug API URL is `http://10.0.2.2:8000/api/v1/` for the Android emulator. For a physical device, set the Gradle property `NEXAPAY_API_BASE_URL` to the reachable API URL, for example `https://your-api-host/api/v1/`:
+
+```bash
+gradle -PNEXAPAY_API_BASE_URL=https://your-api-host/api/v1/ assembleDebug
+```
+
+Do not use an HTTP endpoint outside local development. Release builds do not enable cleartext traffic.
 
 ## Build
 Requires JDK 17 and Gradle 8.9.
@@ -13,9 +28,6 @@ gradle assembleDebug
 APK: `app/build/outputs/apk/debug/app-debug.apk`
 
 ## Current boundary
-Version 0.1.0 is an offline visual prototype. All displayed business names, transactions, dates and amounts are invented demo fixtures. It has no authentication, backend, persistence, bank/wallet/provider integration, payment initiation, custody or money movement. Do not use it for real financial operations.
+This milestone provides real API-backed authentication and profile/session management. It does not yet implement the complete financial product, payment execution, bank/wallet integrations, custody or movement of real money. Those modules will be implemented and verified separately; real-money features remain gated by legal, provider, security and operational approvals.
 
-The GitHub Actions workflow builds and uploads the debug APK as an artifact on relevant pushes, pull requests and manual runs.
-
-
-Build note: CI compilation exposed and corrected a Compose layout-scope issue in the quick-action row. The corrected source is on this branch; CI is being rerun against the updated pull request head before any APK is called installable.
+GitHub Actions builds the debug APK and uploads it as a workflow artifact.
