@@ -16,7 +16,7 @@
 - Command: `python -m unittest discover -s 12_SYNTHETIC_PROTOTYPE -p "test_*.py" -v`
 - Result: **171 tests passed, 0 failed**
 
-The run includes the P-23 boundary and adversarial tests. Documentation-updated exact-head run #99 (`50467532847`) also passed **171 tests, 0 failures** on commit `4f56f9b4c21fcf6a9333b60f3c8036d1691acb26`. The final report/control commit triggers one more full-suite regression run; its result is checked on the PR before merge.
+The run includes the P-23 boundary and adversarial tests. Documentation-updated exact-head run #99 (`50467532847`) also passed **171 tests, 0 failures** on commit `4f56f9b4c21fcf6a9333b60f3c8036d1691acb26`. Final report/control-head run #102 (`50467590198`) passed **171 tests, 0 failures** on commit `b35987799605e64844c9e7d7dc900a621ae1a768`.
 
 ## Added test coverage
 
