@@ -2,7 +2,7 @@
 
 **Document ID:** NXP-PROT-075 v0.1  
 **Date:** 19 December 2026  
-**Status:** IMPLEMENTED ON PR BRANCH — VERIFICATION PENDING  
+**Status:** IMPLEMENTED; INITIAL EXACT-HEAD CI PASSED; FINAL DOCUMENTATION-REFRESH CI PENDING  
 **Source:** P-48 / NXP-PROT-074 v0.1; P47-01/P47-02/P47-03 / NXP-PROT-073 v0.1.
 
 ## Implementation
@@ -23,7 +23,7 @@ Added coverage for hostile string and integer subclasses, hostile list/tuple ite
 Executable changes are limited to settlement_models.py, allocation_models.py, test_settlement.py and test_allocation.py. No validators, engines, dependencies, workflows, APIs, UI, persistence, network or other product-system files changed.
 
 ## Verification
-Focused settlement/allocation tests, full synthetic-prototype suite, exact final PR-head CI and second-pass diff review are pending. No passing claim is made until verified.
+GitHub Actions run #200 (`50496983798`) passed on exact code/test head `ca1bb486b935948ec276dbe39f9f4303a22d77fe`: **224 tests, 0 failures, 0 errors**, Ubuntu / CPython 3.12.16. The second-pass compare confirms exactly nine changed files: the four authorized executable files and five directly related documentation/project-control files. No validators, engines, dependencies, workflows or other executable paths changed. A documentation-only verification-record refresh remains to be checked on its final exact PR head.
 
 ## Boundary
 D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs. No real data, external integrations, payment initiation, custody, settlement, funds movement, pilot or production.
