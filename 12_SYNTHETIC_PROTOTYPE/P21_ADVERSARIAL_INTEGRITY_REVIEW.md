@@ -92,3 +92,14 @@ P21-02 should remain a separately scoped decision because choosing a finite inpu
 P-21 made no executable code, test, workflow, API, UI, persistence, network or provider changes. D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No real financial data, imports, databases, authentication, cloud, external evidence verification, provider integration, fees, accounting, payment initiation, custody, settlement, funds movement, pilot or production is authorized.
 
 The complete NEXAPAY baseline remains **12 product systems and 136 feature IDs**. This review neither removes nor redefines that scope.
+
+
+## 7. P-21 low-priority finding disposition — P-24
+
+P-24 (NXP-PROT-039 v0.1) reviewed the merged source after P-23:
+
+- **P21-03 — closed without code change:** `evidence_kind` remains non-empty descriptive metadata. Source inspection confirms no allocation decision logic branches on it. It remains non-authoritative; any future semantic branching requires a separate finite-vocabulary proposal and tests.
+- **P21-04 — resolved in P-23:** the obsolete duplicate `Iterable` imports are absent from the merged `settlement_validation.py`.
+- P21-01 was addressed by P-22 and P21-02 by P-23.
+
+See `P24_P21_FINDING_DISPOSITION.md`. This is an internal source review, not independent assurance. D-023 remains controlling.

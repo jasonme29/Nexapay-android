@@ -300,3 +300,15 @@
 - **Required verification:** Boundary and adversarial tests; full repository suite on exact final PR head; second-pass source/diff review confirming only the authorized executable files changed. Merge requires separate explicit founder approval.
 - **Boundaries:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No real data, imports, persistence, APIs, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, custody, settlement, funds movement, pilot or production. Preserve all 12 product systems and 136 feature IDs.
 - **Related artifact:** `12_SYNTHETIC_PROTOTYPE/P23_BOUNDED_SETTLEMENT_INPUT_CONTRACT_PROPOSAL.md` (NXP-PROT-036 v0.1).
+
+
+## D-038 — P-24 P-21 low-priority finding disposition
+
+- **Date:** 19 December 2026
+- **Classification:** DOCUMENTATION-ONLY SOURCE REVIEW.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P24_P21_FINDING_DISPOSITION.md` (NXP-PROT-039 v0.1).
+- **P21-03 disposition:** No code change. `evidence_kind` remains non-empty descriptive, non-authoritative metadata. Inspection confirms the engine does not branch on it or use it to determine trust, matching, amount or acceptance. A future semantic use requires a separately reviewed finite vocabulary and test proposal.
+- **P21-04 disposition:** Resolved incidentally in P-23; the redundant `Iterable` imports are absent from merged `settlement_validation.py`.
+- **P21-01/P21-02:** Addressed in P-22/P-23 respectively.
+- **Executable scope:** None. No runtime code, tests, workflows, dependencies or product behavior changed.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs.
