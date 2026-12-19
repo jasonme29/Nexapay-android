@@ -110,3 +110,6 @@ For every material update record version, date, editor/agent, artifacts, change,
 
 
 | P-72 public API and pricing evidence refresh | 19 Dec 2026 | AI assistant | NXP-MKT-005; SRC-018–SRC-021; competitor matrix; P-60 diligence plan; D-089 | Recorded public AddisPay/Chapa API documentation, Chapa displayed payment-acceptance pricing and EthSwitch merchant-portal statements. Distinguished payment APIs from read-only reconciliation data access. No API calls or provider contact. | DOCUMENTATION UPDATE; PR REVIEW PENDING; D-013/D-023 retained |
+
+
+| P-73 merchant competitor evidence refresh | 19 Dec 2026 | AI assistant | NXP-MKT-006; SRC-022–SRC-027; competitor matrix; consolidated assessment; D-090 | Recorded public features/pricing for Arif Merchant, M-PESA Business, Ethiopos, Suke, JijigaPOS and Yegna POS; raised the differentiation threshold for the cross-provider hypothesis. No demos, interviews or provider contact. | DOCUMENTATION UPDATE; PR REVIEW PENDING; D-013/D-023 retained |
