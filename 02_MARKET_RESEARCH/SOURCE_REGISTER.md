@@ -1,6 +1,7 @@
 # NEXAPAY Market Research Source Register
 
-**Snapshot date:** 17 December 2026  
+**Initial baseline snapshot:** 17 December 2026  
+**P-58 refresh/additions accessed:** 19 December 2026  
 **Status:** Initial primary-source desk research entered. Provider integration capability remains unverified.
 
 | ID | Claim / research question | Institution/provider | Source title | URL | Published/updated | Accessed | Evidence status | Limitations / follow-up |

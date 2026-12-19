@@ -787,3 +787,12 @@
 - **Source:** P-68 review of README, project status and NXP-REV-001 after P-62–P-67.
 - **Decision:** Reconcile current milestone and next-gate wording; preserve historical readiness findings and add a dated P-68 status addendum. Stage 5–10 artifacts remain drafts, P-67 controls remain design requirements only, and the next gate remains Stage 1–3 evidence/feasibility closure.
 - **Boundary:** No change to product scope or implementation authority. D-023, D-027 and D-054 remain controlling; no real data, persistence, provider integration, payments, custody, settlement execution, pilot or production.
+
+
+## D-086 — P-69 research evidence and tracker integrity corrections
+
+- **Date:** 19 December 2026.
+- **Source:** P-69 / NXP-MKT-003.
+- **Changes:** Corrected provider tracker status-column alignment for P-001–P-008; clarified that the research plan is partially completed rather than wholly incomplete; separated completed P-58/P-60 desk work from outstanding customer, pricing, provider/API and legal verification; made the source-register and competitor-matrix snapshot chronology explicit.
+- **Disposition:** Recordkeeping and documentation only. No provider or counsel outreach, API test, customer validation, legal opinion or implementation authorization.
+- **Boundary:** D-013 interview waiver and D-023 synthetic-only boundary remain controlling.
