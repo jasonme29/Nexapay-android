@@ -2,7 +2,7 @@
 
 **Document ID:** NXP-PROT-058 v0.1  
 **Date:** 19 December 2026  
-**Status:** IMPLEMENTED; EXACT PR-HEAD CI PASSED; FINAL DOCUMENTATION-REFRESH CI PENDING  
+**Status:** IMPLEMENTED, VERIFIED AND MERGED  
 **Source:** P-34 / NXP-PROT-057 v0.1; P33-01 / NXP-PROT-056 v0.1.
 
 ## Implementation
@@ -22,7 +22,7 @@
 Only `allocation_engine.py` and `test_allocation.py` are executable changes. No model, validation, dependency, workflow, API, UI, persistence, network or other product-system files changed.
 
 ## Verification
-GitHub Actions run #168 (`50493018231`) passed the complete suite on exact PR head `7802eaf2bf01fb8f7743f37465ac57d2e1842354`: **195 tests, 0 failures, 0 errors**, Ubuntu / CPython 3.12.16. The second-pass diff review confirms exactly seven changed files: the two authorized executable files and five directly related documentation/project-control files. No other executable paths changed. A documentation-only verification-record refresh will receive a final exact-head CI run.
+Exact final PR-head GitHub Actions run #170 (`50493127213`) passed on `c5897f0d4783cd42174a5a32de96c91c5cbe13d1`: **195 tests, 0 failures, 0 errors**, Ubuntu / CPython 3.12.16. Post-merge run #171 (`50493183586`) passed **195/195** on merge commit `5618961866541fa09e0640e989d5b4842abe7825`. Second-pass review confirmed exactly seven changed files: two authorized executable files and five directly related documentation/project-control files; no other executable paths changed.
 
 ## Boundary
 D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs. No real data, external integrations, payment initiation, custody, settlement, funds movement, pilot or production.
