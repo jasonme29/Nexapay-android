@@ -195,3 +195,12 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - Authorized executable scope: `allocation_validation.py`, `allocation_engine.py`, `test_allocation.py`.
 - Defensive runtime preflight for AllocationRequest and nested EvidenceAssertion; deterministic `ALLOC-046`; `INVALID_REQUEST` markers distinct from `INVALID_SNAPSHOT`; acceptance rejection preserves original snapshot identity.
 - Implementation complete; GitHub Actions run #116 passed 177/177 on implementation source commit `ebba7cae4b71abe0af72e033a918c7a1cf58bfdf`. Report: `P26_IMPLEMENTATION_REPORT.md` (NXP-PROT-042); test results: `P26_TEST_RESULTS.md` (NXP-PROT-043). PR #22 awaits separate merge approval. D-023 remains controlling.
+
+
+## P-26 — allocation request runtime integrity hardening (merged)
+
+- Approved under D-040; implemented and squash-merged through PR #22 to `main` as `c25b61d118ba3a905e09175463ef2a56c61c1028`.
+- Exact PR-head GitHub Actions run #120 (`50469233414`) passed **177/177**, 0 failures, 0 errors, Ubuntu / CPython 3.12.16.
+- Malformed allocation requests and nested assertions fail closed with deterministic `ALLOC-046`; invalid request markers are distinct from invalid snapshot markers; acceptance preserves the original snapshot object.
+- Only the three authorized executable files changed. See `P26_IMPLEMENTATION_REPORT.md` and `P26_TEST_RESULTS.md`.
+- D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
