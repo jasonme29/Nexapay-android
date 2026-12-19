@@ -459,5 +459,5 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Executable changes:** Only `allocation_engine.py` and `test_allocation.py`.
 - **Correction:** Removed `isinstance` from the untrusted request-field dispatch. Exact `type()` dispatch now rejects unrelated values with `ALLOC-035` and preserves `ALLOC-047` for AllocationRequest subclasses.
 - **Tests added:** Hostile `__class__` property and plain unrelated request value; existing P-28/P-30/P-32 adversarial tests retained.
-- **PR:** Implementation branch `p35-hostile-request-class-dispatch`; exact PR-head CI and second-pass diff review pending.
+- **PR:** #32 implementation branch `p35-hostile-request-class-dispatch`; initial exact PR-head run #168 passed 195/195; second-pass diff review confirms two authorized executable files and five directly related documentation files. Final documentation-refresh CI pending.
 - **Boundary:** D-023 and D-054 remain controlling.
