@@ -454,3 +454,12 @@
 - **Required contract:** Exact runtime validation of every `AllocationProposal` field and nested `AllocationFinding` fields before comparisons or other behavior-sensitive operations; deterministic `ALLOC-035` rejection for malformed proposal metadata; exact original snapshot identity preserved; no hostile methods invoked.
 - **Approval boundary:** No implementation until explicit founder approval of NXP-PROT-053 v0.1. A later implementation PR requires separate explicit merge authorization.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs; no real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
+
+
+## D-053 — P-32 allocation proposal metadata runtime contract implementation approval
+
+- **Date:** 19 December 2026
+- **Founder decision:** Explicit approval of NXP-PROT-053 v0.1, authorizing implementation strictly within the proposal's stated executable files, metadata runtime contract, rejection behavior and tests.
+- **Implementation branch:** p32-allocation-proposal-metadata-contract.
+- **Merge boundary:** This approval authorizes implementation only. The resulting PR must pass exact-head CI and second-pass review; a separate explicit founder authorization is required before merge.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs; no real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
