@@ -8,7 +8,7 @@
 
 | Item | Result |
 |---|---|
-| Tested PR head | `79e52c2ea3d98fe57094e0ed572312be92e6eca6` |
+| Tested PR head | `62c3b6b7bde509a4119e8ba0ecae0de0e1bb5634` |
 | GitHub Actions workflow | Synthetic prototype tests |
 | Run number / run ID | #80 / `50466635927` |
 | Conclusion | **SUCCESS** |
