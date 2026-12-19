@@ -537,3 +537,15 @@
 - **Compatibility:** Preserve stable ALLOC-030/020/045, ALLOC-046/047, AllocationDecisionReason enum compatibility, settlement bounds, all allocation semantics and all 12 systems / 136 feature IDs.
 - **Execution:** D-054 standing delegation applies; implement, verify and merge without another routine approval.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No real data, external integrations, persistence, APIs, network, payment initiation, custody, settlement, funds movement, pilot or production.
+
+
+## D-061 — P-39 exact snapshot and proposal-entrypoint runtime hardening
+
+- **Date:** 19 December 2026
+- **Source:** P37-01/P37-02, documented in NXP-PROT-061 v0.1; implementation scope NXP-PROT-062 v0.1.
+- **Implementation:** Exact snapshot and record type preflight; exact nested EvidenceAssertion; exact stored tuple and built-in text contracts; safe request dispatch in `propose_allocation`; exact-type snapshot fallback in `accept_allocation`.
+- **Compatibility:** Preserve ALLOC-030/020/045, ALLOC-046/047, AllocationDecisionReason enum compatibility, settlement input bounds and allocation invariants.
+- **Executable scope:** Only `allocation_validation.py`, `allocation_engine.py` and `test_allocation.py`.
+- **Tests:** Adversarial coverage for hostile snapshot/record subclasses, nested assertion, tuple iteration, string methods, hostile request `__class__`, request subclasses and snapshot fallback.
+- **Execution:** D-054 standing delegation applies through CI, second-pass review and verified merge.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
