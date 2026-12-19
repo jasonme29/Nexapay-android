@@ -655,3 +655,12 @@
 - Scope: four authorized executable files and five related documentation/project-control files; second-pass review found no out-of-scope paths.
 - P-50: NXP-PROT-077 v0.1 completed; no new finding. P47-01/P47-02/P47-03 closed.
 - Boundary: D-023 remains controlling; D-054 standing delegation applies.
+
+
+## D-072 — P-50/P-51 constructor and integration review closure
+
+- Date: 19 December 2026.
+- P-50: NXP-PROT-077 v0.1 completed; no new finding after P-49. P47-01/P47-02/P47-03 closed.
+- P-51: NXP-PROT-078 v0.1 completed, documentation-only cross-component review of model constructors, snapshot/settlement validators, proposal/request preflights, acceptance, correction and replay paths. No new finding.
+- P-49 evidence: exact PR-head run #203 (50497191506) passed 224/224; post-merge run #204 (50497261718) passed 224/224.
+- Boundary: D-023 remains controlling; D-054 standing delegation applies.

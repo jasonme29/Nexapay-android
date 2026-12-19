@@ -2,7 +2,7 @@
 
 **Document ID:** NXP-PROT-074 v0.1  
 **Date:** 19 December 2026  
-**Status:** IMPLEMENTED; INITIAL EXACT-HEAD CI PASSED; FINAL DOCUMENTATION-REFRESH CI PENDING  
+**Status:** IMPLEMENTED, VERIFIED AND MERGED  
 **Source:** P47-01, P47-02 and P47-03 / NXP-PROT-073 v0.1.
 
 ## 1. Objective
@@ -61,4 +61,4 @@ No real financial data, external integrations, authentication, APIs, database, p
 
 ## 6. Governance
 
-D-054 standing founder delegation authorizes routine in-scope implementation, testing, source review and verified PR merge without repeated approvals. P-49 implements this proposal. Runs #200 and #201 passed 224/224; final test-results/report refresh is pending its exact-head CI run. D-023 remains controlling.
+D-054 standing founder delegation authorizes routine in-scope implementation, testing, source review and verified PR merge without repeated approvals. P-49 implements this proposal. Final exact PR-head run #203 and post-merge run #204 each passed 224/224; PR #46 is squash-merged. D-023 remains controlling.
