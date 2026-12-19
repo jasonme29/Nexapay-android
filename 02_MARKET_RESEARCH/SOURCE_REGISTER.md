@@ -25,6 +25,10 @@
 ## Integrity note
 A provider's consumer app does not prove public API availability. A marketing page does not prove regulator approval, partnership, production readiness, service reliability or availability to NEXAPAY. Record contradictory and unavailable information explicitly.
 
+## P-58 source additions
+
+| ID | Claim / research question | Institution/provider | Source title | URL | Published/updated | Accessed | Evidence status | Limitations / follow-up |
+|---|---|---|---|---|---|---|---|---|
 | SRC-011 | Current PII/PSO register entries and displayed statuses | NBE | Payment Instrument Issuers/System Operators | https://nbe.gov.et/payment-instrument-issuers-system-operators/ | Live page | 19 Dec 2026 | VERIFIED — page snapshot | Status is regulator-displayed only; recheck before outreach. Does not establish API or partner access. |
 | SRC-012 | EthSwitch FY 2025/26 interoperable transaction volumes and channel breakdown | EthSwitch | FY 2025/26 performance announcement | https://ethswitch.com/2026/10/13/ethswitch-closes-fy-2025-26-with-strong-growth-etb-2-6-billion-in-gross-profit-before-tax/ | 13 Oct 2026 | 19 Dec 2026 | VERIFIED — provider-reported figures | Company-published metrics; not independently audited in this research. |
 | SRC-013 | EthSwitch annual transaction aggregate, EthioPay IPS migration and strategic initiatives | Ethiopian News Agency | EthSwitch Announces Annual Processing of 1.26 Trillion Birr in Interoperable Transactions | https://www.ena.et/web/eng/w/eng_10075250 | 11 Dec 2026 | 19 Dec 2026 | REPORTED — official news report | Attribute claims to ENA/EthSwitch; does not prove NEXAPAY eligibility or merchant reconciliation product gap. |
