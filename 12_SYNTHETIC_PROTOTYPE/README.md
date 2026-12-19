@@ -159,3 +159,13 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - Proposed executable scope is limited to `settlement_validation.py` and `test_settlement.py`.
 - Documentation only; implementation requires founder approval of the exact finite input contract and limit.
 - D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
+
+
+## P-23 — bounded settlement validator inputs
+
+- Approved under D-037 for the exact NXP-PROT-036 v0.1 contract.
+- Validator accepts only exact built-in tuple/list containers for batches, lines and declared equations, checks each length before traversal, and rejects collections above 10,000 elements whole with `input_collection_too_large`.
+- Unsupported collection types, including subclasses and arbitrary iterables, are rejected without iteration using `invalid_input_collection`.
+- Accepted bounded inputs retain existing invalid-element diagnostics, duplicate preservation and deterministic sorting.
+- Implementation and exact-head CI verification are in progress; merge requires separate founder approval.
+- D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
