@@ -584,7 +584,7 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Findings:** P47-01 MEDIUM — string/integer subclasses can execute methods or comparisons during construction; P47-02 MEDIUM — tuple/list subclasses can execute iteration during normalization; P47-03 MEDIUM — nested-model `isinstance` and decision-reason set membership can invoke hostile behavior.
 - **Next:** P-48 proposal to align constructor-time checks with P-39/P-43 exact runtime contracts.
 
-## P-48 — model-constructor runtime-contract corrective proposal — IMPLEMENTED; VERIFICATION IN PROGRESS
+## P-48 — model-constructor runtime-contract corrective proposal — COMPLETED; VERIFIED AND MERGED
 
 - **Artifact:** `12_SYNTHETIC_PROTOTYPE/P48_MODEL_CONSTRUCTOR_RUNTIME_CONTRACT_PROPOSAL.md` (NXP-PROT-074 v0.1).
 - **Executable scope:** `settlement_models.py`, `allocation_models.py`, `test_settlement.py`, `test_allocation.py` only.
@@ -612,4 +612,14 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - Artifact: 12_SYNTHETIC_PROTOTYPE/P50_ADVERSARIAL_REVIEW_OF_P49.md (NXP-PROT-077 v0.1).
 - Result: No new finding; P47-01/P47-02/P47-03 closed.
 - Review focus: exact scalar/container checks, nested EvidenceAssertion type dispatch, decision-reason allowlist safety, constructor exception compatibility, list normalization, currency normalization and enum support.
+- Boundary: D-023 remains controlling; D-054 applies.
+
+
+## P-51 — model, validator and engine boundary integration review — COMPLETED
+
+- Review type: Internal cross-component source/test review; documentation-only.
+- Artifact: 12_SYNTHETIC_PROTOTYPE/P51_MODEL_VALIDATOR_ENGINE_INTEGRATION_REVIEW.md (NXP-PROT-078 v0.1).
+- Baseline: P-49 merge commit a27cef07d47667f2dee944e1e1a867ad80642ba3.
+- Result: No new finding. Constructor exact-type contracts, snapshot/settlement validators, request/proposal preflights and allocation acceptance/replay paths compose consistently.
+- Verification basis: P-49 exact PR-head run #203 and post-merge run #204 each passed 224/224.
 - Boundary: D-023 remains controlling; D-054 applies.
