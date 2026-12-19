@@ -796,5 +796,110 @@ class AllocationRequestRuntimeIntegrityTests(unittest.TestCase):
         self.assertNotEqual(proposal.snapshot_fingerprint, "INVALID_REQUEST")
         self.assertFalse(any(f.code == "ALLOC-046" for f in proposal.findings))
 
+
+
+class P28AdversarialRequestRuntimeTests(unittest.TestCase):
+    class HostileString(str):
+        calls = 0
+        def __eq__(self, other):
+            type(self).calls += 1
+            raise AssertionError("hostile __eq__ executed")
+        def __hash__(self):
+            type(self).calls += 1
+            raise AssertionError("hostile __hash__ executed")
+
+    class HostileRequest(AllocationRequest):
+        def __getattribute__(self, name):
+            raise AssertionError("hostile request attribute access executed")
+
+    class HostileAssertion(EvidenceAssertion):
+        def __getattribute__(self, name):
+            raise AssertionError("hostile assertion attribute access executed")
+
+    def _hostile_request(self):
+        value = object.__new__(self.HostileRequest)
+        object.__setattr__(value, "obligation_id", "PAY-1")
+        object.__setattr__(value, "source_namespace", "SRC-A")
+        object.__setattr__(value, "batch_id", "B-1")
+        object.__setattr__(value, "line_id", "L-1")
+        object.__setattr__(value, "amount_minor", 100)
+        object.__setattr__(value, "currency", "ETB")
+        object.__setattr__(value, "evidence_assertion", request().evidence_assertion)
+        object.__setattr__(value, "allocation_id", "A-X")
+        object.__setattr__(value, "idempotency_key", "KEY-X")
+        object.__setattr__(value, "supersedes_allocation_id", None)
+        object.__setattr__(value, "decision_reason", "explicit_evidence")
+        return value
+
+    def _hostile_assertion(self):
+        value = object.__new__(self.HostileAssertion)
+        for name, item in vars(request().evidence_assertion).items():
+            object.__setattr__(value, name, item)
+        return value
+
+    def _assert_alloc047(self, req):
+        snap = fixture()
+        first = propose_allocation(snap, req)
+        second = propose_allocation(snap, req)
+        self.assertEqual(tuple(f.code for f in first.findings), ("ALLOC-047",))
+        self.assertEqual(first.findings, second.findings)
+        self.assertEqual(first.snapshot_fingerprint, "INVALID_REQUEST")
+        self.assertEqual(first.payload_fingerprint, "INVALID_REQUEST")
+        self.assertIsNone(first.obligation_remaining_before_minor)
+        self.assertIsNone(first.line_remaining_before_minor)
+        with self.assertRaisesRegex(ValueError, "malformed AllocationRequest"):
+            request_payload_fingerprint(req)
+        clean = request()
+        proposal = propose_allocation(snap, clean)
+        object.__setattr__(proposal.request, "obligation_id", req)
+        # Acceptance sees the hostile value only at the request type boundary.
+        result = accept_allocation(snap, proposal)
+        self.assertEqual(result.outcome, "rejected")
+        self.assertIs(result.snapshot, snap)
+        self.assertEqual(tuple(f.code for f in result.findings), ("ALLOC-047",))
+
+    def test_request_subclass_is_rejected_without_getattribute(self):
+        self._assert_alloc047(self._hostile_request())
+
+    def test_nested_assertion_subclass_is_rejected_without_getattribute(self):
+        req = request()
+        object.__setattr__(req, "evidence_assertion", self._hostile_assertion())
+        self._assert_alloc047(req)
+
+    def test_hostile_string_subclasses_are_rejected_without_custom_equality_or_hash(self):
+        fields = (
+            ("obligation_id", "request"), ("source_namespace", "request"),
+            ("batch_id", "request"), ("line_id", "request"),
+            ("allocation_id", "request"), ("idempotency_key", "request"),
+            ("currency", "request"), ("supersedes_allocation_id", "request"),
+            ("decision_reason", "request"), ("obligation_id", "assertion"),
+            ("batch_id", "assertion"), ("line_id", "assertion"),
+            ("source_namespace", "assertion"), ("currency", "assertion"),
+            ("evidence_reference", "assertion"), ("assertion_basis", "assertion"),
+        )
+        for field, target in fields:
+            with self.subTest(field=field, target=target):
+                self.HostileString.calls = 0
+                req = request()
+                value = self.HostileString("explicit_evidence" if field == "decision_reason"
+                    else "synthetic_explicit_reference" if field == "assertion_basis"
+                    else "ETB" if field == "currency" else "HOSTILE")
+                if target == "request":
+                    object.__setattr__(req, field, value)
+                else:
+                    object.__setattr__(req.evidence_assertion, field, value)
+                result = propose_allocation(fixture(), req)
+                self.assertEqual(tuple(f.code for f in result.findings), ("ALLOC-047",))
+                self.assertEqual(self.HostileString.calls, 0)
+                with self.assertRaises(ValueError):
+                    request_payload_fingerprint(req)
+                self.assertEqual(self.HostileString.calls, 0)
+
+    def test_supported_exact_enum_and_builtin_string_keep_fingerprint(self):
+        enum_req = request(decision_reason=AllocationDecisionReason.EXPLICIT_EVIDENCE)
+        string_req = request(decision_reason="explicit_evidence")
+        self.assertEqual(request_payload_fingerprint(enum_req),
+                         request_payload_fingerprint(string_req))
+
 if __name__ == "__main__":
     unittest.main()
