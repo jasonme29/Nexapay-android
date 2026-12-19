@@ -324,5 +324,147 @@ class SettlementValidationTests(unittest.TestCase):
         self.assertEqual(first.batches, ())
 
 
+
+class P43AdversarialSettlementElementTests(unittest.TestCase):
+    class HostileClassValue:
+        calls = 0
+        @property
+        def __class__(self):
+            type(self).calls += 1
+            raise AssertionError("hostile element __class__ property executed")
+
+    class HostileTuple(tuple):
+        iterations = 0
+        def __iter__(self):
+            type(self).iterations += 1
+            raise AssertionError("hostile inner tuple iteration executed")
+
+    class HostileString(str):
+        calls = 0
+        def strip(self, *args, **kwargs):
+            type(self).calls += 1
+            raise AssertionError("hostile strip executed")
+        def isascii(self):
+            type(self).calls += 1
+            raise AssertionError("hostile isascii executed")
+        def isalpha(self):
+            type(self).calls += 1
+            raise AssertionError("hostile isalpha executed")
+        def __eq__(self, other):
+            type(self).calls += 1
+            raise AssertionError("hostile string equality executed")
+        def __hash__(self):
+            type(self).calls += 1
+            raise AssertionError("hostile string hashing executed")
+
+    def _hostile_subclass(self, base):
+        class HostileModel(base):
+            reads = 0
+            def __getattribute__(self, name):
+                type(self).reads += 1
+                raise AssertionError("hostile model attribute read")
+        return HostileModel
+
+    def test_unrelated_hostile_class_values_are_rejected_without_isinstance(self):
+        self.HostileClassValue.calls = 0
+        hostile = self.HostileClassValue()
+        result = validate_settlements([hostile], [hostile], [hostile])
+        self.assertEqual(sum(f.code == "invalid_input_element" for f in result.findings), 3)
+        self.assertEqual(self.HostileClassValue.calls, 0)
+
+    def test_model_subclasses_are_rejected_before_attribute_reads(self):
+        for collection, model in (
+            ("batch", SettlementBatch),
+            ("line", SettlementLine),
+            ("equation", DeclaredBatchEquation),
+        ):
+            with self.subTest(collection=collection):
+                hostile_type = self._hostile_subclass(model)
+                hostile = object.__new__(hostile_type)
+                hostile_type.reads = 0
+                if collection == "batch":
+                    result = validate_settlements([hostile], [])
+                elif collection == "line":
+                    result = validate_settlements([], [hostile])
+                else:
+                    result = validate_settlements([], [], [hostile])
+                self.assertTrue(any(f.code == "invalid_input_element" for f in result.findings))
+                self.assertEqual(hostile_type.reads, 0)
+
+    def test_corrupted_batch_fields_are_rejected_before_hashing_or_iteration(self):
+        cases = (
+            ("batch_id", []),
+            ("source_namespace", object()),
+            ("source_batch_reference", self.HostileString("REF")),
+            ("currency", self.HostileString("ETB")),
+            ("reported_gross_minor", True),
+            ("reported_fee_minor", -1),
+            ("reported_adjustment_minor", 1.5),
+            ("reported_net_minor", "100"),
+        )
+        for field, value in cases:
+            with self.subTest(field=field):
+                item = batch()
+                self.HostileString.calls = 0
+                object.__setattr__(item, field, value)
+                result = validate_settlements([item], [])
+                self.assertTrue(any(f.code == "invalid_input_element" for f in result.findings))
+                self.assertEqual(result.batches, ())
+                self.assertEqual(self.HostileString.calls, 0)
+
+    def test_batch_line_ids_require_exact_tuple_and_exact_text(self):
+        item = batch()
+        self.HostileTuple.iterations = 0
+        hostile = tuple.__new__(self.HostileTuple, ("L-1",))
+        object.__setattr__(item, "line_ids", hostile)
+        result = validate_settlements([item], [])
+        self.assertTrue(any(f.code == "invalid_input_element" for f in result.findings))
+        self.assertEqual(self.HostileTuple.iterations, 0)
+
+        item = batch()
+        object.__setattr__(item, "line_ids", ("L-1", self.HostileString("L-2")))
+        self.HostileString.calls = 0
+        result = validate_settlements([item], [])
+        self.assertTrue(any(f.code == "invalid_input_element" for f in result.findings))
+        self.assertEqual(self.HostileString.calls, 0)
+
+    def test_corrupted_line_fields_are_rejected_before_comparison_or_sorting(self):
+        cases = (
+            ("line_id", []),
+            ("batch_id", self.HostileString("B-1")),
+            ("source_namespace", object()),
+            ("source_line_reference", self.HostileString("ROW")),
+            ("line_type", self.HostileString("payment")),
+            ("amount_minor", True),
+            ("currency", self.HostileString("ETB")),
+            ("transaction_reference", object()),
+        )
+        for field, value in cases:
+            with self.subTest(field=field):
+                item = line()
+                self.HostileString.calls = 0
+                object.__setattr__(item, field, value)
+                result = validate_settlements([], [item])
+                self.assertTrue(any(f.code == "invalid_input_element" for f in result.findings))
+                self.assertEqual(result.lines, ())
+                self.assertEqual(self.HostileString.calls, 0)
+
+    def test_corrupted_equation_fields_are_rejected_before_arithmetic(self):
+        cases = (
+            ("batch_id", []),
+            ("gross_sign", True),
+            ("fee_sign", 1.5),
+            ("adjustment_sign", "1"),
+            ("net_sign", -2),
+        )
+        for field, value in cases:
+            with self.subTest(field=field):
+                item = DeclaredBatchEquation("B-1", 1, -1, 1, -1)
+                object.__setattr__(item, field, value)
+                result = validate_settlements([], [], [item])
+                self.assertTrue(any(f.code == "invalid_input_element" for f in result.findings))
+                self.assertEqual(result.findings[0].code, "invalid_input_element")
+
+
 if __name__ == "__main__":
     unittest.main()

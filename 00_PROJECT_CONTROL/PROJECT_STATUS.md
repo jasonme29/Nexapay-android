@@ -534,7 +534,7 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Boundary:** D-023 remains controlling; D-054 standing execution delegation applies.
 
 
-## P-42 — settlement element runtime-contract corrective proposal — PREPARED
+## P-42 — settlement element runtime-contract corrective proposal — IMPLEMENTED; VERIFICATION IN PROGRESS
 
 - **Artifact:** `12_SYNTHETIC_PROTOTYPE/P42_SETTLEMENT_ELEMENT_RUNTIME_PROPOSAL.md` (NXP-PROT-067 v0.1).
 - **Source:** P41-01, NXP-PROT-066 v0.1.
@@ -543,3 +543,13 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Compatibility:** Preserve P-23 exact tuple/list inputs, 10,000 cap, invalid_input_element behavior, duplicate preservation, deterministic sorting and existing settlement findings.
 - **Execution:** D-054 authorizes implementation, tests, review and verified merge without repeated approval.
 - **Boundary:** D-023 remains controlling; synthetic-only scope unchanged.
+
+
+## P-43 — settlement element runtime hardening — IMPLEMENTED; VERIFICATION IN PROGRESS
+
+- **Source:** P41-01 / NXP-PROT-066 v0.1; scope P-42 / NXP-PROT-067 v0.1.
+- **Executable changes:** Only `settlement_validation.py` and `test_settlement.py`.
+- **Correction:** Exact SettlementBatch, SettlementLine and DeclaredBatchEquation types; exact field preflight before downstream operations; P-23 outer tuple/list and 10,000-element bounds unchanged.
+- **Tests:** Hostile `__class__`, hostile model subclasses, corrupted batch/line/equation fields, inner tuple subclass and hostile strings.
+- **PR:** #40 branch `p43-settlement-element-runtime-hardening`; initial exact-head run #188 passed 212/212; second-pass review confirms two authorized executable files and five directly related documentation files. Final documentation-refresh CI pending.
+- **Boundary:** D-023/D-054 remain controlling.

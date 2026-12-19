@@ -38,6 +38,56 @@ class SettlementValidationResult:
         return not self.has_errors
 
 
+def _valid_text(value: object, *, optional: bool = False) -> bool:
+    if value is None:
+        return optional
+    return type(value) is str and bool(value.strip())
+
+
+def _valid_currency(value: object) -> bool:
+    return (type(value) is str and len(value) == 3
+            and value.isascii() and value.isalpha())
+
+
+def _valid_nonnegative_int(value: object, *, optional: bool = False) -> bool:
+    return ((optional and value is None)
+            or (type(value) is int and value >= 0))
+
+
+def _well_formed_element(item: object, expected: type) -> bool:
+    """Preflight exact settlement model and field types before downstream operations."""
+    if type(item) is not expected:
+        return False
+    if expected is SettlementBatch:
+        return (
+            all(_valid_text(getattr(item, name)) for name in
+                ("batch_id", "source_namespace", "source_batch_reference"))
+            and _valid_currency(item.currency)
+            and type(item.line_ids) is tuple
+            and all(_valid_text(line_id) for line_id in item.line_ids)
+            and all(_valid_nonnegative_int(getattr(item, name), optional=True) for name in
+                    ("reported_gross_minor", "reported_fee_minor",
+                     "reported_adjustment_minor", "reported_net_minor"))
+        )
+    if expected is SettlementLine:
+        return (
+            all(_valid_text(getattr(item, name)) for name in
+                ("line_id", "batch_id", "source_namespace", "source_line_reference"))
+            and type(item.line_type) is str
+            and item.line_type in SettlementLine.ALLOWED_TYPES
+            and _valid_nonnegative_int(item.amount_minor)
+            and _valid_currency(item.currency)
+            and _valid_text(item.transaction_reference, optional=True)
+        )
+    if expected is DeclaredBatchEquation:
+        return (
+            _valid_text(item.batch_id)
+            and all(type(getattr(item, name)) is int and getattr(item, name) in (-1, 1)
+                    for name in ("gross_sign", "fee_sign", "adjustment_sign", "net_sign"))
+        )
+    return False
+
+
 def validate_settlements(
     batches: tuple[SettlementBatch, ...] | list[SettlementBatch],
     lines: tuple[SettlementLine, ...] | list[SettlementLine],
@@ -66,12 +116,12 @@ def validate_settlements(
         raw = value
         valid = []
         for index, item in enumerate(raw):
-            if isinstance(item, expected):
+            if _well_formed_element(item, expected):
                 valid.append(item)
             else:
                 findings.append(ValidationFinding(
                     "error", "invalid_input_element", f"{label}[{index}]",
-                    f"{label} contains an item that is not a {expected.__name__}."
+                    f"{label} contains an item that is not a well-formed exact {expected.__name__}."
                 ))
         return tuple(valid)
 
