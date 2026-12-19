@@ -2,7 +2,7 @@
 
 **Document ID:** NXP-PROT-055 v0.1  
 **Date:** 19 December 2026  
-**Status:** INITIAL EXACT-HEAD CI PASSED; FINAL DOCUMENTATION-REFRESH CI PENDING
+**Status:** EXACT PR-HEAD CI PASSED; FINAL TEST-RECORD COMMIT CI PENDING
 
 ## Required verification
 - Focused allocation test module.
@@ -17,6 +17,9 @@
 - Earlier run #156 exposed two compatibility regressions because the new proposal preflight intercepted P-28 request-subclass classifications. The request boundary was corrected to preserve ALLOC-047; run #158 passed afterward.
 
 ## Final verification gate
-A documentation-only refresh is now being committed. Exact CI on the resulting final PR head remains pending. The second-pass compare confirms seven changed files: the two approved executable files and five directly related documentation/project-control files; no other executable paths changed.
+- GitHub Actions run #160 (run ID 50492074589) passed on exact PR head 9a74e44de036dc158223dde05e5ea270a9a429e9.
+- Final-head suite: 193 tests, 0 failures, 0 errors; Ubuntu / CPython 3.12.
+- The final test-record refresh itself is documentation-only; its exact PR-head CI is pending.
+- Second-pass compare confirms seven changed files: the two approved executable files and five directly related documentation/project-control files; no other executable paths changed.
 
 D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
