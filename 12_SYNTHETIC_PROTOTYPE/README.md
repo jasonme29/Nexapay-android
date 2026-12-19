@@ -149,3 +149,24 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - Reports: `P22_IMPLEMENTATION_REPORT.md` and `P22_TEST_RESULTS.md`.
 - PR #18 awaits final review and separate founder merge decision.
 - D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
+
+
+## P-23 — bounded settlement validator input contract (proposal)
+
+- Proposal: `P23_BOUNDED_SETTLEMENT_INPUT_CONTRACT_PROPOSAL.md` (NXP-PROT-036 v0.1), addressing P21-02 from the P-21 adversarial review.
+- Proposes exact built-in tuple/list inputs only and a 10,000-element maximum per collection, checked before traversal.
+- Proposes stable `input_collection_too_large` errors for oversized collections and retains `invalid_input_collection` for unsupported input types.
+- Proposed executable scope is limited to `settlement_validation.py` and `test_settlement.py`.
+- Approved under D-037 and implemented in `settlement_validation.py` with adversarial coverage in `test_settlement.py`.
+- GitHub Actions run #96 (`50467404286`) passed **171/171** on the implementation head; documentation-updated run #99 (`50467532847`) also passed **171/171** on Ubuntu / CPython 3.12.16. Final report/control-head run #102 (`50467590198`) passed **171/171** on the exact tested head.
+- Merge requires separate founder approval. D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
+
+
+## P-23 — bounded settlement validator inputs
+
+- Approved under D-037 for the exact NXP-PROT-036 v0.1 contract.
+- Validator accepts only exact built-in tuple/list containers for batches, lines and declared equations, checks each length before traversal, and rejects collections above 10,000 elements whole with `input_collection_too_large`.
+- Unsupported collection types, including subclasses and arbitrary iterables, are rejected without iteration using `invalid_input_collection`.
+- Accepted bounded inputs retain existing invalid-element diagnostics, duplicate preservation and deterministic sorting.
+- Implementation and exact-head CI verification are in progress; merge requires separate founder approval.
+- D-023 remains controlling: offline, local, in-memory, invented synthetic data only.

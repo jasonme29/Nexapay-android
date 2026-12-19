@@ -1,8 +1,8 @@
 # NEXAPAY Project Status
 
 **Last updated:** 19 December 2026  
-**Current phase:** P-22 malformed allocation snapshot field hardening implemented and full-suite verified on PR #18; merge pending founder decision.  
-**Next gate:** Final review and founder merge decision for PR #18. P-22 exact-head CI passed on `62c3b6b7bde509a4119e8ba0ecae0de0e1bb5634` (run #80 / 50466635927: 164 passed, 0 failed).  
+**Current phase:** P-23 bounded settlement validator input contract implemented; full-suite CI and second-pass scope/source review passed.  
+**Next gate:** Separate founder merge decision for PR #19. P-22 is merged to `main`.  
 **Implementation authorization:** Only the previously approved offline, in-memory, synthetic prototype components under their recorded decisions. D-023 remains controlling; no real data, persistence, provider integration, payment initiation, funds movement, pilot or production.
 
 ## Verified baseline
@@ -301,3 +301,23 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **P-22 reports:** `12_SYNTHETIC_PROTOTYPE/P22_IMPLEMENTATION_REPORT.md` and `P22_TEST_RESULTS.md`.
 - **Scope boundary:** P21-02 iterable semantics remain deferred. P21-03/P21-04 were not changed. D-023 remains controlling; synthetic/offline/in-memory only.
 - **Next gate:** Separate founder merge decision for verified PR #18; the exact changed-file scope and second-pass source/diff review are complete.
+
+
+## P-22 merge closure and P-23 proposal
+
+- **P-22:** PR #18 squash-merged to `main` as `80286cd6d8ed8bcee6cc199530b34621419b4833` after founder approval.
+- **P-22 final verification:** Final PR head `ec968415b3b5d89a494a7eee2ec7fcdd925541fa`; GitHub Actions run #90 (`50466839677`) passed **164/164** tests on Ubuntu / CPython 3.12.16.
+- **P-22 scope:** Only `allocation_validation.py` and `test_allocation.py` changed as executable files; reports and project controls were updated. D-023 retained.
+- **P-23:** NXP-PROT-036 v0.1 proposal created for P21-02, the unbounded arbitrary-iterable input issue in the P-08 settlement validator.
+- **Proposed contract:** exact built-in tuple/list inputs only; maximum 10,000 elements per each of batches, lines and declared equations; reject unsupported and oversized collections before traversal; retain current valid-element diagnostic behavior within the bound.
+- **Proposed executable scope:** `settlement_validation.py` and `test_settlement.py` only.
+- **Status:** Founder-approved under D-037; implementation is complete and exact-head full-suite CI passed 171/171. Second-pass scope/source review completed; merge requires separate founder approval.
+- **Next gate:** Founder merge decision for PR #19. D-023 remains controlling.
+
+
+## P-23 implementation authorization
+
+- Founder approved NXP-PROT-036 v0.1 exactly as proposed on 19 December 2026; recorded as D-037.
+- Authorized executable scope: `settlement_validation.py` and `test_settlement.py` only.
+- Contract: exact built-in tuple/list inputs; 10,000 elements maximum per collection; pre-traversal size check; stable whole-collection rejection; preserve existing behavior for accepted bounded inputs.
+- Implementation, full-suite CI and second-pass review are in progress. No merge authorization has been granted.
