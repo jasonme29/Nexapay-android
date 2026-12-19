@@ -648,3 +648,11 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - Tests: one obligation partially allocated across two batches; two obligations independently allocated to two lines in one batch.
 - Focused/full CI, exact-head verification and second-pass review pending.
 - Boundary: D-023/D-054 remain controlling.
+
+
+## P-54 — P-10 scenario coverage tests — IMPLEMENTED; INITIAL CI PASSED; FINAL PR-HEAD CI PENDING
+
+- PR #50 branch p54-p10-allocation-scenario-coverage.
+- Exact code/test-head run #212 passed 226/226 on 8fb49251b1e4a9cfaeeaee5d86ac91199f672eee.
+- Second-pass review confirms one authorized executable file and five related documentation/project-control files only.
+- Final documentation-refresh CI pending.
