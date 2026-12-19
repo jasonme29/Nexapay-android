@@ -1,6 +1,8 @@
 package com.nexapay.app
 
 import android.os.Bundle
+import android.content.Intent
+import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
@@ -12,6 +14,7 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -64,7 +67,7 @@ private fun NexaRoot(api: NexaApi, sessions: SessionStore) {
     } else if (profile == null) {
         AuthScreen(api, sessions, onAuthenticated = { profile = it }, initialMessage = message)
     } else {
-        Dashboard(profile!!, onLogout = {
+        Dashboard(profile!!, api, sessions.token().orEmpty(), onLogout = {
             scope.launch {
                 val token = sessions.token()
                 try { if (token != null) api.logout(token) } catch (_: Exception) { }
@@ -154,7 +157,8 @@ private fun AuthScreen(api: NexaApi, sessions: SessionStore, onAuthenticated: (A
 }
 
 @Composable
-private fun Dashboard(profile: AccountProfile, onLogout: () -> Unit) {
+private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLogout: () -> Unit) {
+    val context = LocalContext.current
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(22.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -180,9 +184,9 @@ private fun Dashboard(profile: AccountProfile, onLogout: () -> Unit) {
         ProfileLine("Role", profile.role.replaceFirstChar { it.uppercase() })
         ProfileLine("Organization", profile.organization)
         Spacer(Modifier.height(18.dp))
-        Surface(color = Color(0xFFEAF2FB), shape = MaterialTheme.shapes.medium) {
-            Text("Your account is authenticated against the NEXAPAY API. Financial balances and payment functions will appear only when their backend services are implemented and connected.", color = Navy, fontSize = 12.sp, modifier = Modifier.padding(15.dp))
-        }
+        PaymentProviderPanel(api, token, profile, onOpenCheckout = { url ->
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        })
     }
 }
 
