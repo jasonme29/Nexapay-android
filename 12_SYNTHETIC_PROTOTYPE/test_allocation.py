@@ -2,7 +2,7 @@ import unittest
 from dataclasses import replace
 
 from allocation_models import (
-    AllocationEntry, AllocationRequest, AllocationSnapshot, EvidenceAssertion, LineEligibility, PaymentObligation,
+    AllocationDecisionReason, AllocationEntry, AllocationRequest, AllocationSnapshot, EvidenceAssertion, LineEligibility, PaymentObligation,
     SyntheticEvidenceRecord,
 )
 from allocation_engine import accept_allocation, propose_allocation, snapshot_fingerprint, _payload_fingerprint
@@ -762,6 +762,12 @@ class AllocationRequestRuntimeIntegrityTests(unittest.TestCase):
         req = request()
         self.assertEqual(_payload_fingerprint(req), request_payload_fingerprint(req))
         self.assertEqual(len(_payload_fingerprint(req)), 64)
+
+    def test_supported_string_enum_decision_reason_remains_valid(self):
+        req = request(decision_reason=AllocationDecisionReason.EXPLICIT_EVIDENCE)
+        proposal = propose_allocation(fixture(), req)
+        self.assertNotEqual(proposal.snapshot_fingerprint, "INVALID_REQUEST")
+        self.assertFalse(any(f.code == "ALLOC-046" for f in proposal.findings))
 
 if __name__ == "__main__":
     unittest.main()
