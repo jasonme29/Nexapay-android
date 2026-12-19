@@ -10,7 +10,7 @@
 - Requires exact AllocationRequest, exact built-in strings, exact non-negative built-in integers or None, exact built-in tuple, exact AllocationFinding entries and exact built-in strings in every finding field.
 - Uses safe base-class attribute access after exact outer-container validation; malformed fields are rejected without invoking custom comparison, hashing, formatting or iteration behavior.
 - Malformed metadata returns exactly one fixed ALLOC-035 finding with entity proposal; preserves original snapshot identity and returns no proposal, entry or remaining balances.
-- Retains P-28 request preflight and P-30 exact outer-container guard.
+- Retains P-28 request preflight and its ALLOC-046/ALLOC-047 classifications, plus the P-30 exact outer-container guard.
 - Added focused adversarial coverage for hostile scalar values, hostile finding fields, malformed findings containers, invalid nested request type, stale/forged metadata and valid acceptance.
 
 ## Scope
