@@ -15,6 +15,8 @@ class AuthController extends Controller
 {
     public function register(Request $request): JsonResponse
     {
+        $request->merge(['email' => mb_strtolower(trim((string) $request->input('email')))]);
+
         $data = $request->validate([
             'organization.legal_name' => ['required', 'string', 'max:180'],
             'organization.display_name' => ['required', 'string', 'max:120'],
