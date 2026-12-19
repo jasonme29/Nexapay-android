@@ -2,7 +2,7 @@
 
 NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to build a secure, intelligent and interoperable financial experience connecting people, businesses, banks and payment providers.
 
-> **Current phase: P-57 complete. The bounded offline, in-memory synthetic settlement/allocation prototype is implemented and verified; the current verified suite is 226/226.**
+> **Current phase: P-68 readiness/status reconciliation. P-62–P-67 documentation reviews and corrections are merged. The bounded offline, in-memory synthetic settlement/allocation prototype remains implemented and verified; the current verified executable suite is 226/226.**
 > **This is synthetic unit-test evidence only—not customer validation, independent QA, legal/accounting approval, provider certification, security assurance or production readiness.**
 > **D-023 remains controlling: no real data, persistence, provider integration, payment initiation, custody, settlement execution, funds movement, pilot or production.**
 
@@ -14,7 +14,7 @@ NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to bui
 - [Open questions](00_PROJECT_CONTROL/OPEN_QUESTIONS.md)
 - [Consolidated discovery and feasibility assessment](02_MARKET_RESEARCH/CONSOLIDATED_DISCOVERY_AND_FEASIBILITY_ASSESSMENT.md)
 - [PRD v0.1 — merchant reconciliation proposal](05_PRODUCT_REQUIREMENTS/PRD_V0.1_MERCHANT_RECONCILIATION.md)
-- [Pre-implementation readiness review](11_READINESS_REVIEW/PRE_IMPLEMENTATION_READINESS_REVIEW.md)
+- [Pre-implementation readiness review](11_READINESS_REVIEW/PRE_IMPLEMENTATION_READINESS_REVIEW.md) — P-57 and P-68 addenda apply
 
 ## Product design artifacts
 - [Stage 6 — service design](06_SERVICE_DESIGN/USER_JOURNEYS_AND_FLOWS.md)
@@ -47,7 +47,7 @@ NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to bui
 8. Never collect customer passwords, PINs, OTPs or unnecessary sensitive information.
 
 ## Current gate
-P-56 confirms that the currently approved P-11 synthetic core has no outstanding coverage finding. The next work should focus on Stage 1–3 evidence and feasibility closure: preserve the documented interview waiver, keep customer demand unvalidated, update market/provider evidence only from attributable sources, and obtain qualified Ethiopian legal/privacy advice before any real-data or provider activity. Any expansion beyond D-023 requires a separate scope decision.
+P-56 confirmed that the approved P-11 synthetic core had no outstanding coverage finding; P-62–P-67 subsequently completed documentation-only PRD, design, architecture, data-model and threat-model reviews. P-67 clarified tenant-consistent database constraints, end-to-end data lifecycle requirements and evidence-based threat/control registers. These are design requirements, not implemented controls. The next work remains Stage 1–3 evidence and feasibility closure: preserve the documented interview waiver, keep customer demand unvalidated, update market/provider evidence only from attributable sources, and obtain qualified Ethiopian legal/privacy advice before any real-data or provider activity. Any expansion beyond D-023 requires a separate scope decision.
 
 
 ## Latest verified prototype milestones
@@ -56,3 +56,13 @@ P-56 confirms that the currently approved P-11 synthetic core has no outstanding
 - P-56 P-11 approved-scope coverage review: completed; no new finding.
 - Current verified executable test baseline: 226/226 on P-54 post-merge commit. Later P-55/P-56 changes were documentation-only.
 - See `00_PROJECT_CONTROL/PROJECT_STATUS.md` for the full milestone and evidence record.
+
+
+## Latest documentation milestones
+- P-62 / PR #58: merchant PRD consistency review — merged.
+- P-63 / PR #59: PRD priority, terminology and authorization-gate clarifications — merged.
+- P-64 / PR #60: Stage 6–8 design consistency review — merged.
+- P-65 / PR #61: Stage 6–8 design boundary and currency corrections — merged.
+- P-66 / PR #62: Stage 8–10 architecture/data/security consistency review — merged.
+- P-67 / PR #63: tenant-consistent data constraints, lifecycle/retention matrix and threat/control evidence register — merged.
+- P-68: reconciled this README and the readiness review with the current P-62–P-67 state; documentation only.
