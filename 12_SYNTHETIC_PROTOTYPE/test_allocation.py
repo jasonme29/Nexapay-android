@@ -166,6 +166,11 @@ class P20SyntheticEvidenceResolutionTests(unittest.TestCase):
         changed = replace(snapshot, evidence_records=(changed_record,))
         self.assertNotEqual(snapshot_fingerprint(snapshot), snapshot_fingerprint(changed))
 
+    def test_malformed_evidence_record_element_fails_snapshot_validation(self):
+        snapshot = replace(fixture(), evidence_records=(object(),))
+        findings = validate_snapshot(snapshot).findings
+        self.assertTrue(any(f.code == "ALLOC-020" for f in findings))
+
     def test_evidence_record_order_is_fingerprinted(self):
         snapshot = fixture()
         second = replace(snapshot.evidence_records[0], evidence_record_id="ER-2",
