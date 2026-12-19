@@ -10,10 +10,12 @@ from allocation_models import (
     AllocationEntry, AllocationFinding, AllocationProposal, AllocationRequest,
     AllocationResult, AllocationSnapshot,
 )
-from allocation_validation import active_allocations, validate_snapshot, request_payload_fingerprint
+from allocation_validation import (active_allocations, validate_snapshot, request_payload_fingerprint,
+                                   _well_formed_request)
 
 
 _INVALID_SNAPSHOT_FINGERPRINT = "INVALID_SNAPSHOT"
+_INVALID_REQUEST_FINGERPRINT = "INVALID_REQUEST"
 
 
 def _canonical(value: object) -> str:
@@ -54,6 +56,15 @@ def _invalid_proposal(snapshot: object, request: AllocationRequest,
                       findings: tuple[AllocationFinding, ...]) -> AllocationProposal:
     return AllocationProposal(request, _INVALID_SNAPSHOT_FINGERPRINT,
                               _payload_fingerprint(request), None, None, findings)
+
+
+def _invalid_request_proposal(request: AllocationRequest) -> AllocationProposal:
+    finding = AllocationFinding(
+        "error", "ALLOC-046", "request",
+        "Allocation request or nested evidence assertion has malformed runtime fields."
+    )
+    return AllocationProposal(request, _INVALID_REQUEST_FINGERPRINT,
+                              _INVALID_REQUEST_FINGERPRINT, None, None, (finding,))
 
 
 def _base_findings(snapshot: AllocationSnapshot, request: AllocationRequest) -> list[AllocationFinding]:
@@ -118,6 +129,8 @@ def _base_findings(snapshot: AllocationSnapshot, request: AllocationRequest) -> 
 def propose_allocation(snapshot: AllocationSnapshot, request: AllocationRequest) -> AllocationProposal:
     if not isinstance(request, AllocationRequest):
         raise TypeError("request must be an AllocationRequest")
+    if not _well_formed_request(request):
+        return _invalid_request_proposal(request)
     validation = validate_snapshot(snapshot)
     if validation.has_errors:
         return _invalid_proposal(snapshot, request, validation.findings)
@@ -190,6 +203,13 @@ def accept_allocation(snapshot: AllocationSnapshot, proposal: AllocationProposal
                                     "A valid AllocationProposal with a valid request is required.")
         return AllocationResult("rejected", snapshot if isinstance(snapshot, AllocationSnapshot) else AllocationSnapshot(),
                                 None, None, None, None, (finding,))
+
+    if not _well_formed_request(proposal.request):
+        finding = AllocationFinding(
+            "error", "ALLOC-046", "request",
+            "Allocation request or nested evidence assertion has malformed runtime fields."
+        )
+        return AllocationResult("rejected", snapshot, proposal, None, None, None, (finding,))
 
     validation = validate_snapshot(snapshot)
     if validation.has_errors:
