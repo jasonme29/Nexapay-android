@@ -2,9 +2,9 @@
 
 NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to build a secure, intelligent and interoperable financial experience connecting people, businesses, banks and payment providers.
 
-> **Current phase: bounded offline synthetic engine (P-01 through P-05) plus P-08 settlement grouping/validation; P-09 source review and corrective patches committed. Post-patch combined tests pending.**
-> **The exact fetched-source P-05 suite passed 42/42 locally. This is not CI, independent QA or production assurance.**
-> **No real-data processing, provider integration, database, hosting, public deployment, funds movement or production activity is authorized.**
+> **Current phase: P-56 complete. The bounded offline, in-memory synthetic settlement/allocation prototype is implemented and verified; the current verified suite is 226/226.**
+> **This is synthetic unit-test evidence only—not customer validation, independent QA, legal/accounting approval, provider certification, security assurance or production readiness.**
+> **D-023 remains controlling: no real data, persistence, provider integration, payment initiation, custody, settlement execution, funds movement, pilot or production.**
 
 ## Source of truth
 - [Master project blueprint](MASTER_PROJECT_BLUEPRINT.md)
@@ -41,10 +41,18 @@ NEXAPAY is an Ethiopia-first fintech initiative with a long-term ambition to bui
 2. Merchant reconciliation is a proposed first wedge, not a replacement for the full NEXAPAY vision.
 3. Customer demand and willingness to pay remain unvalidated; merchant interviews were waived for now under D-013.
 4. Do not claim provider access, partner agreements, licenses, regulatory approvals or customer validation without evidence.
-5. P-01 through P-05 authorize the bounded offline synthetic engine. P-06 and P-07 are documentation/specification only. D-024 authorizes P-08 only for offline synthetic in-memory settlement batch/line grouping and validation.
+5. P-01 through P-05, P-08 and the separately approved P-11 scope authorize only the bounded offline synthetic prototype. P-06 and P-07 are documentation/specification only.
 6. No real data, imports, persistence, UI, backend, network, provider integration, payment initiation, funds movement, external pilot or production is authorized.
 7. Ethiopian legal/privacy review is deferred, not waived; it remains mandatory before real-data processing, external pilot, provider integration, regulated activity or public release.
 8. Never collect customer passwords, PINs, OTPs or unnecessary sensitive information.
 
-## Next gate
-Execute the current combined 77-test prototype suite from one exact fetched `main` snapshot and record the outcome. Any expansion beyond the D-024 synthetic-only scope requires a new proposal and separate approval.
+## Current gate
+P-56 confirms that the currently approved P-11 synthetic core has no outstanding coverage finding. The next work should focus on Stage 1–3 evidence and feasibility closure: preserve the documented interview waiver, keep customer demand unvalidated, update market/provider evidence only from attributable sources, and obtain qualified Ethiopian legal/privacy advice before any real-data or provider activity. Any expansion beyond D-023 requires a separate scope decision.
+
+
+## Latest verified prototype milestones
+- P-49 constructor runtime hardening: PR #46 merged; exact-head and post-merge CI each passed 224/224.
+- P-54 approved P-10 scenario coverage: PR #50 merged; exact-head and post-merge CI each passed 226/226.
+- P-56 P-11 approved-scope coverage review: completed; no new finding.
+- Current verified executable test baseline: 226/226 on P-54 post-merge commit. Later P-55/P-56 changes were documentation-only.
+- See `00_PROJECT_CONTROL/PROJECT_STATUS.md` for the full milestone and evidence record.
