@@ -48,3 +48,12 @@ The provider tracker now includes NBE register category, displayed status and sn
 No provider was contacted. No email, call, API request, sandbox application, fee negotiation, data transfer or partnership representation was made. No legal advice or regulator guidance was obtained. Any external outreach requires a separate founder decision and must use official contact channels only.
 
 D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No real data, provider integration, payment initiation, custody, settlement execution, funds movement, pilot or production.
+
+
+## P-72 — Public API documentation does not close read-only data diligence
+
+P-72 reviewed public AddisPay and Chapa documentation. The visible endpoints primarily concern payment creation/initiation, customer withdrawal, refunds, reversals and transaction status/details. These do not establish an authorized merchant statement/export feed or third-party read-only access for reconciliation.
+
+For EthSwitch, public statements describe the Interoperable Merchant Portal as a strategic initiative/discussion/rollout; general availability, eligible merchant groups, export features and third-party access remain unverified.
+
+Keep the existing provider questions unchanged. No provider has been contacted, no endpoint called and no sandbox accessed. The tracker remains Not contacted.
