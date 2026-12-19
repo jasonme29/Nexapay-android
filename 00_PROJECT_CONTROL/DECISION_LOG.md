@@ -755,3 +755,11 @@
 - **Correction:** D-027 authorizes only the bounded P-11 engine and tests. It does not authorize the merchant-facing PRD prototype, UI, application, imports, backend, or real-data workflow. The PRD remains a draft; P0/P1/P2 labels are requirement priorities, not implementation authorization.
 - **Business model:** The merchant-facing prototype still requires separate scope approval after documentary feasibility; real-data pilot and production remain separate gates.
 - **Boundary:** D-023 remains controlling; no real data, provider integration, payment initiation, custody, settlement execution, funds movement, pilot or production.
+
+
+## D-082 — P-63 PRD terminology, priority and stage-gate clarification
+
+- **Date:** 19 December 2026.
+- **Source:** P-62 / NXP-PRD-003 v0.1, internal consistency and testability review.
+- **Changes:** NXP-PRD-001 now defines P0/P1/P2 as relative requirement priorities only; distinguishes the completed P-11 engine, unapproved merchant-facing synthetic application prototype, unapproved real-data pilot and unapproved production; removes “MVP” as an authorization term; reframes NFR-007 as a provisional performance hypothesis requiring a documented workload and baseline; and corrects the stale Stage 6–7 sequencing statement to refer to existing draft artifacts.
+- **Disposition:** Documentation-only clarification. No product scope or implementation is approved. P-11 remains separate from the merchant-facing PRD. D-023, D-027, D-054 and D-081 remain controlling.
