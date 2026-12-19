@@ -470,6 +470,8 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 ## P-36 — adversarial review of merged P-35 — COMPLETED
 
 - **Review type:** Internal source review; documentation-only.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P36_ADVERSARIAL_REVIEW_OF_P35.md` (NXP-PROT-060 v0.1).
+- **Result:** No new finding; P33-01 closed.
 - **Baseline:** P-35 squash merge commit `5618961866541fa09e0640e989d5b4842abe7825`.
 - **Review focus:** Request-value dispatch, hostile `__class__` behavior, subclass `ALLOC-047` preservation, unrelated-value `ALLOC-035`, P-28 request/assertion preflight, P-30/P-32 guards and regression adequacy.
 - **Boundary:** D-023 remains controlling; D-054 standing execution delegation applies.
@@ -480,4 +482,13 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Review type:** Internal source review; documentation-only.
 - **Baseline:** Current `main` after P-35 merge.
 - **Review focus:** P-22 snapshot hardening, exact runtime type boundaries for snapshot containers and nested records, hostile subclasses/descriptors, tuple/list traversal bounds, text-field behavior, historical allocation reconstruction and preservation of P-13/P-15/P-20/P-22/P-23/P-26 invariants.
+- **Boundary:** D-023 remains controlling; D-054 standing execution delegation applies.
+
+
+## P-37 — cross-component adversarial review of allocation snapshot validation — COMPLETED
+
+- **Status:** Internal source review completed; documentation-only.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P37_CROSS_COMPONENT_ALLOCATION_VALIDATION_REVIEW.md` (NXP-PROT-061 v0.1).
+- **Findings:** P37-01 MEDIUM — snapshot validation accepts subclasses and dynamic field/container behavior before safe rejection; P37-02 MEDIUM — `propose_allocation` still uses `isinstance` on untrusted requests before P-28 runtime preflight.
+- **Next:** P-38 narrow corrective proposal for exact snapshot/record/container/text contracts and safe request dispatch in `propose_allocation`.
 - **Boundary:** D-023 remains controlling; D-054 standing execution delegation applies.
