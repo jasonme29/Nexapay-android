@@ -75,7 +75,9 @@ The merchant landscape already includes:
 
 The merchant-market report specifically identifies Ethiopos, Arif Merchant, M-PESA Business, AfroPay, AddisPay, PayNow, Suke, Kanz, Mekfeya Merchant, JijigaPOS, Yegna POS, LeHisab, MirachPOS and Zoorya as products or providers to investigate. These are desk-research leads; features, current availability, pricing, adoption and quality must be tested.
 
-**Conclusion:** NEXAPAY should not build another generic POS or claim that merchant sales reporting is an empty category.
+**P-73 public-source update:** Arif Merchant advertises downloadable transaction logs and settlement reports; M-PESA Business advertises transaction statements and money-in/money-out views; Ethiopos, Suke, JijigaPOS and Yegna POS advertise POS, multi-method payments, reports, cash-up or business-management workflows. Public feature/pricing claims are recorded in SRC-022–SRC-027; none has been independently tested.
+
+**Conclusion:** NEXAPAY should not build another generic POS or claim that merchant sales reporting, payment-method totals or provider-specific statements are an empty category.
 
 ### 3.2 A narrower opportunity may exist
 
@@ -90,7 +92,7 @@ Potential friction points to investigate:
 - Owner cannot tell which discrepancy is a real missing payment versus a timing or reference mismatch.
 - Existing POS and provider dashboards do not produce one trustworthy cross-provider close-out.
 
-This remains a hypothesis. Provider products already advertise some reconciliation features, particularly within their own platforms. NEXAPAY's possible differentiation would be neutral, multi-provider and merchant-controlled—not merely another dashboard.
+This remains a hypothesis. Arif Merchant and M-PESA Business publicly advertise transaction histories/statements and settlement or money-in/out reporting within their respective ecosystems. Local POS/business tools also advertise payment-method reports and end-of-day cash-up. NEXAPAY's only plausible differentiation would need to be neutral, merchant-controlled, transaction-level reconciliation across at least two independent provider systems, including explainable fees/refunds/reversals/settlement evidence and exception resolution—not merely another dashboard. No evidence currently proves that gap is unsolved.
 
 ### 3.3 Segment choice
 
@@ -410,3 +412,13 @@ P-60 remains controlling for provider diligence: no provider contact, API reques
 The merchant-facing synthetic application prototype is not authorized. The completed P-11 synthetic allocation engine is a distinct component and does not change this gate. Real-data processing, provider integration, payment initiation, custody, settlement execution, funds movement, pilot and production remain NO-GO.
 
 This addendum supersedes any conflicting active-sequence wording in this assessment; it does not change D-013, P-60 or D-023.
+
+
+## P-73 competitor evidence addendum — 19 December 2026
+
+The public-source scan in NXP-MKT-006 and SRC-022–SRC-027 materially raises the differentiation bar:
+- Arif Merchant and M-PESA Business already advertise provider-specific transaction history/statements and settlement or money-in/out reporting.
+- Ethiopos, Suke, JijigaPOS and Yegna POS advertise broad merchant operations, reporting, payment-method and/or end-of-day workflows.
+- Public prices are visible for some products, but are not independently quoted and may change.
+
+This does not establish that any product solves neutral cross-provider transaction-level reconciliation. It does establish that NEXAPAY cannot claim a general merchant reporting or cash-up gap from desk research alone. D-013 interviews remain waived; no demos or provider contacts have occurred. The cross-provider wedge remains unvalidated and no merchant-facing prototype is authorized.
