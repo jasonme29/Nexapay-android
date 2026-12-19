@@ -727,6 +727,33 @@ class AllocationRequestRuntimeIntegrityTests(unittest.TestCase):
                 self.assertEqual(first.findings[0].code, "ALLOC-046")
                 self.assertEqual(first.findings, second.findings)
 
+    def test_every_required_text_field_rejects_empty_whitespace_and_non_text(self):
+        request_fields = (
+            "obligation_id", "source_namespace", "batch_id", "line_id",
+            "allocation_id", "idempotency_key",
+        )
+        assertion_fields = (
+            "obligation_id", "batch_id", "line_id", "source_namespace",
+            "evidence_reference",
+        )
+        invalid_values = ("", " ", None, [], {})
+        for field in request_fields:
+            for value in invalid_values:
+                with self.subTest(request_field=field, value=value):
+                    req = request()
+                    self._mutate_request(req, field, value)
+                    result = propose_allocation(fixture(), req)
+                    self.assertEqual(result.snapshot_fingerprint, "INVALID_REQUEST")
+                    self.assertEqual(tuple(f.code for f in result.findings), ("ALLOC-046",))
+        for field in assertion_fields:
+            for value in invalid_values:
+                with self.subTest(assertion_field=field, value=value):
+                    req = request()
+                    self._mutate_assertion(req, field, value)
+                    result = propose_allocation(fixture(), req)
+                    self.assertEqual(result.snapshot_fingerprint, "INVALID_REQUEST")
+                    self.assertEqual(tuple(f.code for f in result.findings), ("ALLOC-046",))
+
     def test_acceptance_rejects_corrupted_request_before_snapshot_work(self):
         mutations = (
             lambda r: self._mutate_request(r, "amount_minor", True),
