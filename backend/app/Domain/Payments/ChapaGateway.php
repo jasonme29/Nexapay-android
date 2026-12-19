@@ -31,6 +31,35 @@ class ChapaGateway
         return $response->json('data', []);
     }
 
+    public function availableEtbPaymentMethods(): array
+    {
+        $config = config('payment_providers.chapa');
+        $response = Http::baseUrl(rtrim($config['base_url'], '/'))
+            ->acceptJson()
+            ->withToken($config['secret_key'])
+            ->timeout($config['timeout'])
+            ->get('/v2/payments/methods');
+
+        if (!$response->successful() || $response->json('status') !== 'success') {
+            throw new RuntimeException('Unable to retrieve Chapa payment methods.');
+        }
+
+        $methods = $response->json('data', []);
+        $slugs = [];
+        foreach ($methods as $method) {
+            $country = $method['supported_currencies']['ETB']['countries']['ET'] ?? [];
+            if (!empty($method['slug']) && !empty($method['can_process_payments']) && !empty($country['is_enabled'])) {
+                $slugs[] = $method['slug'];
+            }
+        }
+
+        if ($slugs === []) {
+            throw new RuntimeException('No Chapa payment methods are enabled for ETB in Ethiopia.');
+        }
+
+        return array_values(array_unique($slugs));
+    }
+
     public function verify(string $reference): array
     {
         $config = config('payment_providers.chapa');
