@@ -71,26 +71,37 @@ class PaymentController extends Controller
             ->where('idempotency_key', $data['idempotency_key'])
             ->first();
 
-        if ($existing) {
+        if ($existing && $existing->status !== 'initialization_failed') {
             return response()->json(['payment' => $this->paymentPayload($existing)], 200);
         }
 
-        $reference = 'NX'.Str::upper(Str::random(18));
-        $id = (string) Str::uuid();
-        DB::table('payment_intents')->insert([
-            'id' => $id,
-            'organization_id' => $organizationId,
-            'provider_code' => 'chapa',
-            'merchant_reference' => $reference,
-            'idempotency_key' => $data['idempotency_key'],
-            'amount_minor' => $data['amount_minor'],
-            'currency' => $data['currency'],
-            'status' => 'initializing',
-            'description' => $data['description'] ?? 'NEXAPAY checkout',
-            'created_by' => $request->user()->id,
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
+        if ($existing) {
+            // Retry the same provider operation with the same idempotency key and merchant reference.
+            $id = $existing->id;
+            $reference = $existing->merchant_reference;
+            DB::table('payment_intents')->where('id', $id)->update([
+                'status' => 'initializing',
+                'safe_error' => null,
+                'updated_at' => now(),
+            ]);
+        } else {
+            $reference = 'NX'.Str::upper(Str::random(18));
+            $id = (string) Str::uuid();
+            DB::table('payment_intents')->insert([
+                'id' => $id,
+                'organization_id' => $organizationId,
+                'provider_code' => 'chapa',
+                'merchant_reference' => $reference,
+                'idempotency_key' => $data['idempotency_key'],
+                'amount_minor' => $data['amount_minor'],
+                'currency' => $data['currency'],
+                'status' => 'initializing',
+                'description' => $data['description'] ?? 'NEXAPAY checkout',
+                'created_by' => $request->user()->id,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
 
         try {
             $payload = [
