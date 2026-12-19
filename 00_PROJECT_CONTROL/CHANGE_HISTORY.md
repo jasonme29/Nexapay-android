@@ -116,3 +116,6 @@ For every material update record version, date, editor/agent, artifacts, change,
 
 
 | P-74 README/source-of-truth refresh | 19 Dec 2026 | AI assistant | README; project status; P-69–P-73 research artifacts | Updated top-level milestone, current-gate summary and links to current research/review artifacts. Preserved D-013, P-60 and D-023 restrictions. Documentation-only; no project scope or authorization changed. | DOCUMENTATION UPDATE; PR REVIEW PENDING; D-023 retained |
+
+
+| P-75 business model and public price benchmark update | 19 Dec 2026 | AI assistant | NXP-BIZ-001; business model; SRC-024–SRC-026; D-091 | Added dated Ethiopos/Suke/JijigaPOS published plan prices as non-equivalent reference benchmarks; retained NEXAPAY price and forecast inputs as TBD. No financial forecast or pricing decision made. | DOCUMENTATION UPDATE; PR REVIEW PENDING; D-013/D-023 retained |
