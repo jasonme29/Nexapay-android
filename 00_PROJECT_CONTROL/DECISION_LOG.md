@@ -506,3 +506,12 @@
 - **Scope review:** Exactly two authorized executable files and five directly related documentation/project-control files changed.
 - **Disposition:** P33-01 closed by P-35. Continue with P-36 adversarial review under standing delegation D-054.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
+
+
+## D-058 — P-36 review closure and P-37 cross-component review
+
+- **Date:** 19 December 2026
+- **P-36:** NXP-PROT-060 v0.1 reviewed P-35 merge commit `5618961866541fa09e0640e989d5b4842abe7825`; no new finding. P33-01 is closed for the request-field dispatch boundary.
+- **P-35 verification:** Exact PR-head run #170 and post-merge run #171 each passed 195/195 tests.
+- **Next:** P-37 broad adversarial review of P-22 snapshot validation and cross-component allocation invariants. Documentation-only review first; any necessary code correction will be narrowly scoped and executed under D-054.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 product systems and 136 feature IDs.
