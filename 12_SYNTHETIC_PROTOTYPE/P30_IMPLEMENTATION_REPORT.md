@@ -31,7 +31,7 @@ The engine change is a preflight guard and explanatory comment. Tests add hostil
 
 - PR-head code commit `e366bc83351566b9fcd399ea8bba6f3fc5e8b3f2` passed GitHub Actions run #145 (`50487347421`): **185 tests, 185 passed, 0 failures, 0 errors**, Ubuntu / CPython 3.12.16.
 - An earlier run #144 failed at test-module import because the new test class omitted the `AllocationProposal` import. This was corrected in the authorized test file; run #145 passed.
-- The final documentation commits will be re-tested on the exact final PR head before requesting merge.
+- GitHub Actions run #147 (`50487469809`) passed **185/185** on exact PR head `817233157865646796c0a0c8510d489ddfe234e5`, including the implementation, tests, reports and project-control updates. The verification-record refresh in this commit is documentation-only; a final CI run will verify the updated final PR head before merge authorization is requested.
 
 ## 5. Second-pass review
 
