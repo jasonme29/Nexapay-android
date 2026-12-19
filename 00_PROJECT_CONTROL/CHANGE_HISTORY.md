@@ -104,3 +104,6 @@ For every material update record version, date, editor/agent, artifacts, change,
 
 
 | P-70 discovery and external-outreach gate alignment | 19 Dec 2026 | AI assistant | NXP-MKT-004; consolidated discovery assessment; D-087; README and project status | Corrected active interview/provider/counsel next-step wording to align with D-013/P-60; retained interview questions and outreach material as dormant preparation; clarified merchant-facing prototype remains separately unapproved. No external contact occurred. | DOCUMENTATION UPDATE; PR REVIEW PENDING; D-013/D-023 retained |
+
+
+| P-71 counsel candidate public-source refresh | 19 Dec 2026 | AI assistant | NXP-LGL-004; counsel candidate shortlist; D-088 | Refreshed public firm/practitioner role, practice and contact information; corrected Tilahun Weldie's role to Partner and distinguished official general contact from directory-listed direct contact. No outreach or engagement occurred. | DOCUMENTATION UPDATE; PR REVIEW PENDING; D-023/D-087 retained |
