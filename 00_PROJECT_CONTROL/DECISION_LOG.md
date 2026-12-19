@@ -664,3 +664,14 @@
 - P-51: NXP-PROT-078 v0.1 completed, documentation-only cross-component review of model constructors, snapshot/settlement validators, proposal/request preflights, acceptance, correction and replay paths. No new finding.
 - P-49 evidence: exact PR-head run #203 (50497191506) passed 224/224; post-merge run #204 (50497261718) passed 224/224.
 - Boundary: D-023 remains controlling; D-054 standing delegation applies.
+
+
+## D-073 — P-52 P-10 scenario coverage findings and P-53 test-only scope
+
+- **Date:** 19 December 2026
+- **Review:** P-52 / NXP-PROT-079 v0.1, requirements-to-test traceability review of P-10 scenarios against the current synthetic settlement/allocation suite.
+- **Findings:** P52-01 — MEDIUM, missing end-to-end coverage for one obligation receiving explicit partial allocations across multiple batches (S-02). P52-02 — LOW, missing end-to-end coverage for multiple obligations allocated independently across distinct lines in one batch (S-01).
+- **Proposal:** P-53 / NXP-PROT-080 v0.1, test-only addition limited to test_allocation.py; no production code changes.
+- **Compatibility:** Use only explicit synthetic evidence and declared eligible/allocatable amounts. Preserve currency isolation, dual ceilings, immutable history and deterministic acceptance.
+- **Execution:** D-054 applies through tests, CI, review and verified merge without further routine approval.
+- **Boundary:** D-023 remains controlling; no real data, integrations, persistence, network, payment initiation, custody, settlement, funds movement, pilot or production.

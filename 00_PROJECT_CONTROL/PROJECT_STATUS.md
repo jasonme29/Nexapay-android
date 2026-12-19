@@ -623,3 +623,13 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - Result: No new finding. Constructor exact-type contracts, snapshot/settlement validators, request/proposal preflights and allocation acceptance/replay paths compose consistently.
 - Verification basis: P-49 exact PR-head run #203 and post-merge run #204 each passed 224/224.
 - Boundary: D-023 remains controlling; D-054 applies.
+
+
+## P-52 — P-10 scenario-to-test coverage review — COMPLETED
+
+- **Review type:** Internal requirements/test traceability review; documentation-only.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P52_P10_SCENARIO_TEST_COVERAGE_REVIEW.md` (NXP-PROT-079 v0.1).
+- **Findings:** P52-01 MEDIUM — no end-to-end test for one obligation receiving evidenced partial allocations across multiple batches (P-10 S-02). P52-02 LOW — no end-to-end allocation test for multiple distinct obligations/lines in one batch (P-10 S-01).
+- **Intentional exclusions:** Fee distribution, refunds/reversals, late/out-of-order events, manual overrides and aggregate-line splitting remain unsupported; no provider-specific semantics are inferred.
+- **Next:** P-53 test-only proposal limited to test_allocation.py.
+- **Boundary:** D-023 remains controlling; D-054 applies.
