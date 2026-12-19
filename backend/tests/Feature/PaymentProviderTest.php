@@ -49,6 +49,14 @@ class PaymentProviderTest extends TestCase
     public function test_checkout_is_created_with_chapa_and_idempotency_is_preserved(): void
     {
         Http::fake([
+            'api.chapa.global/v2/payments/methods' => Http::response([
+                'status' => 'success',
+                'data' => [[
+                    'slug' => 'telebirr',
+                    'can_process_payments' => true,
+                    'supported_currencies' => ['ETB' => ['countries' => ['ET' => ['is_enabled' => true]]]],
+                ]],
+            ], 200),
             'api.chapa.global/v2/payments/hosted' => Http::response([
                 'status' => 'success',
                 'data' => ['checkout_url' => 'https://checkout.chapa.global/test-ref', 'expires_at' => '2026-12-20T00:00:00Z'],
