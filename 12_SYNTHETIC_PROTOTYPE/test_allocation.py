@@ -894,13 +894,15 @@ class P28AdversarialRequestRuntimeTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     request_payload_fingerprint(req)
                 self.assertEqual(self.HostileString.calls, 0)
-                clean_proposal = propose_allocation(fixture(), request())
-                object.__setattr__(clean_proposal.request, field,
-                    value) if target == "request" else object.__setattr__(
-                    clean_proposal.request.evidence_assertion, field, value)
-                accepted = accept_allocation(fixture(), clean_proposal)
+                snap = fixture()
+                clean_proposal = propose_allocation(snap, request())
+                if target == "request":
+                    object.__setattr__(clean_proposal.request, field, value)
+                else:
+                    object.__setattr__(clean_proposal.request.evidence_assertion, field, value)
+                accepted = accept_allocation(snap, clean_proposal)
                 self.assertEqual(tuple(f.code for f in accepted.findings), ("ALLOC-047",))
-                self.assertIs(accepted.snapshot.allocations, fixture().allocations) if False else None
+                self.assertIs(accepted.snapshot, snap)
 
     def test_supported_exact_enum_and_builtin_string_keep_fingerprint(self):
         enum_req = request(decision_reason=AllocationDecisionReason.EXPLICIT_EVIDENCE)
