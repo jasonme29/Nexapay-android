@@ -19,6 +19,15 @@
 | AfroPay | Public website advertises collection, payouts, merchant tools and developer APIs; site states it is NBE licensed. | Potential merchant and payout integration lead. | Confirm exact legal entity and NBE license record; verify every advertised flow, API, sandbox and partner eligibility. |
 | PayNow | Public website advertises a unified payment API and claims NBE licensing. | Potential checkout integration lead. | Confirm legal entity/license/category in NBE primary register; validate payment methods, fees, settlement, API and service reliability. |
 
+## P-73 additional merchant-software evidence
+
+| Arif Merchant | ArifPay's official merchant app page advertises transaction log download, settlement reports, sales dashboard, multi-store and employee permissions. | Strong provider-specific substitute for ArifPay merchants. | Determine whether data is limited to ArifPay, whether cross-provider statements can be imported, export formats and third-party rights. |
+| M-PESA Business Ethiopia | Official app listing advertises money-in/money-out statements, business trends, multiple business numbers and employee profiles. | Strong provider-specific visibility for M-PESA merchants. | Confirm statement export formats, settlement semantics and whether any third-party access is permitted; no cross-provider access inferred. |
+| Ethiopos | Official product page advertises POS, inventory, expenses, branches, multi-method payments, cashier close, reports and exports. Published plans: ETB 13,500–33,500/year. | Broad local POS/accounting substitute. | Verify actual provider integrations and cross-provider transaction/settlement matching; prices and plan limits may change. |
+| Suke | Official product page advertises offline-first POS/business management, QR linked to merchant bank/Telebirr, reports/exports, multi-branch and accounting. Published plans: ETB 399–960/month. | Broad local business OS and QR substitute. | Verify provider coverage, statement access and whether it matches transactions across independent providers. |
+| JijigaPOS | Official pricing page advertises POS, inventory, Telebirr/cash, tax reports, expenses, staff and multi-location. Published plans: ETB 1,500–7,900/month. | Broad local POS/business-management substitute. | Verify provider coverage, data export and cross-provider reconciliation; prices and plan limits may change. |
+| Yegna POS | Official feature page advertises POS, e-invoicing, returns, shifts/cash-up, mixed payments and payment-method reports. | Strong local end-of-day/payment-method reporting substitute. | Verify whether it supports transaction-level evidence from independent providers, not only totals recorded at checkout. |
+
 ## Initial market interpretation
 
 - Domestic wallet interoperability and QR standardization are already part of Ethiopia's regulated payment ecosystem. NEXAPAY should build on authorized infrastructure rather than claim to replace it.
@@ -88,3 +97,10 @@ No provider has been contacted. The tracker records only regulator-page status a
 - Chapa's public developer documentation was checked for transaction initialization/direct charge/split-payment flows. Its pricing page displays 2% domestic and 1% international per successful transaction, subject to change and special-volume terms. This is not a NEXAPAY data-access price or quote.
 - EthSwitch's 23 October 2026 CBE discussion and ENA's 11 December 2026 report support that the Interoperable Merchant Portal is an initiative being discussed/rolled out. Current operational availability and third-party access remain unknown.
 - Source IDs SRC-018–SRC-021 are in SOURCE_REGISTER.md. No provider contact, sandbox use, API call or data exchange occurred.
+
+
+## P-73 competitor evidence update — 19 December 2026
+
+Arif Merchant and M-PESA Business publicly advertise provider-specific transaction statements/logs and settlement reporting. Ethiopos, Suke, JijigaPOS and Yegna POS publicly advertise broad POS, reporting, payment-method and/or close-out features. See SRC-022–SRC-027.
+
+This materially raises the differentiation bar. A generic merchant dashboard, POS, end-of-day cash-up, payment-method totals or provider-specific statement viewer is not a sufficient NEXAPAY wedge. A neutral transaction-level workflow across at least two independent provider systems remains only a hypothesis; no evidence yet establishes that it is unsolved or commercially valuable.
