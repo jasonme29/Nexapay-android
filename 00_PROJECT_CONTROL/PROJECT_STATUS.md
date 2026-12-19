@@ -370,3 +370,14 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Code changes:** None. P-29 does not authorize implementation.
 - **Next milestone:** P-30 — prepare a narrow corrective implementation proposal for P29-01 only, with exact file scope, stable rejection contract and adversarial tests. Separate founder approval is required before code.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs; no real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
+
+
+## P-30 — allocation proposal container runtime hardening
+
+- **Status:** PROPOSAL PREPARED; FOUNDER APPROVAL REQUIRED BEFORE IMPLEMENTATION.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P30_ALLOCATION_PROPOSAL_CONTAINER_RUNTIME_HARDENING_PROPOSAL.md` (NXP-PROT-049 v0.1).
+- **Source finding:** P29-01 — medium; hostile `AllocationProposal` subclasses can execute custom attribute behavior before acceptance preflight.
+- **Requested executable scope:** `allocation_engine.py` and `test_allocation.py` only.
+- **Requested contract:** Require the exact `AllocationProposal` runtime type before reading proposal fields; reject unsupported subclasses with existing `ALLOC-035`; preserve P-28 request-level `ALLOC-046`/`ALLOC-047` behavior and exact original-snapshot identity.
+- **Next gate:** Founder approval of NXP-PROT-049 v0.1 exactly as written. Implementation approval will not authorize merge.
+- **Boundary:** D-023 remains controlling; offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
