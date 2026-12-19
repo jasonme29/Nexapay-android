@@ -779,3 +779,11 @@
 - **Source:** P-66 / NXP-ARCH-SEC-002 v0.1.
 - **Changes:** Stage 8 now requires an end-to-end data-copy inventory and explicit control-evidence states. Stage 9 specifies tenant-consistent database-enforced relationships and a lifecycle/retention matrix without inventing legal retention periods. Stage 10 adds per-threat ownership/risk fields and distinguishes proposed, unverified and verified controls.
 - **Disposition:** Documentation-only. No schema, code, persistence, real-data handling, prototype, security testing or implementation is authorized. D-023, D-027, D-081, D-082 and D-083 remain controlling.
+
+
+## D-085 — P-68 readiness and source-of-truth reconciliation
+
+- **Date:** 19 December 2026.
+- **Source:** P-68 review of README, project status and NXP-REV-001 after P-62–P-67.
+- **Decision:** Reconcile current milestone and next-gate wording; preserve historical readiness findings and add a dated P-68 status addendum. Stage 5–10 artifacts remain drafts, P-67 controls remain design requirements only, and the next gate remains Stage 1–3 evidence/feasibility closure.
+- **Boundary:** No change to product scope or implementation authority. D-023, D-027 and D-054 remain controlling; no real data, persistence, provider integration, payments, custody, settlement execution, pilot or production.

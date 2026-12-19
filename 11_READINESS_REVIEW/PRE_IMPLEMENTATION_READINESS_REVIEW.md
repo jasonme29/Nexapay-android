@@ -3,7 +3,7 @@
 **Document ID:** NXP-REV-001  
 **Version:** 0.1  
 **Date:** 18 December 2026  
-**Status:** HISTORICAL PRE-PROTOTYPE DESK REVIEW — P-57 ADDENDUM APPLIES  
+**Status:** HISTORICAL PRE-PROTOTYPE DESK REVIEW — P-57 AND P-68 ADDENDA APPLY  
 **Review scope:** PRD v0.1, Stage 8 architecture, Stage 9 logical database/ledger, Stage 10 security/privacy/operations, and controlling master blueprint  
 **Review type:** Cross-document consistency and readiness assessment; not an audit, legal opinion, security assessment, accounting opinion or implementation approval.
 
@@ -179,3 +179,27 @@ This review was prepared before the founder's later decision D-027. Its statemen
 - P-49 and P-54 are implemented, merged and verified. P-54 exact-head and post-merge GitHub Actions runs each passed 226/226 on CPython 3.12.16.
 
 This later authorization does **not** close any real-data, provider, legal/privacy, independent security, accounting, hosting, deployment, pilot or production gate. The original NO-GO recommendation for real-data processing, live integration and production remains in force. The synthetic prototype is not an implementation-ready production backend and does not establish independent assurance.
+
+
+## Addendum — 19 December 2026 (P-68 / NXP-REV-003)
+
+This addendum reconciles the original readiness review with the later documentation milestones. It does not replace the historical findings or convert design requirements into verified controls.
+
+- **P-62 / PR #58:** reviewed merchant PRD consistency and testability; documentation-only.
+- **P-63 / PR #59:** clarified requirement priorities, product-stage terminology, provisional performance target and Stage 6–7 references; documentation-only.
+- **P-64 / PR #60:** reviewed Stage 6–8 design consistency; documentation-only.
+- **P-65 / PR #61:** clarified dormant synthetic-provider journey, future-only import/storage behavior, actual source currency display and P-11 separation; documentation-only.
+- **P-66 / PR #62:** reviewed Stage 8–10 architecture/data/security consistency; documentation-only.
+- **P-67 / PR #63:** specified tenant-consistent database-enforced relationships, a data lifecycle/retention matrix, end-to-end data-copy inventory and per-threat risk/control-evidence register; documentation-only.
+
+### Current readiness interpretation
+
+1. The Stage 5–10 documents are more internally consistent, but remain drafts and have not received independent specialist approval.
+2. The P-67 tenant constraints, lifecycle controls and threat register are requirements only. No database schema, application, security control, privacy process or operational capability is thereby implemented or verified.
+3. The risk and retention fields intentionally remain TBD pending accountable owners and qualified legal/security review. No retention periods, threat ratings, control effectiveness or residual-risk acceptance are inferred.
+4. The separate P-11 offline/in-memory synthetic allocation engine remains implemented and verified within D-027. It does not authorize the merchant-facing application prototype or real-data workflows.
+5. The original NO-GO for real-data processing, provider integration, payment initiation, custody, settlement execution, funds movement, pilot and production remains unchanged.
+
+**Current next gate:** continue Stage 1–3 evidence and feasibility closure within existing decisions. Merchant interviews remain waived for now under D-013; consequently demand and willingness to pay remain unvalidated. Refresh market/provider claims only with attributable dated evidence, and obtain qualified Ethiopian legal/privacy advice before any real-data or provider activity. Do not start the merchant-facing application or expand D-023 without a separate scope decision.
+
+This addendum is an internal documentation reconciliation, not an independent audit, legal opinion, security assessment, customer validation or implementation approval.
