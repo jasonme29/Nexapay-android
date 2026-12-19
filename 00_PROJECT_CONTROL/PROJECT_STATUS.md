@@ -431,10 +431,23 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Test record:** 12_SYNTHETIC_PROTOTYPE/P32_TEST_RESULTS.md (NXP-PROT-055 v0.1); exact final PR-head CI run #161 and post-merge run #162 both passed 193/193.
 - **PR:** #29 squash-merged; merge commit `37bd68b9de287529202b05aecd850f4b2c955257`.
 
-## P-33 — adversarial review of merged P-32 — IN PROGRESS
+## P-33 — adversarial review of merged P-32 — COMPLETED
 
 - **Review type:** Internal source review; documentation-only.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P33_ADVERSARIAL_REVIEW_OF_P32.md` (NXP-PROT-056 v0.1).
+- **PR:** #30 documentation updates squash-merged as `e6a722024e2d32deb483daa2b7b5f2e835092e22`.
 - **Baseline:** P-32 merge commit `37bd68b9de287529202b05aecd850f4b2c955257`.
 - **Finding:** P33-01 — MEDIUM. `isinstance(proposal.request, AllocationRequest)` may execute a hostile non-model object's `__class__` property before the existing exact-type request preflight. This can raise instead of returning a controlled rejection.
 - **Next:** Narrow corrective implementation proposal for request-field exact-type dispatch; preserve P-28 `ALLOC-047` classification for request subclasses and P-30/P-32 guards.
+- **Boundary:** D-023 remains controlling; synthetic-only scope unchanged.
+
+
+## P-34 — request-field exact runtime-type corrective proposal — PREPARED
+
+- **Status:** Narrow implementation proposal; executable changes not yet made.
+- **Artifact:** `12_SYNTHETIC_PROTOTYPE/P34_REQUEST_FIELD_EXACT_TYPE_PROPOSAL.md` (NXP-PROT-057 v0.1).
+- **Source:** P33-01, unsafe `isinstance` dispatch on an untrusted request field.
+- **Executable scope:** `12_SYNTHETIC_PROTOTYPE/allocation_engine.py` and `12_SYNTHETIC_PROTOTYPE/test_allocation.py` only.
+- **Correction:** Replace `isinstance` on the untrusted request value with exact `type()` dispatch; preserve `ALLOC-047` for AllocationRequest subclasses and existing `ALLOC-035` for unrelated values; preserve P-28/P-30/P-32 behavior.
+- **Verification:** Hostile `__class__` property regression, focused and full test suites, exact-head CI, second-pass diff review. D-054 authorizes routine implementation and verified merge without further approval.
 - **Boundary:** D-023 remains controlling; synthetic-only scope unchanged.

@@ -474,3 +474,13 @@
 - **P-32 closure:** Founder approved merge of PR #29. It was squash-merged to `main` as `37bd68b9de287529202b05aecd850f4b2c955257`. Exact PR-head run #161 and post-merge run #162 each passed 193/193 tests.
 - **Execution rule:** Continue sequentially without repeated routine approval requests; document material decisions and verify every claimed result.
 - **Boundary:** D-023 remains controlling. Preserve all 12 product systems and 136 feature IDs.
+
+
+## D-055 — P-33 adversarial review finding and P-34 corrective scope
+
+- **Date:** 19 December 2026
+- **Review:** P-33 / NXP-PROT-056 v0.1, documentation-only review of P-32 merge commit `37bd68b9de287529202b05aecd850f4b2c955257`.
+- **Finding:** P33-01 — MEDIUM. An untrusted non-AllocationRequest value can execute a hostile `__class__` property through `isinstance` before P-28's exact-type request guard.
+- **Correction:** P-34 / NXP-PROT-057 v0.1 limits executable changes to `allocation_engine.py` and `test_allocation.py`; exact type dispatch must preserve ALLOC-047 for request subclasses and ALLOC-035 for unrelated values.
+- **Execution:** D-054 standing founder delegation applies; implement, test, review and merge without another routine approval.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
