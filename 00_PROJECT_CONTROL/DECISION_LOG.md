@@ -495,3 +495,14 @@
 - **Executable scope:** Only `12_SYNTHETIC_PROTOTYPE/allocation_engine.py` and `12_SYNTHETIC_PROTOTYPE/test_allocation.py`.
 - **Execution:** Per D-054, proceed through CI, second-pass review and verified merge without another routine approval.
 - **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
+
+
+## D-057 — P-35 verified implementation and merge closure
+
+- **Date:** 19 December 2026
+- **PR:** #32, squash-merged to `main` as `5618961866541fa09e0640e989d5b4842abe7825`.
+- **Exact PR-head CI:** Run #170 (`50493127213`) passed 195/195 tests on `c5897f0d4783cd42174a5a32de96c91c5cbe13d1`.
+- **Post-merge CI:** Run #171 (`50493183586`) passed 195/195 on the merge commit.
+- **Scope review:** Exactly two authorized executable files and five directly related documentation/project-control files changed.
+- **Disposition:** P33-01 closed by P-35. Continue with P-36 adversarial review under standing delegation D-054.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
