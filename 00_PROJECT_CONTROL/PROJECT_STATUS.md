@@ -551,5 +551,5 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Executable changes:** Only `settlement_validation.py` and `test_settlement.py`.
 - **Correction:** Exact SettlementBatch, SettlementLine and DeclaredBatchEquation types; exact field preflight before downstream operations; P-23 outer tuple/list and 10,000-element bounds unchanged.
 - **Tests:** Hostile `__class__`, hostile model subclasses, corrupted batch/line/equation fields, inner tuple subclass and hostile strings.
-- **PR:** Branch `p43-settlement-element-runtime-hardening`; CI and second-pass review pending.
+- **PR:** #40 branch `p43-settlement-element-runtime-hardening`; initial exact-head run #188 passed 212/212; second-pass review confirms two authorized executable files and five directly related documentation files. Final documentation-refresh CI pending.
 - **Boundary:** D-023/D-054 remain controlling.
