@@ -831,3 +831,11 @@
 - **Changes:** Added SRC-022–SRC-027 for Arif Merchant, M-PESA Business Ethiopia, Ethiopos, Suke, JijigaPOS and Yegna POS. Updated the competitor matrix and consolidated assessment to reflect provider-specific statements/settlement reports, payment-method reporting, close-out and public subscription prices.
 - **Disposition:** Public-source desk research only. No product demo, trial, customer interview, provider contact or independent feature verification.
 - **Boundary:** D-013 interview waiver and D-023 synthetic-only boundary remain controlling. No merchant-facing prototype authorization.
+
+
+## D-091 — P-75 public competitor price benchmark treatment
+
+- **Date:** 19 December 2026.
+- **Source:** P-75 / NXP-BIZ-001 and P-73 source-register entries SRC-024–SRC-026.
+- **Decision:** Record Ethiopos, Suke and JijigaPOS published prices as dated market references only. Keep NEXAPAY pricing and all forecast/unit-economics inputs TBD. Do not infer willingness to pay or set a NEXAPAY price from non-equivalent competitor plans.
+- **Boundary:** Desk research only. D-013 interview waiver and D-023 synthetic-only boundary remain controlling; no merchant-facing prototype or real-data workflow is authorized.
