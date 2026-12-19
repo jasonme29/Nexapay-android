@@ -381,3 +381,17 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Requested contract:** Require the exact `AllocationProposal` runtime type before reading proposal fields; reject unsupported subclasses with existing `ALLOC-035`; preserve P-28 request-level `ALLOC-046`/`ALLOC-047` behavior and exact original-snapshot identity.
 - **Next gate:** Founder approval of NXP-PROT-049 v0.1 exactly as written. Implementation approval will not authorize merge.
 - **Boundary:** D-023 remains controlling; offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs.
+
+
+## P-30 — allocation proposal container runtime hardening — IMPLEMENTED; VERIFICATION IN PROGRESS
+
+- **Status:** IMPLEMENTED ON PR BRANCH; EXACT PR-HEAD RUN #147 PASSED; FINAL DOCUMENTATION-REFRESH CI PENDING.
+- **Founder approval:** NXP-PROT-049 v0.1 approved exactly as written on 19 December 2026; D-049.
+- **PR:** #26 — `p30-allocation-proposal-runtime-hardening`.
+- **Implementation:** Exact `AllocationProposal` runtime type is required before any proposal attribute access in `accept_allocation`; unsupported subclasses are rejected with existing `ALLOC-035`.
+- **Executable scope:** Exactly `allocation_engine.py` and `test_allocation.py`.
+- **Tests:** Added hostile `__getattribute__`, hostile request-property descriptor, and wrong-type regression tests. Rejections preserve the exact original snapshot object.
+- **CI:** Run #145 (`50487347421`) passed **185/185** on code commit `e366bc83351566b9fcd399ea8bba6f3fc5e8b3f2`. Exact PR-head run #147 (`50487469809`) passed **185/185** on `817233157865646796c0a0c8510d489ddfe234e5`, Ubuntu / CPython 3.12.16. Earlier run #144 exposed a missing test import; it was corrected before the passing runs.
+- **Reports:** `12_SYNTHETIC_PROTOTYPE/P30_IMPLEMENTATION_REPORT.md` (NXP-PROT-050 v0.1); `P30_TEST_RESULTS.md` (NXP-PROT-051 v0.1).
+- **Merge gate:** Separate explicit founder merge authorization remains required after exact final PR-head CI passes.
+- **Boundary:** D-023 remains controlling: offline, local, in-memory, invented synthetic data only. Preserve all 12 systems and 136 feature IDs; no real data, persistence, APIs, network, provider integration, payment initiation, custody, settlement, funds movement, pilot or production.
