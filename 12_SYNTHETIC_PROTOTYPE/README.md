@@ -138,10 +138,14 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - Findings: corrupted dataclass field values can escape controlled validation; arbitrary settlement iterables are eagerly materialized without a bound; evidence kind is descriptive/unconstrained; redundant import.
 - Documentation only. No executable code or tests changed.
 
-## P-22 — malformed snapshot field hardening proposal
+## P-22 — malformed allocation snapshot field hardening
 
-- Proposal: `P22_MALFORMED_SNAPSHOT_HARDENING_PROPOSAL.md` (NXP-PROT-034).
-- Scope proposed: allocation validator and allocation tests only; fail-closed handling of corrupted expected-class object fields.
-- Not authorized for implementation until the exact proposal is approved.
-- P21-02 iterable behavior is deliberately deferred as a separate interface decision.
+- Implemented under founder authorization D-035 for exact proposal NXP-PROT-034 v0.1.
+- Added runtime field-contract preflight checks for obligations, batches, lines, eligibilities, synthetic evidence records, historical allocation entries and nested evidence assertions.
+- Malformed expected-class records now produce deterministic `ALLOC-045` findings before unsafe hashing, sorting, dictionary/counter use or historical request reconstruction.
+- Proposal generation fails closed with the existing `INVALID_SNAPSHOT` marker; acceptance rejects and preserves the original snapshot without mutation.
+- P21-02 iterable semantics remain deferred; P21-03 and P21-04 were not changed.
+- **Exact-head full-suite verification passed:** PR #18 head `79e52c2ea3d98fe57094e0ed572312be92e6eca6`; Actions run #80 (`50466635927`); Ubuntu / CPython 3.12.16; **164 passed, 0 failed**.
+- Reports: `P22_IMPLEMENTATION_REPORT.md` and `P22_TEST_RESULTS.md`.
+- PR #18 awaits final review and separate founder merge decision.
 - D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
