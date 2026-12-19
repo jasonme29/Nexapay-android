@@ -54,7 +54,7 @@ def _valid_int(value: object, *, optional: bool = False, minimum: int = 0) -> bo
 
 def _request_text(value: object, *, optional: bool = False) -> bool:
     return ((optional and value is None)
-            or (type(value) is str and bool(value.strip())))
+            or (isinstance(value, str) and bool(str.strip(value))))
 
 
 def _request_currency(value: object) -> bool:
@@ -77,7 +77,7 @@ def _well_formed_request(request: object) -> bool:
     if request.supersedes_allocation_id is not None and not _request_text(
             request.supersedes_allocation_id):
         return False
-    if type(request.decision_reason) is not str or request.decision_reason != "explicit_evidence":
+    if not isinstance(request.decision_reason, str) or request.decision_reason != "explicit_evidence":
         return False
     assertion = request.evidence_assertion
     if not isinstance(assertion, EvidenceAssertion):
@@ -90,7 +90,7 @@ def _well_formed_request(request: object) -> bool:
         return False
     if type(assertion.obligation_record_version) is not int or assertion.obligation_record_version < 1:
         return False
-    return (type(assertion.assertion_basis) is str
+    return (isinstance(assertion.assertion_basis, str)
             and assertion.assertion_basis == "synthetic_explicit_reference")
 
 
