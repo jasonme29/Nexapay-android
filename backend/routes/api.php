@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\LedgerController;
+use App\Http\Controllers\Api\V1\PaymentController;
 use App\Http\Controllers\Api\V1\StaffController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +15,8 @@ Route::prefix('v1')->group(function (): void {
             'environment' => app()->environment(),
         ]);
     });
+
+    Route::post('/webhooks/chapa', [PaymentController::class, 'chapaWebhook'])->middleware('throttle:120,1');
 
     Route::prefix('auth')->group(function (): void {
         Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
@@ -29,6 +32,10 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/staff', [StaffController::class, 'index']);
         Route::post('/staff/invitations', [StaffController::class, 'invite'])->middleware('throttle:10,1');
         Route::patch('/staff/{userId}/status', [StaffController::class, 'updateStatus']);
+
+        Route::get('/providers', [PaymentController::class, 'providers']);
+        Route::post('/payments/checkout', [PaymentController::class, 'createCheckout'])->middleware('throttle:10,1');
+        Route::get('/payments/{paymentId}', [PaymentController::class, 'show']);
 
         Route::get('/ledger/accounts', [LedgerController::class, 'accounts']);
         Route::post('/ledger/accounts', [LedgerController::class, 'createAccount']);
