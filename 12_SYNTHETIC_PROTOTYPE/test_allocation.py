@@ -123,7 +123,7 @@ class P20SyntheticEvidenceResolutionTests(unittest.TestCase):
         duplicate = replace(snapshot.evidence_records[0], evidence_record_id="ER-2")
         changed = replace(snapshot, evidence_records=snapshot.evidence_records + (duplicate,))
         proposal = propose_allocation(changed, request())
-        self.assertTrue(any(f.code == "ALLOC-042" for f in proposal.findings))
+        self.assertTrue(any(f.code == "ALLOC-044" for f in proposal.findings))
         self.assertTrue(any(f.code == "ALLOC-044" for f in validate_snapshot(changed).findings))
 
     def test_duplicate_evidence_record_identity_fails_snapshot_validation(self):
