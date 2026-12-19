@@ -565,7 +565,7 @@ Proceed with P-10 settlement allocation rules and business scenarios as document
 - **Boundary:** D-023 remains controlling; D-054 standing execution delegation applies.
 
 
-## P-45 — settlement/allocation validator integration review — IN PROGRESS
+## P-45 — settlement/allocation validator integration review — COMPLETED
 
 - **Review type:** Internal cross-component source review; documentation-only.
 - **Baseline:** P-39 merge `0999fca2527af9622a1c27e9a878b9b70339fbdb` and P-43 merge `e21adbacaa467c40f4f67920932f3cc8c202ba8a`.
