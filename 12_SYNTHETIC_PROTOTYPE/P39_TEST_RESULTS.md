@@ -2,7 +2,7 @@
 
 **Document ID:** NXP-PROT-064 v0.1  
 **Date:** 19 December 2026  
-**Status:** INITIAL EXACT-HEAD CI PASSED; FINAL DOCUMENTATION-REFRESH CI PENDING
+**Status:** VERIFIED AND MERGED
 
 ## Required verification
 - Focused allocation test module and full synthetic-prototype suite.
@@ -17,6 +17,9 @@
 - All 11 P-39 adversarial tests passed, including hostile snapshot/record subclasses, nested assertion, hostile tuple/string behavior, request `__class__` spoofing and request-subclass `ALLOC-047`.
 - Second-pass compare confirms exactly eight changed files: three authorized executable files and five directly related documentation/project-control files; no other executable paths changed.
 
-The final documentation-only refresh still requires exact-head CI before merge.
+## Final verification
+- Exact final PR-head run #180 (`50494157939`): **206/206 passed** on `c135656b83921f8f7c3608d57d3f8e9c6dd66cd1`.
+- Post-merge run #181 (`50494214132`): **206/206 passed** on merge commit `0999fca2527af9622a1c27e9a878b9b70339fbdb`.
+- Runtime: Ubuntu / CPython 3.12.16; 0 failures, 0 errors.
 
 D-023 remains controlling: offline, local, in-memory, invented synthetic data only.
