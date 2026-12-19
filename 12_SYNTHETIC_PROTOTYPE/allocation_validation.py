@@ -8,7 +8,7 @@ from dataclasses import asdict, dataclass
 
 from allocation_models import (
     AllocationEntry, AllocationFinding, AllocationRequest, AllocationSnapshot, LineEligibility,
-    PaymentObligation,
+    PaymentObligation, SyntheticEvidenceRecord,
 )
 from settlement_models import SettlementBatch, SettlementLine
 from settlement_validation import validate_settlements
@@ -50,6 +50,7 @@ def validate_snapshot(snapshot: AllocationSnapshot) -> SnapshotValidation:
         ("line", snapshot.lines, SettlementLine, "line_id"),
         ("eligibility", snapshot.line_eligibilities, LineEligibility, "line_id"),
         ("allocation", snapshot.allocations, AllocationEntry, "allocation_id"),
+        ("evidence_record", snapshot.evidence_records, SyntheticEvidenceRecord, "evidence_record_id"),
     )
     valid_by_label = {}
     for label, items, expected, id_field in specs:
@@ -72,6 +73,16 @@ def validate_snapshot(snapshot: AllocationSnapshot) -> SnapshotValidation:
     lines = {x.line_id: x for x in valid_by_label["line"]}
     eligibilities = {x.line_id: x for x in valid_by_label["eligibility"]}
     allocations = valid_by_label["allocation"]
+    evidence_records = valid_by_label["evidence_record"]
+
+    # A source-scoped reference must identify one record, never an arbitrary first match.
+    evidence_reference_counts = Counter(
+        (item.source_namespace, item.evidence_reference) for item in evidence_records
+    )
+    for (namespace, reference), count in sorted(evidence_reference_counts.items()):
+        if count > 1:
+            add("error", "ALLOC-044", reference,
+                "Synthetic evidence reference is duplicated within its source namespace.")
 
     # Historical idempotency keys are globally unique within this snapshot.
     key_counts = Counter(item.idempotency_key for item in allocations)
@@ -109,6 +120,30 @@ def validate_snapshot(snapshot: AllocationSnapshot) -> SnapshotValidation:
         if item.payload_fingerprint != expected_fingerprint:
             add("error", "ALLOC-037", item.allocation_id,
                 "Historical payload fingerprint does not match its stored request-equivalent fields.")
+
+        # Historical assertions must resolve to exactly one typed record in this snapshot.
+        matches = [record for record in evidence_records
+                   if record.source_namespace == item.evidence_assertion.source_namespace
+                   and record.evidence_reference == item.evidence_assertion.evidence_reference]
+        if len(matches) != 1:
+            add("error", "ALLOC-042", item.allocation_id,
+                "Historical evidence reference must resolve to exactly one synthetic evidence record.")
+        else:
+            record = matches[0]
+            expected = (
+                item.evidence_assertion.obligation_id,
+                item.evidence_assertion.obligation_record_version,
+                item.evidence_assertion.batch_id,
+                item.evidence_assertion.line_id,
+                item.evidence_assertion.currency,
+            )
+            actual = (
+                record.obligation_id, record.obligation_record_version,
+                record.batch_id, record.line_id, record.currency,
+            )
+            if actual != expected or record.source_namespace != item.evidence_assertion.source_namespace:
+                add("error", "ALLOC-043", item.allocation_id,
+                    "Historical evidence record bindings differ from the stored assertion.")
 
     # Validate settlement objects only after their types and containers are known.
     if isinstance(snapshot.batches, tuple) and isinstance(snapshot.lines, tuple):

@@ -222,12 +222,30 @@
 - **Status:** IMPLEMENTED AND VERIFIED on PR #12 head 4b27183f9fa88b078a38bdeb6cf3561b3f6418f7; GitHub Actions run #52 (50411836804) passed 148/148 tests. Merge requires separate explicit founder approval.
 
 
-## DRAFT D-032 — P-20 synthetic evidence record resolution proposal
+## D-032 — P-20 synthetic evidence record resolution
 - **Date:** 19 December 2026
-- **Status:** PROPOSAL ONLY — NOT APPROVED FOR IMPLEMENTATION.
+- **Status:** APPROVED — LIMITED IMPLEMENTATION AUTHORIZATION.
 - **Artifact:** `12_SYNTHETIC_PROTOTYPE/P20_SYNTHETIC_EVIDENCE_RECORD_RESOLUTION_PROPOSAL.md` (NXP-PROT-030 v0.1).
 - **Purpose:** Define a narrow synthetic-only typed evidence-record model and exact in-memory reference resolution for allocation assertions.
 - **Proposed safeguards:** Immutable records; unique identities; exact namespace/reference resolution; exact obligation/batch/line/currency/version binding; fail-closed missing/duplicate/mismatched evidence; complete snapshot fingerprinting; historical validation; stale-proposal rejection; preserved idempotency, correction lineage and amount ceilings.
 - **Trust boundary:** Evidence records remain caller-supplied invented fixtures. Resolution proves only referential consistency inside a synthetic snapshot, not authenticity, truth, authority, external evidence existence or real-world settlement.
-- **Decision requested:** Founder approval of exact NXP-PROT-030 v0.1 before code changes. No implementation is authorized by this draft.
+- **Founder instruction:** “Okay proceed” on 19 December 2026, following presentation of the exact NXP-PROT-030 v0.1 proposal.
+- **Authorized scope:** Implement immutable SyntheticEvidenceRecord fixtures, exact source-namespace/reference resolution, exact obligation/batch/line/currency/version binding, fail-closed missing/duplicate/mismatch handling, ordered snapshot fingerprinting and historical resolution checks. Limit executable changes to allocation models, validation, engine only as needed for fingerprints/snapshot preservation, and allocation tests.
+- **Required verification:** Focused adversarial tests, full repository CI on exact final PR head, and second-pass source/diff review. Preserve all P-13/P-15 safeguards.
+- **Merge:** Requires a separate explicit founder decision after verification.
 - **Boundaries:** D-023 remains controlling: offline/local/in-memory invented synthetic data only. No real data, imports, persistence, APIs, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, funds movement, pilot or production.
+
+
+## D-033 — P-20 synthetic evidence record resolution implementation
+- **Date:** 19 December 2026
+- **Founder instruction:** “Okay proceed” after the exact NXP-PROT-030 v0.1 proposal was presented.
+- **Classification:** APPROVED FOUNDER DECISION — LIMITED SCOPE.
+- **Authorized implementation:** Add immutable typed SyntheticEvidenceRecord fixtures and require each allocation evidence assertion to resolve to exactly one matching record within the source namespace and supplied in-memory snapshot. Match obligation ID/version, batch ID, line ID and currency exactly. Missing, duplicate, ambiguous or mismatched references fail closed.
+- **Fingerprint/history requirements:** Include the complete ordered evidence-record collection in snapshot fingerprints; validate historical allocation assertions against the current snapshot's evidence records; stale proposals must be rejected. Preserve existing payload fingerprints, idempotency, correction lineage, decision sequencing, dual amount ceilings and integer minor-unit arithmetic.
+- **Authorized files:** allocation_models.py, allocation_validation.py, allocation_engine.py only for evidence resolution/fingerprinting/snapshot preservation, test_allocation.py, and directly related P-20 reports and project-control documentation.
+- **Trust boundary:** Records are invented caller-supplied fixtures. Resolution proves referential consistency only; it does not establish authenticity, truth, external existence, authority, provider recognition, real settlement or funds movement.
+- **Boundaries:** D-023 remains controlling: offline/local/in-memory invented synthetic data only. No real data/imports/persistence/database/API/UI/authentication/network/cloud/provider integration/fees/accounting/payment initiation/custody/settlement/funds movement/external pilot/production. Preserve the 12-system/136-feature baseline.
+- **Implementation status:** Implemented on PR #16. Exact-head CI run #69 (`50464626005`) passed 161/161 tests on `0bb4505c931a56bbd3f3bf2717442b5e283ae2d1`; documentation-updated PR head `47d096908597c80eb1eb2d3a53c85382b36e6d83` also passed run #72 (`50464736194`): 161/161 tests.
+- **Review:** Internal second-pass source/diff review completed; no out-of-scope executable files or trust claims identified.
+- **Reports:** `12_SYNTHETIC_PROTOTYPE/P20_IMPLEMENTATION_REPORT.md` and `P20_TEST_RESULTS.md`.
+- **Verification gate:** No merge until exact-head full CI succeeds on the final PR head and final changed-file/source review is complete. Merge requires separate explicit founder approval.

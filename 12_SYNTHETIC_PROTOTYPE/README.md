@@ -113,3 +113,15 @@ No real statements or merchant/customer/provider data; no credentials, PINs or O
 - Standalone settlement validation returns controlled findings for malformed collections/elements; active allocation history derivation rejects structurally invalid snapshots.
 - Full GitHub Actions verification on PR #12 head 4b27183f9fa88b078a38bdeb6cf3561b3f6418f7: run #52 (50411836804), Ubuntu 26.04.1 / CPython 3.12.16, **148 passed, 0 failed**. See P17_TEST_RESULTS.md and P17_IMPLEMENTATION_REPORT.md.
 - P-17 implementation is complete and verified; PR #12 merge awaits separate founder approval. D-023 remains controlling.
+
+
+## P-20 — synthetic evidence record resolution
+
+- Implemented under founder authorization D-033 for exact proposal NXP-PROT-030 v0.1.
+- Added immutable `SyntheticEvidenceRecord` fixtures and an ordered evidence-record collection to allocation snapshots.
+- Allocation assertions must resolve to exactly one record within their source namespace; exact obligation ID/version, batch ID, line ID and currency bindings are required. Missing, duplicate, malformed and mismatched references fail closed.
+- Snapshot fingerprints include the complete ordered evidence-record state; historical allocations must continue to resolve under the supplied snapshot.
+- Evidence records remain invented caller-supplied fixtures. Resolution proves referential consistency only, not authenticity, truth, external existence, authority, provider recognition or real-world settlement.
+- **Exact-head verification passed:** GitHub Actions run #69 (`50464626005`) on PR #16 head `0bb4505c931a56bbd3f3bf2717442b5e283ae2d1`; Ubuntu / CPython 3.12.16; **161 passed, 0 failed**. See `P20_IMPLEMENTATION_REPORT.md` and `P20_TEST_RESULTS.md`.
+- PR #16 remains open pending final-head regression CI after documentation updates and separate founder merge approval.
+- D-023 remains controlling: offline/local/in-memory invented synthetic data only. No real data, persistence, APIs, UI, authentication, network, cloud, provider integration, fees, accounting, payment initiation, custody, settlement, funds movement, pilot or production.

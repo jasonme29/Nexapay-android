@@ -65,3 +65,10 @@ For every material update record version, date, editor/agent, artifacts, change,
 
 
 | P-20 proposal | 19 Dec 2026 | AI assistant | NXP-PROT-030; `P20_SYNTHETIC_EVIDENCE_RECORD_RESOLUTION_PROPOSAL.md`; project status and decision log draft D-032 | Prepared a bounded proposal for immutable typed synthetic evidence records and exact in-memory reference resolution, including trust limitations, migration, adversarial tests and verification gates. No executable code or tests changed. | PROPOSAL ONLY; FOUNDER APPROVAL REQUIRED BEFORE IMPLEMENTATION; D-023 retained |
+
+
+| P-20 authorization and implementation | 19 Dec 2026 | Founder / AI assistant | D-033; NXP-PROT-030 v0.1; allocation models, validator, engine and tests | Founder authorized the exact bounded P-20 proposal. Added immutable synthetic evidence records, exact source-scoped reference resolution, fail-closed relationship binding, historical assertion resolution and ordered snapshot fingerprinting. Verification and merge gates remain open. | IMPLEMENTATION AUTHORIZED; D-023 retained; MERGE NOT AUTHORIZED |
+
+| P-20 exact-head verification | 19 Dec 2026 | AI assistant | PR #16; P20_IMPLEMENTATION_REPORT.md; P20_TEST_RESULTS.md; GitHub Actions run #69 (50464626005) | Final implementation head 0bb4505c931a56bbd3f3bf2717442b5e283ae2d1 passed the complete repository suite: 161 passed, 0 failed, Ubuntu / CPython 3.12.16. Intermediate syntax/test-expectation failures were corrected before final passing run. Final documentation-updated head requires a fresh CI run; merge remains pending separate founder approval. | EXACT IMPLEMENTATION-HEAD CI PASSED; FINAL-HEAD RERUN REQUIRED; D-023 retained |
+
+| P-20 documentation-head regression | 19 Dec 2026 | AI assistant | PR #16; GitHub Actions run #72 (50464736194) | After adding implementation/test reports, README and project-control updates, exact then-current PR head 47d096908597c80eb1eb2d3a53c85382b36e6d83 passed the complete repository suite: 161 passed, 0 failed. Merge remains pending separate founder approval. | DOCUMENTATION-UPDATED HEAD CI PASSED; MERGE APPROVAL PENDING; D-023 retained |
