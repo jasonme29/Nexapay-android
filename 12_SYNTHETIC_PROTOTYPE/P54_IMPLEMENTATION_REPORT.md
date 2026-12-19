@@ -16,7 +16,7 @@ Both tests assert accepted outcomes, exact relationship identity, append-only al
 Only test_allocation.py changed as executable code. No models, validators, engines, dependencies, workflows, APIs, UI, persistence, network or other product-system files changed.
 
 ## Verification
-Focused allocation test module, complete synthetic-prototype suite, exact final PR-head CI and second-pass diff review are pending. No passing claim is made until verified.
+GitHub Actions run #212 (`50497983554`) passed on code/test head `8fb49251b1e4a9cfaeeaee5d86ac91199f672eee`: **226 tests, 0 failures, 0 errors**, Ubuntu / CPython 3.12.16. Both new P-54 tests passed. Second-pass diff review confirms exactly six changed files: test_allocation.py plus five directly related documentation/project-control files; no production code or other executable paths changed. The final documentation-refresh head will receive one final exact-head CI run.
 
 ## Boundary
 D-023 remains controlling: offline, local, in-memory, invented synthetic data only. No real data, external integrations, payment initiation, custody, settlement, funds movement, pilot or production.
