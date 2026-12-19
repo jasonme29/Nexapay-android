@@ -466,5 +466,74 @@ class P43AdversarialSettlementElementTests(unittest.TestCase):
                 self.assertEqual(result.findings[0].code, "invalid_input_element")
 
 
+
+
+class P49SettlementConstructorRuntimeTests(unittest.TestCase):
+    class HostileString(str):
+        calls = 0
+        def _hit(self, *args, **kwargs):
+            type(self).calls += 1
+            raise AssertionError("hostile string behavior executed")
+        strip = _hit
+        upper = _hit
+        isascii = _hit
+        isalpha = _hit
+        def __eq__(self, other): return self._hit(other)
+        def __hash__(self): return self._hit()
+
+    class HostileInt(int):
+        calls = 0
+        def __lt__(self, other):
+            type(self).calls += 1
+            raise AssertionError("hostile integer comparison executed")
+
+    class HostileList(list):
+        calls = 0
+        def __iter__(self):
+            type(self).calls += 1
+            raise AssertionError("hostile list iteration executed")
+
+    class HostileTuple(tuple):
+        calls = 0
+        def __iter__(self):
+            type(self).calls += 1
+            raise AssertionError("hostile tuple iteration executed")
+
+    def test_string_subclasses_rejected_before_text_or_currency_methods(self):
+        self.HostileString.calls = 0
+        with self.assertRaises(ValueError):
+            batch(batch_id=self.HostileString("B-1"))
+        with self.assertRaises(ValueError):
+            batch(currency=self.HostileString("ETB"))
+        with self.assertRaises(ValueError):
+            line(kind=self.HostileString("payment"))
+        self.assertEqual(self.HostileString.calls, 0)
+
+    def test_integer_subclasses_rejected_before_comparison(self):
+        self.HostileInt.calls = 0
+        with self.assertRaises(TypeError):
+            line(amount=self.HostileInt(10))
+        with self.assertRaises(TypeError):
+            batch(gross=self.HostileInt(10))
+        with self.assertRaises(ValueError):
+            DeclaredBatchEquation("B-1", self.HostileInt(1), -1, 1, -1)
+        self.assertEqual(self.HostileInt.calls, 0)
+
+    def test_line_id_container_subclasses_rejected_before_iteration(self):
+        self.HostileList.calls = 0
+        self.HostileTuple.calls = 0
+        with self.assertRaises(TypeError):
+            batch(line_ids=self.HostileList(["L-1"]))
+        with self.assertRaises(TypeError):
+            batch(line_ids=self.HostileTuple(("L-1",)))
+        self.assertEqual(self.HostileList.calls, 0)
+        self.assertEqual(self.HostileTuple.calls, 0)
+
+    def test_exact_builtin_list_still_normalizes_to_tuple(self):
+        item = batch(line_ids=["L-1", "L-2"])
+        self.assertEqual(item.line_ids, ("L-1", "L-2"))
+        self.assertIs(type(item.line_ids), tuple)
+
+
 if __name__ == "__main__":
     unittest.main()
