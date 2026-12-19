@@ -6,7 +6,7 @@ from allocation_models import (
     SyntheticEvidenceRecord,
 )
 from allocation_engine import accept_allocation, propose_allocation, snapshot_fingerprint, _payload_fingerprint
-from allocation_validation import validate_snapshot
+from allocation_validation import validate_snapshot, request_payload_fingerprint
 from settlement_models import SettlementBatch, SettlementLine
 
 
@@ -674,6 +674,94 @@ class P15CorrectionAndHistoryIntegrityTests(unittest.TestCase):
         findings = validate_snapshot(snapshot).findings
         self.assertTrue(any(f.code == "ALLOC-045" for f in findings))
         self.assertEqual(findings, validate_snapshot(snapshot).findings)
+
+
+class AllocationRequestRuntimeIntegrityTests(unittest.TestCase):
+    def _mutate_request(self, req, field, value):
+        object.__setattr__(req, field, value)
+
+    def _mutate_assertion(self, req, field, value):
+        object.__setattr__(req.evidence_assertion, field, value)
+
+    def test_malformed_request_returns_exact_invalid_request_proposal(self):
+        mutations = (
+            ("amount_bool", lambda r: self._mutate_request(r, "amount_minor", True)),
+            ("amount_float", lambda r: self._mutate_request(r, "amount_minor", 1.5)),
+            ("amount_zero", lambda r: self._mutate_request(r, "amount_minor", 0)),
+            ("amount_negative", lambda r: self._mutate_request(r, "amount_minor", -1)),
+            ("obligation_id", lambda r: self._mutate_request(r, "obligation_id", [])),
+            ("source_namespace", lambda r: self._mutate_request(r, "source_namespace", "")),
+            ("batch_id", lambda r: self._mutate_request(r, "batch_id", None)),
+            ("line_id", lambda r: self._mutate_request(r, "line_id", "  ")),
+            ("allocation_id", lambda r: self._mutate_request(r, "allocation_id", {})),
+            ("idempotency_key", lambda r: self._mutate_request(r, "idempotency_key", [])),
+            ("currency_lowercase", lambda r: self._mutate_request(r, "currency", "etb")),
+            ("currency_non_ascii", lambda r: self._mutate_request(r, "currency", "ÉTB")),
+            ("currency_wrong_length", lambda r: self._mutate_request(r, "currency", "ETBB")),
+            ("currency_non_text", lambda r: self._mutate_request(r, "currency", [])),
+            ("supersedes_invalid", lambda r: self._mutate_request(r, "supersedes_allocation_id", [])),
+            ("decision_reason", lambda r: self._mutate_request(r, "decision_reason", "other")),
+            ("assertion_wrong_type", lambda r: self._mutate_request(r, "evidence_assertion", object())),
+            ("assertion_obligation", lambda r: self._mutate_assertion(r, "obligation_id", [])),
+            ("assertion_batch", lambda r: self._mutate_assertion(r, "batch_id", "")),
+            ("assertion_line", lambda r: self._mutate_assertion(r, "line_id", None)),
+            ("assertion_namespace", lambda r: self._mutate_assertion(r, "source_namespace", [])),
+            ("assertion_reference", lambda r: self._mutate_assertion(r, "evidence_reference", " ")),
+            ("assertion_currency", lambda r: self._mutate_assertion(r, "currency", "etb")),
+            ("assertion_version_bool", lambda r: self._mutate_assertion(r, "obligation_record_version", True)),
+            ("assertion_version_zero", lambda r: self._mutate_assertion(r, "obligation_record_version", 0)),
+            ("assertion_basis", lambda r: self._mutate_assertion(r, "assertion_basis", "external_verified")),
+        )
+        for label, mutate in mutations:
+            with self.subTest(label=label):
+                snapshot = fixture()
+                req = request()
+                mutate(req)
+                first = propose_allocation(snapshot, req)
+                second = propose_allocation(snapshot, req)
+                self.assertEqual(first.snapshot_fingerprint, "INVALID_REQUEST")
+                self.assertEqual(first.payload_fingerprint, "INVALID_REQUEST")
+                self.assertIsNone(first.obligation_remaining_before_minor)
+                self.assertIsNone(first.line_remaining_before_minor)
+                self.assertEqual(len(first.findings), 1)
+                self.assertEqual(first.findings[0].code, "ALLOC-046")
+                self.assertEqual(first.findings, second.findings)
+
+    def test_acceptance_rejects_corrupted_request_before_snapshot_work(self):
+        mutations = (
+            lambda r: self._mutate_request(r, "amount_minor", True),
+            lambda r: self._mutate_request(r, "obligation_id", []),
+            lambda r: self._mutate_request(r, "currency", "etb"),
+            lambda r: self._mutate_assertion(r, "evidence_reference", []),
+            lambda r: self._mutate_assertion(r, "obligation_record_version", False),
+            lambda r: self._mutate_request(r, "decision_reason", []),
+            lambda r: self._mutate_request(r, "supersedes_allocation_id", {}),
+        )
+        for mutate in mutations:
+            with self.subTest(mutate=mutate):
+                snapshot = fixture()
+                req = request()
+                proposal = propose_allocation(snapshot, req)
+                self.assertFalse(proposal.findings)
+                mutate(req)
+                before = snapshot.allocations
+                result = accept_allocation(snapshot, proposal)
+                self.assertEqual(result.outcome, "rejected")
+                self.assertIs(result.snapshot, snapshot)
+                self.assertEqual(result.snapshot.allocations, before)
+                self.assertEqual(len(result.findings), 1)
+                self.assertEqual(result.findings[0].code, "ALLOC-046")
+
+    def test_direct_fingerprint_rejects_malformed_request_without_serializing(self):
+        req = request()
+        object.__setattr__(req, "amount_minor", True)
+        with self.assertRaisesRegex(ValueError, "malformed AllocationRequest"):
+            request_payload_fingerprint(req)
+
+    def test_valid_request_fingerprint_remains_canonical(self):
+        req = request()
+        self.assertEqual(_payload_fingerprint(req), request_payload_fingerprint(req))
+        self.assertEqual(len(_payload_fingerprint(req)), 64)
 
 if __name__ == "__main__":
     unittest.main()
