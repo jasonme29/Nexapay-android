@@ -7,6 +7,8 @@ Native Android application built with Kotlin and Jetpack Compose.
 - Authenticated profile retrieval and session logout.
 - Bearer token persisted with Android encrypted shared preferences.
 - API errors from Laravel validation are surfaced in the UI.
+- Provider availability is loaded from the authenticated API; Chapa test checkout can be started from the Android workspace when test credentials are configured.
+- telebirr, M-PESA and AddisPay remain visibly marked as not connected until their merchant credentials and access are supplied.
 
 ## API configuration
 The default debug API URL is `http://10.0.2.2:8000/api/v1/` for the Android emulator. For a physical device, set the Gradle property `NEXAPAY_API_BASE_URL` to the reachable API URL, for example `https://your-api-host/api/v1/`:
