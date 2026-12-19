@@ -17,7 +17,7 @@
 Executable changes are limited to allocation_engine.py and test_allocation.py. No model, validation, dependency, workflow, API, UI, persistence, network or other product-system changes are included.
 
 ## Verification
-Exact PR-head CI and independent second-pass diff review are pending. Results will be recorded in P32_TEST_RESULTS.md before merge authorization is requested.
+Initial exact-head CI run #158 passed 193/193 tests on df584ac771d202fd2b36bb1feb5264b65eda322a. Second-pass compare confirms exactly two executable files changed plus five directly related documentation/project-control files. Final documentation-refresh PR-head CI is pending and will be recorded before merge authorization is requested.
 
 ## Boundary
 D-023 remains controlling: offline, local, in-memory, invented synthetic data only. This is not evidence of real-world financial validity, security certification, provider acceptance, legal/accounting compliance or production readiness.
