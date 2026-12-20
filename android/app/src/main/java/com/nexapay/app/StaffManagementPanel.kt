@@ -27,7 +27,6 @@ internal fun StaffManagementPanel(api: NexaApi, token: String) {
     var message by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
-    var activationWorkingId by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(token) {
         try { members = api.staff(token) }
@@ -37,7 +36,7 @@ internal fun StaffManagementPanel(api: NexaApi, token: String) {
 
     Spacer(Modifier.height(26.dp))
     Text("Team access", color = Color(0xFF17212F), fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
-    Text("Invite and manage organization staff.", color = Color(0xFF718096), fontSize = 11.sp)
+    Text("Create members and grant device access with one-time activation codes.", color = Color(0xFF718096), fontSize = 11.sp)
     Spacer(Modifier.height(12.dp))
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color.White)) {
         Column(Modifier.padding(14.dp)) {
@@ -111,7 +110,6 @@ internal fun StaffManagementPanel(api: NexaApi, token: String) {
                         TextButton(
                             enabled = !working,
                             onClick = {
-                                activationWorkingId = member.id
                                 working = true
                                 message = null
                                 scope.launch {
@@ -126,7 +124,6 @@ internal fun StaffManagementPanel(api: NexaApi, token: String) {
                                         message = e.message ?: "Could not create device activation code."
                                     } finally {
                                         working = false
-                                        activationWorkingId = null
                                     }
                                 }
                             }
