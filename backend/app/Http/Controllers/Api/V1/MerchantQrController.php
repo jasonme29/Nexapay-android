@@ -54,7 +54,7 @@ class MerchantQrController extends Controller
             'currency' => $data['currency'] ?? $organization->default_currency,
             'reference' => isset($data['reference']) ? trim($data['reference']) : null,
             'description' => isset($data['description']) ? trim($data['description']) : null,
-            'expires_at' => isset($data['expires_at']) ? now()->parse($data['expires_at']) : null,
+            'expires_at' => isset($data['expires_at']) ? \\Illuminate\\Support\\Carbon::parse($data['expires_at']) : null,
             'revoked_at' => null,
             'scan_count' => 0,
             'last_scanned_at' => null,
