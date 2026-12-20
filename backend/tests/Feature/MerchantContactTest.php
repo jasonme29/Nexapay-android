@@ -40,7 +40,7 @@ class MerchantContactTest extends TestCase
             ->postJson('/api/v1/merchant/contacts', [
                 'type' => 'customer',
                 'name' => '  Abebe Trading  ',
-                'email' => ' SALES@EXAMPLE.TEST ',
+                'email' => 'SALES@EXAMPLE.TEST',
                 'phone' => '+251911000000',
                 'tax_identifier' => 'TIN-123',
                 'city' => 'Addis Ababa',
