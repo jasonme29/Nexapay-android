@@ -40,6 +40,8 @@ internal class ApiHttpException(val statusCode: Int, message: String) : IOExcept
 
 internal data class ProviderStatus(val code: String, val enabled: Boolean, val configured: Boolean, val mode: String, val status: String)
 internal data class PaymentCheckout(val id: String, val status: String, val checkoutUrl: String?)
+internal data class StaffMember(val id: String, val name: String, val email: String, val role: String, val status: String)
+internal data class StaffInvitation(val email: String, val role: String, val token: String, val expiresAt: String)
 
 internal class NexaApi(baseUrl: String) {
     private val base = baseUrl.trim().trimEnd('/') + "/"
@@ -85,6 +87,27 @@ internal class NexaApi(baseUrl: String) {
         }
     }
 
+    suspend fun staff(token: String): List<StaffMember> = request {
+        val response = get("staff", token).getJSONArray("staff")
+        (0 until response.length()).map { index ->
+            val item = response.getJSONObject(index)
+            StaffMember(item.optString("id"), item.optString("name"), item.optString("email"), item.optString("role"), item.optString("status"))
+        }
+    }
+
+    suspend fun inviteStaff(token: String, email: String, role: String): StaffInvitation = request {
+        val body = JSONObject().put("email", email.trim()).put("role", role).toString()
+        val result = post("staff/invitations", body, token)
+        val invitation = result.getJSONObject("invitation")
+        StaffInvitation(invitation.getString("email"), invitation.getString("role"), result.getString("invitation_token"), invitation.optString("expires_at"))
+    }
+
+    suspend fun updateStaffStatus(token: String, userId: String, status: String): StaffMember = request {
+        val body = JSONObject().put("status", status).toString()
+        val item = patch("staff/$userId/status", body, token).getJSONObject("staff")
+        StaffMember(item.optString("id"), item.optString("name"), item.optString("email"), item.optString("role"), item.optString("status"))
+    }
+
     suspend fun createCheckout(token: String, amountMinor: Long, firstName: String, lastName: String, email: String): PaymentCheckout = request {
         val customer = JSONObject().put("first_name", firstName.trim()).put("last_name", lastName.trim()).put("email", email.trim())
         val body = JSONObject().put("amount_minor", amountMinor).put("currency", "ETB").put("customer", customer)
@@ -112,6 +135,14 @@ internal class NexaApi(baseUrl: String) {
         val builder = Request.Builder().url(base + path).post(body.toRequestBody(jsonType))
         if (token != null) builder.header("Authorization", "Bearer $token")
         return execute(builder.build())
+    }
+
+    private fun patch(path: String, body: String, token: String): JSONObject {
+        val request = Request.Builder().url(base + path)
+            .header("Authorization", "Bearer $token")
+            .patch(body.toRequestBody(jsonType))
+            .build()
+        return execute(request)
     }
 
     private fun execute(request: Request): JSONObject {
