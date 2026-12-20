@@ -43,6 +43,7 @@ internal data class PaymentCheckout(val id: String, val status: String, val chec
 internal data class PaymentHistoryItem(val id: String, val reference: String, val amountMinor: Long, val currency: String, val status: String, val createdAt: String)
 internal data class StaffMember(val id: String, val name: String, val email: String, val role: String, val status: String)
 internal data class StaffInvitation(val email: String, val role: String, val token: String, val expiresAt: String)
+internal data class DeviceActivationCode(val code: String, val expiresAt: String, val memberName: String, val memberEmail: String)
 internal data class LedgerAccount(val id: String, val code: String, val name: String, val type: String, val currency: String, val active: Boolean)
 internal data class LedgerBalance(val code: String, val name: String, val type: String, val currency: String, val debitMinor: Long, val creditMinor: Long)
 internal data class AuditEvent(val id: String, val actorUserId: String?, val eventType: String, val entityType: String, val entityId: String?, val requestId: String?, val ipAddress: String?, val createdAt: String, val metadata: String)
@@ -140,6 +141,18 @@ internal class NexaApi(baseUrl: String) {
         val result = post("staff/invitations", body, token)
         val invitation = result.getJSONObject("invitation")
         StaffInvitation(invitation.getString("email"), invitation.getString("role"), result.getString("invitation_token"), invitation.optString("expires_at"))
+    }
+
+    suspend fun issueDeviceActivationCode(token: String, userId: String, deviceName: String): DeviceActivationCode = request {
+        val body = JSONObject().put("user_id", userId).put("device_name", deviceName).toString()
+        val result = post("devices/activation-codes", body, token)
+        val user = result.getJSONObject("user")
+        DeviceActivationCode(
+            result.getString("activation_code"),
+            result.getString("expires_at"),
+            user.optString("name"),
+            user.optString("email")
+        )
     }
 
     suspend fun acceptStaffInvitation(invitationToken: String, name: String, password: String, confirmation: String): String = request {
