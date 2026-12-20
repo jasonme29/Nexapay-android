@@ -52,6 +52,7 @@ Route::prefix('v1')->group(function (): void {
     Route::middleware('auth:sanctum')->group(function (): void {
         Route::post('/devices/activation-codes', [DeviceActivationController::class, 'issue'])->middleware('throttle:5,1');
         Route::get('/staff', [StaffController::class, 'index']);
+        Route::post('/staff', [StaffController::class, 'store'])->middleware('throttle:10,1');
         Route::post('/staff/invitations', [StaffController::class, 'invite'])->middleware('throttle:10,1');
         Route::patch('/staff/{userId}/status', [StaffController::class, 'updateStatus']);
 
