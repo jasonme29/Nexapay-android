@@ -339,6 +339,8 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                         MerchantSalesOrderPanel(api, token, profile, onOpenCheckout = { url ->
                             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                         })
+                        Spacer(Modifier.height(14.dp))
+                        MerchantQrPanel(api, token, profile.role)
                         if (profile.role == "owner") {
                             Spacer(Modifier.height(14.dp))
                             StaffManagementPanel(api, token)
