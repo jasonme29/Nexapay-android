@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Domain\Audit\AuditEventLogger;
 use App\Http\Controllers\Controller;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
@@ -57,7 +58,7 @@ class SavingsGoalController extends Controller
         return response()->json(['goals' => $result, 'funds_notice' => 'These are planning records only. NEXAPAY does not hold, receive or transfer savings through this feature.']);
     }
 
-    public function store(Request $request): JsonResponse
+    public function store(Request $request, AuditEventLogger $audit): JsonResponse
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
@@ -82,10 +83,14 @@ class SavingsGoalController extends Controller
             'updated_at' => now(),
         ]);
 
+        $audit->record($request, $request->user()->organization_id, $request->user()->id, 'savings.goal.created', 'savings_goal', $id, [
+            'target_amount_minor' => (int) $data['target_amount_minor'],
+            'currency' => $data['currency'],
+        ]);
         return response()->json(['message' => 'Savings goal created. No funds were moved.', 'goal_id' => $id], 201);
     }
 
-    public function addEntry(Request $request, string $goalId): JsonResponse
+    public function addEntry(Request $request, string $goalId, AuditEventLogger $audit): JsonResponse
     {
         $data = $request->validate([
             'amount_minor' => ['required', 'integer', 'min:1', 'max:100000000000'],
@@ -113,6 +118,11 @@ class SavingsGoalController extends Controller
             'updated_at' => now(),
         ]);
 
+        $audit->record($request, $request->user()->organization_id, $request->user()->id, 'savings.contribution_recorded', 'savings_goal_entry', $id, [
+            'goal_id' => $goal->id,
+            'amount_minor' => (int) $data['amount_minor'],
+            'source_type' => 'self_reported',
+        ]);
         return response()->json(['message' => 'Tracking entry recorded. This does not move or verify money.', 'entry_id' => $id], 201);
     }
 }
