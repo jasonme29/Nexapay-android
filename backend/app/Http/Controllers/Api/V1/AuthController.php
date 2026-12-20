@@ -23,6 +23,7 @@ class AuthController extends Controller
             'name' => ['required', 'string', 'max:160'],
             'email' => ['required', 'string', 'email:rfc', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:12', 'confirmed'],
+            'device_name' => ['nullable', 'string', 'max:100'],
         ]);
 
         [$organization, $user] = DB::transaction(function () use ($data): array {
@@ -45,7 +46,7 @@ class AuthController extends Controller
             return [$organization, $user];
         });
 
-        $token = $user->createToken('nexapay-android')->plainTextToken;
+        $token = $user->createToken($data['device_name'] ?? 'nexapay-android')->plainTextToken;
 
         return response()->json([
             'message' => 'Organization account created.',
