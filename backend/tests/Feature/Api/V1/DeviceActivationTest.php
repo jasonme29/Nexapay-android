@@ -70,6 +70,63 @@ class DeviceActivationTest extends TestCase
         ])->assertUnprocessable();
     }
 
+    public function test_owner_can_create_staff_and_grant_access_only_through_device_activation(): void
+    {
+        $owner = $this->user('activation-create-owner@example.test');
+
+        $created = $this->actingAs($owner, 'sanctum')
+            ->postJson('/api/v1/staff', [
+                'name' => 'New Cashier',
+                'email' => 'new-cashier@example.test',
+                'role' => 'cashier',
+            ])->assertCreated()
+            ->assertJsonPath('staff.status', 'active')
+            ->assertJsonPath('staff.role', 'cashier');
+
+        $staffId = $created->json('staff.id');
+        $staff = User::query()->findOrFail($staffId);
+        $this->assertNotSame('A-Strong-Password-2026', $staff->password);
+
+        $issued = $this->actingAs($owner, 'sanctum')
+            ->postJson('/api/v1/devices/activation-codes', [
+                'user_id' => $staffId,
+                'device_name' => 'New Cashier Android',
+            ])->assertCreated();
+
+        $this->postJson('/api/v1/devices/activate', [
+            'activation_code' => $issued->json('activation_code'),
+            'device_name' => 'New Cashier Android',
+        ])->assertOk()->assertJsonPath('user.id', $staffId);
+    }
+
+    public function test_expired_activation_code_cannot_be_redeemed(): void
+    {
+        $owner = $this->user('activation-expiry-owner@example.test');
+        $member = User::query()->create([
+            'organization_id' => $owner->organization_id,
+            'name' => 'Expiry Member',
+            'email' => 'activation-expiry-member@example.test',
+            'password' => 'A-Strong-Password-2026',
+            'role' => 'accountant',
+            'status' => 'active',
+        ]);
+
+        $issued = $this->actingAs($owner, 'sanctum')
+            ->postJson('/api/v1/devices/activation-codes', [
+                'user_id' => $member->id,
+                'device_name' => 'Expiry Android',
+            ])->assertCreated();
+
+        $this->travel(11)->minutes();
+
+        $this->postJson('/api/v1/devices/activate', [
+            'activation_code' => $issued->json('activation_code'),
+            'device_name' => 'Expiry Android',
+        ])->assertUnprocessable();
+
+        $this->travelBack();
+    }
+
     public function test_non_owner_cannot_issue_activation_codes(): void
     {
         $member = $this->user('activation-non-owner@example.test', 'accountant');
