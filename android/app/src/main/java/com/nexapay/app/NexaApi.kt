@@ -48,6 +48,7 @@ internal data class LedgerEntry(val side: String, val amountMinor: Long, val cur
 internal data class LedgerTransaction(val id: String, val reference: String, val description: String, val currency: String, val status: String, val postedAt: String, val entries: List<LedgerEntry>)
 internal data class LinkedProvider(val code: String, val name: String, val integrationStatus: String)
 internal data class LinkedFinancialAccount(val id: String, val providerCode: String, val providerName: String, val label: String, val maskedIdentifier: String?, val status: String, val balanceStatus: String)
+internal data class SafePayAssessment(val id: String, val score: Int, val level: String, val signals: List<String>, val recipientVerification: String, val explanation: String, val nextStep: String)
 
 internal class NexaApi(baseUrl: String) {
     private val base = baseUrl.trim().trimEnd('/') + "/"
@@ -191,6 +192,29 @@ internal class NexaApi(baseUrl: String) {
             .header("Authorization", "Bearer $token").delete().build()
         execute(request)
         Unit
+    }
+
+    suspend fun assessSafePay(token: String, recipient: String, destination: String, message: String, isNew: Boolean): SafePayAssessment = request {
+        val body = JSONObject().put("recipient_name", recipient.trim())
+            .put("destination_identifier", destination.trim())
+            .put("message_text", message.trim())
+            .put("is_new_recipient", isNew).toString()
+        val item = post("safepay/assessments", body, token).getJSONObject("assessment")
+        val signals = item.optJSONArray("risk_signals") ?: org.json.JSONArray()
+        SafePayAssessment(item.optString("id"), item.optInt("risk_score"), item.optString("risk_level"),
+            (0 until signals.length()).map { signals.optString(it) }, item.optString("recipient_verification"),
+            item.optString("explanation"), item.optString("next_step"))
+    }
+
+    suspend fun safePayHistory(token: String): List<SafePayAssessment> = request {
+        val rows = get("safepay/assessments", token).getJSONArray("assessments")
+        (0 until rows.length()).map { index ->
+            val item = rows.getJSONObject(index)
+            val signals = item.optJSONArray("risk_signals") ?: org.json.JSONArray()
+            SafePayAssessment(item.optString("id"), item.optInt("risk_score"), item.optString("risk_level"),
+                (0 until signals.length()).map { signals.optString(it) }, item.optString("recipient_verification"),
+                "Stored preliminary assessment.", "Verify the recipient independently before paying.")
+        }
     }
 
     suspend fun createCheckout(token: String, amountMinor: Long, firstName: String, lastName: String, email: String): PaymentCheckout = request {
