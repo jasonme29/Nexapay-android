@@ -60,6 +60,7 @@ internal data class MerchantProduct(val id: String, val sku: String, val name: S
 internal data class DeviceSession(val id: String, val deviceName: String, val createdAt: String, val lastUsedAt: String?, val current: Boolean)
 internal data class SafePayAssessment(val id: String, val score: Int, val level: String, val signals: List<String>, val recipientVerification: String, val explanation: String, val nextStep: String)
 internal data class NexaNotification(val id: String, val title: String, val message: String, val createdAt: String, val read: Boolean, val category: String)
+internal data class ConditionalAgreement(val id: String, val title: String, val sellerEmail: String, val amountMinor: Long, val currency: String, val status: String, val partnerFundingStatus: String, val terms: List<String>, val createdAt: String)
 
 internal class NexaApi(baseUrl: String) {
     private val base = baseUrl.trim().trimEnd('/') + "/"
@@ -249,6 +250,37 @@ internal class NexaApi(baseUrl: String) {
                 (0 until signals.length()).map { signals.optString(it) }, item.optString("recipient_verification"),
                 "Stored preliminary assessment.", "Verify the recipient independently before paying.")
         }
+    }
+
+    suspend fun conditionalAgreements(token: String): List<ConditionalAgreement> = request {
+        val rows = get("conditional-payments", token).getJSONObject("transactions").optJSONArray("data") ?: org.json.JSONArray()
+        (0 until rows.length()).map { index ->
+            val item = rows.getJSONObject(index)
+            val termsJson = item.optJSONArray("terms") ?: org.json.JSONArray()
+            val terms = (0 until termsJson.length()).map { termsJson.optString(it) }
+            ConditionalAgreement(item.optString("id"), item.optString("title"), item.optString("seller_email"),
+                item.optLong("amount_minor"), item.optString("currency"), item.optString("status"),
+                item.optString("partner_funding_status"), terms, item.optString("created_at"))
+        }
+    }
+
+    suspend fun createConditionalAgreement(token: String, sellerEmail: String, title: String, description: String,
+        amountMinor: Long, currency: String, terms: List<String>): Pair<String, String> = request {
+        val termsJson = org.json.JSONArray()
+        terms.forEach { termsJson.put(it.trim()) }
+        val body = JSONObject().put("seller_email", sellerEmail.trim()).put("title", title.trim())
+            .put("description", description.trim()).put("amount_minor", amountMinor).put("currency", currency)
+            .put("terms", termsJson).toString()
+        val result = post("conditional-payments", body, token)
+        result.getString("transaction_id") to result.getJSONObject("seller_invitation").getString("token")
+    }
+
+    suspend fun acceptConditionalAgreement(token: String, invitationToken: String) = request {
+        post("conditional-payments/accept-seller", JSONObject().put("token", invitationToken.trim()).toString(), token)
+    }
+
+    suspend fun cancelConditionalAgreement(token: String, agreementId: String) = request {
+        post("conditional-payments/$agreementId/cancel", "{}", token)
     }
 
     suspend fun notifications(token: String): Pair<Int, List<NexaNotification>> = request {
