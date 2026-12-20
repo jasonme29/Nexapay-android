@@ -115,6 +115,11 @@ class LinkedAccountController extends Controller
             'updated_at' => now(),
         ]);
 
+        $audit->record($request, $request->user()->organization_id, $request->user()->id, 'universal_money.connection_requested', 'linked_financial_account', $id, [
+            'provider_code' => $data['provider_code'],
+            'status' => 'awaiting_provider_authorization',
+        ]);
+
         return response()->json([
             'message' => 'Connection request recorded. Provider authorization and a certified integration are still required; no account data has been accessed.',
             'account' => DB::table('linked_financial_accounts')->where('id', $id)->first(),
@@ -136,6 +141,7 @@ class LinkedAccountController extends Controller
 
         abort_unless($updated === 1, 404, 'Linked account not found.');
 
+        $audit->record($request, $request->user()->organization_id, $request->user()->id, 'universal_money.consent_revoked', 'linked_financial_account', $accountId, []);
         return response()->json(['message' => 'Connection request revoked.']);
     }
 }
