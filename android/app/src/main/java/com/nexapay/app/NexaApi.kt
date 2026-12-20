@@ -53,6 +53,7 @@ internal data class SpendingSummary(val currency: String, val incomeMinor: Long,
 internal data class BudgetLine(val category: String, val budgetMinor: Long, val actualMinor: Long, val remainingMinor: Long)
 internal data class BudgetPlan(val id: String, val name: String, val currency: String, val start: String, val end: String, val lines: List<BudgetLine>)
 internal data class SavingsGoal(val id: String, val name: String, val category: String, val targetMinor: Long, val currentMinor: Long, val remainingMinor: Long, val currency: String, val targetDate: String?, val estimatedDate: String?)
+internal data class DeviceSession(val id: String, val deviceName: String, val createdAt: String, val lastUsedAt: String?, val current: Boolean)
 internal data class SafePayAssessment(val id: String, val score: Int, val level: String, val signals: List<String>, val recipientVerification: String, val explanation: String, val nextStep: String)
 
 internal class NexaApi(baseUrl: String) {
@@ -279,6 +280,26 @@ internal class NexaApi(baseUrl: String) {
     suspend fun addSavingsEntry(token: String, goalId: String, amountMinor: Long, date: String, note: String) = request {
         val body = JSONObject().put("amount_minor", amountMinor).put("entry_date", date).put("note", note.trim()).toString()
         post("savings/goals/$goalId/entries", body, token)
+    }
+
+    suspend fun deviceSessions(token: String): List<DeviceSession> = request {
+        val rows = get("auth/sessions", token).getJSONArray("sessions")
+        (0 until rows.length()).map { index ->
+            val item = rows.getJSONObject(index)
+            DeviceSession(item.optString("id"), item.optString("device_name"), item.optString("created_at"),
+                item.optString("last_used_at").takeIf { it.isNotBlank() && it != "null" }, item.optBoolean("is_current"))
+        }
+    }
+
+    suspend fun revokeDeviceSession(token: String, sessionId: String) = request {
+        val request = Request.Builder().url(base + "auth/sessions/" + sessionId)
+            .header("Authorization", "Bearer $token").delete().build()
+        execute(request)
+        Unit
+    }
+
+    suspend fun revokeOtherDeviceSessions(token: String) = request {
+        post("auth/sessions/revoke-others", "{}", token)
     }
 
     suspend fun createCheckout(token: String, amountMinor: Long, firstName: String, lastName: String, email: String): PaymentCheckout = request {
