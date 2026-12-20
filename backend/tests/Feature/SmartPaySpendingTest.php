@@ -67,4 +67,43 @@ class SmartPaySpendingTest extends TestCase
             ->getJson('/api/v1/smartpay/spending')
             ->assertForbidden();
     }
+    public function test_multilingual_assistant_answers_spending_queries_from_posted_ledger_only(): void
+    {
+        $user = $this->user();
+        foreach ([
+            ['How much did I spend this month?', 'en'],
+            ['ወጪዬ ስንት ነው?', 'am'],
+            ['Baasiin koo meeqa?', 'om'],
+            ['ወጻኢየይ ክንደይ እዩ?', 'ti'],
+        ] as [$message, $language]) {
+            $this->actingAs($user, 'sanctum')
+                ->postJson('/api/v1/smartpay/assistant', ['message' => $message, 'language' => $language])
+                ->assertOk()
+                ->assertJsonPath('intent', 'spending_summary')
+                ->assertJsonPath('engine', 'deterministic_rule_based_v1')
+                ->assertJsonPath('money_movement_executed', false)
+                ->assertJsonFragment(['data_scope' => 'posted NEXAPAY ledger entries only']);
+        }
+    }
+
+    public function test_assistant_refuses_to_execute_money_movement_requests(): void
+    {
+        $user = $this->user();
+        $this->actingAs($user, 'sanctum')
+            ->postJson('/api/v1/smartpay/assistant', ['message' => 'Send money to this account', 'language' => 'en'])
+            ->assertOk()
+            ->assertJsonPath('intent', 'money_movement_not_supported')
+            ->assertJsonPath('money_movement_executed', false);
+    }
+
+    public function test_assistant_reports_saved_budget_count(): void
+    {
+        $user = $this->user();
+        $this->actingAs($user, 'sanctum')
+            ->postJson('/api/v1/smartpay/assistant', ['message' => 'Show my budget', 'language' => 'en'])
+            ->assertOk()
+            ->assertJsonPath('intent', 'budget_summary')
+            ->assertJsonPath('data.budgets', []);
+    }
+
 }

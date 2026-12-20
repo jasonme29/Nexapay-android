@@ -407,6 +407,8 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                         if (profile.role in listOf("owner", "accountant", "auditor")) {
                             SmartPayPanel(api, token)
                             Spacer(Modifier.height(14.dp))
+                            SmartPayAssistantPanel(api, token)
+                            Spacer(Modifier.height(14.dp))
                             BudgetPanel(api, token, profile.role)
                             Spacer(Modifier.height(14.dp))
                             SavingsGoalsPanel(api, token)

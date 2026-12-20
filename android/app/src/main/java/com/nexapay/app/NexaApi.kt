@@ -53,6 +53,7 @@ internal data class UniversalMoneyCurrencySummary(val currency: String, val curr
 internal data class UniversalMoneySummary(val accountCount: Int, val currencies: List<UniversalMoneyCurrencySummary>, val notice: String, val providerAccess: String)
 internal data class SpendingCategory(val name: String, val amountMinor: Long)
 internal data class SpendingSummary(val currency: String, val incomeMinor: Long, val expensesMinor: Long, val netMinor: Long, val categories: List<SpendingCategory>, val from: String, val to: String)
+internal data class SmartPayAssistantReply(val intent: String, val response: String, val engine: String, val moneyMovementExecuted: Boolean)
 internal data class BudgetLine(val category: String, val budgetMinor: Long, val actualMinor: Long, val remainingMinor: Long)
 internal data class BudgetPlan(val id: String, val name: String, val currency: String, val start: String, val end: String, val lines: List<BudgetLine>)
 internal data class SavingsGoal(val id: String, val name: String, val category: String, val targetMinor: Long, val currentMinor: Long, val remainingMinor: Long, val currency: String, val targetDate: String?, val estimatedDate: String?)
@@ -353,6 +354,13 @@ internal class NexaApi(baseUrl: String) {
     suspend fun markAllNotificationsRead(token: String) = request {
         post("notifications/read-all", "{}", token)
         Unit
+    }
+
+    suspend fun smartPayAssistant(token: String, message: String, language: String): SmartPayAssistantReply = request {
+        val body = JSONObject().put("message", message.trim()).put("language", language).toString()
+        val result = post("smartpay/assistant", body, token)
+        SmartPayAssistantReply(result.optString("intent"), result.optString("response"),
+            result.optString("engine", "deterministic_rule_based_v1"), result.optBoolean("money_movement_executed"))
     }
 
     suspend fun smartPaySpending(token: String): List<SpendingSummary> = request {
