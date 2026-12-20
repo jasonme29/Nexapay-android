@@ -56,6 +56,7 @@ internal data class SavingsGoal(val id: String, val name: String, val category: 
 internal data class MerchantProduct(val id: String, val sku: String, val name: String, val unitPriceMinor: Long, val currency: String, val quantity: Long, val lowStockThreshold: Long, val stockStatus: String)
 internal data class DeviceSession(val id: String, val deviceName: String, val createdAt: String, val lastUsedAt: String?, val current: Boolean)
 internal data class SafePayAssessment(val id: String, val score: Int, val level: String, val signals: List<String>, val recipientVerification: String, val explanation: String, val nextStep: String)
+internal data class NexaNotification(val id: String, val title: String, val message: String, val createdAt: String, val read: Boolean, val category: String)
 
 internal class NexaApi(baseUrl: String) {
     private val base = baseUrl.trim().trimEnd('/') + "/"
@@ -223,6 +224,34 @@ internal class NexaApi(baseUrl: String) {
                 (0 until signals.length()).map { signals.optString(it) }, item.optString("recipient_verification"),
                 "Stored preliminary assessment.", "Verify the recipient independently before paying.")
         }
+    }
+
+    suspend fun notifications(token: String): Pair<Int, List<NexaNotification>> = request {
+        val result = get("notifications", token)
+        val rows = result.getJSONObject("notifications").optJSONArray("data") ?: org.json.JSONArray()
+        val items = (0 until rows.length()).map { index ->
+            val row = rows.getJSONObject(index)
+            val data = row.optJSONObject("data") ?: JSONObject()
+            NexaNotification(
+                row.optString("id"),
+                data.optString("title", "NEXAPAY notification"),
+                data.optString("message", "You have a new account update."),
+                row.optString("created_at"),
+                !row.isNull("read_at"),
+                row.optString("type", "general")
+            )
+        }
+        result.optInt("unread_count") to items
+    }
+
+    suspend fun markNotificationRead(token: String, id: String) = request {
+        patch("notifications/$id/read", "{}", token)
+        Unit
+    }
+
+    suspend fun markAllNotificationsRead(token: String) = request {
+        post("notifications/read-all", "{}", token)
+        Unit
     }
 
     suspend fun smartPaySpending(token: String): List<SpendingSummary> = request {

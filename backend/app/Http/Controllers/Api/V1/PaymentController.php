@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Domain\Payments\ChapaGateway;
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -213,7 +214,7 @@ class PaymentController extends Controller
         }
 
         DB::transaction(function () use ($payment, $event, $hash, $nextStatus): void {
-            DB::table('provider_webhook_events')->insertOrIgnore([
+            $inserted = DB::table('provider_webhook_events')->insertOrIgnore([
                 'id' => (string) Str::uuid(),
                 'provider_code' => 'chapa',
                 'environment' => 'test',
@@ -222,11 +223,40 @@ class PaymentController extends Controller
                 'received_at' => now(),
                 'created_at' => now(),
             ]);
+            if ($inserted !== 1) {
+                return;
+            }
+
             DB::table('payment_intents')->where('id', $payment->id)->update([
                 'status' => $nextStatus,
                 'provider_reference' => $event['chapa_reference'] ?? $payment->provider_reference,
                 'updated_at' => now(),
             ]);
+
+            if (!empty($payment->created_by)) {
+                $label = match ($nextStatus) {
+                    'provider_confirmed' => 'Payment confirmed',
+                    'failed' => 'Payment failed',
+                    'cancelled' => 'Payment cancelled',
+                    default => 'Payment status updated',
+                };
+                DB::table('notifications')->insert([
+                    'id' => (string) Str::uuid(),
+                    'type' => 'payment_status',
+                    'notifiable_type' => User::class,
+                    'notifiable_id' => $payment->created_by,
+                    'data' => json_encode([
+                        'title' => $label,
+                        'message' => 'Payment '.$payment->merchant_reference.' is now '.$nextStatus.'.',
+                        'payment_id' => $payment->id,
+                        'status' => $nextStatus,
+                        'amount_minor' => (int) $payment->amount_minor,
+                        'currency' => $payment->currency,
+                    ], JSON_THROW_ON_ERROR),
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
         });
 
         return response()->json(['received' => true]);

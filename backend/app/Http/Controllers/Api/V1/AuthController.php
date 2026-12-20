@@ -132,6 +132,11 @@ class AuthController extends Controller
 
         abort_unless($deleted > 0, 404, 'Session not found.');
 
+        $this->securityNotification($request->user(), 'Device session revoked', 'A device session was revoked from your NEXAPAY account.', [
+            'action' => 'session_revoked',
+            'session_id' => $sessionId,
+        ]);
+
         return response()->json(['message' => 'Selected session revoked.']);
     }
 
@@ -145,8 +150,27 @@ class AuthController extends Controller
             $query->where('id', '<>', $currentId);
         }
         $deleted = $query->delete();
+        if ($deleted > 0) {
+            $this->securityNotification($request->user(), 'Other device sessions revoked', $deleted.' other device session(s) were revoked from your NEXAPAY account.', [
+                'action' => 'other_sessions_revoked',
+                'revoked_count' => $deleted,
+            ]);
+        }
 
         return response()->json(['message' => 'Other sessions revoked.', 'revoked_count' => $deleted]);
+    }
+
+    private function securityNotification(User $user, string $title, string $message, array $details): void
+    {
+        DB::table('notifications')->insert([
+            'id' => (string) \Illuminate\Support\Str::uuid(),
+            'type' => 'security_event',
+            'notifiable_type' => $user::class,
+            'notifiable_id' => $user->id,
+            'data' => json_encode(array_merge(['title' => $title, 'message' => $message], $details), JSON_THROW_ON_ERROR),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
     }
 
     private function userPayload(User $user, Organization $organization): array
