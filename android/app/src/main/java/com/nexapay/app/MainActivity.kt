@@ -18,7 +18,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
@@ -95,25 +94,25 @@ private fun AuthScreen(
     onAuthenticated: (AccountProfile) -> Unit,
     initialMessage: String?
 ) {
-    var registering by remember { mutableStateOf(false) }
-    var acceptingInvitation by remember { mutableStateOf(false) }
-    var invitationToken by remember { mutableStateOf("") }
-    var name by remember { mutableStateOf("") }
-    var organization by remember { mutableStateOf("") }
-    var legalName by remember { mutableStateOf("") }
-    var email by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-    var confirmation by remember { mutableStateOf("") }
+    var activationCode by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf(initialMessage) }
     var apiAddress by remember(apiBaseUrl) { mutableStateOf(apiBaseUrl) }
     var connectionMessage by remember { mutableStateOf<String?>(null) }
     var checkingConnection by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    val deviceName = remember {
+        "NEXAPAY Android - ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}".take(100)
+    }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 30.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 30.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
         Surface(color = Navy, shape = MaterialTheme.shapes.extraLarge, modifier = Modifier.size(64.dp)) {
-            Box(contentAlignment = Alignment.Center) { Icon(Icons.Default.AccountBalance, null, tint = Color.White, modifier = Modifier.size(32.dp)) }
+            Box(contentAlignment = Alignment.Center) {
+                Icon(Icons.Default.AccountBalance, null, tint = Color.White, modifier = Modifier.size(32.dp))
+            }
         }
         Spacer(Modifier.height(16.dp))
         Text("NEXAPAY", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
@@ -122,23 +121,22 @@ private fun AuthScreen(
 
         Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color.White)) {
             Column(Modifier.padding(14.dp)) {
-                Text("API connection", color = Ink, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                Text("Server connection", color = Ink, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                 Spacer(Modifier.height(5.dp))
-                Text("Set the address of the NEXAPAY server. The address is saved on this phone.", color = Muted, fontSize = 11.sp)
+                Text("Connect this phone to your NEXAPAY server.", color = Muted, fontSize = 11.sp)
                 Spacer(Modifier.height(8.dp))
                 OutlinedTextField(
                     value = apiAddress,
                     onValueChange = { apiAddress = it; connectionMessage = null },
                     label = { Text("API base URL") },
-                    placeholder = { Text("https://api.example.com/api/v1/") },
+                    placeholder = { Text("https://your-server/api/v1/") },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true
                 )
                 Spacer(Modifier.height(5.dp))
                 Text(
-                    "Physical phone: 10.0.2.2 works only in the Android emulator. Use your computer's LAN IP (same Wi-Fi) or a deployed HTTPS API URL.",
-                    color = Muted,
-                    fontSize = 10.sp
+                    "For a physical phone, use your computer's LAN IP on the same Wi-Fi or a deployed HTTPS address. 10.0.2.2 is emulator-only.",
+                    color = Muted, fontSize = 10.sp
                 )
                 Spacer(Modifier.height(8.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
@@ -149,7 +147,7 @@ private fun AuthScreen(
                             else {
                                 onApiBaseUrlChanged(normalized)
                                 apiAddress = normalized
-                                connectionMessage = "API address saved. Test the connection before signing in."
+                                connectionMessage = "Server address saved."
                             }
                         },
                         modifier = Modifier.weight(1f)
@@ -157,22 +155,18 @@ private fun AuthScreen(
                     Button(
                         onClick = {
                             val normalized = normalizeApiBaseUrl(apiAddress)
-                            if (normalized == null) {
-                                connectionMessage = "Enter a valid http:// or https:// server address."
-                            } else {
+                            if (normalized == null) connectionMessage = "Enter a valid server address."
+                            else {
                                 checkingConnection = true
-                                connectionMessage = null
                                 scope.launch {
                                     try {
                                         val status = NexaApi(normalized).health()
                                         onApiBaseUrlChanged(normalized)
                                         apiAddress = normalized
-                                        connectionMessage = "Connected successfully. API status: $status"
+                                        connectionMessage = "Connected: $status"
                                     } catch (e: Exception) {
-                                        connectionMessage = e.message ?: "Cannot reach the API. Check the address and server."
-                                    } finally {
-                                        checkingConnection = false
-                                    }
+                                        connectionMessage = e.message ?: "Cannot reach the server."
+                                    } finally { checkingConnection = false }
                                 }
                             }
                         },
@@ -180,7 +174,7 @@ private fun AuthScreen(
                         modifier = Modifier.weight(1f)
                     ) {
                         if (checkingConnection) CircularProgressIndicator(Modifier.size(16.dp), color = Color.White, strokeWidth = 2.dp)
-                        else Text("Test connection")
+                        else Text("Test")
                     }
                 }
                 if (connectionMessage != null) {
@@ -190,101 +184,54 @@ private fun AuthScreen(
             }
         }
 
-        Spacer(Modifier.height(10.dp))
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(24.dp))
+        Text("Activate this device", color = Ink, fontSize = 21.sp, fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.height(6.dp))
         Text(
-            when {
-                acceptingInvitation -> "Join your organization"
-                registering -> "Create your business account"
-                else -> "Welcome back"
-            },
-            color = Ink, fontSize = 21.sp, fontWeight = FontWeight.SemiBold
-        )
-        Text(
-            when {
-                acceptingInvitation -> "Enter the one-time invitation token shared by your organization owner."
-                registering -> "Register your organization to get started."
-                else -> "Sign in to your organization workspace."
-            },
+            "Ask your NEXAPAY organization owner to generate a one-time device activation code for your account.",
             color = Muted, fontSize = 12.sp
         )
         Spacer(Modifier.height(16.dp))
-
-        if (registering || acceptingInvitation) {
-            OutlinedTextField(name, { name = it }, label = { Text("Your full name") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-            Spacer(Modifier.height(10.dp))
-            if (registering) {
-                OutlinedTextField(organization, { organization = it }, label = { Text("Organization display name") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-                Spacer(Modifier.height(10.dp))
-                OutlinedTextField(legalName, { legalName = it }, label = { Text("Legal organization name") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-                Spacer(Modifier.height(10.dp))
-            } else {
-                OutlinedTextField(invitationToken, { invitationToken = it.trim(); error = null }, label = { Text("64-character invitation token") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-                Spacer(Modifier.height(10.dp))
-            }
-        }
-        if (!acceptingInvitation) {
-            OutlinedTextField(email, { email = it }, label = { Text("Email address") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-            Spacer(Modifier.height(10.dp))
-        }
-        OutlinedTextField(password, { password = it }, label = { Text("Password (minimum 12 characters)") }, modifier = Modifier.fillMaxWidth(), singleLine = true, visualTransformation = PasswordVisualTransformation())
-        if (registering || acceptingInvitation) {
-            Spacer(Modifier.height(10.dp))
-            OutlinedTextField(confirmation, { confirmation = it }, label = { Text("Confirm password") }, modifier = Modifier.fillMaxWidth(), singleLine = true, visualTransformation = PasswordVisualTransformation())
-        }
+        OutlinedTextField(
+            value = activationCode,
+            onValueChange = { activationCode = it.filterNot(Char::isWhitespace); error = null },
+            label = { Text("One-time activation code") },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true
+        )
         if (error != null) {
             Spacer(Modifier.height(12.dp))
             Text(error!!, color = MaterialTheme.colorScheme.error, fontSize = 12.sp)
         }
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(18.dp))
         Button(
             onClick = {
                 busy = true
                 error = null
                 scope.launch {
                     try {
-                        if ((registering || acceptingInvitation) && password.length < 12) throw IllegalArgumentException("Password must contain at least 12 characters.")
-                        if ((registering || acceptingInvitation) && password != confirmation) throw IllegalArgumentException("Passwords do not match.")
-                        val result = when {
-                            acceptingInvitation -> {
-                                if (invitationToken.length != 64) throw IllegalArgumentException("Enter the complete 64-character invitation token.")
-                                val staffToken = api.acceptStaffInvitation(invitationToken, name, password, confirmation)
-                                staffToken to api.me(staffToken)
-                            }
-                            registering -> api.register(name, organization, legalName, email, password, confirmation)
-                            else -> api.login(email, password)
-                        }
+                        val normalized = normalizeApiBaseUrl(apiAddress)
+                            ?: throw IllegalArgumentException("Set a valid NEXAPAY server address first.")
+                        onApiBaseUrlChanged(normalized)
+                        val result = NexaApi(normalized).activateDevice(activationCode, deviceName)
                         sessions.save(result.first)
                         onAuthenticated(result.second)
-                    } catch (e: Exception) { error = e.message ?: "Unable to connect. Test the API address and try again." }
-                    finally { busy = false }
+                    } catch (e: Exception) {
+                        error = e.message ?: "Device activation failed. Check the code and server."
+                    } finally { busy = false }
                 }
             },
-            enabled = !busy && password.isNotBlank() && when {
-                acceptingInvitation -> name.isNotBlank() && invitationToken.length == 64 && confirmation.isNotBlank()
-                registering -> email.isNotBlank() && name.isNotBlank() && organization.isNotBlank() && legalName.isNotBlank() && confirmation.isNotBlank()
-                else -> email.isNotBlank()
-            },
+            enabled = !busy && activationCode.length == 48,
             modifier = Modifier.fillMaxWidth().height(50.dp)
         ) {
-            if (busy) CircularProgressIndicator(modifier = Modifier.size(20.dp), color = Color.White, strokeWidth = 2.dp)
-            else Text(when { acceptingInvitation -> "Accept invitation"; registering -> "Create account"; else -> "Sign in" })
+            if (busy) CircularProgressIndicator(Modifier.size(20.dp), color = Color.White, strokeWidth = 2.dp)
+            else Text("Activate device")
         }
-        if (acceptingInvitation) {
-            TextButton(onClick = { acceptingInvitation = false; error = null }) { Text("Back to sign in") }
-        } else {
-            TextButton(onClick = { registering = !registering; error = null }) {
-                Text(if (registering) "Already registered? Sign in" else "Create a business account")
-            }
-            TextButton(onClick = { acceptingInvitation = true; registering = false; error = null }) {
-                Text("Have an invitation? Accept it")
-            }
-        }
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(16.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Default.Lock, null, tint = Muted, modifier = Modifier.size(14.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Session credentials are stored using Android encryption.", color = Muted, fontSize = 10.sp)
+            Text("Codes expire after 10 minutes and work once. Session tokens are encrypted on this phone.", color = Muted, fontSize = 10.sp)
         }
     }
 }
