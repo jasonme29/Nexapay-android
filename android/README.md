@@ -3,6 +3,9 @@
 Native Android application built with Kotlin and Jetpack Compose.
 
 ## Authentication
+- Offline demo authentication is enabled by default on the sign-in/registration screen. It creates a clearly labelled local sample workspace without contacting Laravel.
+- Switch to live API authentication to use real Laravel registration, sign-in and invitation acceptance. Demo mode never creates a server account, stores a bearer token, or executes payments/ledger/staff actions.
+
 - Organization registration and sign-in against the Laravel API.
 - Authenticated profile retrieval and session logout.
 - Bearer tokens persisted using Android encrypted preferences.
