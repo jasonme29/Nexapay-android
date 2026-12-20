@@ -61,6 +61,7 @@ internal data class BudgetPlan(val id: String, val name: String, val currency: S
 internal data class SavingsGoal(val id: String, val name: String, val category: String, val targetMinor: Long, val currentMinor: Long, val remainingMinor: Long, val currency: String, val targetDate: String?, val estimatedDate: String?)
 internal data class MerchantDashboard(val ordersTotal: Int, val ordersToday: Int, val draftOrders: Int, val awaitingPayment: Int, val activeProducts: Int, val lowStock: Int, val outOfStock: Int, val customers: Int, val suppliers: Int, val recentOrders: List<MerchantDashboardOrder>, val asOf: String)
 internal data class MerchantDashboardOrder(val number: String, val customer: String, val currency: String, val totalMinor: Long, val status: String, val createdAt: String)
+internal data class MerchantReceivable(val contactId: String, val customerName: String, val phone: String?, val email: String?, val balanceMinor: Long, val currency: String)
 internal data class MerchantContact(val id: String, val type: String, val name: String, val email: String?, val phone: String?, val city: String?, val active: Boolean)
 internal data class MerchantProduct(val id: String, val sku: String, val name: String, val unitPriceMinor: Long, val currency: String, val quantity: Long, val lowStockThreshold: Long, val stockStatus: String)
 internal data class MerchantSalesOrder(val id: String, val number: String, val customerName: String, val customerEmail: String?, val currency: String, val totalMinor: Long, val status: String, val items: List<String>)
@@ -532,6 +533,24 @@ internal class NexaApi(baseUrl: String) {
             orders.optInt("awaiting_payment"), inventory.optInt("active_products"), inventory.optInt("low_stock"),
             inventory.optInt("out_of_stock"), contacts.optInt("customers"), contacts.optInt("suppliers"),
             recent, result.optString("as_of"))
+    }
+
+    suspend fun merchantReceivables(token: String): List<MerchantReceivable> = request {
+        val rows = get("merchant/credit/receivables", token).getJSONObject("receivables").getJSONArray("data")
+        (0 until rows.length()).map { i ->
+            val row = rows.getJSONObject(i)
+            MerchantReceivable(row.optString("id"), row.optString("name"),
+                row.optString("phone").takeIf { it.isNotBlank() && it != "null" },
+                row.optString("email").takeIf { it.isNotBlank() && it != "null" },
+                row.optLong("balance_minor"), row.optString("currency", "ETB"))
+        }
+    }
+
+    suspend fun recordMerchantCredit(token: String, contactId: String, type: String, amountMinor: Long, reference: String, description: String) = request {
+        val body = JSONObject().put("type", type).put("amount_minor", amountMinor).put("currency", "ETB")
+        if (reference.isNotBlank()) body.put("reference", reference.trim())
+        if (description.isNotBlank()) body.put("description", description.trim())
+        post("merchant/contacts/$contactId/credit/entries", body.toString(), token)
     }
 
     suspend fun merchantContacts(token: String, type: String = ""): List<MerchantContact> = request {
