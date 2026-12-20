@@ -59,6 +59,7 @@ internal data class SmartPayAssistantReply(val intent: String, val response: Str
 internal data class BudgetLine(val category: String, val budgetMinor: Long, val actualMinor: Long, val remainingMinor: Long)
 internal data class BudgetPlan(val id: String, val name: String, val currency: String, val start: String, val end: String, val lines: List<BudgetLine>)
 internal data class SavingsGoal(val id: String, val name: String, val category: String, val targetMinor: Long, val currentMinor: Long, val remainingMinor: Long, val currency: String, val targetDate: String?, val estimatedDate: String?)
+internal data class MerchantContact(val id: String, val type: String, val name: String, val email: String?, val phone: String?, val city: String?, val active: Boolean)
 internal data class MerchantProduct(val id: String, val sku: String, val name: String, val unitPriceMinor: Long, val currency: String, val quantity: Long, val lowStockThreshold: Long, val stockStatus: String)
 internal data class MerchantSalesOrder(val id: String, val number: String, val customerName: String, val customerEmail: String?, val currency: String, val totalMinor: Long, val status: String, val items: List<String>)
 internal data class DeviceSession(val id: String, val deviceName: String, val createdAt: String, val lastUsedAt: String?, val current: Boolean)
@@ -512,6 +513,31 @@ internal class NexaApi(baseUrl: String) {
     suspend fun moveMerchantStock(token: String, productId: String, movementType: String, quantity: Long) = request {
         val body = JSONObject().put("movement_type", movementType).put("quantity", quantity).toString()
         post("merchant/products/$productId/movements", body, token)
+    }
+
+    suspend fun merchantContacts(token: String, type: String = ""): List<MerchantContact> = request {
+        val path = if (type.isBlank()) "merchant/contacts" else "merchant/contacts?type=$type"
+        val rows = get(path, token).getJSONObject("contacts").getJSONArray("data")
+        (0 until rows.length()).map { i ->
+            val row = rows.getJSONObject(i)
+            MerchantContact(row.optString("id"), row.optString("contact_type"), row.optString("name"),
+                row.optString("email").takeIf { it.isNotBlank() && it != "null" },
+                row.optString("phone").takeIf { it.isNotBlank() && it != "null" },
+                row.optString("city").takeIf { it.isNotBlank() && it != "null" }, row.optBoolean("is_active", true))
+        }
+    }
+
+    suspend fun createMerchantContact(token: String, type: String, name: String, email: String, phone: String, city: String) = request {
+        val body = JSONObject().put("type", type).put("name", name.trim())
+        if (email.isNotBlank()) body.put("email", email.trim())
+        if (phone.isNotBlank()) body.put("phone", phone.trim())
+        if (city.isNotBlank()) body.put("city", city.trim())
+        post("merchant/contacts", body.toString(), token)
+    }
+
+    suspend fun deactivateMerchantContact(token: String, contactId: String) = request {
+        execute(Request.Builder().url(base + "merchant/contacts/$contactId")
+            .header("Authorization", "Bearer $token").delete().build())
     }
 
     suspend fun deviceSessions(token: String): List<DeviceSession> = request {
