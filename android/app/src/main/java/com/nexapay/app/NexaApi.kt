@@ -42,6 +42,10 @@ internal data class ProviderStatus(val code: String, val enabled: Boolean, val c
 internal data class PaymentCheckout(val id: String, val status: String, val checkoutUrl: String?)
 internal data class StaffMember(val id: String, val name: String, val email: String, val role: String, val status: String)
 internal data class StaffInvitation(val email: String, val role: String, val token: String, val expiresAt: String)
+internal data class LedgerAccount(val id: String, val code: String, val name: String, val type: String, val currency: String, val active: Boolean)
+internal data class LedgerBalance(val code: String, val name: String, val type: String, val currency: String, val debitMinor: Long, val creditMinor: Long)
+internal data class LedgerEntry(val side: String, val amountMinor: Long, val currency: String, val accountCode: String, val accountName: String)
+internal data class LedgerTransaction(val id: String, val reference: String, val description: String, val currency: String, val status: String, val postedAt: String, val entries: List<LedgerEntry>)
 
 internal class NexaApi(baseUrl: String) {
     private val base = baseUrl.trim().trimEnd('/') + "/"
@@ -114,6 +118,38 @@ internal class NexaApi(baseUrl: String) {
         StaffMember(item.optString("id"), item.optString("name"), item.optString("email"), item.optString("role"), item.optString("status"))
     }
 
+    suspend fun ledgerAccounts(token: String): List<LedgerAccount> = request {
+        val rows = get("ledger/accounts", token).getJSONArray("accounts")
+        (0 until rows.length()).map { ledgerAccount(rows.getJSONObject(it)) }
+    }
+
+    suspend fun ledgerBalances(token: String): List<LedgerBalance> = request {
+        val rows = get("ledger/balances", token).getJSONArray("balances")
+        (0 until rows.length()).map { index ->
+            val item = rows.getJSONObject(index)
+            LedgerBalance(item.optString("account_code"), item.optString("name"), item.optString("account_type"), item.optString("currency"), item.optLong("debit_minor"), item.optLong("credit_minor"))
+        }
+    }
+
+    suspend fun ledgerTransactions(token: String): List<LedgerTransaction> = request {
+        val page = get("ledger/transactions", token).getJSONObject("transactions")
+        val rows = page.optJSONArray("data") ?: org.json.JSONArray()
+        (0 until rows.length()).map { ledgerTransaction(rows.getJSONObject(it)) }
+    }
+
+    suspend fun createLedgerAccount(token: String, code: String, name: String, type: String, currency: String): LedgerAccount = request {
+        val body = JSONObject().put("account_code", code.trim()).put("name", name.trim()).put("account_type", type).put("currency", currency).toString()
+        ledgerAccount(post("ledger/accounts", body, token).getJSONObject("account"))
+    }
+
+    suspend fun postJournal(token: String, reference: String, description: String, currency: String, debitAccountId: String, creditAccountId: String, amountMinor: Long): LedgerTransaction = request {
+        val entries = org.json.JSONArray()
+            .put(JSONObject().put("account_id", debitAccountId).put("side", "debit").put("amount_minor", amountMinor))
+            .put(JSONObject().put("account_id", creditAccountId).put("side", "credit").put("amount_minor", amountMinor))
+        val body = JSONObject().put("reference", reference.trim()).put("description", description.trim()).put("currency", currency).put("entries", entries).toString()
+        ledgerTransaction(post("ledger/journals", body, token).getJSONObject("journal"))
+    }
+
     suspend fun createCheckout(token: String, amountMinor: Long, firstName: String, lastName: String, email: String): PaymentCheckout = request {
         val customer = JSONObject().put("first_name", firstName.trim()).put("last_name", lastName.trim()).put("email", email.trim())
         val body = JSONObject().put("amount_minor", amountMinor).put("currency", "ETB").put("customer", customer)
@@ -162,6 +198,19 @@ internal class NexaApi(baseUrl: String) {
             }
             return payload
         }
+    }
+
+    private fun ledgerAccount(item: JSONObject): LedgerAccount = LedgerAccount(
+        item.optString("id"), item.optString("account_code"), item.optString("name"), item.optString("account_type"), item.optString("currency"), item.optBoolean("is_active")
+    )
+
+    private fun ledgerTransaction(item: JSONObject): LedgerTransaction {
+        val rows = item.optJSONArray("entries") ?: org.json.JSONArray()
+        val entries = (0 until rows.length()).map { index ->
+            val entry = rows.getJSONObject(index)
+            LedgerEntry(entry.optString("side"), entry.optLong("amount_minor"), entry.optString("currency"), entry.optString("account_code"), entry.optString("account_name"))
+        }
+        return LedgerTransaction(item.optString("id"), item.optString("reference"), item.optString("description"), item.optString("currency"), item.optString("status"), item.optString("posted_at"), entries)
     }
 
     private fun profile(user: JSONObject): AccountProfile {
