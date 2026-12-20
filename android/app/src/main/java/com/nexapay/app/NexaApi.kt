@@ -70,7 +70,7 @@ internal class NexaApi(baseUrl: String) {
     }
 
     suspend fun me(token: String): AccountProfile = request {
-        profile(get("auth/me", token).getJSONObject("user))
+        profile(get("auth/me", token).getJSONObject("user"))
     }
 
     suspend fun logout(token: String) { request { post("auth/logout", "{}", token); Unit } }
