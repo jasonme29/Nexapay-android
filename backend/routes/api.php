@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\LedgerController;
 use App\Http\Controllers\Api\V1\FamilyBankController;
 use App\Http\Controllers\Api\V1\FxController;
 use App\Http\Controllers\Api\V1\MerchantInventoryController;
+use App\Http\Controllers\Api\V1\MerchantContactController;
 use App\Http\Controllers\Api\V1\MerchantSalesOrderController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\LinkedAccountController;
@@ -64,6 +65,10 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/notifications', [NotificationController::class, 'index']);
         Route::patch('/notifications/{notificationId}/read', [NotificationController::class, 'markRead']);
         Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead'])->middleware('throttle:20,1');
+        Route::get('/merchant/contacts', [MerchantContactController::class, 'index']);
+        Route::post('/merchant/contacts', [MerchantContactController::class, 'store'])->middleware('throttle:30,1');
+        Route::patch('/merchant/contacts/{contactId}', [MerchantContactController::class, 'update'])->middleware('throttle:30,1');
+        Route::delete('/merchant/contacts/{contactId}', [MerchantContactController::class, 'deactivate'])->middleware('throttle:20,1');
         Route::get('/merchant/products', [MerchantInventoryController::class, 'index']);
         Route::get('/merchant/orders', [MerchantSalesOrderController::class, 'index']);
         Route::post('/merchant/orders', [MerchantSalesOrderController::class, 'store'])->middleware('throttle:20,1');
