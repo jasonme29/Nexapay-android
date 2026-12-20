@@ -163,4 +163,21 @@ class PaymentProviderTest extends TestCase
             ->assertJsonPath('payments.data.0.id', $operatorPayment);
     }
 
+    public function test_non_finance_user_cannot_open_another_users_payment_record(): void
+    {
+        $owner = $this->owner();
+        $operator = User::query()->create([
+            'organization_id' => $owner->organization_id,
+            'name' => 'Cashier',
+            'email' => Str::uuid().'@example.test',
+            'password' => 'A-Strong-Password-2026',
+            'role' => 'cashier',
+            'status' => 'active',
+        ]);
+        $ownerPayment = $this->paymentIntent($owner, 'NXOWNERDETAIL000001');
+
+        $this->actingAs($operator)->getJson('/api/v1/payments/'.$ownerPayment)
+            ->assertNotFound();
+    }
+
 }
