@@ -366,6 +366,7 @@ private fun normalizeApiBaseUrl(input: String): String? {
 private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLogout: () -> Unit) {
     val context = LocalContext.current
     var selectedTab by remember { mutableStateOf(0) }
+    val offlineStatus by api.offlineStatus.collectAsState()
     val labels = listOf("Home", "Money", "Safety", "Plan", "Business", "Alerts")
     val symbols = listOf("⌂", "↔", "✓", "◷", "▦", "♧")
 
@@ -382,6 +383,16 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
             TextButton(onClick = onLogout) { Text("Sign out") }
         }
         HorizontalDivider(color = Color(0xFFE5EAF0))
+        if (offlineStatus != null) {
+            val lastUpdated = java.text.DateFormat.getDateTimeInstance().format(java.util.Date(offlineStatus!!.fetchedAt))
+            Surface(color = Color(0xFFFFF3D6), modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(horizontal = 16.dp, vertical = 9.dp)) {
+                    Text("OFFLINE · SAVED FINANCIAL DATA", color = Color(0xFF805500), fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                    Text("Showing cached ${offlineStatus!!.path} · last updated $lastUpdated. Money-moving actions still require a live connection.",
+                        color = Color(0xFF76520A), fontSize = 10.sp)
+                }
+            }
+        }
 
         Column(
             Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(18.dp)
