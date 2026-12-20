@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\LedgerController;
 use App\Http\Controllers\Api\V1\LinkedAccountController;
 use App\Http\Controllers\Api\V1\PaymentController;
 use App\Http\Controllers\Api\V1\StaffController;
+use App\Http\Controllers\Api\V1\SmartPayController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function (): void {
