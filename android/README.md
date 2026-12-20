@@ -5,11 +5,11 @@ Native Android application built with Kotlin and Jetpack Compose.
 ## Device activation (password screens removed)
 
 - The Android app opens to device activation; it no longer exposes password sign-in, registration, or password-based invitation acceptance.
-- An active organization owner issues a one-time activation code for an existing active organization member.
-- Codes are random, stored only as SHA-256 hashes, expire after 10 minutes, and are single-use. Issuing a replacement invalidates earlier unused codes for that member.
+- An active organization owner can create a staff member with a name, email and restricted role, then issue a one-time activation code. Existing active organization members can also be activated.
+- Codes are random, stored only as SHA-256 hashes, expire after 10 minutes, and are single-use. Successful activation creates a revocable 90-day device token. Issuing a replacement invalidates earlier unused codes for that member.
 - Redeeming a code creates a normal revocable Laravel Sanctum device token for that member. All financial APIs remain protected by `auth:sanctum`; activation does not create an anonymous or shared session.
 - Tokens are stored using Android encrypted preferences. The owner can revoke a device session through the existing session-management API.
-- The current API endpoint for owner issuance is `POST /api/v1/devices/activation-codes` with `user_id` and `device_name`; the phone redeems via `POST /api/v1/devices/activate` with `activation_code` and `device_name`.
+- Owner staff creation uses `POST /api/v1/staff` with `name`, `email`, and `role`. Owner code issuance uses `POST /api/v1/devices/activation-codes` with `user_id` and `device_name`; the phone redeems via `POST /api/v1/devices/activate` with `activation_code` and `device_name`.
 - The activation-code issuance endpoint requires an authenticated active organization owner. Codes should be shared privately and never placed in logs, tickets, or public chat.
 
 ## API address setup on the phone
