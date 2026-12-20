@@ -392,6 +392,8 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                         PaymentProviderPanel(api, token, profile, onOpenCheckout = { url ->
                             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                         })
+                        Spacer(Modifier.height(14.dp))
+                        ConditionalPaymentsPanel(api, token, profile)
                         if (profile.role in listOf("owner", "accountant", "auditor")) {
                             Spacer(Modifier.height(14.dp))
                             LedgerPanel(api, token, profile)
