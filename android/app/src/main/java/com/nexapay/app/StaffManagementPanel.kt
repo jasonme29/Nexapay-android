@@ -20,9 +20,10 @@ internal fun StaffManagementPanel(api: NexaApi, token: String) {
     var members by remember { mutableStateOf<List<StaffMember>>(emptyList()) }
     var loading by remember { mutableStateOf(true) }
     var working by remember { mutableStateOf(false) }
+    var fullName by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var role by remember { mutableStateOf("cashier") }
-    var invitationToken by remember { mutableStateOf<String?>(null) }
+    var activationCode by remember { mutableStateOf<DeviceActivationCode?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -35,12 +36,13 @@ internal fun StaffManagementPanel(api: NexaApi, token: String) {
 
     Spacer(Modifier.height(26.dp))
     Text("Team access", color = Color(0xFF17212F), fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
-    Text("Invite and manage organization staff.", color = Color(0xFF718096), fontSize = 11.sp)
+    Text("Create members and grant device access with one-time activation codes.", color = Color(0xFF718096), fontSize = 11.sp)
     Spacer(Modifier.height(12.dp))
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color.White)) {
         Column(Modifier.padding(14.dp)) {
-            Text("Invite a team member", color = Color(0xFF17212F), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+            Text("Add a team member", color = Color(0xFF17212F), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
             Spacer(Modifier.height(8.dp))
+            OutlinedTextField(fullName, { fullName = it; message = null }, label = { Text("Full name") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
             OutlinedTextField(email, { email = it; message = null }, label = { Text("Staff email") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
             Spacer(Modifier.height(8.dp))
             Text("Role", color = Color(0xFF718096), fontSize = 11.sp)
@@ -53,39 +55,29 @@ internal fun StaffManagementPanel(api: NexaApi, token: String) {
                 onClick = {
                     working = true
                     message = null
-                    invitationToken = null
                     scope.launch {
                         try {
-                            val invitation = api.inviteStaff(token, email, role)
-                            invitationToken = invitation.token
-                            message = "Invitation created. It expires at ${invitation.expiresAt}. Share the token securely; it can be used once."
+                            val created = api.createStaff(token, fullName, email, role)
                             members = api.staff(token)
+                            try {
+                                activationCode = api.issueDeviceActivationCode(token, created.id, "NEXAPAY Android - ${created.name}".take(100))
+                                message = "Team member created. Share the activation code privately; it expires in 10 minutes."
+                            } catch (activationError: Exception) {
+                                message = "Team member created, but activation code could not be generated: ${activationError.message}"
+                            }
+                            fullName = ""
                             email = ""
                         } catch (e: Exception) { message = e.message ?: "Could not create invitation." }
                         finally { working = false }
                     }
                 },
-                enabled = !working && email.contains("@"),
+                enabled = !working && fullName.trim().length >= 2 && email.contains("@"),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 if (working) CircularProgressIndicator(Modifier.size(18.dp), color = Color.White, strokeWidth = 2.dp)
-                else Text("Create invitation")
+                else Text("Create member & activation code")
             }
-            if (invitationToken != null) {
-                Spacer(Modifier.height(10.dp))
-                Text("One-time invitation token", color = Color(0xFF17212F), fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
-                Surface(color = Color(0xFFF2F6FA), shape = MaterialTheme.shapes.small, modifier = Modifier.fillMaxWidth()) {
-                    Text(invitationToken!!, modifier = Modifier.padding(10.dp), color = Color(0xFF173B63), fontSize = 12.sp)
-                }
-                OutlinedButton(
-                    onClick = {
-                        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                        clipboard.setPrimaryClip(ClipData.newPlainText("NEXAPAY invitation token", invitationToken))
-                        message = "Invitation token copied to clipboard."
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                ) { Text("Copy invitation token") }
-            }
+
         }
     }
 
@@ -114,6 +106,29 @@ internal fun StaffManagementPanel(api: NexaApi, token: String) {
                         Text(member.email, color = Color(0xFF718096), fontSize = 10.sp)
                         Text("${member.role.uppercase()} • ${member.status.uppercase()}", color = Color(0xFF718096), fontSize = 10.sp)
                     }
+                    if (member.status == "active") {
+                        TextButton(
+                            enabled = !working,
+                            onClick = {
+                                working = true
+                                message = null
+                                scope.launch {
+                                    try {
+                                        activationCode = api.issueDeviceActivationCode(
+                                            token,
+                                            member.id,
+                                            "NEXAPAY Android - ${member.name}".take(100)
+                                        )
+                                        message = "One-time activation code created for ${member.name}."
+                                    } catch (e: Exception) {
+                                        message = e.message ?: "Could not create device activation code."
+                                    } finally {
+                                        working = false
+                                    }
+                                }
+                            }
+                        ) { Text("Activate device", fontSize = 10.sp) }
+                    }
                     if (member.role != "owner") {
                         TextButton(
                             onClick = {
@@ -134,6 +149,33 @@ internal fun StaffManagementPanel(api: NexaApi, token: String) {
             }
         }
     }
+    if (activationCode != null) {
+        val code = activationCode!!
+        AlertDialog(
+            onDismissRequest = { activationCode = null },
+            title = { Text("Device activation code") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("For ${code.memberName} · ${code.memberEmail}", fontSize = 12.sp)
+                    Surface(color = Color(0xFFF2F6FA), shape = MaterialTheme.shapes.small) {
+                        Text(code.code, modifier = Modifier.padding(12.dp), color = Color(0xFF173B63), fontWeight = FontWeight.Bold)
+                    }
+                    Text("Expires: ${code.expiresAt}", fontSize = 11.sp, color = Color(0xFF718096))
+                    Text("Share privately. This code can be used once and expires after 10 minutes.", fontSize = 11.sp, color = Color(0xFF718096))
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                    clipboard.setPrimaryClip(ClipData.newPlainText("NEXAPAY device activation code", code.code))
+                    activationCode = null
+                    message = "Activation code copied. Share it privately before it expires."
+                }) { Text("Copy code") }
+            },
+            dismissButton = { TextButton(onClick = { activationCode = null }) { Text("Close") } }
+        )
+    }
+
     if (message != null) {
         Spacer(Modifier.height(8.dp))
         Text(message!!, color = if (message!!.contains("created") || message!!.contains("copied") || message!!.contains("updated")) Color(0xFF17633D) else MaterialTheme.colorScheme.error, fontSize = 11.sp)
