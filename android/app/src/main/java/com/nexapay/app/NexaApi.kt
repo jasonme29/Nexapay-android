@@ -54,6 +54,7 @@ internal data class UniversalMoneySummary(val accountCount: Int, val currencies:
 internal data class SpendingCategory(val name: String, val amountMinor: Long)
 internal data class SpendingSummary(val currency: String, val incomeMinor: Long, val expensesMinor: Long, val netMinor: Long, val categories: List<SpendingCategory>, val from: String, val to: String)
 internal data class SmartPayAssistantReply(val intent: String, val response: String, val engine: String, val moneyMovementExecuted: Boolean)
+internal data class FxQuote(val baseCurrency: String, val quoteCurrency: String, val rate: String, val baseAmount: String, val quoteAmount: String, val asOf: String, val nextUpdate: String, val stale: Boolean, val provider: String, val attributionUrl: String, val disclaimer: String)
 internal data class BudgetLine(val category: String, val budgetMinor: Long, val actualMinor: Long, val remainingMinor: Long)
 internal data class BudgetPlan(val id: String, val name: String, val currency: String, val start: String, val end: String, val lines: List<BudgetLine>)
 internal data class SavingsGoal(val id: String, val name: String, val category: String, val targetMinor: Long, val currentMinor: Long, val remainingMinor: Long, val currency: String, val targetDate: String?, val estimatedDate: String?)
@@ -354,6 +355,15 @@ internal class NexaApi(baseUrl: String) {
     suspend fun markAllNotificationsRead(token: String) = request {
         post("notifications/read-all", "{}", token)
         Unit
+    }
+
+    suspend fun indicativeFxQuote(token: String, baseCurrency: String, quoteCurrency: String, amountMinor: Long): FxQuote = request {
+        val result = get("fx/quote?base_currency=$baseCurrency&quote_currency=$quoteCurrency&amount_minor=$amountMinor", token)
+            .getJSONObject("quote")
+        FxQuote(result.optString("base_currency"), result.optString("quote_currency"), result.optString("rate"),
+            result.optString("base_amount"), result.optString("quote_amount"), result.optString("as_of"),
+            result.optString("next_update"), result.optBoolean("stale"), result.optString("provider"),
+            result.optString("attribution_url"), result.optString("disclaimer"))
     }
 
     suspend fun smartPayAssistant(token: String, message: String, language: String): SmartPayAssistantReply = request {
