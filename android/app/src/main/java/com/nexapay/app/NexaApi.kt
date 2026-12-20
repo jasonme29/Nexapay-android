@@ -46,6 +46,7 @@ internal data class StaffInvitation(val email: String, val role: String, val tok
 internal data class LedgerAccount(val id: String, val code: String, val name: String, val type: String, val currency: String, val active: Boolean)
 internal data class LedgerBalance(val code: String, val name: String, val type: String, val currency: String, val debitMinor: Long, val creditMinor: Long)
 internal data class AuditEvent(val id: String, val actorUserId: String?, val eventType: String, val entityType: String, val entityId: String?, val requestId: String?, val ipAddress: String?, val createdAt: String, val metadata: String)
+internal data class FxQuote(val baseCurrency: String, val quoteCurrency: String, val rate: String, val baseAmount: String, val quoteAmount: String, val asOf: String, val nextUpdate: String, val stale: Boolean, val provider: String, val attributionUrl: String, val disclaimer: String)
 internal data class LedgerEntry(val side: String, val amountMinor: Long, val currency: String, val accountCode: String, val accountName: String)
 internal data class LedgerTransaction(val id: String, val reference: String, val description: String, val currency: String, val status: String, val postedAt: String, val entries: List<LedgerEntry>)
 internal data class LinkedProvider(val code: String, val name: String, val integrationStatus: String)
@@ -151,6 +152,15 @@ internal class NexaApi(baseUrl: String) {
             val item = rows.getJSONObject(index)
             LedgerBalance(item.optString("account_code"), item.optString("name"), item.optString("account_type"), item.optString("currency"), item.optLong("debit_minor"), item.optLong("credit_minor"))
         }
+    }
+
+    suspend fun indicativeFxQuote(token: String, baseCurrency: String, quoteCurrency: String, amountMinor: Long): FxQuote = request {
+        val result = get("fx/quote?base_currency=$baseCurrency&quote_currency=$quoteCurrency&amount_minor=$amountMinor", token)
+            .getJSONObject("quote")
+        FxQuote(result.optString("base_currency"), result.optString("quote_currency"), result.optString("rate"),
+            result.optString("base_amount"), result.optString("quote_amount"), result.optString("as_of"),
+            result.optString("next_update"), result.optBoolean("stale"), result.optString("provider"),
+            result.optString("attribution_url"), result.optString("disclaimer"))
     }
 
     suspend fun auditEvents(token: String): List<AuditEvent> = request {
