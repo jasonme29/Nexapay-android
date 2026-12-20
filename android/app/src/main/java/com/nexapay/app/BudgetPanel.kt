@@ -14,6 +14,7 @@ import java.time.LocalDate
 import java.util.Locale
 import kotlin.math.roundToLong
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun BudgetPanel(api: NexaApi, token: String, role: String) {
     var plans by remember { mutableStateOf<List<BudgetPlan>>(emptyList()) }
