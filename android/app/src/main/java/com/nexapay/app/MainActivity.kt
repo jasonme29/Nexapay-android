@@ -331,8 +331,8 @@ private fun normalizeApiBaseUrl(input: String): String? {
 private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLogout: () -> Unit) {
     val context = LocalContext.current
     var selectedTab by remember { mutableStateOf(0) }
-    val labels = listOf("Home", "Money", "Safety", "Plan", "Business", "Alerts", "Family")
-    val symbols = listOf("⌂", "↔", "✓", "◷", "▦", "♧", "⌂")
+    val labels = listOf("Home", "Money", "Safety", "Plan", "Business", "Alerts")
+    val symbols = listOf("⌂", "↔", "✓", "◷", "▦", "♧")
 
     Column(Modifier.fillMaxSize()) {
         Row(
@@ -400,15 +400,19 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                 }
                 2 -> if (profile.isDemo) DemoFeatureNotice("SafePay checks are available in live API mode.") else SafePayPanel(api, token)
                 3 -> {
-                    if (profile.isDemo) DemoFeatureNotice("Financial planning requires a live NEXAPAY API connection.")
-                    else if (profile.role in listOf("owner", "accountant", "auditor")) {
-                        SmartPayPanel(api, token)
-                        Spacer(Modifier.height(14.dp))
-                        BudgetPanel(api, token, profile.role)
-                        Spacer(Modifier.height(14.dp))
-                        SavingsGoalsPanel(api, token)
-                    } else {
-                        Text("Your role does not have access to organization financial insights.", color = Muted)
+                    if (profile.isDemo) DemoFeatureNotice("Financial planning and FamilyBank require a live NEXAPAY API connection.")
+                    else {
+                        if (profile.role in listOf("owner", "accountant", "auditor")) {
+                            SmartPayPanel(api, token)
+                            Spacer(Modifier.height(14.dp))
+                            BudgetPanel(api, token, profile.role)
+                            Spacer(Modifier.height(14.dp))
+                            SavingsGoalsPanel(api, token)
+                        } else {
+                            Text("Organization financial insights are restricted for your role.", color = Muted)
+                        }
+                        Spacer(Modifier.height(18.dp))
+                        FamilyBankPanel(api, token)
                     }
                 }
                 4 -> {
@@ -422,7 +426,6 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                     }
                 }
                 5 -> if (profile.isDemo) DemoFeatureNotice("Notifications require a live NEXAPAY API connection.") else NotificationCenterPanel(api, token)
-                6 -> if (profile.isDemo) DemoFeatureNotice("FamilyBank requires a live NEXAPAY API connection.") else FamilyBankPanel(api, token)
             }
         }
 
