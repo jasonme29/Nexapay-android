@@ -68,7 +68,7 @@ internal class FinancialSyncWorker(
         val api = NexaApi(endpoint)
         api.configureOfflineCache(applicationContext, userId, organizationId)
         return try {
-            val synced = api.syncSnapshots(token, userId, organizationId)
+            val synced = api.syncSnapshots(token, userId, organizationId) { sessions.token() == token && sessions.userId() == userId && sessions.organizationId() == organizationId }
             if (synced > 0) Result.success() else Result.retry()
         } catch (error: ApiHttpException) {
             if (error.statusCode == 401) Result.failure() else Result.retry()
