@@ -38,7 +38,13 @@ class MerchantContactController extends Controller
             })
             ->orderBy('name');
 
-        return response()->json(['contacts' => $query->paginate($data['per_page'] ?? 25)]);
+        $contacts = $query->paginate($data['per_page'] ?? 25);
+        $contacts->getCollection()->transform(function (object $contact): object {
+            $contact->is_active = (bool) $contact->is_active;
+            return $contact;
+        });
+
+        return response()->json(['contacts' => $contacts]);
     }
 
     public function store(Request $request, AuditEventLogger $audit): JsonResponse
@@ -158,6 +164,8 @@ class MerchantContactController extends Controller
             ->where('organization_id', $request->user()->organization_id)
             ->first();
         abort_unless($contact, 404, 'Contact not found.');
+
+        $contact->is_active = (bool) $contact->is_active;
 
         return $contact;
     }
