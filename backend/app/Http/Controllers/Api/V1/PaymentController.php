@@ -134,7 +134,7 @@ class PaymentController extends Controller
                 'currency' => $data['currency'],
                 'merchant_reference' => $reference,
                 'customer' => $data['customer'],
-                'meta' => ['nexapay_payment_id' => $id, 'organization_id' => $organizationId],
+                'meta' => ['nexapay_payment_id' => $id, 'organization_id' => $organizationId, 'sales_order_id' => $salesOrderId],
                 'customization' => [
                     'title' => 'NEXAPAY payment',
                     'description' => $data['description'] ?? 'Payment checkout',
