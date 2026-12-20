@@ -14,6 +14,7 @@ import java.time.LocalDate
 import java.util.Locale
 import kotlin.math.roundToLong
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SavingsGoalsPanel(api: NexaApi, token: String) {
     var goals by remember { mutableStateOf<List<SavingsGoal>>(emptyList()) }
