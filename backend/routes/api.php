@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\V1\MerchantContactController;
 use App\Http\Controllers\Api\V1\MerchantDashboardController;
 use App\Http\Controllers\Api\V1\MerchantCreditController;
 use App\Http\Controllers\Api\V1\MerchantSalesOrderController;
+use App\Http\Controllers\Api\V1\MerchantQrController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\LinkedAccountController;
 use App\Http\Controllers\Api\V1\PaymentController;
@@ -73,6 +74,10 @@ Route::prefix('v1')->group(function (): void {
         Route::patch('/notifications/{notificationId}/read', [NotificationController::class, 'markRead']);
         Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead'])->middleware('throttle:20,1');
         Route::get('/merchant/dashboard', [MerchantDashboardController::class, 'show']);
+        Route::get('/merchant/qr-codes', [MerchantQrController::class, 'index']);
+        Route::post('/merchant/qr-codes', [MerchantQrController::class, 'store'])->middleware('throttle:20,1');
+        Route::delete('/merchant/qr-codes/{qrId}', [MerchantQrController::class, 'revoke'])->middleware('throttle:20,1');
+        Route::post('/qr/resolve', [MerchantQrController::class, 'resolve'])->middleware('throttle:30,1');
         Route::get('/merchant/contacts', [MerchantContactController::class, 'index']);
         Route::post('/merchant/contacts', [MerchantContactController::class, 'store'])->middleware('throttle:30,1');
         Route::patch('/merchant/contacts/{contactId}', [MerchantContactController::class, 'update'])->middleware('throttle:30,1');
