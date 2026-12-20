@@ -102,6 +102,7 @@ internal class NexaApi(baseUrl: String) {
     }
 
     suspend fun syncSnapshots(token: String, expectedUserId: String, expectedOrganizationId: String, sessionStillValid: () -> Boolean = { true }): Int = request {
+        if (!sessionStillValid()) throw IOException("Session ended before offline synchronization.")
         val currentUser = get("auth/me", token, allowCacheFallback = false).getJSONObject("user")
         val currentOrganization = currentUser.getJSONObject("organization")
         if (currentUser.optString("id") != expectedUserId || currentOrganization.optString("id") != expectedOrganizationId) {
