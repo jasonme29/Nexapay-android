@@ -7,7 +7,7 @@ use App\Http\Controllers\Api\V1\ConditionalPaymentController;
 use App\Http\Controllers\Api\V1\LedgerController;
 use App\Http\Controllers\Api\V1\FamilyBankController;
 use App\Http\Controllers\Api\V1\FxController;
-use App\Http\Controllers\Api\V1\MerchantInventoryController;
+use App\Http\Controllers\Api\V1\MerchantInventoryController;\nuse App\Http\Controllers\Api\V1\MerchantContactController;
 use App\Http\Controllers\Api\V1\MerchantSalesOrderController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\LinkedAccountController;
