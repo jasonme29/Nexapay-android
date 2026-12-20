@@ -419,6 +419,10 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                     if (profile.isDemo) DemoFeatureNotice("Business management requires a live NEXAPAY API connection.")
                     else {
                         MerchantInventoryPanel(api, token, profile.role)
+                        Spacer(Modifier.height(14.dp))
+                        MerchantSalesOrderPanel(api, token, profile, onOpenCheckout = { url ->
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                        })
                         if (profile.role == "owner") {
                             Spacer(Modifier.height(14.dp))
                             StaffManagementPanel(api, token)
