@@ -13,13 +13,10 @@ class FamilyBankTest extends TestCase
 
     private function user(string $email, string $role = 'owner'): User
     {
-        static $organization = null;
-        if ($organization === null) {
-            $organization = Organization::query()->create([
-                'legal_name' => 'FamilyBank Test PLC', 'display_name' => 'FamilyBank Test',
-                'country_code' => 'ET', 'default_currency' => 'ETB', 'status' => 'active',
-            ]);
-        }
+        $organization = Organization::query()->create([
+            'legal_name' => 'FamilyBank Test PLC '.$email, 'display_name' => 'FamilyBank Test',
+            'country_code' => 'ET', 'default_currency' => 'ETB', 'status' => 'active',
+        ]);
         return User::query()->create([
             'organization_id' => $organization->id,
             'name' => 'Family Member',
