@@ -315,6 +315,7 @@ function SectionView({ section, data, busy, token, profile, onAction, onRefresh 
       if (action === "read") await onAction(() => patch(`notifications/${id}/read`, token, {}), "Notification marked as read.");
       if (action === "pay") {
         const customerName = String(row.customer_name || "Customer").trim().split(/\\s+/);
+        const idempotencyKey = crypto.randomUUID?.() || `web-${Date.now()}-${Math.random().toString(36).slice(2)}`;
         const result = await onAction(() => post<Record<string, unknown>>("payments/checkout", token, {
           amount_minor: Number(row.total_minor),
           currency: String(row.currency || "ETB"),
@@ -324,7 +325,7 @@ function SectionView({ section, data, busy, token, profile, onAction, onRefresh 
             email: String(row.customer_email),
           },
           sales_order_id: id,
-          idempotency_key: crypto.randomUUID(),
+          idempotency_key: idempotencyKey,
           description: `Sales order ${String(row.order_number || id)}`,
         }), "Chapa test checkout created.");
         const payment = (result as Record<string, unknown>).payment as Record<string, unknown> | undefined;
