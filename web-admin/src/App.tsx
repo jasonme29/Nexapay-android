@@ -149,12 +149,13 @@ export default function App() {
     clearSession();
   }
 
-  async function runAction(action: () => Promise<unknown>, message: string) {
+  async function runAction(action: () => Promise<unknown>, message: string): Promise<unknown> {
     setBusy(true); setError(""); setNotice("");
     try {
-      await action();
+      const result = await action();
       setNotice(message);
       if (section === "overview") await refreshOverview(); else await refreshPage(section);
+      return result;
     } catch (e) {
       setError(e instanceof Error ? e.message : "Action failed.");
       throw e;
@@ -262,11 +263,12 @@ function Metric({ label, value, hint, icon }: { label: string; value: string; hi
 
 function SectionView({ section, data, busy, token, profile, onAction, onRefresh }: {
   section: Section; data: unknown; busy: boolean; token: string; profile: Profile;
-  onAction: (action: () => Promise<unknown>, message: string) => Promise<void>; onRefresh: () => void;
+  onAction: (action: () => Promise<unknown>, message: string) => Promise<unknown>; onRefresh: () => void;
 }) {
   const rows = asRows(data, section);
   const [formOpen, setFormOpen] = useState(false);
   const [localError, setLocalError] = useState("");
+  const [invitationToken, setInvitationToken] = useState("");
   const [productOptions, setProductOptions] = useState<Row[]>([]);
   const titleMap: Record<string, string> = {
     universal: "Universal Money balance coverage", insights: "SmartPay spending insights", payments: "Payment records", ledger: "Ledger balances", orders: "Sales orders", inventory: "Inventory",
@@ -294,9 +296,10 @@ function SectionView({ section, data, busy, token, profile, onAction, onRefresh 
           items: [{ product_id: value("product"), quantity: Number(value("quantity")) }],
         }), "Sales order draft created.");
       } else if (section === "staff") {
-        await onAction(() => post("staff/invitations", token, { email: value("email"), role: value("role") }), "Staff invitation created.");
+        const result = await onAction(() => post<Record<string, unknown>>("staff/invitations", token, { email: value("email"), role: value("role") }), "Staff invitation created.");
+        setInvitationToken(String(result.invitation_token || ""));
       }
-      setFormOpen(false);
+      if (section !== "staff") setFormOpen(false);
     } catch (e) { setLocalError(e instanceof Error ? e.message : "Unable to save."); }
   }
 
@@ -324,7 +327,7 @@ function SectionView({ section, data, busy, token, profile, onAction, onRefresh 
     {formOpen && <form className="form-panel" onSubmit={submit}>
       {section === "inventory" && <><div className="form-grid"><label>SKU<input name="sku" required maxLength={64} /></label><label>Product name<input name="name" required /></label><label>Unit price (ETB)<input name="price" type="number" min="0" step="0.01" required /></label><label>Opening quantity<input name="quantity" type="number" min="0" step="1" required /></label></div><button className="primary">Create product</button></>}
       {section === "orders" && <><div className="form-grid"><label>Customer name<input name="customer" required /></label><label>Customer email<input name="email" type="email" required /></label><label>Product<select name="product" required>{productOptions.map(p => <option key={String(p.id)} value={String(p.id)}>{String(p.sku)} · {String(p.name)} ({String(p.quantity_on_hand)} available)</option>)}</select></label><label>Quantity<input name="quantity" type="number" min="1" step="1" defaultValue="1" required /></label></div><button className="primary">Create order draft</button></>}
-      {section === "staff" && <><div className="form-grid"><label>Email<input name="email" type="email" required /></label><label>Role<select name="role"><option value="accountant">Accountant</option><option value="cashier">Cashier</option><option value="operator">Operator</option><option value="auditor">Auditor</option></select></label></div><button className="primary">Invite staff</button></>}
+      {section === "staff" && <><div className="form-grid"><label>Email<input name="email" type="email" required /></label><label>Role<select name="role"><option value="accountant">Accountant</option><option value="cashier">Cashier</option><option value="auditor">Auditor</option></select></label></div><button className="primary">Invite staff</button>{invitationToken && <div className="token-box"><strong>One-time invitation token · expires in 48 hours</strong><code>{invitationToken}</code><button type="button" className="secondary small" onClick={() => navigator.clipboard.writeText(invitationToken)}>Copy token</button></div>}</>}
       {localError && <div className="alert error">{localError}</div>}
     </form>}
     {busy && <div className="loading-line">Loading current records…</div>}
