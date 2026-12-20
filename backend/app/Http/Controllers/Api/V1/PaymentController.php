@@ -286,6 +286,30 @@ class PaymentController extends Controller
                 return;
             }
 
+            $orderReviewRequired = false;
+            if ($nextStatus === 'provider_confirmed' && !empty($payment->sales_order_id)) {
+                $order = DB::table('merchant_sales_orders')
+                    ->where('id', $payment->sales_order_id)
+                    ->where('organization_id', $payment->organization_id)
+                    ->lockForUpdate()
+                    ->first();
+                if ($order && $order->status === 'confirmed_unpaid') {
+                    DB::table('merchant_sales_orders')->where('id', $order->id)->update([
+                        'status' => 'payment_confirmed',
+                        'payment_confirmed_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+                } else {
+                    $orderReviewRequired = true;
+                    if ($order) {
+                        DB::table('merchant_sales_orders')->where('id', $order->id)->update([
+                            'status' => 'payment_review',
+                            'updated_at' => now(),
+                        ]);
+                    }
+                }
+            }
+
             DB::table('payment_intents')->where('id', $payment->id)->update([
                 'status' => $nextStatus,
                 'provider_reference' => $event['chapa_reference'] ?? $payment->provider_reference,
@@ -306,11 +330,14 @@ class PaymentController extends Controller
                     'notifiable_id' => $payment->created_by,
                     'data' => json_encode([
                         'title' => $label,
-                        'message' => 'Payment '.$payment->merchant_reference.' is now '.$nextStatus.'.',
+                        'message' => $orderReviewRequired
+                            ? 'Provider confirmed payment '.$payment->merchant_reference.' but the linked order needs manual review.'
+                            : 'Payment '.$payment->merchant_reference.' is now '.$nextStatus.'.',
                         'payment_id' => $payment->id,
                         'status' => $nextStatus,
                         'amount_minor' => (int) $payment->amount_minor,
                         'currency' => $payment->currency,
+                        'sales_order_id' => $payment->sales_order_id ?? null,
                     ], JSON_THROW_ON_ERROR),
                     'created_at' => now(),
                     'updated_at' => now(),
