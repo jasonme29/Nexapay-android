@@ -61,9 +61,9 @@ private fun NexaRoot(api: NexaApi, sessions: SessionStore, apiBaseUrl: String, o
         val token = sessions.token()
         if (token != null) {
             try { profile = api.me(token) } catch (e: Exception) {
-                sessions.clear()
+                if (e is ApiHttpException && e.statusCode == 401) sessions.clear()
                 profile = null
-                message = e.message ?: "Your session expired. Please sign in again."
+                message = e.message ?: "Unable to load your account. Check the API connection and try again."
             }
         }
         loading = false
