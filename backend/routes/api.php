@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\DeviceActivationController;
 use App\Http\Controllers\Api\V1\AuditController;
 use App\Http\Controllers\Api\V1\BudgetController;
 use App\Http\Controllers\Api\V1\ConditionalPaymentController;
@@ -31,7 +32,9 @@ Route::prefix('v1')->group(function (): void {
         ]);
     });
 
-    Route::post('/devices/activate', [DeviceActivationController::class, 'redeem'])->middleware('throttle:5,1');\n\n    Route::post('/webhooks/chapa', [PaymentController::class, 'chapaWebhook'])->middleware('throttle:120,1');
+    Route::post('/devices/activate', [DeviceActivationController::class, 'redeem'])->middleware('throttle:5,1');
+
+    Route::post('/webhooks/chapa', [PaymentController::class, 'chapaWebhook'])->middleware('throttle:120,1');
 
     Route::prefix('auth')->group(function (): void {
         Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
@@ -47,7 +50,8 @@ Route::prefix('v1')->group(function (): void {
 
     Route::post('/staff/invitations/accept', [StaffController::class, 'acceptInvitation'])->middleware('throttle:5,1');
     Route::middleware('auth:sanctum')->group(function (): void {
-        Route::post('/devices/activation-codes', [DeviceActivationController::class, 'issue'])->middleware('throttle:5,1');\n        Route::get('/staff', [StaffController::class, 'index']);
+        Route::post('/devices/activation-codes', [DeviceActivationController::class, 'issue'])->middleware('throttle:5,1');
+        Route::get('/staff', [StaffController::class, 'index']);
         Route::post('/staff/invitations', [StaffController::class, 'invite'])->middleware('throttle:10,1');
         Route::patch('/staff/{userId}/status', [StaffController::class, 'updateStatus']);
 
