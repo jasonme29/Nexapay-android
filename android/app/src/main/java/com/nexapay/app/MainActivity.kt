@@ -47,7 +47,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-internal data class AccountProfile(val name: String, val email: String, val role: String, val organization: String, val currency: String, val isDemo: Boolean = false)
+internal data class AccountProfile(val name: String, val email: String, val role: String, val organization: String, val currency: String, val isDemo: Boolean = false, val id: String = "", val organizationId: String = "")
 
 @Composable
 private fun NexaRoot(api: NexaApi, sessions: SessionStore, apiBaseUrl: String, onApiBaseUrlChanged: (String) -> Unit) {
