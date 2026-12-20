@@ -303,7 +303,7 @@ function SectionView({ section, data, busy, token, profile, onAction, onRefresh 
     } catch (e) { setLocalError(e instanceof Error ? e.message : "Unable to save."); }
   }
 
-  async function rowAction(row: Row, action: "confirm" | "cancel" | "read") {
+  async function rowAction(row: Row, action: "confirm" | "cancel" | "read" | "pay") {
     const id = String(row.id || "");
     if (!id) return;
     try {
@@ -313,6 +313,24 @@ function SectionView({ section, data, busy, token, profile, onAction, onRefresh 
         if (path) await onAction(() => post(path, token, {}), "Order cancelled.");
       }
       if (action === "read") await onAction(() => patch(`notifications/${id}/read`, token, {}), "Notification marked as read.");
+      if (action === "pay") {
+        const customerName = String(row.customer_name || "Customer").trim().split(/\\s+/);
+        const result = await onAction(() => post<Record<string, unknown>>("payments/checkout", token, {
+          amount_minor: Number(row.total_minor),
+          currency: String(row.currency || "ETB"),
+          customer: {
+            first_name: customerName[0] || "Customer",
+            last_name: customerName.slice(1).join(" ") || "Customer",
+            email: String(row.customer_email),
+          },
+          sales_order_id: id,
+          idempotency_key: crypto.randomUUID(),
+          description: `Sales order ${String(row.order_number || id)}`,
+        }), "Chapa test checkout created.");
+        const payment = (result as Record<string, unknown>).payment as Record<string, unknown> | undefined;
+        const url = String(payment?.checkout_url || "");
+        if (url.startsWith("https://")) window.location.assign(url);
+      }
     } catch { /* Error is displayed by the workspace shell. */ }
   }
 
@@ -338,7 +356,7 @@ function SectionView({ section, data, busy, token, profile, onAction, onRefresh 
   </div>;
 }
 
-function RecordCard({ row, section, onAction }: { row: Row; section: Section; onAction: (row: Row, action: "confirm" | "cancel" | "read") => void }) {
+function RecordCard({ row, section, onAction }: { row: Row; section: Section; onAction: (row: Row, action: "confirm" | "cancel" | "read" | "pay") => void }) {
   const primary = String(row.name || row.title || row.order_number || row.merchant_reference || row.account_code || row.category || row.currency || row.id || "Record");
   const status = String(row.status || row.partner_funding_status || "");
   const important = ["amount_minor", "total_minor", "budget_amount_minor", "target_amount_minor", "current_balance_minor", "expenses_minor"].find(key => row[key] !== undefined);
@@ -352,6 +370,7 @@ function RecordCard({ row, section, onAction }: { row: Row; section: Section; on
     </div>
     {section === "orders" && status === "draft" && <div className="button-row"><button className="primary small" onClick={() => onAction(row, "confirm")}>Confirm & reserve</button><button className="secondary small" onClick={() => onAction(row, "cancel")}>Cancel</button></div>}
     {section === "orders" && status === "confirmed_unpaid" && <button className="secondary small" onClick={() => onAction(row, "cancel")}>Cancel unpaid order</button>}
+    {section === "orders" && status === "confirmed_unpaid" && Boolean(row.customer_email) && <button className="primary small" onClick={() => onAction(row, "pay")}>Pay with Chapa test checkout</button>}
     {section === "alerts" && !row.read_at && <button className="secondary small" onClick={() => onAction(row, "read")}>Mark as read</button>}
     {Array.isArray(row.terms) && <ul className="terms">{(row.terms as unknown[]).slice(0, 3).map((term, i) => <li key={i}>{String(term)}</li>)}</ul>}
     {Array.isArray(row.items) && <div className="subtle">{(row.items as unknown[]).length} line item(s)</div>}
