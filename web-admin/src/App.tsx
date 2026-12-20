@@ -324,7 +324,7 @@ function SectionView({ section, data, busy, token, profile, onAction, onRefresh 
 }
 
 function RecordCard({ row, section, onAction }: { row: Row; section: Section; onAction: (row: Row, action: "confirm" | "cancel" | "read") => void }) {
-  const primary = String(row.name || row.title || row.order_number || row.merchant_reference || row.account_code || row.category || row.id || "Record");
+  const primary = String(row.name || row.title || row.order_number || row.merchant_reference || row.account_code || row.category || row.currency || row.id || "Record");
   const status = String(row.status || row.partner_funding_status || "");
   const important = ["amount_minor", "total_minor", "budget_amount_minor", "target_amount_minor", "current_balance_minor", "expenses_minor"].find(key => row[key] !== undefined);
   const currency = String(row.currency || "ETB");
