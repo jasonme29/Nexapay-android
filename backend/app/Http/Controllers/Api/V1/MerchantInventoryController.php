@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Domain\Audit\AuditEventLogger;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -36,7 +37,7 @@ class MerchantInventoryController extends Controller
         ])]);
     }
 
-    public function store(Request $request): JsonResponse
+    public function store(Request $request, AuditEventLogger $audit): JsonResponse
     {
         $this->requireRole($request, self::WRITE_ROLES);
         $data = $request->validate([
@@ -90,10 +91,14 @@ class MerchantInventoryController extends Controller
             }
         });
 
+        $audit->record($request, $request->user()->organization_id, $request->user()->id, 'merchant.product.created', 'merchant_product', $id, [
+            'currency' => $data['currency'],
+            'opening_quantity' => (int) $data['opening_quantity'],
+        ]);
         return response()->json(['message' => 'Product created.', 'product_id' => $id], 201);
     }
 
-    public function moveStock(Request $request, string $productId): JsonResponse
+    public function moveStock(Request $request, string $productId, AuditEventLogger $audit): JsonResponse
     {
         $this->requireRole($request, self::WRITE_ROLES);
         $data = $request->validate([
