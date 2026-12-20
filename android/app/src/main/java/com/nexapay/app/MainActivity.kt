@@ -279,7 +279,7 @@ private fun AuthScreen(
                                 registering -> api.register(name, organization, legalName, email, password, confirmation)
                                 else -> api.login(email, password)
                             }
-                            sessions.save(result.first)
+                            sessions.save(result.first, result.second.id, result.second.organizationId)
                             onAuthenticated(result.second)
                         }
                     } catch (e: Exception) { error = e.message ?: "Unable to connect. Test the API address and try again." }
