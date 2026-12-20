@@ -86,6 +86,7 @@ button { cursor: pointer; }
 .record-meta b { text-align: right; font-weight: 600; overflow-wrap: anywhere; }
 .terms { padding-left: 17px; color: #66768a; font-size: 10px; line-height: 1.5; }
 .terms li { margin: 3px 0; }
+.metadata-block { white-space: pre-wrap; overflow-wrap: anywhere; background: #f5f7fa; border: 1px solid #edf0f4; border-radius: 8px; padding: 9px; color: #526174; font-size: 9px; line-height: 1.45; }
 .button-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .primary, .secondary { border: 0; border-radius: 9px; padding: 10px 14px; font-weight: 650; font-size: 11px; }
 .primary { background: var(--navy2); color: #fff; }
