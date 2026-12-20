@@ -46,6 +46,8 @@ internal data class LedgerAccount(val id: String, val code: String, val name: St
 internal data class LedgerBalance(val code: String, val name: String, val type: String, val currency: String, val debitMinor: Long, val creditMinor: Long)
 internal data class LedgerEntry(val side: String, val amountMinor: Long, val currency: String, val accountCode: String, val accountName: String)
 internal data class LedgerTransaction(val id: String, val reference: String, val description: String, val currency: String, val status: String, val postedAt: String, val entries: List<LedgerEntry>)
+internal data class LinkedProvider(val code: String, val name: String, val integrationStatus: String)
+internal data class LinkedFinancialAccount(val id: String, val providerCode: String, val providerName: String, val label: String, val maskedIdentifier: String?, val status: String, val balanceStatus: String)
 
 internal class NexaApi(baseUrl: String) {
     private val base = baseUrl.trim().trimEnd('/') + "/"
@@ -148,6 +150,47 @@ internal class NexaApi(baseUrl: String) {
             .put(JSONObject().put("account_id", creditAccountId).put("side", "credit").put("amount_minor", amountMinor))
         val body = JSONObject().put("reference", reference.trim()).put("description", description.trim()).put("currency", currency).put("entries", entries).toString()
         ledgerTransaction(post("ledger/journals", body, token).getJSONObject("journal"))
+    }
+
+    suspend fun linkedProviders(token: String): List<LinkedProvider> = request {
+        val rows = get("universal-money/providers", token).getJSONArray("providers")
+        (0 until rows.length()).map { index ->
+            val item = rows.getJSONObject(index)
+            LinkedProvider(item.optString("code"), item.optString("name"), item.optString("integration_status"))
+        }
+    }
+
+    suspend fun linkedAccounts(token: String): List<LinkedFinancialAccount> = request {
+        val rows = get("universal-money/accounts", token).getJSONArray("accounts")
+        (0 until rows.length()).map { index ->
+            val item = rows.getJSONObject(index)
+            val provider = item.optString("provider_code")
+            val providerName = when (provider) {
+                "cbe" -> "Commercial Bank of Ethiopia"
+                "telebirr" -> "telebirr"
+                "mpesa" -> "M-PESA"
+                "awash" -> "Awash Bank"
+                "dashen" -> "Dashen Bank"
+                else -> provider.uppercase()
+            }
+            LinkedFinancialAccount(item.optString("id"), provider, providerName, item.optString("account_label"),
+                item.optString("masked_identifier").takeIf { it.isNotBlank() && it != "null" },
+                item.optString("status"), item.optString("balance_status"))
+        }
+    }
+
+    suspend fun requestAccountLink(token: String, providerCode: String, label: String, maskedIdentifier: String?) = request {
+        val scopes = org.json.JSONArray().put("account_profile").put("balance_read").put("transaction_read")
+        val body = JSONObject().put("provider_code", providerCode).put("account_label", label.trim())
+            .put("masked_identifier", maskedIdentifier).put("consent_scopes", scopes).toString()
+        post("universal-money/accounts", body, token)
+    }
+
+    suspend fun revokeLinkedAccount(token: String, accountId: String) = request {
+        val request = Request.Builder().url(base + "universal-money/accounts/" + accountId)
+            .header("Authorization", "Bearer $token").delete().build()
+        execute(request)
+        Unit
     }
 
     suspend fun createCheckout(token: String, amountMinor: Long, firstName: String, lastName: String, email: String): PaymentCheckout = request {
