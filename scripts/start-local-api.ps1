@@ -42,8 +42,11 @@ try {
     }
     [System.IO.File]::WriteAllText((Join-Path (Get-Location) ".env"), $envText, (New-Object System.Text.UTF8Encoding($false)))
     if (-not (Test-Path "database/nexapay-local.sqlite")) { New-Item -ItemType File -Path "database/nexapay-local.sqlite" | Out-Null }
-    php artisan key:generate --force
-    if ($LASTEXITCODE -ne 0) { throw "Could not generate the local application key." }
+    $currentEnv = Get-Content ".env" -Raw
+    if ($currentEnv -notmatch "(?m)^APP_KEY=.+$") {
+        php artisan key:generate --force
+        if ($LASTEXITCODE -ne 0) { throw "Could not generate the local application key." }
+    }
     php artisan config:clear
     php artisan migrate --force
     if ($LASTEXITCODE -ne 0) { throw "Database migrations failed." }
