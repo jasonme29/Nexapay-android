@@ -10,6 +10,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun UniversalMoneyPanel(api: NexaApi, token: String) {
     var accounts by remember { mutableStateOf<List<LinkedFinancialAccount>>(emptyList()) }
