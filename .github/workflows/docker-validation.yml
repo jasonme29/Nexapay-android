@@ -47,7 +47,7 @@ jobs:
       - name: Validate Nginx configuration
         run: docker compose run --rm --no-deps nginx nginx -t
       - name: Validate Caddy configuration
-        run: docker compose run --rm --no-deps caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+        run: docker compose run --rm --no-deps caddy caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
       - name: Stop deployment stack
         if: always()
         run: docker compose down -v
