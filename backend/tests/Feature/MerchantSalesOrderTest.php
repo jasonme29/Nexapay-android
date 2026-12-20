@@ -6,6 +6,7 @@ use App\Models\Organization;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -131,4 +132,114 @@ class MerchantSalesOrderTest extends TestCase
         $productId = $this->product($operator);
         $this->createOrder($operator, $productId)->assertForbidden();
     }
+    public function test_chapa_checkout_is_bound_to_order_and_verified_webhook_confirms_order_payment(): void
+    {
+        config([
+            'payment_providers.chapa.enabled' => true,
+            'payment_providers.chapa.mode' => 'test',
+            'payment_providers.chapa.secret_key' => 'CHAPA_TEST_fake',
+            'payment_providers.chapa.webhook_secret' => 'webhook-test-secret',
+            'payment_providers.chapa.base_url' => 'https://api.chapa.global',
+            'payment_providers.chapa.timeout' => 10,
+        ]);
+        Http::fake([
+            'api.chapa.global/v2/payments/methods' => Http::response([
+                'status' => 'success',
+                'data' => [[
+                    'slug' => 'telebirr',
+                    'can_process_payments' => true,
+                    'supported_currencies' => ['ETB' => ['countries' => ['ET' => ['is_enabled' => true]]]],
+                ]],
+            ], 200),
+            'api.chapa.global/v2/payments/hosted' => Http::response([
+                'status' => 'success',
+                'data' => ['checkout_url' => 'https://checkout.chapa.global/order-test'],
+            ], 200),
+            'api.chapa.global/v2/payments/chapa-order-ref/verify' => Http::response([
+                'status' => 'success',
+                'data' => [
+                    'status' => 'SUCCESS',
+                    'amount' => 5000000,
+                    'currency' => 'ETB',
+                    'merchant_reference' => 'NXORDERPAYMENT0000001',
+                ],
+            ], 200),
+        ]);
+
+        $user = $this->user('order-payment@example.test');
+        $productId = $this->product($user, 5);
+        $order = $this->createOrder($user, $productId, 2)->assertCreated();
+        $orderId = $order->json('order.id');
+        $this->actingAs($user, 'sanctum')->postJson('/api/v1/merchant/orders/'.$orderId.'/confirm')->assertOk();
+
+        $checkout = $this->actingAs($user, 'sanctum')->postJson('/api/v1/payments/checkout', [
+            'amount_minor' => 5000000,
+            'currency' => 'ETB',
+            'customer' => ['first_name' => 'Customer', 'last_name' => 'One', 'email' => 'customer@example.test'],
+            'idempotency_key' => 'sales-order-payment-00001',
+            'sales_order_id' => $orderId,
+        ])->assertCreated()
+            ->assertJsonPath('payment.sales_order_id', $orderId)
+            ->assertJsonPath('payment.status', 'checkout_pending');
+        $paymentId = $checkout->json('payment.id');
+        $merchantReference = $checkout->json('payment.merchant_reference');
+
+        Http::fake([
+            'api.chapa.global/v2/payments/chapa-order-ref/verify' => Http::response([
+                'status' => 'success',
+                'data' => [
+                    'status' => 'SUCCESS',
+                    'amount' => 5000000,
+                    'currency' => 'ETB',
+                    'merchant_reference' => $merchantReference,
+                ],
+            ], 200),
+        ]);
+
+        $event = [
+            'webhook_type' => 'payment',
+            'mode' => 'test',
+            'event' => 'payment.success',
+            'status' => 'success',
+            'merchant_reference' => $merchantReference,
+            'chapa_reference' => 'chapa-order-ref',
+        ];
+        $raw = json_encode($event, JSON_THROW_ON_ERROR);
+        $signature = hash_hmac('sha256', $raw, 'webhook-test-secret');
+        $this->call('POST', '/api/v1/webhooks/chapa', [], [], [], [
+            'CONTENT_TYPE' => 'application/json',
+            'HTTP_X_CHAPA_SIGNATURE' => $signature,
+        ], $raw)->assertOk();
+
+        $this->assertDatabaseHas('payment_intents', ['id' => $paymentId, 'status' => 'provider_confirmed', 'sales_order_id' => $orderId]);
+        $this->assertDatabaseHas('merchant_sales_orders', ['id' => $orderId, 'status' => 'payment_confirmed']);
+    }
+
+    public function test_order_checkout_rejects_amount_mismatch(): void
+    {
+        config([
+            'payment_providers.chapa.enabled' => true,
+            'payment_providers.chapa.mode' => 'test',
+            'payment_providers.chapa.secret_key' => 'CHAPA_TEST_fake',
+            'payment_providers.chapa.webhook_secret' => 'webhook-test-secret',
+            'payment_providers.chapa.base_url' => 'https://api.chapa.global',
+            'payment_providers.chapa.timeout' => 10,
+        ]);
+        $user = $this->user('order-mismatch@example.test');
+        $productId = $this->product($user, 5);
+        $order = $this->createOrder($user, $productId, 2)->assertCreated();
+        $orderId = $order->json('order.id');
+        $this->actingAs($user, 'sanctum')->postJson('/api/v1/merchant/orders/'.$orderId.'/confirm')->assertOk();
+
+        $this->actingAs($user, 'sanctum')->postJson('/api/v1/payments/checkout', [
+            'amount_minor' => 100,
+            'currency' => 'ETB',
+            'customer' => ['first_name' => 'Customer', 'last_name' => 'One', 'email' => 'customer@example.test'],
+            'idempotency_key' => 'sales-order-payment-00002',
+            'sales_order_id' => $orderId,
+        ])->assertUnprocessable();
+
+        $this->assertDatabaseMissing('payment_intents', ['sales_order_id' => $orderId]);
+    }
+
 }
