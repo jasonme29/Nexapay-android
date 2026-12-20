@@ -37,6 +37,10 @@ class DeviceSessionSecurityTest extends TestCase
 
         $this->assertDatabaseHas('personal_access_tokens', ['id' => $current->accessToken->id]);
         $this->assertDatabaseMissing('personal_access_tokens', ['id' => $other->accessToken->id]);
+        $this->assertDatabaseHas('notifications', [
+            'notifiable_id' => $user->id,
+            'type' => 'security_event',
+        ]);
     }
 
     public function test_user_cannot_revoke_another_users_session(): void
@@ -51,4 +55,20 @@ class DeviceSessionSecurityTest extends TestCase
 
         $this->assertDatabaseHas('personal_access_tokens', ['id' => $otherToken->accessToken->id]);
     }
+    public function test_user_receives_notification_when_revoking_a_device_session(): void
+    {
+        $user = $this->user('revoke-notify@example.test');
+        $current = $user->createToken('current-phone');
+        $other = $user->createToken('old-phone');
+
+        $this->withToken($current->plainTextToken)
+            ->deleteJson('/api/v1/auth/sessions/'.$other->accessToken->id)
+            ->assertOk();
+
+        $this->assertDatabaseHas('notifications', [
+            'notifiable_id' => $user->id,
+            'type' => 'security_event',
+        ]);
+    }
+
 }
