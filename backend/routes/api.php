@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BudgetController;
+use App\Http\Controllers\Api\V1\ConditionalPaymentController;
 use App\Http\Controllers\Api\V1\LedgerController;
 use App\Http\Controllers\Api\V1\FamilyBankController;
 use App\Http\Controllers\Api\V1\MerchantInventoryController;
@@ -45,6 +46,11 @@ Route::prefix('v1')->group(function (): void {
         Route::patch('/staff/{userId}/status', [StaffController::class, 'updateStatus']);
 
         Route::get('/providers', [PaymentController::class, 'providers']);
+        Route::get('/conditional-payments', [ConditionalPaymentController::class, 'index']);
+        Route::post('/conditional-payments', [ConditionalPaymentController::class, 'store'])->middleware('throttle:10,1');
+        Route::post('/conditional-payments/accept-seller', [ConditionalPaymentController::class, 'acceptSeller'])->middleware('throttle:5,1');
+        Route::get('/conditional-payments/{transactionId}', [ConditionalPaymentController::class, 'show']);
+        Route::post('/conditional-payments/{transactionId}/cancel', [ConditionalPaymentController::class, 'cancel'])->middleware('throttle:10,1');
         Route::get('/family/spaces', [FamilyBankController::class, 'index']);
         Route::post('/family/spaces', [FamilyBankController::class, 'store'])->middleware('throttle:10,1');
         Route::post('/family/spaces/{familySpaceId}/invitations', [FamilyBankController::class, 'invite'])->middleware('throttle:10,1');
