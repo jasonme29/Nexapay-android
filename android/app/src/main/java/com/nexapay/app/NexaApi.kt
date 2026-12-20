@@ -62,6 +62,8 @@ internal data class BudgetPlan(val id: String, val name: String, val currency: S
 internal data class SavingsGoal(val id: String, val name: String, val category: String, val targetMinor: Long, val currentMinor: Long, val remainingMinor: Long, val currency: String, val targetDate: String?, val estimatedDate: String?)
 internal data class MerchantDashboard(val ordersTotal: Int, val ordersToday: Int, val draftOrders: Int, val awaitingPayment: Int, val activeProducts: Int, val lowStock: Int, val outOfStock: Int, val customers: Int, val suppliers: Int, val recentOrders: List<MerchantDashboardOrder>, val asOf: String)
 internal data class MerchantReceivable(val contactId: String, val customerName: String, val phone: String?, val email: String?, val balanceMinor: Long, val currency: String)
+internal data class MerchantQrCode(val id: String, val codeReference: String, val amountMinor: Long?, val currency: String, val reference: String?, val description: String?, val expiresAt: String?, val status: String, val scanCount: Int, val payload: String)
+internal data class ResolvedMerchantQr(val merchantName: String, val amountMinor: Long?, val currency: String, val reference: String?, val description: String?, val paymentInitiationAvailable: Boolean, val notice: String)
 internal data class MerchantDashboardOrder(val number: String, val customer: String, val currency: String, val totalMinor: Long, val status: String, val createdAt: String)
 internal data class MerchantContact(val id: String, val type: String, val name: String, val email: String?, val phone: String?, val city: String?, val active: Boolean)
 internal data class MerchantProduct(val id: String, val sku: String, val name: String, val unitPriceMinor: Long, val currency: String, val quantity: Long, val lowStockThreshold: Long, val stockStatus: String)
@@ -566,6 +568,52 @@ internal class NexaApi(baseUrl: String) {
             inventory.optInt("out_of_stock"), contacts.optInt("customers"), contacts.optInt("suppliers"),
             recent, result.optString("as_of"))
     }
+
+    suspend fun merchantQrCodes(token: String): List<MerchantQrCode> = request {
+        val rows = get("merchant/qr-codes", token).getJSONObject("qr_codes").getJSONArray("data")
+        (0 until rows.length()).map { i -> merchantQrCode(rows.getJSONObject(i)) }
+    }
+
+    suspend fun createMerchantQrCode(token: String, amountMinor: Long?, currency: String, reference: String, description: String): MerchantQrCode = request {
+        val body = JSONObject().put("currency", currency)
+        if (amountMinor != null) body.put("amount_minor", amountMinor)
+        if (reference.isNotBlank()) body.put("reference", reference.trim())
+        if (description.isNotBlank()) body.put("description", description.trim())
+        merchantQrCode(post("merchant/qr-codes", body.toString(), token).getJSONObject("qr_code"))
+    }
+
+    suspend fun revokeMerchantQrCode(token: String, qrId: String) = request {
+        execute(Request.Builder().url(base + "merchant/qr-codes/$qrId")
+            .header("Authorization", "Bearer $token").delete().build())
+    }
+
+    suspend fun resolveMerchantQr(token: String, payload: String): ResolvedMerchantQr = request {
+        val result = post("qr/resolve", JSONObject().put("payload", payload).toString(), token)
+        val merchant = result.getJSONObject("merchant")
+        val qr = result.getJSONObject("request")
+        ResolvedMerchantQr(
+            merchant.optString("display_name"),
+            if (qr.isNull("amount_minor")) null else qr.optLong("amount_minor"),
+            qr.optString("currency"),
+            qr.optString("reference").takeIf { it.isNotBlank() && it != "null" },
+            qr.optString("description").takeIf { it.isNotBlank() && it != "null" },
+            result.optBoolean("payment_initiation_available"),
+            result.optString("notice")
+        )
+    }
+
+    private fun merchantQrCode(item: JSONObject): MerchantQrCode = MerchantQrCode(
+        item.optString("id"),
+        item.optString("code_reference"),
+        if (item.isNull("amount_minor")) null else item.optLong("amount_minor"),
+        item.optString("currency"),
+        item.optString("reference").takeIf { it.isNotBlank() && it != "null" },
+        item.optString("description").takeIf { it.isNotBlank() && it != "null" },
+        item.optString("expires_at").takeIf { it.isNotBlank() && it != "null" },
+        item.optString("status"),
+        item.optInt("scan_count"),
+        item.optString("payload")
+    )
 
     suspend fun merchantReceivables(token: String): List<MerchantReceivable> = request {
         val rows = get("merchant/credit/receivables", token).getJSONObject("receivables").getJSONArray("data")
