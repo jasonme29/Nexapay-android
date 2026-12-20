@@ -1,13 +1,13 @@
 # NEXAPAY Project Status
 
 **Last updated:** 20 December 2026  
-**Current phase:** D-093 full application implementation in progress. PR #83 (Chapa test checkout), #84 (Fayda/FCM/SMS/FX configuration), #85 (Android API connectivity/authentication) and #86 (Android staff management/local API setup) are merged.  
+**Current phase:** D-093 full application implementation in progress. PRs #83–#88 and #90 are merged: Chapa test checkout, external service placeholders, Android connectivity/authentication, staff management/local API setup, invitation acceptance and Android ledger workspace.  
 **Verified implementation now on main:**
 - Laravel API: organization registration/login/session, tenant-scoped staff invitations/access controls, tenant-scoped double-entry ledger foundation, payment intents and Chapa API v2 test checkout.
-- Android: sign-in/registration, encrypted session storage, editable/persistent API URL, API health test, actionable network errors, account dashboard, Chapa test checkout and owner-only staff management.
+- Android: version 0.5.0; sign-in/registration, encrypted session storage, editable/persistent API URL, API health test, actionable network errors, account dashboard, Chapa test checkout, owner-only staff management/invitation acceptance, and owner/accountant/auditor ledger workspace (account creation, debit/credit totals, simple balanced journals).
 - External services: Chapa adapter is test-mode only. telebirr, M-PESA, AddisPay, Fayda, FCM, SMS and FX have disabled configuration placeholders where credentials/partner access or a verified contract are unavailable.
 - Local phone testing: a Windows PowerShell local API launcher is included. It has not yet been executed on the founder's computer. No cloud API host is deployed.
-- CI evidence: PR #85 backend and Android jobs passed; post-merge main run #50585661766 passed and produced an installable APK. PR #86 backend and Android jobs passed on exact head `80170a4dbf67c90af18e941ebed6203805afb54c` (run #50585828099). These are automated CI results, not independent QA.
+- CI evidence: PR #85, #86, #88 and #90 backend/Android jobs passed. PR #90 exact-head run #50586555320 passed and produced the installable Android 0.5.0 APK. These are automated CI results, not independent QA.
 **Next execution gate:** Run the local API launcher on the development computer, connect the physical Android phone using the printed LAN URL, verify health/register/login end-to-end, then continue the next feature slice. Do not claim authentication works on the phone until a reachable API host has actually passed the health check and registration/login tests.
 **Implementation authorization:** D-093 authorizes full application development across all 12 systems and 136 feature IDs, superseding D-023's blanket internal restriction on UI, backend and persistence. External legal, regulatory, provider, security, accounting and production-funds gates remain in force.
 
@@ -23,9 +23,9 @@
 | Legal/regulatory assessment | INITIAL ISSUE-SPOTTING | Qualified Ethiopian legal opinion still required. |
 | Business model | DRAFT | Desk-based hypothesis; not validated or forecast. |
 | System architecture | IMPLEMENTATION BASELINE | Laravel API, PostgreSQL target, Android Kotlin/Compose and external service adapters; further ADR/security review remains. |
-| Database and financial ledger | PARTIALLY IMPLEMENTED | Tenant-scoped ledger foundation and payment intent persistence exist; accounting, reconciliation and operational controls require further review. |
+| Database and financial ledger | PARTIALLY IMPLEMENTED | Tenant-scoped ledger foundation, accounts, journal posting and read APIs exist; accounting, reconciliation and operational controls require further review. |
 | Backend/API | IN PROGRESS | Auth, organization, staff, ledger and payment-provider API surfaces implemented with automated tests. |
-| Android application | IN PROGRESS | Auth, API configuration/health, dashboard, provider checkout and owner staff controls. Not the complete product. |
+| Android application | IN PROGRESS | Auth, API configuration/health, dashboard, provider checkout, staff invitation/management and initial ledger workspace. Not the complete product. |
 | Web/admin application | NOT STARTED | Remains in D-093 scope. |
 | External integrations | PARTIAL / TEST ONLY | Chapa test adapter; other provider/service configs disabled pending credentials, onboarding and verified contracts. |
 | Local development API | PREPARED, NOT RUN ON FOUNDER DEVICE | Windows PowerShell launcher and setup guide merged. |
