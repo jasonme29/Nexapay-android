@@ -60,36 +60,31 @@ private fun NexaRoot(api: NexaApi, sessions: SessionStore, apiBaseUrl: String, o
 
     LaunchedEffect(api) {
         loading = true
-        val savedDemo = demoStore.load()
-        if (savedDemo != null) {
-            profile = savedDemo
-        } else {
-            val token = sessions.token()
-            val savedUserId = sessions.userId()
-            val savedOrganizationId = sessions.organizationId()
-            if (token != null) {
-                if (!savedUserId.isNullOrBlank() && !savedOrganizationId.isNullOrBlank()) {
-                    api.configureOfflineCache(context, savedUserId, savedOrganizationId)
+        val token = sessions.token()
+        val savedUserId = sessions.userId()
+        val savedOrganizationId = sessions.organizationId()
+        if (token != null) {
+            if (!savedUserId.isNullOrBlank() && !savedOrganizationId.isNullOrBlank()) {
+                api.configureOfflineCache(context, savedUserId, savedOrganizationId)
+            }
+            try {
+                val loaded = api.me(token)
+                if (loaded.id.isNotBlank() && loaded.organizationId.isNotBlank()) {
+                    sessions.save(token, loaded.id, loaded.organizationId)
+                    api.configureOfflineCache(context, loaded.id, loaded.organizationId)
+                    OfflineSyncScheduler.schedule(context, loaded.id, loaded.organizationId)
                 }
-                try {
-                    val loaded = api.me(token)
-                    if (loaded.id.isNotBlank() && loaded.organizationId.isNotBlank()) {
-                        sessions.save(token, loaded.id, loaded.organizationId)
-                        api.configureOfflineCache(context, loaded.id, loaded.organizationId)
-                        OfflineSyncScheduler.schedule(context, loaded.id, loaded.organizationId)
+                profile = loaded
+            } catch (e: Exception) {
+                if (e is ApiHttpException && e.statusCode == 401) {
+                    if (!savedUserId.isNullOrBlank() && !savedOrganizationId.isNullOrBlank()) {
+                        api.clearOfflineCache(savedUserId, savedOrganizationId)
+                        OfflineSyncScheduler.cancel(context, savedUserId, savedOrganizationId)
                     }
-                    profile = loaded
-                } catch (e: Exception) {
-                    if (e is ApiHttpException && e.statusCode == 401) {
-                        if (!savedUserId.isNullOrBlank() && !savedOrganizationId.isNullOrBlank()) {
-                            api.clearOfflineCache(savedUserId, savedOrganizationId)
-                            OfflineSyncScheduler.cancel(context, savedUserId, savedOrganizationId)
-                        }
-                        sessions.clear()
-                    }
-                    profile = null
-                    message = e.message ?: "Unable to load your account. Check the API connection and try again."
+                    sessions.clear()
                 }
+                profile = null
+                message = e.message ?: "Unable to load your account. Check the API connection and try again."
             }
         }
         loading = false
