@@ -8,6 +8,8 @@ on:
       - "backend/Dockerfile"
       - "backend/.dockerignore"
       - "backend/.env.docker.example"
+      - "backend/config/cors.php"
+      - "backend/.env.example"
       - "backend/docker/**"
       - "web-admin/**"
       - ".github/workflows/docker-validation.yml"
