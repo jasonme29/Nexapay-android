@@ -101,7 +101,7 @@ internal class NexaApi(baseUrl: String) {
         offlineStatus.value = null
     }
 
-    suspend fun syncSnapshots(token: String, expectedUserId: String, expectedOrganizationId: String): Int = request {
+    suspend fun syncSnapshots(token: String, expectedUserId: String, expectedOrganizationId: String, sessionStillValid: () -> Boolean = { true }): Int = request {
         val currentUser = get("auth/me", token, allowCacheFallback = false).getJSONObject("user")
         val currentOrganization = currentUser.getJSONObject("organization")
         if (currentUser.optString("id") != expectedUserId || currentOrganization.optString("id") != expectedOrganizationId) {
@@ -109,6 +109,7 @@ internal class NexaApi(baseUrl: String) {
         }
         var synced = 0
         CACHEABLE_PATHS.filter { it != "auth/me" }.forEach { path ->
+            if (!sessionStillValid()) throw IOException("Session ended during offline synchronization.")
             try {
                 get(path, token, allowCacheFallback = false)
                 synced++
