@@ -6,6 +6,7 @@ Native Android application built with Kotlin and Jetpack Compose.
 - Organization registration and sign-in against the Laravel API.
 - Authenticated profile retrieval and session logout.
 - Bearer tokens persisted using Android encrypted preferences.
+- Owner-only staff management: list members, create one-time invitation tokens, copy/share tokens securely, suspend and reactivate staff.
 - Client-side password confirmation and minimum-length validation.
 - API validation and network failures are shown with actionable messages.
 
@@ -34,6 +35,14 @@ cd android
 gradle assembleDebug
 ```
 APK: `app/build/outputs/apk/debug/app-debug.apk`.
+
+## Staff invitation behavior
+- The owner creates an invitation for a cashier, accountant or auditor.
+- The API returns a one-time token valid for 48 hours. The app displays it for copying; the owner must share it through a secure channel.
+- The current backend does not send invitation email/SMS. Delivery is not claimed as connected.
+
+## Local Windows API for physical-device testing
+Run `scripts/start-local-api.ps1` from PowerShell at the repository root. It starts a local SQLite development API on port 8000 and prints the computer's LAN address. See `docs/deployment/LOCAL_ANDROID_API_SETUP.md`. Use synthetic data only; this is not a production deployment.
 
 ## Current product boundary
 This build provides API-backed authentication, profile/session management and the current payment-provider test checkout surface. It is not yet the complete 12-system NEXAPAY product. Real-money movement, custody, settlement and production provider access remain gated by legal, partner, security and operational approvals.

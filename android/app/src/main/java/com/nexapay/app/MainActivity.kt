@@ -290,6 +290,9 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
         PaymentProviderPanel(api, token, profile, onOpenCheckout = { url ->
             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
         })
+        if (profile.role == "owner") {
+            StaffManagementPanel(api, token)
+        }
     }
 }
 
