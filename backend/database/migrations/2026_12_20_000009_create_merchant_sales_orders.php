@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('status', 32)->default('draft');
             $table->foreignUuid('created_by')->constrained('users')->restrictOnDelete();
             $table->timestampTz('confirmed_at')->nullable();
-            $table->timestampTz('paid_at')->nullable();
+            $table->timestampTz('payment_confirmed_at')->nullable();
             $table->timestampTz('cancelled_at')->nullable();
             $table->timestampsTz();
             $table->unique(['organization_id', 'order_number'], 'merchant_order_org_number_unique');
