@@ -19,6 +19,7 @@ internal class OfflineSnapshotStore(context: Context) {
     private val appContext = context.applicationContext
     private val root = File(appContext.filesDir, "nexapay_offline_cache")
     private val keyAlias = "nexapay_offline_snapshot_aes_v1"
+    private val maxStaleAgeMs = 7L * 24 * 60 * 60 * 1000
     private val magic = byteArrayOf(0x4E, 0x58, 0x50, 0x31) // NXP1
 
     @Synchronized
@@ -87,7 +88,12 @@ internal class OfflineSnapshotStore(context: Context) {
                 file.delete()
                 return null
             }
-            OfflineSnapshot(json.getString("payload"), json.optLong("fetched_at"))
+            val fetchedAt = json.optLong("fetched_at")
+            if (fetchedAt <= 0L || System.currentTimeMillis() - fetchedAt > maxStaleAgeMs) {
+                file.delete()
+                return null
+            }
+            OfflineSnapshot(json.getString("payload"), fetchedAt)
         } catch (_: Exception) {
             file.delete()
             null
