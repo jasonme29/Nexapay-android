@@ -102,6 +102,12 @@ internal class NexaApi(baseUrl: String) {
         StaffInvitation(invitation.getString("email"), invitation.getString("role"), result.getString("invitation_token"), invitation.optString("expires_at"))
     }
 
+    suspend fun acceptStaffInvitation(invitationToken: String, name: String, password: String, confirmation: String): String = request {
+        val body = JSONObject().put("token", invitationToken.trim()).put("name", name.trim())
+            .put("password", password).put("password_confirmation", confirmation).toString()
+        post("staff/invitations/accept", body).getString("token")
+    }
+
     suspend fun updateStaffStatus(token: String, userId: String, status: String): StaffMember = request {
         val body = JSONObject().put("status", status).toString()
         val item = patch("staff/$userId/status", body, token).getJSONObject("staff")

@@ -95,6 +95,8 @@ private fun AuthScreen(
     initialMessage: String?
 ) {
     var registering by remember { mutableStateOf(false) }
+    var acceptingInvitation by remember { mutableStateOf(false) }
+    var invitationToken by remember { mutableStateOf("") }
     var name by remember { mutableStateOf("") }
     var organization by remember { mutableStateOf("") }
     var legalName by remember { mutableStateOf("") }
@@ -188,22 +190,43 @@ private fun AuthScreen(
         }
 
         Spacer(Modifier.height(22.dp))
-        Text(if (registering) "Create your business account" else "Welcome back", color = Ink, fontSize = 21.sp, fontWeight = FontWeight.SemiBold)
-        Text(if (registering) "Register your organization to get started." else "Sign in to your organization workspace.", color = Muted, fontSize = 12.sp)
+        Text(
+            when {
+                acceptingInvitation -> "Join your organization"
+                registering -> "Create your business account"
+                else -> "Welcome back"
+            },
+            color = Ink, fontSize = 21.sp, fontWeight = FontWeight.SemiBold
+        )
+        Text(
+            when {
+                acceptingInvitation -> "Enter the one-time invitation token shared by your organization owner."
+                registering -> "Register your organization to get started."
+                else -> "Sign in to your organization workspace."
+            },
+            color = Muted, fontSize = 12.sp
+        )
         Spacer(Modifier.height(16.dp))
 
-        if (registering) {
+        if (registering || acceptingInvitation) {
             OutlinedTextField(name, { name = it }, label = { Text("Your full name") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
             Spacer(Modifier.height(10.dp))
-            OutlinedTextField(organization, { organization = it }, label = { Text("Organization display name") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-            Spacer(Modifier.height(10.dp))
-            OutlinedTextField(legalName, { legalName = it }, label = { Text("Legal organization name") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+            if (registering) {
+                OutlinedTextField(organization, { organization = it }, label = { Text("Organization display name") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                Spacer(Modifier.height(10.dp))
+                OutlinedTextField(legalName, { legalName = it }, label = { Text("Legal organization name") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                Spacer(Modifier.height(10.dp))
+            } else {
+                OutlinedTextField(invitationToken, { invitationToken = it.trim(); error = null }, label = { Text("64-character invitation token") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                Spacer(Modifier.height(10.dp))
+            }
+        }
+        if (!acceptingInvitation) {
+            OutlinedTextField(email, { email = it }, label = { Text("Email address") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
             Spacer(Modifier.height(10.dp))
         }
-        OutlinedTextField(email, { email = it }, label = { Text("Email address") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-        Spacer(Modifier.height(10.dp))
         OutlinedTextField(password, { password = it }, label = { Text("Password (minimum 12 characters)") }, modifier = Modifier.fillMaxWidth(), singleLine = true, visualTransformation = PasswordVisualTransformation())
-        if (registering) {
+        if (registering || acceptingInvitation) {
             Spacer(Modifier.height(10.dp))
             OutlinedTextField(confirmation, { confirmation = it }, label = { Text("Confirm password") }, modifier = Modifier.fillMaxWidth(), singleLine = true, visualTransformation = PasswordVisualTransformation())
         }
@@ -218,25 +241,42 @@ private fun AuthScreen(
                 error = null
                 scope.launch {
                     try {
-                        if (registering && password.length < 12) throw IllegalArgumentException("Password must contain at least 12 characters.")
-                        if (registering && password != confirmation) throw IllegalArgumentException("Passwords do not match.")
-                        val result = if (registering) api.register(name, organization, legalName, email, password, confirmation)
-                            else api.login(email, password)
+                        if ((registering || acceptingInvitation) && password.length < 12) throw IllegalArgumentException("Password must contain at least 12 characters.")
+                        if ((registering || acceptingInvitation) && password != confirmation) throw IllegalArgumentException("Passwords do not match.")
+                        val result = when {
+                            acceptingInvitation -> {
+                                if (invitationToken.length != 64) throw IllegalArgumentException("Enter the complete 64-character invitation token.")
+                                val staffToken = api.acceptStaffInvitation(invitationToken, name, password, confirmation)
+                                staffToken to api.me(staffToken)
+                            }
+                            registering -> api.register(name, organization, legalName, email, password, confirmation)
+                            else -> api.login(email, password)
+                        }
                         sessions.save(result.first)
                         onAuthenticated(result.second)
                     } catch (e: Exception) { error = e.message ?: "Unable to connect. Test the API address and try again." }
                     finally { busy = false }
                 }
             },
-            enabled = !busy && email.isNotBlank() && password.isNotBlank() &&
-                (!registering || (name.isNotBlank() && organization.isNotBlank() && legalName.isNotBlank() && confirmation.isNotBlank())),
+            enabled = !busy && password.isNotBlank() && when {
+                acceptingInvitation -> name.isNotBlank() && invitationToken.length == 64 && confirmation.isNotBlank()
+                registering -> email.isNotBlank() && name.isNotBlank() && organization.isNotBlank() && legalName.isNotBlank() && confirmation.isNotBlank()
+                else -> email.isNotBlank()
+            },
             modifier = Modifier.fillMaxWidth().height(50.dp)
         ) {
             if (busy) CircularProgressIndicator(modifier = Modifier.size(20.dp), color = Color.White, strokeWidth = 2.dp)
-            else Text(if (registering) "Create account" else "Sign in")
+            else Text(when { acceptingInvitation -> "Accept invitation"; registering -> "Create account"; else -> "Sign in" })
         }
-        TextButton(onClick = { registering = !registering; error = null }) {
-            Text(if (registering) "Already registered? Sign in" else "Create a business account")
+        if (acceptingInvitation) {
+            TextButton(onClick = { acceptingInvitation = false; error = null }) { Text("Back to sign in") }
+        } else {
+            TextButton(onClick = { registering = !registering; error = null }) {
+                Text(if (registering) "Already registered? Sign in" else "Create a business account")
+            }
+            TextButton(onClick = { acceptingInvitation = true; registering = false; error = null }) {
+                Text("Have an invitation? Accept it")
+            }
         }
         Spacer(Modifier.height(18.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
