@@ -5,6 +5,7 @@ import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.MutableStateFlow
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -79,7 +80,45 @@ internal data class FamilyBudget(val id: String, val name: String, val category:
 internal data class FamilyMember(val email: String, val role: String, val userId: String?)
 internal data class FamilySpace(val id: String, val name: String, val currency: String, val myRole: String, val members: List<FamilyMember>, val budgets: List<FamilyBudget>)
 
+internal data class OfflineStatus(val path: String, val fetchedAt: Long)
+
 internal class NexaApi(baseUrl: String) {
+    private var offlineStore: OfflineSnapshotStore? = null
+    private var cacheUserId: String? = null
+    private var cacheOrganizationId: String? = null
+    val offlineStatus = MutableStateFlow<OfflineStatus?>(null)
+
+    fun configureOfflineCache(context: Context, userId: String, organizationId: String) {
+        if (userId.isBlank() || organizationId.isBlank()) return
+        offlineStore = OfflineSnapshotStore(context.applicationContext)
+        cacheUserId = userId
+        cacheOrganizationId = organizationId
+    }
+
+    fun clearOfflineCache(userId: String, organizationId: String) {
+        offlineStore?.clearUser(userId, organizationId)
+        offlineStatus.value = null
+    }
+
+    suspend fun syncSnapshots(token: String, expectedUserId: String, expectedOrganizationId: String): Int = request {
+        val currentUser = get("auth/me", token, allowCacheFallback = false).getJSONObject("user")
+        val currentOrganization = currentUser.getJSONObject("organization")
+        if (currentUser.optString("id") != expectedUserId || currentOrganization.optString("id") != expectedOrganizationId) {
+            throw IOException("The signed-in account changed. Offline sync was stopped to protect tenant data.")
+        }
+        var synced = 0
+        CACHEABLE_PATHS.filter { it != "auth/me" }.forEach { path ->
+            try {
+                get(path, token, allowCacheFallback = false)
+                synced++
+            } catch (error: ApiHttpException) {
+                if (error.statusCode == 401) throw error
+                if (error.statusCode != 403 && error.statusCode != 404) throw error
+            }
+        }
+        synced
+    }
+
     private val base = baseUrl.trim().trimEnd('/') + "/"
     private val host = runCatching { java.net.URI(base).host ?: "unknown host" }.getOrDefault("unknown host")
     private val client = OkHttpClient.Builder()
@@ -580,7 +619,52 @@ internal class NexaApi(baseUrl: String) {
     }
 
     private fun getPublic(path: String): JSONObject = execute(Request.Builder().url(base + path).get().build())
-    private fun get(path: String, token: String): JSONObject = execute(Request.Builder().url(base + path).header("Authorization", "Bearer $token").get().build())
+    private fun get(path: String, token: String, allowCacheFallback: Boolean = true): JSONObject {
+        val cacheable = path in CACHEABLE_PATHS
+        try {
+            val result = execute(Request.Builder().url(base + path).header("Authorization", "Bearer $token").get().build())
+            if (cacheable) {
+                val userId = cacheUserId
+                val organizationId = cacheOrganizationId
+                if (userId != null && organizationId != null) {
+                    runCatching { offlineStore?.save(base, userId, organizationId, path, result.toString()) }
+                    offlineStatus.value = null
+                }
+            }
+            return result
+        } catch (error: ApiHttpException) {
+            if (allowCacheFallback && cacheable && error.statusCode >= 500) return cachedSnapshot(path, error)
+            throw error
+        } catch (error: IOException) {
+            if (allowCacheFallback && cacheable) return cachedSnapshot(path, error)
+            throw error
+        }
+    }
+
+    private fun cachedSnapshot(path: String, originalError: IOException): JSONObject {
+        val userId = cacheUserId
+        val organizationId = cacheOrganizationId
+        val snapshot = if (userId != null && organizationId != null) {
+            offlineStore?.read(base, userId, organizationId, path)
+        } else null
+        if (snapshot != null) {
+            offlineStatus.value = OfflineStatus(path, snapshot.fetchedAt)
+            return try { JSONObject(snapshot.payload) } catch (_: Exception) { throw originalError }
+        }
+        throw originalError
+    }
+
+    private companion object {
+        val CACHEABLE_PATHS = setOf(
+            "auth/me", "providers", "staff",
+            "ledger/accounts", "ledger/balances", "ledger/transactions",
+            "payments", "merchant/products", "merchant/orders",
+            "budgets", "savings/goals", "notifications",
+            "universal-money/accounts", "universal-money/summary",
+            "family/spaces", "conditional-payments",
+            "safepay/assessments", "smartpay/spending", "audit/events"
+        )
+    }
 
     private fun post(path: String, body: String, token: String? = null): JSONObject {
         val builder = Request.Builder().url(base + path).post(body.toRequestBody(jsonType))
