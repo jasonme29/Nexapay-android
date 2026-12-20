@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Domain\Payments\ChapaGateway;
+use App\Domain\Audit\AuditEventLogger;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
@@ -42,7 +43,7 @@ class PaymentController extends Controller
         return response()->json(['providers' => $providers]);
     }
 
-    public function createCheckout(Request $request, ChapaGateway $chapa): JsonResponse
+    public function createCheckout(Request $request, ChapaGateway $chapa, AuditEventLogger $audit): JsonResponse
     {
         if (!config('payment_providers.chapa.enabled')
             || config('payment_providers.chapa.mode') !== 'test'
@@ -166,6 +167,13 @@ class PaymentController extends Controller
         }
 
         $payment = DB::table('payment_intents')->where('id', $id)->first();
+        $audit->record($request, $organizationId, $request->user()->id, 'payment.intent.created', 'payment_intent', $id, [
+            'provider_code' => 'chapa',
+            'amount_minor' => (int) $payment->amount_minor,
+            'currency' => $payment->currency,
+            'status' => $payment->status,
+            'sales_order_id' => $payment->sales_order_id ?? null,
+        ]);
 
         return response()->json(['payment' => $this->paymentPayload($payment)], 201);
     }
@@ -217,7 +225,7 @@ class PaymentController extends Controller
         return response()->json(['payment' => $this->paymentPayload($payment)]);
     }
 
-    public function chapaWebhook(Request $request, ChapaGateway $chapa): JsonResponse
+    public function chapaWebhook(Request $request, ChapaGateway $chapa, AuditEventLogger $audit): JsonResponse
     {
         $secret = config('payment_providers.chapa.webhook_secret');
         $signature = (string) $request->header('x-chapa-signature', '');
@@ -274,7 +282,7 @@ class PaymentController extends Controller
             };
         }
 
-        DB::transaction(function () use ($payment, $event, $hash, $nextStatus): void {
+        DB::transaction(function () use ($payment, $event, $hash, $nextStatus, $request, $audit): void {
             $inserted = DB::table('provider_webhook_events')->insertOrIgnore([
                 'id' => (string) Str::uuid(),
                 'provider_code' => 'chapa',
@@ -316,6 +324,13 @@ class PaymentController extends Controller
                 'status' => $nextStatus,
                 'provider_reference' => $event['chapa_reference'] ?? $payment->provider_reference,
                 'updated_at' => now(),
+            ]);
+
+            $audit->record($request, $payment->organization_id, null, 'payment.webhook.verified', 'payment_intent', $payment->id, [
+                'provider_code' => 'chapa',
+                'status' => $nextStatus,
+                'sales_order_id' => $payment->sales_order_id ?? null,
+                'order_review_required' => $orderReviewRequired,
             ]);
 
             if (!empty($payment->created_by)) {
