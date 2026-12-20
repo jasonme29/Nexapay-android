@@ -53,6 +53,7 @@ internal data class SpendingSummary(val currency: String, val incomeMinor: Long,
 internal data class BudgetLine(val category: String, val budgetMinor: Long, val actualMinor: Long, val remainingMinor: Long)
 internal data class BudgetPlan(val id: String, val name: String, val currency: String, val start: String, val end: String, val lines: List<BudgetLine>)
 internal data class SafePayAssessment(val id: String, val score: Int, val level: String, val signals: List<String>, val recipientVerification: String, val explanation: String, val nextStep: String)
+internal data class MerchantProduct(val id: String, val sku: String, val name: String, val unitPriceMinor: Long, val currency: String, val quantity: Long, val lowStockThreshold: Long, val stockStatus: String)
 
 internal class NexaApi(baseUrl: String) {
     private val base = baseUrl.trim().trimEnd('/') + "/"
@@ -256,6 +257,27 @@ internal class NexaApi(baseUrl: String) {
         val body = JSONObject().put("name", name.trim()).put("currency", currency)
             .put("period_start", start).put("period_end", end).put("lines", lines).toString()
         post("budgets", body, token)
+    }
+
+    suspend fun merchantProducts(token: String): List<MerchantProduct> = request {
+        val rows = get("merchant/products", token).getJSONArray("products")
+        (0 until rows.length()).map { index ->
+            val item = rows.getJSONObject(index)
+            MerchantProduct(item.optString("id"), item.optString("sku"), item.optString("name"),
+                item.optLong("unit_price_minor"), item.optString("currency"), item.optLong("quantity_on_hand"),
+                item.optLong("low_stock_threshold"), item.optString("stock_status"))
+        }
+    }
+
+    suspend fun createMerchantProduct(token: String, sku: String, name: String, priceMinor: Long, openingQuantity: Long) = request {
+        val body = JSONObject().put("sku", sku.trim()).put("name", name.trim()).put("unit_price_minor", priceMinor)
+            .put("currency", "ETB").put("opening_quantity", openingQuantity).toString()
+        post("merchant/products", body, token)
+    }
+
+    suspend fun moveMerchantStock(token: String, productId: String, movementType: String, quantity: Long) = request {
+        val body = JSONObject().put("movement_type", movementType).put("quantity", quantity).toString()
+        post("merchant/products/$productId/movements", body, token)
     }
 
     suspend fun createCheckout(token: String, amountMinor: Long, firstName: String, lastName: String, email: String): PaymentCheckout = request {
