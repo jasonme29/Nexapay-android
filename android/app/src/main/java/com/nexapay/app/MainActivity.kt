@@ -330,59 +330,111 @@ private fun normalizeApiBaseUrl(input: String): String? {
 @Composable
 private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLogout: () -> Unit) {
     val context = LocalContext.current
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(22.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+    var selectedTab by remember { mutableStateOf(0) }
+    val labels = listOf("Home", "Money", "Safety", "Plan", "Business")
+    val symbols = listOf("⌂", "↔", "✓", "◷", "▦")
+
+    Column(Modifier.fillMaxSize()) {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Column(Modifier.weight(1f)) {
-                Text("NEXAPAY", color = Navy, fontWeight = FontWeight.Bold, fontSize = 23.sp)
-                Text("Connected organization workspace", color = Muted, fontSize = 12.sp)
+                Text("NEXAPAY", color = Navy, fontWeight = FontWeight.Bold, fontSize = 22.sp)
+                Text(profile.organization, color = Muted, fontSize = 11.sp)
             }
+            Text(profile.name, color = Ink, fontSize = 12.sp, fontWeight = FontWeight.Medium)
             TextButton(onClick = onLogout) { Text("Sign out") }
         }
-        Spacer(Modifier.height(24.dp))
-        Surface(color = Navy, shape = MaterialTheme.shapes.extraLarge, modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(22.dp)) {
-                Text(profile.organization.uppercase(), color = Color(0xFFB9CDE0), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-                Spacer(Modifier.height(12.dp))
-                Text("Welcome, ${profile.name}", color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.height(8.dp))
-                Text("Organization currency: ${profile.currency}", color = Color(0xFFD6E3EF), fontSize = 13.sp)
+        HorizontalDivider(color = Color(0xFFE5EAF0))
+
+        Column(
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(18.dp)
+        ) {
+            when (selectedTab) {
+                0 -> {
+                    Surface(color = Navy, shape = MaterialTheme.shapes.extraLarge, modifier = Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(22.dp)) {
+                            Text(profile.organization.uppercase(), color = Color(0xFFB9CDE0), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                            Spacer(Modifier.height(12.dp))
+                            Text("Welcome, ${profile.name}", color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Bold)
+                            Spacer(Modifier.height(8.dp))
+                            Text("Your financial workspace · ${profile.currency}", color = Color(0xFFD6E3EF), fontSize = 13.sp)
+                        }
+                    }
+                    Spacer(Modifier.height(18.dp))
+                    Text("Account profile", color = Ink, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
+                    Spacer(Modifier.height(8.dp))
+                    ProfileLine("Email", profile.email)
+                    ProfileLine("Role", profile.role.replaceFirstChar { it.uppercase() })
+                    ProfileLine("Organization", profile.organization)
+                    if (profile.isDemo) {
+                        Spacer(Modifier.height(14.dp))
+                        Surface(color = Color(0xFFFFF4D6), shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
+                            Text("DEMO DATA ONLY · Local sample data. No real account, payment or server sync is active.", color = Color(0xFF76520A), fontSize = 12.sp, modifier = Modifier.padding(12.dp))
+                        }
+                        Spacer(Modifier.height(14.dp))
+                        DemoWorkspacePanel(profile)
+                    } else {
+                        Spacer(Modifier.height(14.dp))
+                        Text("Use the navigation below to open each financial workspace.", color = Muted, fontSize = 13.sp)
+                    }
+                }
+                1 -> {
+                    if (profile.isDemo) DemoFeatureNotice("Money tools require a live NEXAPAY API connection.")
+                    else {
+                        UniversalMoneyPanel(api, token)
+                        Spacer(Modifier.height(14.dp))
+                        PaymentProviderPanel(api, token, profile, onOpenCheckout = { url ->
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                        })
+                        if (profile.role in listOf("owner", "accountant", "auditor")) {
+                            Spacer(Modifier.height(14.dp))
+                            LedgerPanel(api, token, profile)
+                        }
+                    }
+                }
+                2 -> if (profile.isDemo) DemoFeatureNotice("SafePay checks are available in live API mode.") else SafePayPanel(api, token)
+                3 -> {
+                    if (profile.isDemo) DemoFeatureNotice("Financial planning requires a live NEXAPAY API connection.")
+                    else if (profile.role in listOf("owner", "accountant", "auditor")) {
+                        SmartPayPanel(api, token)
+                        Spacer(Modifier.height(14.dp))
+                        BudgetPanel(api, token, profile.role)
+                    } else {
+                        Text("Your role does not have access to organization financial insights.", color = Muted)
+                    }
+                }
+                4 -> {
+                    if (profile.isDemo) DemoFeatureNotice("Business management requires a live NEXAPAY API connection.")
+                    else if (profile.role == "owner") StaffManagementPanel(api, token)
+                    else Text("Staff administration is available to organization owners.", color = Muted)
+                }
             }
         }
-        Spacer(Modifier.height(18.dp))
-        Text("Account profile", color = Ink, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
-        Spacer(Modifier.height(10.dp))
-        ProfileLine("Email", profile.email)
-        ProfileLine("Role", profile.role.replaceFirstChar { it.uppercase() })
-        ProfileLine("Organization", profile.organization)
-        Spacer(Modifier.height(18.dp))
-        if (profile.isDemo) {
-            Surface(color = Color(0xFFFFF4D6), shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
-                Text("DEMO DATA ONLY · Changes are local to this session. Payments, ledger postings, staff invitations and server sync are disabled.", color = Color(0xFF76520A), fontSize = 12.sp, modifier = Modifier.padding(12.dp))
+
+        NavigationBar(containerColor = Color.White) {
+            labels.forEachIndexed { index, label ->
+                NavigationBarItem(
+                    selected = selectedTab == index,
+                    onClick = { selectedTab = index },
+                    icon = { Text(symbols[index], fontSize = 18.sp) },
+                    label = { Text(label, fontSize = 10.sp) }
+                )
             }
-            Spacer(Modifier.height(14.dp))
-            DemoWorkspacePanel(profile)
-        } else {
-            UniversalMoneyPanel(api, token)
-            Spacer(Modifier.height(14.dp))
-            SafePayPanel(api, token)
-            Spacer(Modifier.height(14.dp))
-            if (profile.role in listOf("owner", "accountant", "auditor")) {
-                SmartPayPanel(api, token)
-                Spacer(Modifier.height(14.dp))
-            }
-            if (profile.role in listOf("owner", "accountant", "auditor")) {
-                BudgetPanel(api, token, profile.role)
-                Spacer(Modifier.height(14.dp))
-            }
-            PaymentProviderPanel(api, token, profile, onOpenCheckout = { url ->
-                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-            })
-            if (profile.role in listOf("owner", "accountant", "auditor")) {
-                LedgerPanel(api, token, profile)
-            }
-            if (profile.role == "owner") {
-                StaffManagementPanel(api, token)
-            }
+        }
+    }
+}
+
+@Composable
+private fun DemoFeatureNotice(message: String) {
+    Surface(color = Color(0xFFEAF0F8), shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(18.dp)) {
+            Text("LIVE API REQUIRED", color = Navy, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(6.dp))
+            Text(message, color = Ink, fontSize = 13.sp)
+            Spacer(Modifier.height(6.dp))
+            Text("Switch to Live API Mode on the sign-in screen and connect a reachable NEXAPAY backend to use these functions.", color = Muted, fontSize = 12.sp)
         }
     }
 }
