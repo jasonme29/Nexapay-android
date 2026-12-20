@@ -14,6 +14,7 @@ class FamilyBankTest extends TestCase
     private function user(string $email, string $role = 'owner'): User
     {
         $organization = Organization::query()->create([
+            'id' => (string) \Illuminate\Support\Str::uuid(),
             'legal_name' => 'FamilyBank Test PLC '.$email, 'display_name' => 'FamilyBank Test',
             'country_code' => 'ET', 'default_currency' => 'ETB', 'status' => 'active',
         ]);
