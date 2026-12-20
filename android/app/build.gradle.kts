@@ -12,13 +12,18 @@ android {
         applicationId = "com.nexapay.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.2.0"
-        buildConfigField("String", "API_BASE_URL", "\"${providers.gradleProperty("NEXAPAY_API_BASE_URL").orElse("http://10.0.2.2:8000/api/v1/").get()}\"")
+        versionCode = 3
+        versionName = "0.3.0"
     }
     buildTypes {
-        debug { applicationIdSuffix = ".demo"; versionNameSuffix = "-demo" }
-        release { isMinifyEnabled = false }
+        debug {
+            buildConfigField("String", "API_BASE_URL", "\"${providers.gradleProperty("NEXAPAY_API_BASE_URL").orElse("http://10.0.2.2:8000/api/v1/").get()}\"")
+        }
+        release {
+            isMinifyEnabled = false
+            // Release builds require an explicitly configured HTTPS API URL.
+            buildConfigField("String", "API_BASE_URL", "\"${providers.gradleProperty("NEXAPAY_API_BASE_URL").orElse("").get()}\"")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

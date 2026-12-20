@@ -33,10 +33,15 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val sessions = SessionStore(this)
-        val api = NexaApi(BuildConfig.API_BASE_URL)
+        val endpointStore = ApiEndpointStore(this)
         setContent {
+            var apiBaseUrl by remember { mutableStateOf(endpointStore.load(BuildConfig.API_BASE_URL)) }
+            val api = remember(apiBaseUrl) { NexaApi(apiBaseUrl) }
             MaterialTheme(colorScheme = lightColorScheme(primary = Navy, secondary = Teal, background = Canvas)) {
-                NexaRoot(api, sessions)
+                NexaRoot(api, sessions, apiBaseUrl) { newUrl ->
+                    endpointStore.save(newUrl)
+                    apiBaseUrl = newUrl
+                }
             }
         }
     }
@@ -45,18 +50,20 @@ class MainActivity : ComponentActivity() {
 internal data class AccountProfile(val name: String, val email: String, val role: String, val organization: String, val currency: String)
 
 @Composable
-private fun NexaRoot(api: NexaApi, sessions: SessionStore) {
+private fun NexaRoot(api: NexaApi, sessions: SessionStore, apiBaseUrl: String, onApiBaseUrlChanged: (String) -> Unit) {
     var profile by remember { mutableStateOf<AccountProfile?>(null) }
     var loading by remember { mutableStateOf(true) }
     var message by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(api) {
+        loading = true
         val token = sessions.token()
         if (token != null) {
             try { profile = api.me(token) } catch (e: Exception) {
-                sessions.clear()
-                message = e.message ?: "Your session expired. Please sign in again."
+                if (e is ApiHttpException && e.statusCode == 401) sessions.clear()
+                profile = null
+                message = e.message ?: "Unable to load your account. Check the API connection and try again."
             }
         }
         loading = false
@@ -65,7 +72,7 @@ private fun NexaRoot(api: NexaApi, sessions: SessionStore) {
     if (loading) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
     } else if (profile == null) {
-        AuthScreen(api, sessions, onAuthenticated = { profile = it }, initialMessage = message)
+        AuthScreen(api, sessions, apiBaseUrl, onApiBaseUrlChanged, onAuthenticated = { profile = it }, initialMessage = message)
     } else {
         Dashboard(profile!!, api, sessions.token().orEmpty(), onLogout = {
             scope.launch {
@@ -79,7 +86,14 @@ private fun NexaRoot(api: NexaApi, sessions: SessionStore) {
 }
 
 @Composable
-private fun AuthScreen(api: NexaApi, sessions: SessionStore, onAuthenticated: (AccountProfile) -> Unit, initialMessage: String?) {
+private fun AuthScreen(
+    api: NexaApi,
+    sessions: SessionStore,
+    apiBaseUrl: String,
+    onApiBaseUrlChanged: (String) -> Unit,
+    onAuthenticated: (AccountProfile) -> Unit,
+    initialMessage: String?
+) {
     var registering by remember { mutableStateOf(false) }
     var name by remember { mutableStateOf("") }
     var organization by remember { mutableStateOf("") }
@@ -89,19 +103,94 @@ private fun AuthScreen(api: NexaApi, sessions: SessionStore, onAuthenticated: (A
     var confirmation by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf(initialMessage) }
+    var apiAddress by remember(apiBaseUrl) { mutableStateOf(apiBaseUrl) }
+    var connectionMessage by remember { mutableStateOf<String?>(null) }
+    var checkingConnection by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 36.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 30.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Surface(color = Navy, shape = MaterialTheme.shapes.extraLarge, modifier = Modifier.size(64.dp)) {
             Box(contentAlignment = Alignment.Center) { Icon(Icons.Default.AccountBalance, null, tint = Color.White, modifier = Modifier.size(32.dp)) }
         }
         Spacer(Modifier.height(16.dp))
         Text("NEXAPAY", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
         Text("Your financial workspace", color = Muted, fontSize = 13.sp)
-        Spacer(Modifier.height(28.dp))
+        Spacer(Modifier.height(22.dp))
+
+        Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color.White)) {
+            Column(Modifier.padding(14.dp)) {
+                Text("API connection", color = Ink, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                Spacer(Modifier.height(5.dp))
+                Text("Set the address of the NEXAPAY server. The address is saved on this phone.", color = Muted, fontSize = 11.sp)
+                Spacer(Modifier.height(8.dp))
+                OutlinedTextField(
+                    value = apiAddress,
+                    onValueChange = { apiAddress = it; connectionMessage = null },
+                    label = { Text("API base URL") },
+                    placeholder = { Text("https://api.example.com/api/v1/") },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true
+                )
+                Spacer(Modifier.height(5.dp))
+                Text(
+                    "Physical phone: 10.0.2.2 works only in the Android emulator. Use your computer's LAN IP (same Wi-Fi) or a deployed HTTPS API URL.",
+                    color = Muted,
+                    fontSize = 10.sp
+                )
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                    OutlinedButton(
+                        onClick = {
+                            val normalized = normalizeApiBaseUrl(apiAddress)
+                            if (normalized == null) connectionMessage = "Enter a valid http:// or https:// server address."
+                            else {
+                                onApiBaseUrlChanged(normalized)
+                                apiAddress = normalized
+                                connectionMessage = "API address saved. Test the connection before signing in."
+                            }
+                        },
+                        modifier = Modifier.weight(1f)
+                    ) { Text("Save address") }
+                    Button(
+                        onClick = {
+                            val normalized = normalizeApiBaseUrl(apiAddress)
+                            if (normalized == null) {
+                                connectionMessage = "Enter a valid http:// or https:// server address."
+                            } else {
+                                checkingConnection = true
+                                connectionMessage = null
+                                scope.launch {
+                                    try {
+                                        val status = NexaApi(normalized).health()
+                                        onApiBaseUrlChanged(normalized)
+                                        apiAddress = normalized
+                                        connectionMessage = "Connected successfully. API status: $status"
+                                    } catch (e: Exception) {
+                                        connectionMessage = e.message ?: "Cannot reach the API. Check the address and server."
+                                    } finally {
+                                        checkingConnection = false
+                                    }
+                                }
+                            }
+                        },
+                        enabled = !checkingConnection,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        if (checkingConnection) CircularProgressIndicator(Modifier.size(16.dp), color = Color.White, strokeWidth = 2.dp)
+                        else Text("Test connection")
+                    }
+                }
+                if (connectionMessage != null) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(connectionMessage!!, color = if (connectionMessage!!.startsWith("Connected")) Color(0xFF17633D) else MaterialTheme.colorScheme.error, fontSize = 11.sp)
+                }
+            }
+        }
+
+        Spacer(Modifier.height(22.dp))
         Text(if (registering) "Create your business account" else "Welcome back", color = Ink, fontSize = 21.sp, fontWeight = FontWeight.SemiBold)
         Text(if (registering) "Register your organization to get started." else "Sign in to your organization workspace.", color = Muted, fontSize = 12.sp)
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(16.dp))
 
         if (registering) {
             OutlinedTextField(name, { name = it }, label = { Text("Your full name") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
@@ -113,7 +202,7 @@ private fun AuthScreen(api: NexaApi, sessions: SessionStore, onAuthenticated: (A
         }
         OutlinedTextField(email, { email = it }, label = { Text("Email address") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         Spacer(Modifier.height(10.dp))
-        OutlinedTextField(password, { password = it }, label = { Text("Password") }, modifier = Modifier.fillMaxWidth(), singleLine = true, visualTransformation = PasswordVisualTransformation())
+        OutlinedTextField(password, { password = it }, label = { Text("Password (minimum 12 characters)") }, modifier = Modifier.fillMaxWidth(), singleLine = true, visualTransformation = PasswordVisualTransformation())
         if (registering) {
             Spacer(Modifier.height(10.dp))
             OutlinedTextField(confirmation, { confirmation = it }, label = { Text("Confirm password") }, modifier = Modifier.fillMaxWidth(), singleLine = true, visualTransformation = PasswordVisualTransformation())
@@ -129,11 +218,13 @@ private fun AuthScreen(api: NexaApi, sessions: SessionStore, onAuthenticated: (A
                 error = null
                 scope.launch {
                     try {
+                        if (registering && password.length < 12) throw IllegalArgumentException("Password must contain at least 12 characters.")
+                        if (registering && password != confirmation) throw IllegalArgumentException("Passwords do not match.")
                         val result = if (registering) api.register(name, organization, legalName, email, password, confirmation)
                             else api.login(email, password)
                         sessions.save(result.first)
                         onAuthenticated(result.second)
-                    } catch (e: Exception) { error = e.message ?: "Unable to connect. Check the API address and try again." }
+                    } catch (e: Exception) { error = e.message ?: "Unable to connect. Test the API address and try again." }
                     finally { busy = false }
                 }
             },
@@ -154,6 +245,18 @@ private fun AuthScreen(api: NexaApi, sessions: SessionStore, onAuthenticated: (A
             Text("Session credentials are stored using Android encryption.", color = Muted, fontSize = 10.sp)
         }
     }
+}
+
+private fun normalizeApiBaseUrl(input: String): String? {
+    val uri = runCatching { Uri.parse(input.trim()) }.getOrNull() ?: return null
+    val scheme = uri.scheme?.lowercase()
+    val authority = uri.encodedAuthority
+    val host = uri.host
+    if (scheme !in listOf("http", "https") || authority.isNullOrBlank() || host.isNullOrBlank()) return null
+    if (!uri.query.isNullOrBlank() || !uri.fragment.isNullOrBlank()) return null
+    val path = uri.path.orEmpty().trimEnd('/')
+    val apiPath = if (path.endsWith("/api/v1")) path else "${path}/api/v1"
+    return "${scheme}://${authority}${apiPath}/"
 }
 
 @Composable

@@ -11,6 +11,9 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 import java.io.IOException
+import java.net.ConnectException
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 
@@ -22,23 +25,37 @@ internal class SessionStore(context: Context) {
         EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
         EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
     )
-
     fun token(): String? = preferences.getString("access_token", null)
     fun save(token: String) { preferences.edit().putString("access_token", token).apply() }
     fun clear() { preferences.edit().remove("access_token").apply() }
 }
 
+internal class ApiEndpointStore(context: Context) {
+    private val preferences = context.getSharedPreferences("nexapay_api_endpoint", Context.MODE_PRIVATE)
+    fun load(defaultValue: String): String = preferences.getString("base_url", defaultValue) ?: defaultValue
+    fun save(value: String) { preferences.edit().putString("base_url", value).apply() }
+}
+
+internal class ApiHttpException(val statusCode: Int, message: String) : IOException(message)
+
 internal data class ProviderStatus(val code: String, val enabled: Boolean, val configured: Boolean, val mode: String, val status: String)
 internal data class PaymentCheckout(val id: String, val status: String, val checkoutUrl: String?)
 
 internal class NexaApi(baseUrl: String) {
-    private val base = baseUrl.trimEnd('/') + "/"
+    private val base = baseUrl.trim().trimEnd('/') + "/"
+    private val host = runCatching { java.net.URI(base).host ?: "unknown host" }.getOrDefault("unknown host")
     private val client = OkHttpClient.Builder()
-        .connectTimeout(15, TimeUnit.SECONDS)
+        .connectTimeout(12, TimeUnit.SECONDS)
         .readTimeout(20, TimeUnit.SECONDS)
         .writeTimeout(20, TimeUnit.SECONDS)
         .build()
     private val jsonType = "application/json; charset=utf-8".toMediaType()
+
+    suspend fun health(): String = request {
+        val status = getPublic("health").optString("status")
+        if (status != "operational") throw IOException("NEXAPAY API responded, but its health status is '$status'.")
+        status
+    }
 
     suspend fun login(email: String, password: String): Pair<String, AccountProfile> = request {
         val body = JSONObject().put("email", email.trim()).put("password", password).put("device_name", "NEXAPAY Android").toString()
@@ -64,47 +81,32 @@ internal class NexaApi(baseUrl: String) {
         val response = get("providers", token).getJSONArray("providers")
         (0 until response.length()).map { index ->
             val item = response.getJSONObject(index)
-            ProviderStatus(
-                code = item.getString("code"),
-                enabled = item.optBoolean("enabled"),
-                configured = item.optBoolean("configured"),
-                mode = item.optString("mode"),
-                status = item.optString("status")
-            )
+            ProviderStatus(item.getString("code"), item.optBoolean("enabled"), item.optBoolean("configured"), item.optString("mode"), item.optString("status"))
         }
     }
 
     suspend fun createCheckout(token: String, amountMinor: Long, firstName: String, lastName: String, email: String): PaymentCheckout = request {
         val customer = JSONObject().put("first_name", firstName.trim()).put("last_name", lastName.trim()).put("email", email.trim())
-        val body = JSONObject()
-            .put("amount_minor", amountMinor)
-            .put("currency", "ETB")
-            .put("customer", customer)
-            .put("description", "NEXAPAY Android test checkout")
-            .put("idempotency_key", UUID.randomUUID().toString())
-            .toString()
+        val body = JSONObject().put("amount_minor", amountMinor).put("currency", "ETB").put("customer", customer)
+            .put("description", "NEXAPAY Android test checkout").put("idempotency_key", UUID.randomUUID().toString()).toString()
         val payment = post("payments/checkout", body, token).getJSONObject("payment")
-        PaymentCheckout(
-            id = payment.getString("id"),
-            status = payment.getString("status"),
-            checkoutUrl = payment.optString("checkout_url").takeIf { it.startsWith("https://") }
-        )
+        PaymentCheckout(payment.getString("id"), payment.getString("status"), payment.optString("checkout_url").takeIf { it.startsWith("https://") })
     }
 
     suspend fun paymentStatus(token: String, paymentId: String): PaymentCheckout = request {
         val payment = get("payments/$paymentId", token).getJSONObject("payment")
-        PaymentCheckout(
-            id = payment.getString("id"),
-            status = payment.getString("status"),
-            checkoutUrl = payment.optString("checkout_url").takeIf { it.startsWith("https://") }
-        )
+        PaymentCheckout(payment.getString("id"), payment.getString("status"), payment.optString("checkout_url").takeIf { it.startsWith("https://") })
     }
 
-    private suspend fun <T> request(block: () -> T): T = withContext(Dispatchers.IO) { block() }
+    private suspend fun <T> request(block: () -> T): T = withContext(Dispatchers.IO) {
+        try { block() }
+        catch (error: UnknownHostException) { throw IOException("Cannot find API server '$host'. Check the API address and your internet connection.", error) }
+        catch (error: ConnectException) { throw IOException("Cannot connect to '$host'. The Laravel API may be stopped, blocked by a firewall, or unreachable from this phone.", error) }
+        catch (error: SocketTimeoutException) { throw IOException("Connection to '$host' timed out. Check the server and network, then test the API address again.", error) }
+    }
 
-    private fun get(path: String, token: String): JSONObject = execute(
-        Request.Builder().url(base + path).header("Authorization", "Bearer $token").get().build()
-    )
+    private fun getPublic(path: String): JSONObject = execute(Request.Builder().url(base + path).get().build())
+    private fun get(path: String, token: String): JSONObject = execute(Request.Builder().url(base + path).header("Authorization", "Bearer $token").get().build())
 
     private fun post(path: String, body: String, token: String? = null): JSONObject {
         val builder = Request.Builder().url(base + path).post(body.toRequestBody(jsonType))
@@ -119,8 +121,7 @@ internal class NexaApi(baseUrl: String) {
             if (!response.isSuccessful) {
                 val errors = payload.optJSONObject("errors")
                 val first = errors?.keys()?.asSequence()?.mapNotNull { errors.optJSONArray(it)?.optString(0) }?.firstOrNull()
-                val message = first ?: payload.optString("message").ifBlank { "Server request failed (${response.code})." }
-                throw IOException(message)
+                throw ApiHttpException(response.code, first ?: payload.optString("message").ifBlank { "Server request failed (${response.code})." })
             }
             return payload
         }
@@ -128,12 +129,6 @@ internal class NexaApi(baseUrl: String) {
 
     private fun profile(user: JSONObject): AccountProfile {
         val org = user.getJSONObject("organization")
-        return AccountProfile(
-            name = user.getString("name"),
-            email = user.getString("email"),
-            role = user.getString("role"),
-            organization = org.getString("display_name"),
-            currency = org.getString("default_currency")
-        )
+        return AccountProfile(user.getString("name"), user.getString("email"), user.getString("role"), org.getString("display_name"), org.getString("default_currency"))
     }
 }
