@@ -377,7 +377,7 @@ function RecordCard({ row, section, onAction }: { row: Row; section: Section; on
     {section === "orders" && status === "confirmed_unpaid" && Boolean(row.customer_email) && <button className="primary small" onClick={() => onAction(row, "pay")}>Pay with Chapa test checkout</button>}
     {section === "alerts" && !row.read_at && <button className="secondary small" onClick={() => onAction(row, "read")}>Mark as read</button>}
     {Array.isArray(row.terms) && <ul className="terms">{(row.terms as unknown[]).slice(0, 3).map((term, i) => <li key={i}>{String(term)}</li>)}</ul>}
-    {section === "audit" && row.metadata && <pre className="metadata-block">{JSON.stringify(row.metadata, null, 2)}</pre>}
+    {section === "audit" && typeof row.metadata === "object" && row.metadata !== null && <pre className="metadata-block">{JSON.stringify(row.metadata, null, 2)}</pre>}
     {Array.isArray(row.items) && <div className="subtle">{(row.items as unknown[]).length} line item(s)</div>}
   </article>;
 }
