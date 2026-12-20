@@ -71,6 +71,7 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/universal-money/summary', [LinkedAccountController::class, 'summary']);
         Route::post('/universal-money/accounts', [LinkedAccountController::class, 'requestConnection'])->middleware('throttle:10,1');
         Route::delete('/universal-money/accounts/{accountId}', [LinkedAccountController::class, 'revoke']);
+        Route::post('/smartpay/assistant', [SmartPayController::class, 'assistant'])->middleware('throttle:30,1');
         Route::get('/smartpay/spending', [SmartPayController::class, 'spending']);
         Route::get('/savings/goals', [SavingsGoalController::class, 'index']);
         Route::post('/savings/goals', [SavingsGoalController::class, 'store'])->middleware('throttle:20,1');
