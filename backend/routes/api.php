@@ -65,7 +65,7 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/notifications', [NotificationController::class, 'index']);
         Route::patch('/notifications/{notificationId}/read', [NotificationController::class, 'markRead']);
         Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead'])->middleware('throttle:20,1');
-        Route::get('/merchant/contacts', [MerchantContactController::class, 'index']);
+        Route::get('/merchant/dashboard', [MerchantDashboardController::class, 'show']);\n        Route::get('/merchant/contacts', [MerchantContactController::class, 'index']);
         Route::post('/merchant/contacts', [MerchantContactController::class, 'store'])->middleware('throttle:30,1');
         Route::patch('/merchant/contacts/{contactId}', [MerchantContactController::class, 'update'])->middleware('throttle:30,1');
         Route::delete('/merchant/contacts/{contactId}', [MerchantContactController::class, 'deactivate'])->middleware('throttle:20,1');
