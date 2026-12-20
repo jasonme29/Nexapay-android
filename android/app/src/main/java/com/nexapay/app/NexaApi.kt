@@ -41,7 +41,7 @@ internal data class PaymentCheckout(val id: String, val status: String, val chec
 
 internal class NexaApi(baseUrl: String) {
     private val base = baseUrl.trim().trimEnd('/') + "/"
-    private val host = runCatching { okhttp3.HttpUrl.get(base).host }.getOrDefault("unknown host")
+    private val host = runCatching { java.net.URI(base).host ?: "unknown host" }.getOrDefault("unknown host")
     private val client = OkHttpClient.Builder()
         .connectTimeout(12, TimeUnit.SECONDS)
         .readTimeout(20, TimeUnit.SECONDS)
