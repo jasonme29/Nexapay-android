@@ -1,5 +1,7 @@
-import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
-import { ApiError, API_BASE, del, get, login, logout, me, patch, post, Profile } from "./api";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import type { FormEvent } from "react";
+import { API_BASE, get, login, logout, me, patch, post } from "./api";
+import type { Profile } from "./api";
 
 type Section = "overview" | "payments" | "ledger" | "orders" | "inventory" | "staff" | "budgets" | "savings" | "safety" | "family" | "agreements" | "alerts";
 type Row = Record<string, unknown>;
@@ -150,6 +152,7 @@ export default function App() {
       if (section === "overview") await refreshOverview(); else await refreshPage(section);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Action failed.");
+      throw e;
     } finally { setBusy(false); }
   }
 
@@ -283,12 +286,14 @@ function SectionView({ section, data, busy, token, profile, onAction, onRefresh 
   async function rowAction(row: Row, action: "confirm" | "cancel" | "read") {
     const id = String(row.id || "");
     if (!id) return;
-    if (action === "confirm") await onAction(() => post(`merchant/orders/${id}/confirm`, token, {}), "Order confirmed and stock reserved.");
-    if (action === "cancel") {
-      const path = section === "orders" ? `merchant/orders/${id}/cancel` : "";
-      if (path) await onAction(() => post(path, token, {}), "Order cancelled.");
-    }
-    if (action === "read") await onAction(() => patch(`notifications/${id}/read`, token, {}), "Notification marked as read.");
+    try {
+      if (action === "confirm") await onAction(() => post(`merchant/orders/${id}/confirm`, token, {}), "Order confirmed and stock reserved.");
+      if (action === "cancel") {
+        const path = section === "orders" ? `merchant/orders/${id}/cancel` : "";
+        if (path) await onAction(() => post(path, token, {}), "Order cancelled.");
+      }
+      if (action === "read") await onAction(() => patch(`notifications/${id}/read`, token, {}), "Notification marked as read.");
+    } catch { /* Error is displayed by the workspace shell. */ }
   }
 
   const canCreate = (section === "inventory" && ["owner", "accountant", "cashier"].includes(profile.role))
