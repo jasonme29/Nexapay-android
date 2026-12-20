@@ -26,8 +26,18 @@ internal class SessionStore(context: Context) {
         EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
     )
     fun token(): String? = preferences.getString("access_token", null)
-    fun save(token: String) { preferences.edit().putString("access_token", token).apply() }
-    fun clear() { preferences.edit().remove("access_token").apply() }
+    fun userId(): String? = preferences.getString("user_id", null)
+    fun organizationId(): String? = preferences.getString("organization_id", null)
+    fun save(token: String, userId: String? = null, organizationId: String? = null) {
+        preferences.edit()
+            .putString("access_token", token)
+            .putString("user_id", userId)
+            .putString("organization_id", organizationId)
+            .apply()
+    }
+    fun clear() {
+        preferences.edit().remove("access_token").remove("user_id").remove("organization_id").apply()
+    }
 }
 
 internal class ApiEndpointStore(context: Context) {
