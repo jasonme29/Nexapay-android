@@ -28,6 +28,39 @@ class StaffController extends Controller
         return response()->json(['staff' => $staff]);
     }
 
+    public function store(Request $request, AuditEventLogger $audit): JsonResponse
+    {
+        $owner = $request->user();
+        $this->requireOwner($owner);
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'min:2', 'max:160'],
+            'email' => ['required', 'email:rfc', 'max:255', 'unique:users,email'],
+            'role' => ['required', 'in:cashier,accountant,auditor'],
+        ]);
+
+        $email = mb_strtolower(trim($data['email']));
+        $staff = User::query()->create([
+            'organization_id' => $owner->organization_id,
+            'name' => trim($data['name']),
+            'email' => $email,
+            // No password is shared or exposed. Access is granted only by an owner-issued device activation code.
+            'password' => Str::random(64),
+            'role' => $data['role'],
+            'status' => 'active',
+        ]);
+
+        $audit->record($request, $owner->organization_id, $owner->id, 'staff.created', 'user', $staff->id, [
+            'role' => $staff->role,
+            'activation_required' => true,
+        ]);
+
+        return response()->json([
+            'message' => 'Team member created. Generate a one-time device activation code to grant device access.',
+            'staff' => $staff->only(['id', 'name', 'email', 'role', 'status']),
+        ], 201);
+    }
+
     public function invite(Request $request, AuditEventLogger $audit): JsonResponse
     {
         $owner = $request->user();
