@@ -47,7 +47,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-internal data class AccountProfile(val name: String, val email: String, val role: String, val organization: String, val currency: String, val isDemo: Boolean = false)
+internal data class AccountProfile(val name: String, val email: String, val role: String, val organization: String, val currency: String)
 
 @Composable
 private fun NexaRoot(api: NexaApi, sessions: SessionStore, apiBaseUrl: String, onApiBaseUrlChanged: (String) -> Unit) {
@@ -56,21 +56,15 @@ private fun NexaRoot(api: NexaApi, sessions: SessionStore, apiBaseUrl: String, o
     var message by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
-    val demoStore = remember(context) { DemoProfileStore(context) }
 
     LaunchedEffect(api) {
         loading = true
-        val savedDemo = demoStore.load()
-        if (savedDemo != null) {
-            profile = savedDemo
-        } else {
-            val token = sessions.token()
-            if (token != null) {
-                try { profile = api.me(token) } catch (e: Exception) {
-                    if (e is ApiHttpException && e.statusCode == 401) sessions.clear()
-                    profile = null
-                    message = e.message ?: "Unable to load your account. Check the API connection and try again."
-                }
+        val token = sessions.token()
+        if (token != null) {
+            try { profile = api.me(token) } catch (e: Exception) {
+                if (e is ApiHttpException && e.statusCode == 401) sessions.clear()
+                profile = null
+                message = e.message ?: "Unable to load your account. Check the API connection and try again."
             }
         }
         loading = false
@@ -79,16 +73,13 @@ private fun NexaRoot(api: NexaApi, sessions: SessionStore, apiBaseUrl: String, o
     if (loading) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
     } else if (profile == null) {
-        AuthScreen(api, sessions, apiBaseUrl, onApiBaseUrlChanged, onAuthenticated = { if (it.isDemo) demoStore.save(it) else demoStore.clear(); profile = it }, initialMessage = message)
+        AuthScreen(api, sessions, apiBaseUrl, onApiBaseUrlChanged, onAuthenticated = { profile = it }, initialMessage = message)
     } else {
         Dashboard(profile!!, api, sessions.token().orEmpty(), onLogout = {
             scope.launch {
                 val token = sessions.token()
-                if (profile?.isDemo != true) {
-                    try { if (token != null) api.logout(token) } catch (_: Exception) { }
-                }
+                try { if (token != null) api.logout(token) } catch (_: Exception) { }
                 sessions.clear()
-                demoStore.clear()
                 profile = null
             }
         })
@@ -105,7 +96,6 @@ private fun AuthScreen(
     initialMessage: String?
 ) {
     var registering by remember { mutableStateOf(false) }
-    var demoMode by remember { mutableStateOf(true) }
     var acceptingInvitation by remember { mutableStateOf(false) }
     var invitationToken by remember { mutableStateOf("") }
     var name by remember { mutableStateOf("") }
@@ -201,15 +191,6 @@ private fun AuthScreen(
         }
 
         Spacer(Modifier.height(10.dp))
-        Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = if (demoMode) Color(0xFFEAF5F1) else Color(0xFFEAF0F8))) {
-            Column(Modifier.padding(12.dp)) {
-                Text(if (demoMode) "DEMO MODE — no server required" else "LIVE API MODE", color = if (demoMode) Color(0xFF17633D) else Navy, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                Text(if (demoMode) "Explore with a local sample account. No real account is created and no money or payment is moved." else "Sign in or register against your configured Laravel API. The phone must be able to reach that server.", color = Ink, fontSize = 11.sp)
-                TextButton(onClick = { demoMode = !demoMode; error = null }) {
-                    Text(if (demoMode) "Switch to live API authentication" else "Switch to offline demo authentication")
-                }
-            }
-        }
         Spacer(Modifier.height(12.dp))
         Text(
             when {
@@ -264,24 +245,17 @@ private fun AuthScreen(
                     try {
                         if ((registering || acceptingInvitation) && password.length < 12) throw IllegalArgumentException("Password must contain at least 12 characters.")
                         if ((registering || acceptingInvitation) && password != confirmation) throw IllegalArgumentException("Passwords do not match.")
-                        if (demoMode) {
-                            if (acceptingInvitation) throw IllegalArgumentException("Invitation acceptance requires live API mode.")
-                            val demoName = if (registering) name.trim() else email.substringBefore("@").replace(".", " ").replaceFirstChar { it.uppercase() }.ifBlank { "Demo User" }
-                            val demoOrganization = if (registering) organization.trim() else "NEXAPAY Demo Workspace"
-                            onAuthenticated(AccountProfile(demoName, email.trim(), "owner", demoOrganization, "ETB", isDemo = true))
-                        } else {
-                            val result = when {
-                                acceptingInvitation -> {
-                                    if (invitationToken.length != 64) throw IllegalArgumentException("Enter the complete 64-character invitation token.")
-                                    val staffToken = api.acceptStaffInvitation(invitationToken, name, password, confirmation)
-                                    staffToken to api.me(staffToken)
-                                }
-                                registering -> api.register(name, organization, legalName, email, password, confirmation)
-                                else -> api.login(email, password)
+                        val result = when {
+                            acceptingInvitation -> {
+                                if (invitationToken.length != 64) throw IllegalArgumentException("Enter the complete 64-character invitation token.")
+                                val staffToken = api.acceptStaffInvitation(invitationToken, name, password, confirmation)
+                                staffToken to api.me(staffToken)
                             }
-                            sessions.save(result.first)
-                            onAuthenticated(result.second)
+                            registering -> api.register(name, organization, legalName, email, password, confirmation)
+                            else -> api.login(email, password)
                         }
+                        sessions.save(result.first)
+                        onAuthenticated(result.second)
                     } catch (e: Exception) { error = e.message ?: "Unable to connect. Test the API address and try again." }
                     finally { busy = false }
                 }
@@ -294,7 +268,7 @@ private fun AuthScreen(
             modifier = Modifier.fillMaxWidth().height(50.dp)
         ) {
             if (busy) CircularProgressIndicator(modifier = Modifier.size(20.dp), color = Color.White, strokeWidth = 2.dp)
-            else Text(when { acceptingInvitation -> "Accept invitation"; demoMode && registering -> "Create demo account"; demoMode -> "Enter demo workspace"; registering -> "Create account"; else -> "Sign in" })
+            else Text(when { acceptingInvitation -> "Accept invitation"; registering -> "Create account"; else -> "Sign in" })
         }
         if (acceptingInvitation) {
             TextButton(onClick = { acceptingInvitation = false; error = null }) { Text("Back to sign in") }
@@ -363,30 +337,19 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                         }
                     }
                     Spacer(Modifier.height(18.dp))
+                    MerchantDashboardPanel(api, token)
+                    Spacer(Modifier.height(18.dp))
                     Text("Account profile", color = Ink, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
                     Spacer(Modifier.height(8.dp))
                     ProfileLine("Email", profile.email)
                     ProfileLine("Role", profile.role.replaceFirstChar { it.uppercase() })
                     ProfileLine("Organization", profile.organization)
-                    if (!profile.isDemo) {
-                        Spacer(Modifier.height(14.dp))
-                        SessionSecurityPanel(api, token)
-                    }
-                    if (profile.isDemo) {
-                        Spacer(Modifier.height(14.dp))
-                        Surface(color = Color(0xFFFFF4D6), shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
-                            Text("DEMO DATA ONLY · Local sample data. No real account, payment or server sync is active.", color = Color(0xFF76520A), fontSize = 12.sp, modifier = Modifier.padding(12.dp))
-                        }
-                        Spacer(Modifier.height(14.dp))
-                        DemoWorkspacePanel(profile)
-                    } else {
-                        Spacer(Modifier.height(14.dp))
-                        Text("Use the navigation below to open each financial workspace.", color = Muted, fontSize = 13.sp)
-                    }
+                    Spacer(Modifier.height(14.dp))
+                    SessionSecurityPanel(api, token)
+                    Spacer(Modifier.height(14.dp))
+                    Text("Use the navigation below to open your connected financial workspaces.", color = Muted, fontSize = 13.sp)
                 }
                 1 -> {
-                    if (profile.isDemo) DemoFeatureNotice("Money tools require a live NEXAPAY API connection.")
-                    else {
                         UniversalMoneyPanel(api, token)
                         Spacer(Modifier.height(14.dp))
                         FxQuotePanel(api, token)
@@ -402,12 +365,9 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                             Spacer(Modifier.height(14.dp))
                             AuditPanel(api, token)
                         }
-                    }
                 }
-                2 -> if (profile.isDemo) DemoFeatureNotice("SafePay checks are available in live API mode.") else SafePayPanel(api, token)
+                2 -> SafePayPanel(api, token)
                 3 -> {
-                    if (profile.isDemo) DemoFeatureNotice("Financial planning and FamilyBank require a live NEXAPAY API connection.")
-                    else {
                         if (profile.role in listOf("owner", "accountant", "auditor")) {
                             SmartPayPanel(api, token)
                             Spacer(Modifier.height(14.dp))
@@ -421,11 +381,8 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                         }
                         Spacer(Modifier.height(18.dp))
                         FamilyBankPanel(api, token)
-                    }
                 }
                 4 -> {
-                    if (profile.isDemo) DemoFeatureNotice("Business management requires a live NEXAPAY API connection.")
-                    else {
                         MerchantInventoryPanel(api, token, profile.role)
                         Spacer(Modifier.height(14.dp))
                         MerchantContactsPanel(api, token, profile.role)
@@ -437,9 +394,8 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                             Spacer(Modifier.height(14.dp))
                             StaffManagementPanel(api, token)
                         }
-                    }
                 }
-                5 -> if (profile.isDemo) DemoFeatureNotice("Notifications require a live NEXAPAY API connection.") else NotificationCenterPanel(api, token)
+                5 -> NotificationCenterPanel(api, token)
             }
         }
 
@@ -452,19 +408,6 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                     label = { Text(label, fontSize = 10.sp) }
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun DemoFeatureNotice(message: String) {
-    Surface(color = Color(0xFFEAF0F8), shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(18.dp)) {
-            Text("LIVE API REQUIRED", color = Navy, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(6.dp))
-            Text(message, color = Ink, fontSize = 13.sp)
-            Spacer(Modifier.height(6.dp))
-            Text("Switch to Live API Mode on the sign-in screen and connect a reachable NEXAPAY backend to use these functions.", color = Muted, fontSize = 12.sp)
         }
     }
 }

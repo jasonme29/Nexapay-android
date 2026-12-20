@@ -59,6 +59,8 @@ internal data class SmartPayAssistantReply(val intent: String, val response: Str
 internal data class BudgetLine(val category: String, val budgetMinor: Long, val actualMinor: Long, val remainingMinor: Long)
 internal data class BudgetPlan(val id: String, val name: String, val currency: String, val start: String, val end: String, val lines: List<BudgetLine>)
 internal data class SavingsGoal(val id: String, val name: String, val category: String, val targetMinor: Long, val currentMinor: Long, val remainingMinor: Long, val currency: String, val targetDate: String?, val estimatedDate: String?)
+internal data class MerchantDashboard(val ordersTotal: Int, val ordersToday: Int, val draftOrders: Int, val awaitingPayment: Int, val activeProducts: Int, val lowStock: Int, val outOfStock: Int, val customers: Int, val suppliers: Int, val recentOrders: List<MerchantDashboardOrder>, val asOf: String)
+internal data class MerchantDashboardOrder(val number: String, val customer: String, val currency: String, val totalMinor: Long, val status: String, val createdAt: String)
 internal data class MerchantContact(val id: String, val type: String, val name: String, val email: String?, val phone: String?, val city: String?, val active: Boolean)
 internal data class MerchantProduct(val id: String, val sku: String, val name: String, val unitPriceMinor: Long, val currency: String, val quantity: Long, val lowStockThreshold: Long, val stockStatus: String)
 internal data class MerchantSalesOrder(val id: String, val number: String, val customerName: String, val customerEmail: String?, val currency: String, val totalMinor: Long, val status: String, val items: List<String>)
@@ -513,6 +515,23 @@ internal class NexaApi(baseUrl: String) {
     suspend fun moveMerchantStock(token: String, productId: String, movementType: String, quantity: Long) = request {
         val body = JSONObject().put("movement_type", movementType).put("quantity", quantity).toString()
         post("merchant/products/$productId/movements", body, token)
+    }
+
+    suspend fun merchantDashboard(token: String): MerchantDashboard = request {
+        val result = get("merchant/dashboard", token)
+        val orders = result.getJSONObject("orders")
+        val inventory = result.getJSONObject("inventory")
+        val contacts = result.getJSONObject("contacts")
+        val rows = result.optJSONArray("recent_orders") ?: org.json.JSONArray()
+        val recent = (0 until rows.length()).map { index ->
+            val row = rows.getJSONObject(index)
+            MerchantDashboardOrder(row.optString("order_number"), row.optString("customer_name"),
+                row.optString("currency"), row.optLong("total_minor"), row.optString("status"), row.optString("created_at"))
+        }
+        MerchantDashboard(orders.optInt("total"), orders.optInt("today"), orders.optInt("draft"),
+            orders.optInt("awaiting_payment"), inventory.optInt("active_products"), inventory.optInt("low_stock"),
+            inventory.optInt("out_of_stock"), contacts.optInt("customers"), contacts.optInt("suppliers"),
+            recent, result.optString("as_of"))
     }
 
     suspend fun merchantContacts(token: String, type: String = ""): List<MerchantContact> = request {
