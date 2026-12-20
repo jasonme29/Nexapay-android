@@ -1,7 +1,7 @@
 name: NEXAPAY application CI
 on:
   push:
-    branches: [main]
+    branches: [main, 'feat/**']
     paths:
       - 'android/**'
       - 'backend/**'
