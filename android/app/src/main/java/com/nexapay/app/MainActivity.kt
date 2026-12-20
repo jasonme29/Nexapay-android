@@ -47,7 +47,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-internal data class AccountProfile(val name: String, val email: String, val role: String, val organization: String, val currency: String)
+internal data class AccountProfile(val name: String, val email: String, val role: String, val organization: String, val currency: String, val isDemo: Boolean = false)
 
 @Composable
 private fun NexaRoot(api: NexaApi, sessions: SessionStore, apiBaseUrl: String, onApiBaseUrlChanged: (String) -> Unit) {
@@ -95,6 +95,7 @@ private fun AuthScreen(
     initialMessage: String?
 ) {
     var registering by remember { mutableStateOf(false) }
+    var demoMode by remember { mutableStateOf(true) }
     var acceptingInvitation by remember { mutableStateOf(false) }
     var invitationToken by remember { mutableStateOf("") }
     var name by remember { mutableStateOf("") }
@@ -189,7 +190,17 @@ private fun AuthScreen(
             }
         }
 
-        Spacer(Modifier.height(22.dp))
+        Spacer(Modifier.height(10.dp))
+        Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = if (demoMode) Color(0xFFEAF5F1) else Color(0xFFEAF0F8))) {
+            Column(Modifier.padding(12.dp)) {
+                Text(if (demoMode) "DEMO MODE — no server required" else "LIVE API MODE", color = if (demoMode) Color(0xFF17633D) else Navy, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                Text(if (demoMode) "Explore with a local sample account. No real account is created and no money or payment is moved." else "Sign in or register against your configured Laravel API. The phone must be able to reach that server.", color = Ink, fontSize = 11.sp)
+                TextButton(onClick = { demoMode = !demoMode; error = null }) {
+                    Text(if (demoMode) "Switch to live API authentication" else "Switch to offline demo authentication")
+                }
+            }
+        }
+        Spacer(Modifier.height(12.dp))
         Text(
             when {
                 acceptingInvitation -> "Join your organization"
@@ -243,17 +254,24 @@ private fun AuthScreen(
                     try {
                         if ((registering || acceptingInvitation) && password.length < 12) throw IllegalArgumentException("Password must contain at least 12 characters.")
                         if ((registering || acceptingInvitation) && password != confirmation) throw IllegalArgumentException("Passwords do not match.")
-                        val result = when {
-                            acceptingInvitation -> {
-                                if (invitationToken.length != 64) throw IllegalArgumentException("Enter the complete 64-character invitation token.")
-                                val staffToken = api.acceptStaffInvitation(invitationToken, name, password, confirmation)
-                                staffToken to api.me(staffToken)
+                        if (demoMode) {
+                            if (acceptingInvitation) throw IllegalArgumentException("Invitation acceptance requires live API mode.")
+                            val demoName = if (registering) name.trim() else email.substringBefore("@").replace(".", " ").replaceFirstChar { it.uppercase() }.ifBlank { "Demo User" }
+                            val demoOrganization = if (registering) organization.trim() else "NEXAPAY Demo Workspace"
+                            onAuthenticated(AccountProfile(demoName, email.trim(), "owner", demoOrganization, "ETB", isDemo = true))
+                        } else {
+                            val result = when {
+                                acceptingInvitation -> {
+                                    if (invitationToken.length != 64) throw IllegalArgumentException("Enter the complete 64-character invitation token.")
+                                    val staffToken = api.acceptStaffInvitation(invitationToken, name, password, confirmation)
+                                    staffToken to api.me(staffToken)
+                                }
+                                registering -> api.register(name, organization, legalName, email, password, confirmation)
+                                else -> api.login(email, password)
                             }
-                            registering -> api.register(name, organization, legalName, email, password, confirmation)
-                            else -> api.login(email, password)
+                            sessions.save(result.first)
+                            onAuthenticated(result.second)
                         }
-                        sessions.save(result.first)
-                        onAuthenticated(result.second)
                     } catch (e: Exception) { error = e.message ?: "Unable to connect. Test the API address and try again." }
                     finally { busy = false }
                 }
@@ -266,7 +284,7 @@ private fun AuthScreen(
             modifier = Modifier.fillMaxWidth().height(50.dp)
         ) {
             if (busy) CircularProgressIndicator(modifier = Modifier.size(20.dp), color = Color.White, strokeWidth = 2.dp)
-            else Text(when { acceptingInvitation -> "Accept invitation"; registering -> "Create account"; else -> "Sign in" })
+            else Text(when { acceptingInvitation -> "Accept invitation"; demoMode && registering -> "Create demo account"; demoMode -> "Enter demo workspace"; registering -> "Create account"; else -> "Sign in" })
         }
         if (acceptingInvitation) {
             TextButton(onClick = { acceptingInvitation = false; error = null }) { Text("Back to sign in") }
@@ -327,14 +345,23 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
         ProfileLine("Role", profile.role.replaceFirstChar { it.uppercase() })
         ProfileLine("Organization", profile.organization)
         Spacer(Modifier.height(18.dp))
-        PaymentProviderPanel(api, token, profile, onOpenCheckout = { url ->
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-        })
-        if (profile.role in listOf("owner", "accountant", "auditor")) {
-            LedgerPanel(api, token, profile)
-        }
-        if (profile.role == "owner") {
-            StaffManagementPanel(api, token)
+        if (profile.isDemo) {
+            Surface(color = Color(0xFFFFF4D6), shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
+                Text("DEMO DATA ONLY · Changes are local to this session. Payments, ledger postings, staff invitations and server sync are disabled.", color = Color(0xFF76520A), fontSize = 12.sp, modifier = Modifier.padding(12.dp))
+            }
+            Spacer(Modifier.height(14.dp))
+            Text("Demo workspace", color = Ink, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
+            Text("This offline preview lets you inspect the dashboard without a Laravel server. Connect the live API to use real backend features.", color = Muted, fontSize = 12.sp)
+        } else {
+            PaymentProviderPanel(api, token, profile, onOpenCheckout = { url ->
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+            })
+            if (profile.role in listOf("owner", "accountant", "auditor")) {
+                LedgerPanel(api, token, profile)
+            }
+            if (profile.role == "owner") {
+                StaffManagementPanel(api, token)
+            }
         }
     }
 }
