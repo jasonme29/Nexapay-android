@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\LinkedAccountController;
 use App\Http\Controllers\Api\V1\PaymentController;
 use App\Http\Controllers\Api\V1\SafePayController;
 use App\Http\Controllers\Api\V1\StaffController;
+use App\Http\Controllers\Api\V1\SmartPayController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function (): void {
@@ -40,6 +41,7 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/universal-money/accounts', [LinkedAccountController::class, 'index']);
         Route::post('/universal-money/accounts', [LinkedAccountController::class, 'requestConnection'])->middleware('throttle:10,1');
         Route::delete('/universal-money/accounts/{accountId}', [LinkedAccountController::class, 'revoke']);
+        Route::get('/smartpay/spending', [SmartPayController::class, 'spending']);
         Route::get('/safepay/assessments', [SafePayController::class, 'index']);
         Route::post('/safepay/assessments', [SafePayController::class, 'assess'])->middleware('throttle:20,1');
         Route::post('/payments/checkout', [PaymentController::class, 'createCheckout'])->middleware('throttle:10,1');

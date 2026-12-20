@@ -48,6 +48,8 @@ internal data class LedgerEntry(val side: String, val amountMinor: Long, val cur
 internal data class LedgerTransaction(val id: String, val reference: String, val description: String, val currency: String, val status: String, val postedAt: String, val entries: List<LedgerEntry>)
 internal data class LinkedProvider(val code: String, val name: String, val integrationStatus: String)
 internal data class LinkedFinancialAccount(val id: String, val providerCode: String, val providerName: String, val label: String, val maskedIdentifier: String?, val status: String, val balanceStatus: String)
+internal data class SpendingCategory(val name: String, val amountMinor: Long)
+internal data class SpendingSummary(val currency: String, val incomeMinor: Long, val expensesMinor: Long, val netMinor: Long, val categories: List<SpendingCategory>, val from: String, val to: String)
 internal data class SafePayAssessment(val id: String, val score: Int, val level: String, val signals: List<String>, val recipientVerification: String, val explanation: String, val nextStep: String)
 
 internal class NexaApi(baseUrl: String) {
@@ -214,6 +216,22 @@ internal class NexaApi(baseUrl: String) {
             SafePayAssessment(item.optString("id"), item.optInt("risk_score"), item.optString("risk_level"),
                 (0 until signals.length()).map { signals.optString(it) }, item.optString("recipient_verification"),
                 "Stored preliminary assessment.", "Verify the recipient independently before paying.")
+        }
+    }
+
+    suspend fun smartPaySpending(token: String): List<SpendingSummary> = request {
+        val response = get("smartpay/spending", token)
+        val period = response.getJSONObject("period")
+        val rows = response.getJSONArray("currencies")
+        (0 until rows.length()).map { index ->
+            val item = rows.getJSONObject(index)
+            val categoryRows = item.optJSONArray("expense_categories") ?: org.json.JSONArray()
+            val categories = (0 until categoryRows.length()).map { n ->
+                val category = categoryRows.getJSONObject(n)
+                SpendingCategory(category.optString("category"), category.optLong("amount_minor"))
+            }
+            SpendingSummary(item.optString("currency"), item.optLong("income_minor"), item.optLong("expenses_minor"),
+                item.optLong("net_minor"), categories, period.optString("from"), period.optString("to"))
         }
     }
 
