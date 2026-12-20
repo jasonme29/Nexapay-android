@@ -40,6 +40,7 @@ internal class ApiHttpException(val statusCode: Int, message: String) : IOExcept
 
 internal data class ProviderStatus(val code: String, val enabled: Boolean, val configured: Boolean, val mode: String, val status: String)
 internal data class PaymentCheckout(val id: String, val status: String, val checkoutUrl: String?)
+internal data class PaymentHistoryItem(val id: String, val reference: String, val amountMinor: Long, val currency: String, val status: String, val createdAt: String)
 internal data class StaffMember(val id: String, val name: String, val email: String, val role: String, val status: String)
 internal data class StaffInvitation(val email: String, val role: String, val token: String, val expiresAt: String)
 internal data class LedgerAccount(val id: String, val code: String, val name: String, val type: String, val currency: String, val active: Boolean)
@@ -376,6 +377,21 @@ internal class NexaApi(baseUrl: String) {
 
     suspend fun revokeOtherDeviceSessions(token: String) = request {
         post("auth/sessions/revoke-others", "{}", token)
+    }
+
+    suspend fun paymentHistory(token: String): List<PaymentHistoryItem> = request {
+        val rows = get("payments", token).getJSONObject("payments").optJSONArray("data") ?: org.json.JSONArray()
+        (0 until rows.length()).map { index ->
+            val item = rows.getJSONObject(index)
+            PaymentHistoryItem(
+                item.optString("id"),
+                item.optString("merchant_reference"),
+                item.optLong("amount_minor"),
+                item.optString("currency"),
+                item.optString("status"),
+                item.optString("created_at")
+            )
+        }
     }
 
     suspend fun createCheckout(token: String, amountMinor: Long, firstName: String, lastName: String, email: String): PaymentCheckout = request {

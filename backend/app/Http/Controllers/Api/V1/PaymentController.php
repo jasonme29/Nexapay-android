@@ -144,12 +144,47 @@ class PaymentController extends Controller
         return response()->json(['payment' => $this->paymentPayload($payment)], 201);
     }
 
+    public function index(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'status' => ['nullable', 'string', 'in:initializing,initialization_failed,checkout_pending,provider_confirmed,failed,cancelled,incomplete,pending_review'],
+            'from' => ['nullable', 'date_format:Y-m-d'],
+            'to' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:from'],
+        ]);
+
+        $query = DB::table('payment_intents')
+            ->where('organization_id', $request->user()->organization_id)
+            ->orderByDesc('created_at')
+            ->orderByDesc('id');
+
+        if (!in_array($request->user()->role, ['owner', 'accountant', 'auditor'], true)) {
+            $query->where('created_by', $request->user()->id);
+        }
+        if (!empty($data['status'])) {
+            $query->where('status', $data['status']);
+        }
+        if (!empty($data['from'])) {
+            $query->whereDate('created_at', '>=', $data['from']);
+        }
+        if (!empty($data['to'])) {
+            $query->whereDate('created_at', '<=', $data['to']);
+        }
+
+        $page = $query->paginate(25);
+        $page->getCollection()->transform(fn (object $payment): array => $this->paymentPayload($payment));
+
+        return response()->json(['payments' => $page]);
+    }
+
     public function show(Request $request, string $paymentId): JsonResponse
     {
-        $payment = DB::table('payment_intents')
+        $query = DB::table('payment_intents')
             ->where('id', $paymentId)
-            ->where('organization_id', $request->user()->organization_id)
-            ->first();
+            ->where('organization_id', $request->user()->organization_id);
+        if (!in_array($request->user()->role, ['owner', 'accountant', 'auditor'], true)) {
+            $query->where('created_by', $request->user()->id);
+        }
+        $payment = $query->first();
 
         abort_if(!$payment, 404);
 
