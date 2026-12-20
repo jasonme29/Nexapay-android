@@ -26,7 +26,7 @@ Important networking rules:
 - The API URL is saved on the device, so it does not need to be entered every launch.
 - HTTP cleartext is permitted only in debug builds for local development. Release builds require HTTPS.
 
-The default debug URL remains `http://10.0.2.2:8000/api/v1/` for the Android Emulator. Override it during a build with:
+The default debug URL is intentionally blank, so a physical phone never silently tries an emulator or localhost address. Enter the API server address reachable from your phone in the API connection panel. Override it during a build with:
 ```bash
 gradle -PNEXAPAY_API_BASE_URL=https://your-api-host/api/v1/ assembleDebug
 ```
