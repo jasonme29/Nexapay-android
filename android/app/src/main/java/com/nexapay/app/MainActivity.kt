@@ -397,6 +397,8 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                         if (profile.role in listOf("owner", "accountant", "auditor")) {
                             Spacer(Modifier.height(14.dp))
                             LedgerPanel(api, token, profile)
+                            Spacer(Modifier.height(14.dp))
+                            AuditPanel(api, token)
                         }
                     }
                 }

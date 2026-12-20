@@ -45,6 +45,7 @@ internal data class StaffMember(val id: String, val name: String, val email: Str
 internal data class StaffInvitation(val email: String, val role: String, val token: String, val expiresAt: String)
 internal data class LedgerAccount(val id: String, val code: String, val name: String, val type: String, val currency: String, val active: Boolean)
 internal data class LedgerBalance(val code: String, val name: String, val type: String, val currency: String, val debitMinor: Long, val creditMinor: Long)
+internal data class AuditEvent(val id: String, val actorUserId: String?, val eventType: String, val entityType: String, val entityId: String?, val requestId: String?, val ipAddress: String?, val createdAt: String, val metadata: String)
 internal data class LedgerEntry(val side: String, val amountMinor: Long, val currency: String, val accountCode: String, val accountName: String)
 internal data class LedgerTransaction(val id: String, val reference: String, val description: String, val currency: String, val status: String, val postedAt: String, val entries: List<LedgerEntry>)
 internal data class LinkedProvider(val code: String, val name: String, val integrationStatus: String)
@@ -149,6 +150,26 @@ internal class NexaApi(baseUrl: String) {
         (0 until rows.length()).map { index ->
             val item = rows.getJSONObject(index)
             LedgerBalance(item.optString("account_code"), item.optString("name"), item.optString("account_type"), item.optString("currency"), item.optLong("debit_minor"), item.optLong("credit_minor"))
+        }
+    }
+
+    suspend fun auditEvents(token: String): List<AuditEvent> = request {
+        val page = get("audit/events", token).getJSONObject("events")
+        val rows = page.optJSONArray("data") ?: org.json.JSONArray()
+        (0 until rows.length()).map { index ->
+            val item = rows.getJSONObject(index)
+            val metadata = item.optJSONObject("metadata")?.toString() ?: "{}"
+            AuditEvent(
+                item.optString("id"),
+                if (item.isNull("actor_user_id")) null else item.optString("actor_user_id"),
+                item.optString("event_type"),
+                item.optString("entity_type"),
+                if (item.isNull("entity_id")) null else item.optString("entity_id"),
+                if (item.isNull("request_id")) null else item.optString("request_id"),
+                if (item.isNull("ip_address")) null else item.optString("ip_address"),
+                item.optString("created_at"),
+                metadata
+            )
         }
     }
 
