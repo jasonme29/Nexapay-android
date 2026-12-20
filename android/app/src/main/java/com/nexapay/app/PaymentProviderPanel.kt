@@ -19,6 +19,8 @@ internal fun PaymentProviderPanel(
     onOpenCheckout: (String) -> Unit
 ) {
     var providers by remember { mutableStateOf<List<ProviderStatus>>(emptyList()) }
+    var payments by remember { mutableStateOf<List<PaymentHistoryItem>>(emptyList()) }
+    var historyLoading by remember { mutableStateOf(false) }
     var loading by remember { mutableStateOf(true) }
     var amount by remember { mutableStateOf("10.00") }
     var firstName by remember { mutableStateOf(profile.name.substringBefore(" ").ifBlank { profile.name }) }
@@ -34,6 +36,7 @@ internal fun PaymentProviderPanel(
     LaunchedEffect(token) {
         try {
             providers = api.providers(token)
+            payments = api.paymentHistory(token)
         } catch (e: Exception) {
             message = e.message ?: "Could not load payment provider status."
         } finally {
@@ -114,6 +117,37 @@ internal fun PaymentProviderPanel(
             modifier = Modifier.fillMaxWidth()
         ) { Text("Refresh payment status") }
     }
+    Spacer(Modifier.height(18.dp))
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+        Text("Payment history & records", color = Color(0xFF17212F), fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+        TextButton(onClick = {
+            scope.launch {
+                historyLoading = true
+                try { payments = api.paymentHistory(token) }
+                catch (e: Exception) { message = e.message ?: "Could not refresh payment history." }
+                finally { historyLoading = false }
+            }
+        }, enabled = !historyLoading) { Text("Refresh") }
+    }
+    if (historyLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
+    if (payments.isEmpty() && !historyLoading) {
+        Text("No payment records yet.", color = Color(0xFF718096), fontSize = 11.sp)
+    }
+    payments.forEach { payment ->
+        Card(Modifier.fillMaxWidth().padding(vertical = 4.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
+            Column(Modifier.padding(12.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(payment.reference, color = Color(0xFF173B63), fontWeight = FontWeight.SemiBold, fontSize = 11.sp, modifier = Modifier.weight(1f))
+                    Text(payment.status.replace('_', ' ').uppercase(), color = if (payment.status == "provider_confirmed") Color(0xFF17633D) else Color(0xFF805500), fontSize = 9.sp)
+                }
+                Text(String.format(java.util.Locale.US, "%,.2f %s", payment.amountMinor / 100.0, payment.currency), color = Color(0xFF17212F), fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                Text("Created: ${payment.createdAt}", color = Color(0xFF718096), fontSize = 10.sp)
+                Text("Reference: ${payment.reference}", color = Color(0xFF718096), fontSize = 10.sp)
+            }
+        }
+    }
+    Text("These are payment-intent records. A provider-confirmed status is not a settlement certificate or tax invoice.", color = Color(0xFF718096), fontSize = 10.sp)
+
     Button(
         onClick = {
             val minor = try { amount.toBigDecimal().movePointRight(2).longValueExact() } catch (_: Exception) { null }
