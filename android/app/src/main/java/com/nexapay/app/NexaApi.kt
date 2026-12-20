@@ -47,7 +47,9 @@ internal data class LedgerBalance(val code: String, val name: String, val type: 
 internal data class LedgerEntry(val side: String, val amountMinor: Long, val currency: String, val accountCode: String, val accountName: String)
 internal data class LedgerTransaction(val id: String, val reference: String, val description: String, val currency: String, val status: String, val postedAt: String, val entries: List<LedgerEntry>)
 internal data class LinkedProvider(val code: String, val name: String, val integrationStatus: String)
-internal data class LinkedFinancialAccount(val id: String, val providerCode: String, val providerName: String, val label: String, val maskedIdentifier: String?, val status: String, val balanceStatus: String)
+internal data class LinkedFinancialAccount(val id: String, val providerCode: String, val providerName: String, val label: String, val maskedIdentifier: String?, val status: String, val balanceStatus: String, val balanceMinor: Long?, val currency: String, val lastSyncedAt: String?)
+internal data class UniversalMoneyCurrencySummary(val currency: String, val currentBalanceMinor: Long, val currentCount: Int, val delayedCount: Int, val estimatedCount: Int, val unavailableCount: Int, val latestCurrentAt: String?)
+internal data class UniversalMoneySummary(val accountCount: Int, val currencies: List<UniversalMoneyCurrencySummary>, val notice: String, val providerAccess: String)
 internal data class SpendingCategory(val name: String, val amountMinor: Long)
 internal data class SpendingSummary(val currency: String, val incomeMinor: Long, val expensesMinor: Long, val netMinor: Long, val categories: List<SpendingCategory>, val from: String, val to: String)
 internal data class BudgetLine(val category: String, val budgetMinor: Long, val actualMinor: Long, val remainingMinor: Long)
@@ -169,6 +171,25 @@ internal class NexaApi(baseUrl: String) {
         }
     }
 
+    suspend fun universalMoneySummary(token: String): UniversalMoneySummary = request {
+        val response = get("universal-money/summary", token)
+        val rows = response.optJSONArray("currencies") ?: org.json.JSONArray()
+        val currencies = (0 until rows.length()).map { index ->
+            val item = rows.getJSONObject(index)
+            UniversalMoneyCurrencySummary(
+                item.optString("currency"),
+                item.optLong("current_balance_minor"),
+                item.optInt("current_account_count"),
+                item.optInt("delayed_account_count"),
+                item.optInt("estimated_account_count"),
+                item.optInt("unavailable_account_count"),
+                item.optString("latest_current_balance_at").takeIf { it.isNotBlank() && it != "null" }
+            )
+        }
+        UniversalMoneySummary(response.optInt("account_count"), currencies,
+            response.optString("aggregation_notice"), response.optString("provider_data_access"))
+    }
+
     suspend fun linkedAccounts(token: String): List<LinkedFinancialAccount> = request {
         val rows = get("universal-money/accounts", token).getJSONArray("accounts")
         (0 until rows.length()).map { index ->
@@ -184,7 +205,10 @@ internal class NexaApi(baseUrl: String) {
             }
             LinkedFinancialAccount(item.optString("id"), provider, providerName, item.optString("account_label"),
                 item.optString("masked_identifier").takeIf { it.isNotBlank() && it != "null" },
-                item.optString("status"), item.optString("balance_status"))
+                item.optString("status"), item.optString("balance_status"),
+                if (item.isNull("balance_minor")) null else item.optLong("balance_minor"),
+                item.optString("currency", "ETB"),
+                item.optString("last_synced_at").takeIf { it.isNotBlank() && it != "null" })
         }
     }
 
