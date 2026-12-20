@@ -348,7 +348,6 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                     Text("Use the navigation below to open your connected financial workspaces.", color = Muted, fontSize = 13.sp)
                 }
                 1 -> {
-                    {
                         UniversalMoneyPanel(api, token)
                         Spacer(Modifier.height(14.dp))
                         FxQuotePanel(api, token)
@@ -364,11 +363,9 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                             Spacer(Modifier.height(14.dp))
                             AuditPanel(api, token)
                         }
-                    }
                 }
                 2 -> SafePayPanel(api, token)
                 3 -> {
-                    {
                         if (profile.role in listOf("owner", "accountant", "auditor")) {
                             SmartPayPanel(api, token)
                             Spacer(Modifier.height(14.dp))
@@ -382,10 +379,8 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                         }
                         Spacer(Modifier.height(18.dp))
                         FamilyBankPanel(api, token)
-                    }
                 }
                 4 -> {
-                    {
                         MerchantInventoryPanel(api, token, profile.role)
                         Spacer(Modifier.height(14.dp))
                         MerchantContactsPanel(api, token, profile.role)
@@ -397,8 +392,6 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                             Spacer(Modifier.height(14.dp))
                             StaffManagementPanel(api, token)
                         }
-                    }
-                }
                 5 -> NotificationCenterPanel(api, token)
             }
         }
