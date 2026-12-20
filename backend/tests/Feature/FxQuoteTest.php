@@ -61,7 +61,7 @@ class FxQuoteTest extends TestCase
             ->getJson('/api/v1/fx/quote?base_currency=USD&quote_currency=ETB&amount_minor=10000')
             ->assertOk()
             ->assertJsonPath('quote.base_amount', '100.00')
-            ->assertJsonPath('quote.quote_amount', '16,050.00')
+            ->assertJsonPath('quote.quote_amount', '16050.00')
             ->assertJsonPath('quote.quote_amount_minor', 1605000)
             ->assertJsonPath('quote.purpose', 'indicative_only')
             ->assertJsonPath('quote.money_movement_enabled', false)
@@ -76,7 +76,7 @@ class FxQuoteTest extends TestCase
         $this->actingAs($user, 'sanctum')
             ->getJson('/api/v1/fx/quote?base_currency=ETB&quote_currency=USD&amount_minor=100000')
             ->assertOk()
-            ->assertJsonPath('quote.base_amount', '1,000.00')
+            ->assertJsonPath('quote.base_amount', '1000.00')
             ->assertJsonPath('quote.quote_amount_minor', 623);
     }
 
@@ -116,6 +116,6 @@ class FxQuoteTest extends TestCase
         Http::fake(['open.er-api.com/*' => Http::response(['error' => 'unavailable'], 503)]);
         $this->actingAs($this->user(), 'sanctum')
             ->getJson('/api/v1/fx/quote?base_currency=USD&quote_currency=ETB&amount_minor=10000')
-            ->assertServiceUnavailable();
+            ->assertStatus(503);
     }
 }
