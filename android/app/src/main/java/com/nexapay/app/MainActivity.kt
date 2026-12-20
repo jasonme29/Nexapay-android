@@ -115,10 +115,10 @@ private fun NexaRoot(api: NexaApi, sessions: SessionStore, apiBaseUrl: String, o
             scope.launch {
                 val current = profile
                 val token = sessions.token()
-                if (current?.isDemo != true) {
+                if (current != null && !current.isDemo) {
                     try { if (token != null) api.logout(token) } catch (_: Exception) { }
-                    if (!current?.id.isNullOrBlank() && !current?.organizationId.isNullOrBlank()) {
-                        api.clearOfflineCache(current!!.id, current.organizationId)
+                    if (current.id.isNotBlank() && current.organizationId.isNotBlank()) {
+                        api.clearOfflineCache(current.id, current.organizationId)
                         OfflineSyncScheduler.cancel(context, current.id, current.organizationId)
                     }
                 }
