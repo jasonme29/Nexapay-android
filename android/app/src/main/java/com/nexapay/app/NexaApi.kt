@@ -697,6 +697,7 @@ internal class NexaApi(baseUrl: String) {
     }
 
     private fun execute(request: Request): JSONObject {
+        requireConfigured()
         client.newCall(request).execute().use { response ->
             val text = response.body?.string().orEmpty()
             val payload = try { JSONObject(text) } catch (_: Exception) { JSONObject() }
