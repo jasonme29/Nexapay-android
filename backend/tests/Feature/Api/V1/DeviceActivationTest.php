@@ -59,6 +59,7 @@ class DeviceActivationTest extends TestCase
         ])->assertOk()->assertJsonPath('user.id', $member->id);
 
         $token = $activated->json('token');
+        $this->app['auth']->forgetGuards();
         $this->withHeader('Authorization', 'Bearer '.$token)
             ->getJson('/api/v1/auth/me')
             ->assertOk()
