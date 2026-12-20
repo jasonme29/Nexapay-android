@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\BudgetController;
 use App\Http\Controllers\Api\V1\ConditionalPaymentController;
 use App\Http\Controllers\Api\V1\LedgerController;
 use App\Http\Controllers\Api\V1\FamilyBankController;
+use App\Http\Controllers\Api\V1\FxController;
 use App\Http\Controllers\Api\V1\MerchantInventoryController;
 use App\Http\Controllers\Api\V1\MerchantSalesOrderController;
 use App\Http\Controllers\Api\V1\NotificationController;
@@ -74,6 +75,7 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/universal-money/providers', [LinkedAccountController::class, 'providers']);
         Route::get('/universal-money/accounts', [LinkedAccountController::class, 'index']);
         Route::get('/universal-money/summary', [LinkedAccountController::class, 'summary']);
+        Route::get('/fx/quote', [FxController::class, 'quote'])->middleware('throttle:30,1');
         Route::post('/universal-money/accounts', [LinkedAccountController::class, 'requestConnection'])->middleware('throttle:10,1');
         Route::delete('/universal-money/accounts/{accountId}', [LinkedAccountController::class, 'revoke']);
         Route::post('/smartpay/assistant', [SmartPayController::class, 'assistant'])->middleware('throttle:30,1');
