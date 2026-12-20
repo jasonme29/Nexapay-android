@@ -150,6 +150,12 @@ class MerchantInventoryController extends Controller
             return ['quantity_on_hand' => $after, 'quantity_delta' => $delta];
         });
 
+        $audit->record($request, $request->user()->organization_id, $request->user()->id, 'merchant.inventory.movement_recorded', 'inventory_movement', $movementId, [
+            'movement_type' => $data['movement_type'],
+            'quantity_delta' => $result['quantity_delta'],
+            'quantity_after' => $result['quantity_on_hand'],
+        ]);
+
         return response()->json(['message' => 'Inventory updated.', 'movement_id' => $movementId] + $result, 201);
     }
 
