@@ -33,6 +33,42 @@ class LinkedAccountController extends Controller
         ]);
     }
 
+    public function summary(Request $request): JsonResponse
+    {
+        $accounts = DB::table('linked_financial_accounts')
+            ->where('organization_id', $request->user()->organization_id)
+            ->where('user_id', $request->user()->id)
+            ->whereNull('revoked_at')
+            ->get(['id', 'provider_code', 'account_label', 'currency', 'balance_minor', 'balance_status', 'last_synced_at']);
+
+        $currencies = [];
+        foreach ($accounts->groupBy('currency') as $currency => $rows) {
+            $current = $rows->filter(fn (object $row): bool =>
+                $row->balance_status === 'current' && $row->balance_minor !== null && $row->last_synced_at !== null
+            );
+            $currencies[] = [
+                'currency' => $currency,
+                'current_balance_minor' => (int) $current->sum('balance_minor'),
+                'current_account_count' => $current->count(),
+                'delayed_account_count' => $rows->where('balance_status', 'delayed')->count(),
+                'estimated_account_count' => $rows->where('balance_status', 'estimated')->count(),
+                'unavailable_account_count' => $rows->filter(fn (object $row): bool =>
+                    !in_array($row->balance_status, ['current', 'delayed', 'estimated'], true)
+                    || $row->balance_minor === null
+                    || $row->last_synced_at === null
+                )->count(),
+                'latest_current_balance_at' => $current->max('last_synced_at'),
+            ];
+        }
+
+        return response()->json([
+            'currencies' => $currencies,
+            'account_count' => $accounts->count(),
+            'aggregation_notice' => 'Only provider-confirmed current balances are included. Delayed, estimated and unavailable balances are excluded. Funds remain held by each provider and are not pooled by NEXAPAY.',
+            'provider_data_access' => 'A certified provider integration and customer authorization are required before live balance data can be retrieved.',
+        ]);
+    }
+
     public function providers(): JsonResponse
     {
         $providers = [];
