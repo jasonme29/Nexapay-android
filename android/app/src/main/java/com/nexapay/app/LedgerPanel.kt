@@ -156,10 +156,10 @@ internal fun LedgerPanel(api: NexaApi, token: String, profile: AccountProfile) {
 
     Spacer(Modifier.height(16.dp))
     Text("Accounts & balances", color = Color(0xFF17212F), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-    val balanceByCode = balances.associateBy { it.code }
+    val balanceByCode = balances.associateBy { "${it.code}|${it.currency}" }
     if (accounts.isEmpty() && !loading) Text("No ledger accounts yet.", color = Color(0xFF718096), fontSize = 12.sp)
     accounts.forEach { account ->
-        val balance = balanceByCode[account.code]
+        val balance = balanceByCode["${account.code}|${account.currency}"]
         Card(Modifier.fillMaxWidth().padding(vertical = 4.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
             Column(Modifier.padding(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
