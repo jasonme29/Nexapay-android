@@ -64,6 +64,7 @@ Route::prefix('v1')->group(function (): void {
         Route::post('/savings/goals/{goalId}/entries', [SavingsGoalController::class, 'addEntry'])->middleware('throttle:20,1');
         Route::get('/safepay/assessments', [SafePayController::class, 'index']);
         Route::post('/safepay/assessments', [SafePayController::class, 'assess'])->middleware('throttle:20,1');
+        Route::get('/payments', [PaymentController::class, 'index']);
         Route::post('/payments/checkout', [PaymentController::class, 'createCheckout'])->middleware('throttle:10,1');
         Route::get('/payments/{paymentId}', [PaymentController::class, 'show']);
 
