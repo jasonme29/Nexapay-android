@@ -36,6 +36,8 @@ internal class ApiEndpointStore(context: Context) {
     fun save(value: String) { preferences.edit().putString("base_url", value).apply() }
 }
 
+internal class ApiHttpException(val statusCode: Int, message: String) : IOException(message)
+
 internal data class ProviderStatus(val code: String, val enabled: Boolean, val configured: Boolean, val mode: String, val status: String)
 internal data class PaymentCheckout(val id: String, val status: String, val checkoutUrl: String?)
 
@@ -119,7 +121,7 @@ internal class NexaApi(baseUrl: String) {
             if (!response.isSuccessful) {
                 val errors = payload.optJSONObject("errors")
                 val first = errors?.keys()?.asSequence()?.mapNotNull { errors.optJSONArray(it)?.optString(0) }?.firstOrNull()
-                throw IOException(first ?: payload.optString("message").ifBlank { "Server request failed (${response.code})." })
+                throw ApiHttpException(response.code, first ?: payload.optString("message").ifBlank { "Server request failed (${response.code})." })
             }
             return payload
         }
