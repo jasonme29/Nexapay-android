@@ -116,6 +116,7 @@ internal class NexaApi(baseUrl: String) {
                 if (error.statusCode != 403 && error.statusCode != 404) throw error
             }
         }
+        if (synced > 0) offlineStatus.value = null
         synced
     }
 
@@ -642,7 +643,6 @@ internal class NexaApi(baseUrl: String) {
                 val organizationId = cacheOrganizationId
                 if (userId != null && organizationId != null) {
                     runCatching { offlineStore?.save(base, userId, organizationId, path, result.toString()) }
-                    offlineStatus.value = null
                 }
             }
             return result
