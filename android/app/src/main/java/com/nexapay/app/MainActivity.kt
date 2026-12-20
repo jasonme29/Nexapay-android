@@ -368,6 +368,10 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                     ProfileLine("Email", profile.email)
                     ProfileLine("Role", profile.role.replaceFirstChar { it.uppercase() })
                     ProfileLine("Organization", profile.organization)
+                    if (!profile.isDemo) {
+                        Spacer(Modifier.height(14.dp))
+                        SessionSecurityPanel(api, token)
+                    }
                     if (profile.isDemo) {
                         Spacer(Modifier.height(14.dp))
                         Surface(color = Color(0xFFFFF4D6), shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
