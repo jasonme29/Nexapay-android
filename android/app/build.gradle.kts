@@ -17,7 +17,7 @@ android {
     }
     buildTypes {
         debug {
-            buildConfigField("String", "API_BASE_URL", "\"${providers.gradleProperty("NEXAPAY_API_BASE_URL").orElse("http://10.0.2.2:8000/api/v1/").get()}\"")
+            buildConfigField("String", "API_BASE_URL", "\"${providers.gradleProperty("NEXAPAY_API_BASE_URL").orElse("").get()}\"")
         }
         release {
             isMinifyEnabled = false
