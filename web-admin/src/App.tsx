@@ -297,7 +297,7 @@ function SectionView({ section, data, busy, token, profile, onAction, onRefresh 
         }), "Sales order draft created.");
       } else if (section === "staff") {
         const result = await onAction(() => post<Record<string, unknown>>("staff/invitations", token, { email: value("email"), role: value("role") }), "Staff invitation created.");
-        setInvitationToken(String(result.invitation_token || ""));
+        setInvitationToken(String((result as Record<string, unknown>).invitation_token || ""));
       }
       if (section !== "staff") setFormOpen(false);
     } catch (e) { setLocalError(e instanceof Error ? e.message : "Unable to save."); }
