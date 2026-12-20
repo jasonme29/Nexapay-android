@@ -400,15 +400,19 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                 }
                 2 -> if (profile.isDemo) DemoFeatureNotice("SafePay checks are available in live API mode.") else SafePayPanel(api, token)
                 3 -> {
-                    if (profile.isDemo) DemoFeatureNotice("Financial planning requires a live NEXAPAY API connection.")
-                    else if (profile.role in listOf("owner", "accountant", "auditor")) {
-                        SmartPayPanel(api, token)
-                        Spacer(Modifier.height(14.dp))
-                        BudgetPanel(api, token, profile.role)
-                        Spacer(Modifier.height(14.dp))
-                        SavingsGoalsPanel(api, token)
-                    } else {
-                        Text("Your role does not have access to organization financial insights.", color = Muted)
+                    if (profile.isDemo) DemoFeatureNotice("Financial planning and FamilyBank require a live NEXAPAY API connection.")
+                    else {
+                        if (profile.role in listOf("owner", "accountant", "auditor")) {
+                            SmartPayPanel(api, token)
+                            Spacer(Modifier.height(14.dp))
+                            BudgetPanel(api, token, profile.role)
+                            Spacer(Modifier.height(14.dp))
+                            SavingsGoalsPanel(api, token)
+                        } else {
+                            Text("Organization financial insights are restricted for your role.", color = Muted)
+                        }
+                        Spacer(Modifier.height(18.dp))
+                        FamilyBankPanel(api, token)
                     }
                 }
                 4 -> {

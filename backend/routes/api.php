@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BudgetController;
 use App\Http\Controllers\Api\V1\LedgerController;
+use App\Http\Controllers\Api\V1\FamilyBankController;
 use App\Http\Controllers\Api\V1\MerchantInventoryController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\LinkedAccountController;
@@ -44,6 +45,12 @@ Route::prefix('v1')->group(function (): void {
         Route::patch('/staff/{userId}/status', [StaffController::class, 'updateStatus']);
 
         Route::get('/providers', [PaymentController::class, 'providers']);
+        Route::get('/family/spaces', [FamilyBankController::class, 'index']);
+        Route::post('/family/spaces', [FamilyBankController::class, 'store'])->middleware('throttle:10,1');
+        Route::post('/family/spaces/{familySpaceId}/invitations', [FamilyBankController::class, 'invite'])->middleware('throttle:10,1');
+        Route::post('/family/invitations/accept', [FamilyBankController::class, 'acceptInvitation'])->middleware('throttle:5,1');
+        Route::post('/family/spaces/{familySpaceId}/budgets', [FamilyBankController::class, 'storeBudget'])->middleware('throttle:20,1');
+        Route::delete('/family/spaces/{familySpaceId}/members/{membershipId}', [FamilyBankController::class, 'removeMember']);
         Route::get('/notifications', [NotificationController::class, 'index']);
         Route::patch('/notifications/{notificationId}/read', [NotificationController::class, 'markRead']);
         Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead'])->middleware('throttle:20,1');
