@@ -8,14 +8,14 @@ NEXAPAY is an Ethiopia-first financial operating system in active development, d
 
 Merged and verified on `main`:
 
-- **Laravel backend:** organization registration/login, Sanctum sessions, tenant-scoped staff invitations/access management, double-entry ledger APIs, payment intents and Chapa test checkout.
-- ****Android app:** Kotlin/Jetpack Compose 0.7.0; offline demo authentication; persistent local demo profile; synthetic financial overview, account summaries, transaction history and budget progress; live API authentication; encrypted live session storage; editable/persistent API URL and health check; organization dashboard; Chapa test checkout; owner staff invitations/access management and invitation acceptance; ledger account creation, debit/credit totals and simple balanced journal posting for authorized roles.
+- **Laravel backend:** organization and staff administration, Sanctum sessions, owner-issued single-use device activation codes, 90-day revocable device tokens, tenant-scoped receivables ledger, double-entry ledger APIs, payment intents and Chapa test checkout.
+- **Android app:** Kotlin/Jetpack Compose 0.8.0; no demo profiles or fabricated financial data; no visible password login/registration; owner-managed staff onboarding and one-time device activation; encrypted session storage; configurable API URL and health check for LAN/HTTPS access; organization dashboard; MerchantOS sales, inventory and receivables; Chapa test checkout; ledger, Universal Money, SafePay, SmartPay, FamilyBank, savings, conditional-payment and notification workspaces.
 - **Local device testing:** Windows PowerShell launcher starts a local SQLite development API and prints the computer's LAN IP for a physical Android phone on the same Wi-Fi.
 - **Provider integration:** Chapa API v2 hosted checkout is test-mode only. telebirr, M-PESA, AddisPay, Fayda, Firebase FCM, SMS and FX services have disabled configuration placeholders where merchant credentials, partner onboarding or verified API contracts are unavailable.
 
-**Current Android target:** 0.8.0. The current follow-up removes password login/registration from the Android UI and adds owner-issued device activation. Build and CI verification for the follow-up are still pending; no new APK is claimed as ready.
+**Current Android target:** 0.8.0. PR #133 is merged. Owner-issued device activation replaces the Android password screens; activation codes expire after 10 minutes and are single-use, while device tokens are revocable and expire after 90 days. Backend CI passed 87 tests (378 assertions); the merged-commit Android build is still being verified.
 
-**Not yet deployed:** There is no public/cloud API host. The Laravel backend is in the repository, but the phone cannot sign in until the API is running locally or deployed to a reachable HTTPS host. Use [Local Android API setup](docs/deployment/LOCAL_ANDROID_API_SETUP.md) and [Android app setup](android/README.md).
+**Not yet deployed:** There is no public/cloud API host. The phone must reach the Laravel API over the local network or a deployed HTTPS host before activation and live data access. Use [Local Android API setup](docs/deployment/LOCAL_ANDROID_API_SETUP.md) and [Android app setup](android/README.md).
 
 ## Verification and current work
 
@@ -27,7 +27,8 @@ Merged and verified on `main`:
 - PR #88: Android staff invitation acceptance — merged; backend and Android CI passed.
 - PR #90: Android ledger workspace — merged; backend and Android CI passed on exact head.
 - PR #93: Offline demo authentication — merged; backend and Android CI passed.
-- PR #94: Persistent offline demo financial workspace — merged; backend and Android CI passed; Android 0.7.0 artifact produced.
+- PR #94: Persistent offline demo financial workspace — historical milestone, now superseded by demo removal.
+- PR #133: Remove demo/password onboarding; add secure device activation, owner-managed staff creation and MerchantOS receivables — merged; backend tests passed. Merged-commit Android artifact verification is in progress.
 
 CI evidence is automated test/build evidence only. It is not independent QA, penetration testing, security certification, accounting approval, provider certification, legal clearance or production readiness.
 
