@@ -12,12 +12,12 @@ android {
         applicationId = "com.nexapay.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
         buildConfigField("String", "API_BASE_URL", "\"${providers.gradleProperty("NEXAPAY_API_BASE_URL").orElse("http://10.0.2.2:8000/api/v1/").get()}\"")
     }
     buildTypes {
-        debug { applicationIdSuffix = ".demo"; versionNameSuffix = "-demo" }
+        debug { }
         release { isMinifyEnabled = false }
     }
     compileOptions {
