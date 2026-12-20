@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Domain\Audit\AuditEventLogger;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -85,7 +86,7 @@ class LinkedAccountController extends Controller
         return response()->json(['providers' => $providers]);
     }
 
-    public function requestConnection(Request $request): JsonResponse
+    public function requestConnection(Request $request, AuditEventLogger $audit): JsonResponse
     {
         $data = $request->validate([
             'provider_code' => ['required', 'string', 'in:cbe,telebirr,mpesa,awash,dashen'],
@@ -114,13 +115,18 @@ class LinkedAccountController extends Controller
             'updated_at' => now(),
         ]);
 
+        $audit->record($request, $request->user()->organization_id, $request->user()->id, 'universal_money.connection_requested', 'linked_financial_account', $id, [
+            'provider_code' => $data['provider_code'],
+            'status' => 'awaiting_provider_authorization',
+        ]);
+
         return response()->json([
             'message' => 'Connection request recorded. Provider authorization and a certified integration are still required; no account data has been accessed.',
             'account' => DB::table('linked_financial_accounts')->where('id', $id)->first(),
         ], 202);
     }
 
-    public function revoke(Request $request, string $accountId): JsonResponse
+    public function revoke(Request $request, string $accountId, AuditEventLogger $audit): JsonResponse
     {
         $updated = DB::table('linked_financial_accounts')
             ->where('id', $accountId)
@@ -135,6 +141,7 @@ class LinkedAccountController extends Controller
 
         abort_unless($updated === 1, 404, 'Linked account not found.');
 
+        $audit->record($request, $request->user()->organization_id, $request->user()->id, 'universal_money.consent_revoked', 'linked_financial_account', $accountId, []);
         return response()->json(['message' => 'Connection request revoked.']);
     }
 }

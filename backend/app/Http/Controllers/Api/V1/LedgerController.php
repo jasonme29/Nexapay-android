@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Domain\Audit\AuditEventLogger;
 use App\Domain\Ledger\LedgerPostingService;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
@@ -30,7 +31,7 @@ class LedgerController extends Controller
         return response()->json(['accounts' => $accounts]);
     }
 
-    public function createAccount(Request $request): JsonResponse
+    public function createAccount(Request $request, AuditEventLogger $audit): JsonResponse
     {
         $this->requireRole($request, self::WRITE_ROLES);
 
@@ -67,13 +68,19 @@ class LedgerController extends Controller
             'updated_at' => now(),
         ]);
 
+        $audit->record($request, $organizationId, $request->user()->id, 'ledger.account.created', 'ledger_account', $id, [
+            'account_code' => $data['account_code'],
+            'account_type' => $data['account_type'],
+            'currency' => $data['currency'],
+        ]);
+
         return response()->json([
             'message' => 'Ledger account created.',
             'account' => DB::table('ledger_accounts')->where('id', $id)->first(),
         ], 201);
     }
 
-    public function postJournal(Request $request, LedgerPostingService $ledger): JsonResponse
+    public function postJournal(Request $request, LedgerPostingService $ledger, AuditEventLogger $audit): JsonResponse
     {
         $this->requireRole($request, self::WRITE_ROLES);
 
@@ -101,6 +108,12 @@ class LedgerController extends Controller
                 'entries' => [$exception->getMessage()],
             ]);
         }
+
+        $audit->record($request, $request->user()->organization_id, $request->user()->id, 'ledger.journal.posted', 'ledger_transaction', $journalId, [
+            'reference' => trim($data['reference']),
+            'currency' => $data['currency'],
+            'entry_count' => count($data['entries']),
+        ]);
 
         return response()->json([
             'message' => 'Journal posted.',

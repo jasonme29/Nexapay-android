@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\AuditController;
 use App\Http\Controllers\Api\V1\BudgetController;
 use App\Http\Controllers\Api\V1\ConditionalPaymentController;
 use App\Http\Controllers\Api\V1\LedgerController;
@@ -47,6 +48,7 @@ Route::prefix('v1')->group(function (): void {
         Route::patch('/staff/{userId}/status', [StaffController::class, 'updateStatus']);
 
         Route::get('/providers', [PaymentController::class, 'providers']);
+        Route::get('/audit/events', [AuditController::class, 'index']);
         Route::get('/conditional-payments', [ConditionalPaymentController::class, 'index']);
         Route::post('/conditional-payments', [ConditionalPaymentController::class, 'store'])->middleware('throttle:10,1');
         Route::post('/conditional-payments/accept-seller', [ConditionalPaymentController::class, 'acceptSeller'])->middleware('throttle:5,1');

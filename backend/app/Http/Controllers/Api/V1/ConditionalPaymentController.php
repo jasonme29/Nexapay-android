@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Domain\Audit\AuditEventLogger;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -29,7 +30,7 @@ class ConditionalPaymentController extends Controller
         ]);
     }
 
-    public function store(Request $request): JsonResponse
+    public function store(Request $request, AuditEventLogger $audit): JsonResponse
     {
         abort_unless(in_array($request->user()->role, ['owner', 'accountant', 'cashier'], true), 403, 'Your role cannot create conditional payment agreements.');
         $data = $request->validate([
@@ -77,6 +78,12 @@ class ConditionalPaymentController extends Controller
             ]);
         });
 
+        $audit->record($request, $buyer->organization_id, $buyer->id, 'conditional.agreement.created', 'conditional_transaction', $id, [
+            'amount_minor' => (int) $data['amount_minor'],
+            'currency' => $data['currency'],
+            'terms_count' => count($data['terms']),
+        ]);
+
         return response()->json([
             'message' => 'Agreement draft created. The seller must accept the exact terms. Authorized escrow/payment partner integration is not available.',
             'transaction_id' => $id,
@@ -91,7 +98,7 @@ class ConditionalPaymentController extends Controller
         ], 201);
     }
 
-    public function acceptSeller(Request $request): JsonResponse
+    public function acceptSeller(Request $request, AuditEventLogger $audit): JsonResponse
     {
         $data = $request->validate(['token' => ['required', 'string', 'size:64']]);
         $user = $request->user();
@@ -117,6 +124,10 @@ class ConditionalPaymentController extends Controller
                 'accepted_terms_version' => 1,
             ]);
         });
+
+        $audit->record($request, $transaction->organization_id, $user->id, 'conditional.agreement.seller_accepted', 'conditional_transaction', $transaction->id, [
+            'partner_funding_status' => 'not_connected',
+        ]);
 
         return response()->json([
             'message' => 'Agreement terms accepted and recorded. This does not mean funds were received or protected.',
@@ -154,7 +165,7 @@ class ConditionalPaymentController extends Controller
         ]);
     }
 
-    public function cancel(Request $request, string $transactionId): JsonResponse
+    public function cancel(Request $request, string $transactionId, AuditEventLogger $audit): JsonResponse
     {
         $transaction = DB::table('conditional_transactions')
             ->where('id', $transactionId)
@@ -174,6 +185,10 @@ class ConditionalPaymentController extends Controller
             ]);
             $this->recordEvent($transaction->id, $request->user()->id, 'buyer_cancelled_agreement', []);
         });
+
+        $audit->record($request, $transaction->organization_id, $request->user()->id, 'conditional.agreement.cancelled', 'conditional_transaction', $transactionId, [
+            'partner_funding_status' => $transaction->partner_funding_status,
+        ]);
 
         return response()->json(['message' => 'Agreement cancelled. No funds were held or moved by NEXAPAY.']);
     }

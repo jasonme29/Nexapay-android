@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Domain\Audit\AuditEventLogger;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -28,7 +29,7 @@ class MerchantSalesOrderController extends Controller
         )]);
     }
 
-    public function store(Request $request): JsonResponse
+    public function store(Request $request, AuditEventLogger $audit): JsonResponse
     {
         $this->requireRole($request, self::WRITE_ROLES);
         $data = $request->validate([
@@ -108,10 +109,16 @@ class MerchantSalesOrderController extends Controller
             return DB::table('merchant_sales_orders')->where('id', $orderId)->first();
         }, attempts: 3);
 
+        $audit->record($request, $organizationId, $request->user()->id, 'merchant.sales_order.created', 'merchant_sales_order', $orderId, [
+            'currency' => $order->currency,
+            'total_minor' => (int) $order->total_minor,
+            'line_count' => count($data['items']),
+        ]);
+
         return response()->json(['message' => 'Sales order draft created.', 'order' => $this->payload($order)], 201);
     }
 
-    public function confirm(Request $request, string $orderId): JsonResponse
+    public function confirm(Request $request, string $orderId, AuditEventLogger $audit): JsonResponse
     {
         $this->requireRole($request, self::WRITE_ROLES);
         $order = DB::transaction(function () use ($request, $orderId): object {
@@ -165,10 +172,15 @@ class MerchantSalesOrderController extends Controller
             return DB::table('merchant_sales_orders')->where('id', $orderId)->first();
         }, attempts: 3);
 
+        $audit->record($request, $request->user()->organization_id, $request->user()->id, 'merchant.sales_order.stock_reserved', 'merchant_sales_order', $orderId, [
+            'total_minor' => (int) $order->total_minor,
+            'currency' => $order->currency,
+        ]);
+
         return response()->json(['message' => 'Order confirmed and stock reserved. Payment is still pending.', 'order' => $this->payload($order)]);
     }
 
-    public function cancel(Request $request, string $orderId): JsonResponse
+    public function cancel(Request $request, string $orderId, AuditEventLogger $audit): JsonResponse
     {
         $this->requireRole($request, self::WRITE_ROLES);
         DB::transaction(function () use ($request, $orderId): void {
@@ -216,6 +228,10 @@ class MerchantSalesOrderController extends Controller
                 'updated_at' => now(),
             ]);
         }, attempts: 3);
+
+        $audit->record($request, $request->user()->organization_id, $request->user()->id, 'merchant.sales_order.cancelled', 'merchant_sales_order', $orderId, [
+            'stock_reservation_released' => true,
+        ]);
 
         return response()->json(['message' => 'Unpaid sales order cancelled. Any stock reservation was released.']);
     }

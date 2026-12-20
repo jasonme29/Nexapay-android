@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Domain\Audit\AuditEventLogger;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
@@ -27,7 +28,7 @@ class StaffController extends Controller
         return response()->json(['staff' => $staff]);
     }
 
-    public function invite(Request $request): JsonResponse
+    public function invite(Request $request, AuditEventLogger $audit): JsonResponse
     {
         $owner = $request->user();
         $this->requireOwner($owner);
@@ -55,6 +56,10 @@ class StaffController extends Controller
             'expires_at' => now()->addHours(48),
             'created_at' => now(),
             'updated_at' => now(),
+        ]);
+
+        $audit->record($request, $owner->organization_id, $owner->id, 'staff.invitation.created', 'staff_invitation', $invitationId, [
+            'role' => $data['role'],
         ]);
 
         return response()->json([
@@ -106,7 +111,7 @@ class StaffController extends Controller
         return response()->json(['message' => 'Invitation accepted.', 'token' => $token, 'token_type' => 'Bearer'], 201);
     }
 
-    public function updateStatus(Request $request, string $userId): JsonResponse
+    public function updateStatus(Request $request, string $userId, AuditEventLogger $audit): JsonResponse
     {
         $owner = $request->user();
         $this->requireOwner($owner);
@@ -123,6 +128,10 @@ class StaffController extends Controller
         if ($staff->status === 'suspended') {
             $staff->tokens()->delete();
         }
+        $audit->record($request, $owner->organization_id, $owner->id, 'staff.status.updated', 'user', $staff->id, [
+            'role' => $staff->role,
+            'status' => $staff->status,
+        ]);
 
         return response()->json(['message' => 'Staff access updated.', 'staff' => $staff->only(['id', 'name', 'email', 'role', 'status'])]);
     }

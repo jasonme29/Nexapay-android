@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Domain\Audit\AuditEventLogger;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -31,7 +32,7 @@ class SafePayController extends Controller
         return response()->json(['assessments' => $rows]);
     }
 
-    public function assess(Request $request): JsonResponse
+    public function assess(Request $request, AuditEventLogger $audit): JsonResponse
     {
         $data = $request->validate([
             'recipient_name' => ['nullable', 'string', 'max:120'],
@@ -98,6 +99,13 @@ class SafePayController extends Controller
             'assessed_at' => now(),
             'created_at' => now(),
             'updated_at' => now(),
+        ]);
+
+        $audit->record($request, $request->user()->organization_id, $request->user()->id, 'safepay.assessment.created', 'safepay_assessment', $id, [
+            'risk_score' => $score,
+            'risk_level' => $level,
+            'signal_count' => count(array_unique($signals)),
+            'recipient_verification' => 'not_verified',
         ]);
 
         return response()->json([

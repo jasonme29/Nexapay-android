@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Domain\Audit\AuditEventLogger;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -36,7 +37,7 @@ class MerchantInventoryController extends Controller
         ])]);
     }
 
-    public function store(Request $request): JsonResponse
+    public function store(Request $request, AuditEventLogger $audit): JsonResponse
     {
         $this->requireRole($request, self::WRITE_ROLES);
         $data = $request->validate([
@@ -90,10 +91,14 @@ class MerchantInventoryController extends Controller
             }
         });
 
+        $audit->record($request, $request->user()->organization_id, $request->user()->id, 'merchant.product.created', 'merchant_product', $id, [
+            'currency' => $data['currency'],
+            'opening_quantity' => (int) $data['opening_quantity'],
+        ]);
         return response()->json(['message' => 'Product created.', 'product_id' => $id], 201);
     }
 
-    public function moveStock(Request $request, string $productId): JsonResponse
+    public function moveStock(Request $request, string $productId, AuditEventLogger $audit): JsonResponse
     {
         $this->requireRole($request, self::WRITE_ROLES);
         $data = $request->validate([
@@ -144,6 +149,12 @@ class MerchantInventoryController extends Controller
 
             return ['quantity_on_hand' => $after, 'quantity_delta' => $delta];
         });
+
+        $audit->record($request, $request->user()->organization_id, $request->user()->id, 'merchant.inventory.movement_recorded', 'inventory_movement', $movementId, [
+            'movement_type' => $data['movement_type'],
+            'quantity_delta' => $result['quantity_delta'],
+            'quantity_after' => $result['quantity_on_hand'],
+        ]);
 
         return response()->json(['message' => 'Inventory updated.', 'movement_id' => $movementId] + $result, 201);
     }

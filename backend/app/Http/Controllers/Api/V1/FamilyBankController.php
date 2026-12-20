@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Domain\Audit\AuditEventLogger;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -49,7 +50,7 @@ class FamilyBankController extends Controller
         return response()->json(['family_spaces' => $spaces]);
     }
 
-    public function store(Request $request): JsonResponse
+    public function store(Request $request, AuditEventLogger $audit): JsonResponse
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
@@ -82,10 +83,13 @@ class FamilyBankController extends Controller
             ]);
         });
 
+        $audit->record($request, $user->organization_id, $user->id, 'family.space.created', 'family_space', $spaceId, [
+            'currency' => $data['currency'],
+        ]);
         return response()->json(['message' => 'Family space created.', 'family_space_id' => $spaceId], 201);
     }
 
-    public function invite(Request $request, string $familySpaceId): JsonResponse
+    public function invite(Request $request, string $familySpaceId, AuditEventLogger $audit): JsonResponse
     {
         $data = $request->validate([
             'email' => ['required', 'email:rfc', 'max:255'],
@@ -134,6 +138,10 @@ class FamilyBankController extends Controller
             ]));
         }
 
+        $audit->record($request, $this->familyOrganizationId($familySpaceId), $user->id, 'family.member.invited', 'family_space', $familySpaceId, [
+            'role' => $data['role'],
+        ]);
+
         return response()->json([
             'message' => 'Invitation created. Share this one-time token with the invited person; it expires in seven days.',
             'invitation' => [
@@ -147,7 +155,7 @@ class FamilyBankController extends Controller
         ], 201);
     }
 
-    public function acceptInvitation(Request $request): JsonResponse
+    public function acceptInvitation(Request $request, AuditEventLogger $audit): JsonResponse
     {
         $data = $request->validate(['token' => ['required', 'string', 'size:64']]);
         $user = $request->user();
@@ -169,10 +177,14 @@ class FamilyBankController extends Controller
             'updated_at' => now(),
         ]);
 
+        $audit->record($request, $this->familyOrganizationId($membership->family_space_id), $user->id, 'family.member.joined', 'family_space', $membership->family_space_id, [
+            'role' => $membership->role,
+        ]);
+
         return response()->json(['message' => 'You joined the family space.', 'family_space_id' => $membership->family_space_id]);
     }
 
-    public function storeBudget(Request $request, string $familySpaceId): JsonResponse
+    public function storeBudget(Request $request, string $familySpaceId, AuditEventLogger $audit): JsonResponse
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
@@ -200,10 +212,15 @@ class FamilyBankController extends Controller
             'updated_at' => now(),
         ]);
 
+        $audit->record($request, $this->familyOrganizationId($familySpaceId), $request->user()->id, 'family.budget.created', 'family_budget', $id, [
+            'currency' => $family->currency,
+            'budget_amount_minor' => (int) $data['budget_amount_minor'],
+        ]);
+
         return response()->json(['message' => 'Shared budget created.', 'budget_id' => $id], 201);
     }
 
-    public function removeMember(Request $request, string $familySpaceId, string $membershipId): JsonResponse
+    public function removeMember(Request $request, string $familySpaceId, string $membershipId, AuditEventLogger $audit): JsonResponse
     {
         $this->requireOwner($familySpaceId, $request->user()->id);
         $updated = DB::table('family_memberships')
@@ -213,7 +230,15 @@ class FamilyBankController extends Controller
             ->where('status', 'active')
             ->update(['status' => 'revoked', 'updated_at' => now()]);
         abort_unless($updated === 1, 404, 'Active family member not found.');
+        $audit->record($request, $this->familyOrganizationId($familySpaceId), $request->user()->id, 'family.member.revoked', 'family_membership', $membershipId, []);
         return response()->json(['message' => 'Family membership revoked.']);
+    }
+
+
+    private function familyOrganizationId(string $familySpaceId): ?string
+    {
+        $ownerId = DB::table('family_spaces')->where('id', $familySpaceId)->value('owner_user_id');
+        return $ownerId ? DB::table('users')->where('id', $ownerId)->value('organization_id') : null;
     }
 
     private function membership(string $familySpaceId, string $userId): object
