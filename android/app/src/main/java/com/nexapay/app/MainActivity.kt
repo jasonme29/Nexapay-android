@@ -394,6 +394,7 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                             Spacer(Modifier.height(14.dp))
                             StaffManagementPanel(api, token)
                         }
+                }
                 5 -> NotificationCenterPanel(api, token)
             }
         }
