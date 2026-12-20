@@ -90,6 +90,7 @@ internal class NexaApi(baseUrl: String) {
 
     fun configureOfflineCache(context: Context, userId: String, organizationId: String) {
         if (userId.isBlank() || organizationId.isBlank()) return
+        if (cacheUserId != userId || cacheOrganizationId != organizationId) offlineStatus.value = null
         offlineStore = OfflineSnapshotStore(context.applicationContext)
         cacheUserId = userId
         cacheOrganizationId = organizationId
@@ -643,6 +644,7 @@ internal class NexaApi(baseUrl: String) {
                 val organizationId = cacheOrganizationId
                 if (userId != null && organizationId != null) {
                     runCatching { offlineStore?.save(base, userId, organizationId, path, result.toString()) }
+                    if (offlineStatus.value?.path == path) offlineStatus.value = null
                 }
             }
             return result
