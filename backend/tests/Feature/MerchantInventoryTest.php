@@ -53,6 +53,19 @@ class MerchantInventoryTest extends TestCase
         ])->assertUnprocessable();
     }
 
+    public function test_stock_count_can_set_quantity_to_zero(): void
+    {
+        $user = $this->user();
+        $created = $this->actingAs($user, 'sanctum')->postJson('/api/v1/merchant/products', [
+            'sku' => 'SKU-ZERO', 'name' => 'Zero stock item', 'unit_price_minor' => 1000,
+            'currency' => 'ETB', 'opening_quantity' => 4,
+        ])->assertCreated();
+
+        $this->postJson('/api/v1/merchant/products/'.$created->json('product_id').'/movements', [
+            'movement_type' => 'set_count', 'quantity' => 0,
+        ])->assertCreated()->assertJsonPath('quantity_on_hand', 0);
+    }
+
     public function test_product_access_is_tenant_scoped(): void
     {
         $owner = $this->user('owner', 'merchant1@example.test');
