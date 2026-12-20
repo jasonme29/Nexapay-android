@@ -89,6 +89,15 @@ internal class NexaApi(baseUrl: String) {
         status
     }
 
+    suspend fun activateDevice(code: String, deviceName: String): Pair<String, AccountProfile> = request {
+        val body = JSONObject()
+            .put("activation_code", code.trim())
+            .put("device_name", deviceName.trim())
+            .toString()
+        val result = post("devices/activate", body)
+        result.getString("token") to profile(result.getJSONObject("user"))
+    }
+
     suspend fun login(email: String, password: String): Pair<String, AccountProfile> = request {
         val body = JSONObject().put("email", email.trim()).put("password", password).put("device_name", "NEXAPAY Android - ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}").toString()
         val result = post("auth/login", body)
