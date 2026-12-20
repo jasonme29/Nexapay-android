@@ -1,60 +1,64 @@
 # NEXAPAY Project Status
 
-**Last updated:** 19 December 2026  
-**Current phase:** P-76 Stage 1–3 evidence and feasibility gate assessment completed; P-75 business model and public price benchmark update completed; P-74 README/source-of-truth refresh completed; P-73 merchant competitor evidence refresh completed; P-72 public API and pricing evidence refresh completed; P-71 counsel candidate public-source refresh completed; P-70 discovery and outreach gate alignment completed; P-69 Stage 1–3 research evidence and tracker QA completed; P-68 readiness/status reconciliation completed; P-67 Stage 8–10 data integrity/security clarifications completed; P-66 Stage 8–10 consistency review completed; P-65 Stage 6–8 design clarifications completed; P-64 design consistency review completed; P-63 PRD terminology and stage-gate clarification completed; P-62 PRD consistency review completed; P-61 business-model/PRD authorization boundary clarified; P-60 provider diligence pack refreshed; no outreach sent. P-59 Ethiopian counsel brief and regulatory issue map refreshed; P-58 primary-source market/regulatory refresh completed; P-57 post-prototype stage-gate reconciliation completed; P-56 confirmed the approved P-11 synthetic core has no outstanding coverage finding. The approved P-11 synthetic allocation scope and P-08 settlement validation are implemented, merged and verified. The latest verified executable suite is 226/226 (P-54 exact-head and post-merge CI); P-55 and P-56 were documentation-only reviews.  
-**Next gate:** The currently approved synthetic core has no outstanding P-11 coverage finding. Continue with Stage 1–3 evidence and feasibility work; do not infer customer validation, legal clearance, provider access or permission to process real data.  
-**Implementation authorization:** D-093 authorizes full application development across all 12 systems and 136 feature IDs. It supersedes D-023's blanket internal restriction on UI, backend and persistence. External legal, regulatory, provider, security and production-funds gates remain in force.
+**Last updated:** 20 December 2026  
+**Current phase:** D-093 full application implementation in progress. PR #83 (Chapa test checkout), #84 (Fayda/FCM/SMS/FX configuration), #85 (Android API connectivity/authentication) and #86 (Android staff management/local API setup) are merged.  
+**Verified implementation now on main:**
+- Laravel API: organization registration/login/session, tenant-scoped staff invitations/access controls, tenant-scoped double-entry ledger foundation, payment intents and Chapa API v2 test checkout.
+- Android: sign-in/registration, encrypted session storage, editable/persistent API URL, API health test, actionable network errors, account dashboard, Chapa test checkout and owner-only staff management.
+- External services: Chapa adapter is test-mode only. telebirr, M-PESA, AddisPay, Fayda, FCM, SMS and FX have disabled configuration placeholders where credentials/partner access or a verified contract are unavailable.
+- Local phone testing: a Windows PowerShell local API launcher is included. It has not yet been executed on the founder's computer. No cloud API host is deployed.
+- CI evidence: PR #85 backend and Android jobs passed; post-merge main run #50585661766 passed and produced an installable APK. PR #86 backend and Android jobs passed on exact head `80170a4dbf67c90af18e941ebed6203805afb54c` (run #50585828099). These are automated CI results, not independent QA.
+**Next execution gate:** Run the local API launcher on the development computer, connect the physical Android phone using the printed LAN URL, verify health/register/login end-to-end, then continue the next feature slice. Do not claim authentication works on the phone until a reachable API host has actually passed the health check and registration/login tests.
+**Implementation authorization:** D-093 authorizes full application development across all 12 systems and 136 feature IDs, superseding D-023's blanket internal restriction on UI, backend and persistence. External legal, regulatory, provider, security, accounting and production-funds gates remain in force.
 
-## Verified baseline
+## Verified implementation baseline
 
 | Area | Status | Note |
 |---|---|---|
 | Product name | DRAFT | NEXAPAY is a working name; legal/trademark/domain clearance not verified. |
 | Initial market | PROPOSED | Ethiopia-first. |
-| Full feature scope | BASELINED IN SOURCE | Twelve product systems and 136 feature IDs remain preserved in the master blueprint. |
-| Customer discovery | INTERVIEWS WAIVED FOR NOW | Demand, prevalence, usability and willingness to pay remain unvalidated. |
-| Provider research | INITIAL DESK RESEARCH | No provider contact, partner agreement or API access is confirmed. |
+| Full feature scope | BASELINED IN SOURCE | Twelve product systems and 136 permanent feature IDs remain preserved in the master blueprint. |
+| Customer discovery | UNVALIDATED | D-013 interview waiver remains; demand, usability and willingness to pay are not validated. |
+| Provider research | DESK RESEARCH + LIMITED TEST ADAPTER | Official docs researched; Chapa test adapter implemented. No provider contract, production credentials or partner access confirmed. |
 | Legal/regulatory assessment | INITIAL ISSUE-SPOTTING | Qualified Ethiopian legal opinion still required. |
-| Business model | DRAFT | Desk-based B2B SaaS hypothesis; not validated or forecast. |
-| PRD / first-release scope | DRAFT v0.1 | Proposed merchant reconciliation wedge; not approved for implementation. |
-| Service design / UX/UI | DRAFT | Design artifacts prepared; review pending. |
-| System architecture | DRAFT v0.1 | Options and recommendations remain provisional; ADRs unresolved. |
-| Logical database model | DRAFT v0.1 | Logical model only; not an executable or approved schema. |
-| Financial ledger | CONCEPTUAL ONLY | First wedge does not require a customer-money ledger; future ledger activation is legally/accountingly gated. |
-| Security/privacy/operations | REQUIREMENTS AND DESIGN DRAFTS | No controls claimed implemented, tested or certified. |
-| Cross-stage readiness review | INTERNAL DESK REVIEW COMPLETED | NXP-REV-001 identifies blockers; not an independent audit. |
-| Implemented prototype | LIMITED SYNTHETIC ENGINE | P-01 through P-05, P-08 settlement grouping/validation, and P-11 allocation engine with P-13/P-15/P-17 corrections; Python standard library, offline, in-memory, invented records. |
-| Combined CI test evidence | 226 PASSED, 0 FAILED | P-54 exact-head run #214 and post-merge run #215; CPython 3.12.16. P-49 exact-head and post-merge runs passed 224/224 before P-54's two scenario tests. No independent QA. |
-| P-06 / P-07 | DOCUMENTATION ONLY | Conceptual event model and adversarial test specification; these artifacts are not runtime modules. P-08 settlement validation and P-11 synthetic allocation are implemented separately. |
-| P-08 / P-09 | IMPLEMENTED; VERIFIED BY CI | Immutable in-memory batch/line models and validator; P-09's original corrective closure passed the historical 78-test suite. The current 226-test baseline includes subsequent P-11 coverage. See NXP-PROT-013 and later milestone records. |
-| Integrations | NOT STARTED | No live integration or provider access. |
-| Production deployment | NOT STARTED | No production service. |
+| Business model | DRAFT | Desk-based hypothesis; not validated or forecast. |
+| System architecture | IMPLEMENTATION BASELINE | Laravel API, PostgreSQL target, Android Kotlin/Compose and external service adapters; further ADR/security review remains. |
+| Database and financial ledger | PARTIALLY IMPLEMENTED | Tenant-scoped ledger foundation and payment intent persistence exist; accounting, reconciliation and operational controls require further review. |
+| Backend/API | IN PROGRESS | Auth, organization, staff, ledger and payment-provider API surfaces implemented with automated tests. |
+| Android application | IN PROGRESS | Auth, API configuration/health, dashboard, provider checkout and owner staff controls. Not the complete product. |
+| Web/admin application | NOT STARTED | Remains in D-093 scope. |
+| External integrations | PARTIAL / TEST ONLY | Chapa test adapter; other provider/service configs disabled pending credentials, onboarding and verified contracts. |
+| Local development API | PREPARED, NOT RUN ON FOUNDER DEVICE | Windows PowerShell launcher and setup guide merged. |
+| Production deployment | NOT STARTED | No deployed production API, domain, managed database, backups or operations environment. |
+| CI evidence | PASSED | Backend tests and Android debug APK builds pass in GitHub Actions. No independent QA or security certification. |
 | Licenses/approvals | NONE CONFIRMED | Must not be represented as obtained. |
 
 ## Stage dashboard
 
 | Stage | Name | Status |
 |---:|---|---|
-| 0 | Project initialization and governance | BASELINE ESTABLISHED; owner review open |
-| 1 | Product discovery | OPEN — desk hypothesis only; D-013 interviews waived; demand and willingness to pay unvalidated |
-| 2 | Market and competitor research | PARTIAL — P-58/P-60/P-72/P-73 desk evidence; no hands-on competitor tests, provider outreach, read-only data rights or API verification |
-| 3 | Regulatory/legal/compliance feasibility | OPEN — P-59 counsel brief and P-71 shortlist prepared; no counsel engaged, legal opinion or regulator clarification |
-| 4 | Business model and financial feasibility | PRELIMINARY DESK-BASED MODEL DRAFTED |
-| 5 | Product requirements and scope | PRD v0.1 DRAFTED; merchant-facing prototype/implementation not authorized; P-11 engine is separate |
-| 6 | User journeys and service design | DRAFT v0.1 PREPARED; review pending |
-| 7 | UX/UI and design system | DRAFT v0.1 PREPARED; review pending |
-| 8 | System architecture | DRAFT v0.1 PREPARED; specialist review pending |
-| 9 | Database and financial ledger engineering | LOGICAL DESIGN v0.1 PREPARED; specialist review pending |
-| 10 | Security, privacy and operational risk | DESIGN v0.1 PREPARED; specialist/legal review pending |
-| 10A | Cross-stage pre-implementation readiness review | INTERNAL DESK REVIEW COMPLETED; external reviews pending |
-| 11 | Backend development | NOT AUTHORIZED; isolated synthetic Python engine only |
-| 12 | Android application | NOT STARTED |
+| 0 | Project initialization and governance | BASELINE ESTABLISHED |
+| 1 | Product discovery | OPEN — demand and willingness to pay unvalidated |
+| 2 | Market and competitor research | PARTIAL — desk evidence only; no provider outreach or hands-on competitor validation |
+| 3 | Regulatory/legal/compliance feasibility | OPEN — counsel opinion and regulator clarification outstanding |
+| 4 | Business model and financial feasibility | PRELIMINARY DESK-BASED MODEL |
+| 5 | Product requirements and scope | FULL 12-SYSTEM / 136-ID SCOPE PRESERVED; implementation traceability continues |
+| 6 | User journeys and service design | DRAFTS; validation pending |
+| 7 | UX/UI and design system | IMPLEMENTATION IN PROGRESS; full design review pending |
+| 8 | System architecture | IMPLEMENTATION BASELINE; specialist review pending |
+| 9 | Database and financial ledger engineering | PARTIALLY IMPLEMENTED; further schema/accounting review required |
+| 10 | Security, privacy and operational risk | REQUIREMENTS AND IMPLEMENTATION IN PROGRESS; independent review pending |
+| 10A | Cross-stage readiness review | INTERNAL DESK REVIEW COMPLETED; external reviews pending |
+| 11 | Backend development | IN PROGRESS — auth, staff, ledger and payment API foundations |
+| 12 | Android application | IN PROGRESS — auth, connectivity, checkout and staff management |
 | 13 | iOS application | NOT STARTED |
 | 14 | Web dashboards and administration | NOT STARTED |
-| 15 | External integrations and partner certification | NOT STARTED |
-| 16 | Quality assurance and testing | AUTOMATED SYNTHETIC UNIT TESTS PASS (226/226); independent QA pending |
-| 17 | Deployment and production operations | NOT STARTED |
+| 15 | External integrations and partner certification | PARTIAL — Chapa test adapter; other providers gated/placeholders |
+| 16 | Quality assurance and testing | AUTOMATED BACKEND/ANDROID CI PASSES; independent QA pending |
+| 17 | Deployment and production operations | LOCAL DEVELOPMENT SETUP PREPARED; production not started |
 | 18 | Pilot, launch and continuous improvement | NOT STARTED |
+
+**Historical record note:** P-01–P-78 below document the earlier synthetic-prototype and research phase. Their former D-023 restrictions are superseded by D-093 for internal application engineering only. Their external legal, provider, security, accounting and production safeguards remain active.
 
 ## Readiness review findings
 
@@ -93,21 +97,23 @@ It does not implement payment linking, allocation, allocation ceilings, fee calc
 
 ## Non-negotiable guardrails
 
-- Review documents are drafts and do not prove controls are implemented, tested or certified.
-- P-01 through P-05 engine behavior and the narrow P-08 synthetic settlement grouping/validation layer are implemented/authorized. P-06 and P-07 remain documentation/specification only.
-- No backend service, database, filesystem persistence, infrastructure deployment, real merchant/customer financial data, live integrations, payment initiation, money movement, external pilot or production is authorized.
-- No customer credentials, PINs, OTPs or unnecessary identity data may be collected.
-- The first merchant-reconciliation wedge does not hold or move funds and does not require a customer-money ledger.
-- Future ledger, wallet, payment and other regulated functions require separate legal, partner, accounting, security and founder gates.
-- Preserve all 12 long-term systems and 136 feature IDs.
-
+- D-093 authorizes full internal application development across all 12 systems and 136 feature IDs, including UI, backend/API, database/persistence, web/admin, security, testing and deployment engineering.
+- Synthetic data remains the default for development and CI. Never commit real credentials, private keys or fabricated real-person financial records.
+- No live money movement, custody, safeguarding, settlement execution, production provider connection, customer financial-data processing or public financial production release without applicable Ethiopian legal/regulatory clearance, provider agreements and credentials, certification, and independent security/accounting review.
+- A provider documentation page or disabled environment placeholder does not mean an API is connected.
+- A provider-confirmed payment state is not proof of settlement or a ledger posting.
+- Never collect customer bank passwords, PINs or OTPs as a substitute for authorized provider APIs.
+- Local SQLite/API tooling is for synthetic development only; production requires hardened PostgreSQL hosting, HTTPS, secrets management, backups, monitoring, incident response and tested recovery.
+- Preserve all 12 long-term systems and 136 feature IDs. Do not silently narrow the product scope.
+- Do not report a feature, deployment, connection or test as complete without verifiable evidence.
+- Legal/privacy, independent engineering/security, accounting and operational reviews remain mandatory before real-data processing, regulated activity, external pilot or production.
 ## Legal and external-review gate
 
 Founder deferred legal engagement; it was not waived. Qualified Ethiopian legal/privacy review remains mandatory before real-data processing, external pilot, provider integration, regulated activity or public release. Independent engineering, security, operations and accounting reviews remain required before any persistent multi-user service or operational use. No prototype milestone closes the P0/P1/P2 items in NXP-CLP-001.
 
-## Next decision
+## Historical P-10 next-decision record
 
-Proceed with P-10 settlement allocation rules and business scenarios as documentation only. Any allocation implementation or other scope expansion requires a new proposal and separate founder approval.
+This was the next decision at the end of the earlier P-10 prototype phase. It is preserved for audit history and is superseded for current application engineering by D-093.
 
 ## P-10 milestone — settlement allocation rules and scenarios
 - **Status:** DOCUMENTATION COMPLETED; NO IMPLEMENTATION AUTHORIZED.
