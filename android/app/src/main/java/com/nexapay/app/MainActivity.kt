@@ -266,7 +266,7 @@ private fun AuthScreen(
             modifier = Modifier.fillMaxWidth().height(50.dp)
         ) {
             if (busy) CircularProgressIndicator(modifier = Modifier.size(20.dp), color = Color.White, strokeWidth = 2.dp)
-            else Text(if (registering) "Create account" else "Sign in")
+            else Text(when { acceptingInvitation -> "Accept invitation"; registering -> "Create account"; else -> "Sign in" })
         }
         if (acceptingInvitation) {
             TextButton(onClick = { acceptingInvitation = false; error = null }) { Text("Back to sign in") }
