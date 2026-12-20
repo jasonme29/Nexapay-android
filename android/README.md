@@ -57,17 +57,4 @@ Run `scripts/start-local-api.ps1` from PowerShell at the repository root. It sta
 ## Current product boundary
 This build provides API-backed authentication, profile/session management and the current payment-provider test checkout surface. It is not yet the complete 12-system NEXAPAY product. Real-money movement, custody, settlement and production provider access remain gated by legal, partner, security and operational approvals.
 
-GitHub Actions builds and uploads the installable debug APK.
-
-
-## Offline demo workspace (0.7.0)
-
-- Demo profile is stored locally so the demo session survives app restarts until the user signs out.
-- Sample dashboard includes synthetic balance and cash-flow cards, recent transactions, account summaries and monthly budget progress.
-- Demo figures are fictional; money movement, real account linking, provider settlement and server synchronization remain disabled in demo mode.
-- Switch to live API authentication to use the Laravel backend when the phone can reach it.
-
-
-## Demo-free production behavior
-
-The Android client does not create offline demo users, local demo profiles, simulated transactions, or sample dashboard balances. Registration and sign-in require the configured NEXAPAY API. Dashboard figures are fetched from organization-scoped backend records; empty organizations display zero records. External bank and payment rails remain unavailable until their regulated provider integrations, credentials, and production deployment are configured.
+GitHub Actions builds and uploads the installable debug APK.\n
