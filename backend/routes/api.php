@@ -29,6 +29,9 @@ Route::prefix('v1')->group(function (): void {
         Route::middleware('auth:sanctum')->group(function (): void {
             Route::get('/me', [AuthController::class, 'me']);
             Route::post('/logout', [AuthController::class, 'logout']);
+            Route::get('/sessions', [AuthController::class, 'sessions']);
+            Route::delete('/sessions/{sessionId}', [AuthController::class, 'revokeSession']);
+            Route::post('/sessions/revoke-others', [AuthController::class, 'revokeOtherSessions'])->middleware('throttle:5,1');
         });
     });
 
