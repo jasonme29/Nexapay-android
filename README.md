@@ -13,7 +13,7 @@ Merged and verified on `main`:
 - **Local device testing:** Windows PowerShell launcher starts a local SQLite development API and prints the computer's LAN IP for a physical Android phone on the same Wi-Fi.
 - **Provider integration:** Chapa API v2 hosted checkout is test-mode only. telebirr, M-PESA, AddisPay, Fayda, Firebase FCM, SMS and FX services have disabled configuration placeholders where merchant credentials, partner onboarding or verified API contracts are unavailable.
 
-**Current Android target:** 0.8.0. PR #133 is merged. Owner-issued device activation replaces the Android password screens; activation codes expire after 10 minutes and are single-use, while device tokens are revocable and expire after 90 days. Backend CI passed 87 tests (378 assertions); the merged-commit Android build is still being verified.
+**Current Android target:** 0.8.0. PR #133 is merged. Owner-issued device activation replaces the Android password screens; activation codes expire after 10 minutes and are single-use, while device tokens are revocable and expire after 90 days. Backend CI passed 87 tests (378 assertions), and the merged-main Android 0.8.0 debug APK built successfully. The APK is a debug build, not a production-signed release.
 
 **Not yet deployed:** There is no public/cloud API host. The phone must reach the Laravel API over the local network or a deployed HTTPS host before activation and live data access. Use [Local Android API setup](docs/deployment/LOCAL_ANDROID_API_SETUP.md) and [Android app setup](android/README.md).
 
@@ -28,7 +28,7 @@ Merged and verified on `main`:
 - PR #90: Android ledger workspace — merged; backend and Android CI passed on exact head.
 - PR #93: Offline demo authentication — merged; backend and Android CI passed.
 - PR #94: Persistent offline demo financial workspace — historical milestone, now superseded by demo removal.
-- PR #133: Remove demo/password onboarding; add secure device activation, owner-managed staff creation and MerchantOS receivables — merged; backend tests passed. Merged-commit Android artifact verification is in progress.
+- PR #133: Remove demo/password onboarding; add secure device activation, owner-managed staff creation and MerchantOS receivables — merged; backend and Android CI passed; Android 0.8.0 debug APK artifact generated.
 
 CI evidence is automated test/build evidence only. It is not independent QA, penetration testing, security certification, accounting approval, provider certification, legal clearance or production readiness.
 
