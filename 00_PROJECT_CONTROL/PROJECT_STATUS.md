@@ -1,11 +1,11 @@
 # NEXAPAY Project Status
 
 **Last updated:** 20 December 2026  
-**Current phase:** D-093 full application implementation in progress; component coverage is expanding, but all 136 blueprint feature IDs remain open until individually verified. PR #108 (device-session security) and PR #109 (in-app notification center) are merged. PR #110 (freshness-aware Universal Money balance aggregation) is in CI/review and is not yet counted as merged.  
+**Current phase:** D-093 full application implementation in progress; component coverage is expanding, but all 136 blueprint feature IDs remain open until individually verified. PR #108 (device-session security) and PR #109 (in-app notification center) are merged. PR #110 (freshness-aware Universal Money balance aggregation) is merged and verified by backend/Android CI. PR #112 (scoped payment history and Android transaction records) is in implementation/CI.  
 **Verified implementation now on main:**
-- Laravel API: organization registration/login, device-session listing/revocation, tenant-scoped staff invitations/access controls, tenant-scoped double-entry ledger, payment intents and Chapa API v2 test checkout; SafePay heuristic assessment; SmartPay posted-ledger spending summaries; budget planning; savings goals; merchant inventory/stock movements; linked-account consent/revocation request lifecycle; authenticated in-app notification inbox.
+- Laravel API: organization registration/login, device-session listing/revocation, tenant-scoped staff invitations/access controls, tenant-scoped double-entry ledger, payment intents and Chapa API v2 test checkout; SafePay heuristic assessment; SmartPay posted-ledger spending summaries; budget planning; savings goals; merchant inventory/stock movements; linked-account consent/revocation request lifecycle and freshness-aware balance aggregation; authenticated in-app notification inbox; scoped payment history and transaction records (PR #112 pending).
 - Android: version 0.7.0 baseline with sign-in/registration, encrypted session storage, editable/persistent API URL, API health test, dashboard, Chapa test checkout, staff management/invitation acceptance, ledger workspace, SafePay screening, SmartPay spending insights, budgets, savings goals, merchant inventory, device-session controls and Alerts inbox. Demo mode remains synthetic and isolated from live API data.
-- The next PR adds freshness-aware Universal Money balance aggregation and Android display; it must pass CI and merge before it is described as part of main.
+- Universal Money now reports only provider-confirmed current balances, separately by currency; no live bank/mobile-money adapter is connected. PR #112 adds scoped payment history and Android transaction records and remains pending CI/merge.
 - External services: Chapa adapter is test-mode only. telebirr, M-PESA, AddisPay, Fayda, FCM, SMS and FX have disabled configuration placeholders where credentials/partner access or a verified contract are unavailable.
 - Local phone testing: a Windows PowerShell local API launcher is included. It has not yet been executed on the founder's computer. No cloud API host is deployed.
 - CI evidence: PR #85, #86, #88 and #90 backend/Android jobs passed. PR #90 exact-head run #50586555320 passed and produced the installable Android 0.5.0 APK. These are automated CI results, not independent QA.
@@ -15,7 +15,7 @@
 ## Current delivery boundaries (20 December 2026)
 
 - The Android client is still an incrementally implemented application, not a complete release of all 12 systems. Passing CI proves only the tested code paths and build, not production readiness.
-- Bank/mobile-money provider APIs are not connected. Universal Money connection requests do not access accounts or return real balances.
+- Bank/mobile-money provider APIs are not connected. Universal Money connection requests do not access accounts or return real balances; the summary correctly remains empty until authorized provider sync supplies verified data.
 - Chapa is configured as a test-mode adapter only. No production credentials, provider contract, settlement certification or live money movement is available.
 - SmartPay currently provides deterministic ledger reporting and budget interfaces, not a multilingual generative/voice assistant.
 - SafePay is heuristic screening, not recipient verification or a guarantee against fraud.
