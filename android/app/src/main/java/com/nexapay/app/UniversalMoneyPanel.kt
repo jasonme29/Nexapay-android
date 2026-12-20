@@ -100,7 +100,7 @@ internal fun UniversalMoneyPanel(api: NexaApi, token: String) {
                     Card(Modifier.fillMaxWidth().padding(vertical = 4.dp), colors = CardDefaults.cardColors(containerColor = Color(0xFFF5F7FA))) {
                         Column(Modifier.padding(12.dp)) {
                             Text(currency.currency, color = Color(0xFF173B63), fontWeight = FontWeight.Bold)
-                            Text("Current confirmed: ${formatMinor(currency.currentBalanceMinor)} ${currency.currency}", fontWeight = FontWeight.SemiBold)
+                            Text("Current confirmed: ${String.format(java.util.Locale.US, "%,.2f", currency.currentBalanceMinor / 100.0)} ${currency.currency}", fontWeight = FontWeight.SemiBold)
                             Text("Current ${currency.currentCount} · Delayed ${currency.delayedCount} · Estimated ${currency.estimatedCount} · Unavailable ${currency.unavailableCount}", color = Color(0xFF718096), style = MaterialTheme.typography.bodySmall)
                             Text("Latest current data: ${currency.latestCurrentAt ?: "not available"}", color = Color(0xFF718096), style = MaterialTheme.typography.bodySmall)
                         }
@@ -126,7 +126,7 @@ internal fun UniversalMoneyPanel(api: NexaApi, token: String) {
                         Text("Status: ${account.status.replace('_', ' ')}", color = Color(0xFF9A6500), style = MaterialTheme.typography.bodySmall)
                         val currentBalance = account.balanceMinor
                         if (account.balanceStatus == "current" && currentBalance != null && account.lastSyncedAt != null) {
-                            Text("Confirmed balance: ${formatMinor(currentBalance)} ${account.currency}", color = Color(0xFF17633D), style = MaterialTheme.typography.bodySmall)
+                            Text("Confirmed balance: ${String.format(java.util.Locale.US, "%,.2f", currentBalance / 100.0)} ${account.currency}", color = Color(0xFF17633D), style = MaterialTheme.typography.bodySmall)
                             Text("Updated: ${account.lastSyncedAt}", color = Color(0xFF718096), style = MaterialTheme.typography.bodySmall)
                         } else {
                             Text("Balance: ${account.balanceStatus.replace('_', ' ')} — excluded from confirmed totals", color = Color(0xFF718096), style = MaterialTheme.typography.bodySmall)
