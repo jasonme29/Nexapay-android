@@ -1,7 +1,7 @@
 # NEXAPAY Master Feature Register
 
 **Baseline:** Supplied Master Project Blueprint v1.0, 17 December 2026  
-**Status:** Full scope retained; all features NOT STARTED unless the controlling blueprint states otherwise.
+**Status:** Full scope retained. The repository now contains application foundations (authentication, organization/staff APIs, ledger/payment foundations, Android connectivity and provider test checkout), but feature-level completion is NOT claimed until each permanent ID is explicitly mapped to its blueprint acceptance criteria, implementation, security controls and passing tests.
 
 | System | Prefix | Feature IDs | Count | Status |
 |---|---|---:|---:|---|
@@ -34,3 +34,7 @@ For every feature, future artifacts must capture its exact ID and source descrip
 - International transfers and FX are jurisdiction- and partner-dependent.
 
 The supplied master blueprint remains the detailed description source for every ID. This index does not replace those specifications.
+
+## D-093 implementation tracking rule
+
+Foundation components may support multiple feature IDs, but do not mark a feature complete by inference. Update each ID only when its exact blueprint definition, user journey, dependencies, security/privacy controls, acceptance tests and release evidence are traceable. Current foundations do not reduce the 12-system / 136-ID scope.
