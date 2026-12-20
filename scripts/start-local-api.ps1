@@ -10,8 +10,11 @@ try {
     $extensions = (php -r "echo implode(',', get_loaded_extensions());") -join ""
     if ($extensions -notmatch "(?i)pdo_sqlite") { throw "PHP extension pdo_sqlite is missing. Enable it in php.ini, then rerun this script." }
     if (-not (Test-Path ".env")) { Copy-Item ".env.example" ".env" }
-    if (-not (Test-Path "vendor/autoload.php")) { composer install --no-interaction --prefer-dist }
-    if ($LASTEXITCODE -ne 0) { throw "Composer dependency installation failed." }
+    elseif (-not (Test-Path ".env.local-device.backup")) { Copy-Item ".env" ".env.local-device.backup" }
+    if (-not (Test-Path "vendor/autoload.php")) {
+        composer install --no-interaction --prefer-dist
+        if ($LASTEXITCODE -ne 0) { throw "Composer dependency installation failed." }
+    }
     $envText = Get-Content ".env" -Raw
     $settings = [ordered]@{
         APP_ENV = "local"
@@ -37,7 +40,7 @@ try {
         if ($envText -match $pattern) { $envText = [regex]::Replace($envText, $pattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($match) $line }) }
         else { $envText += "`r`n" + $line }
     }
-    Set-Content -Path ".env" -Value $envText -Encoding UTF8
+    [System.IO.File]::WriteAllText((Join-Path (Get-Location) ".env"), $envText, (New-Object System.Text.UTF8Encoding($false)))
     if (-not (Test-Path "database/nexapay-local.sqlite")) { New-Item -ItemType File -Path "database/nexapay-local.sqlite" | Out-Null }
     php artisan key:generate --force
     if ($LASTEXITCODE -ne 0) { throw "Could not generate the local application key." }
