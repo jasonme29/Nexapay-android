@@ -43,6 +43,7 @@ internal data class PaymentCheckout(val id: String, val status: String, val chec
 internal data class PaymentHistoryItem(val id: String, val reference: String, val amountMinor: Long, val currency: String, val status: String, val createdAt: String)
 internal data class StaffMember(val id: String, val name: String, val email: String, val role: String, val status: String)
 internal data class StaffInvitation(val email: String, val role: String, val token: String, val expiresAt: String)
+internal data class DeviceActivationCode(val code: String, val expiresAt: String, val memberName: String, val memberEmail: String)
 internal data class LedgerAccount(val id: String, val code: String, val name: String, val type: String, val currency: String, val active: Boolean)
 internal data class LedgerBalance(val code: String, val name: String, val type: String, val currency: String, val debitMinor: Long, val creditMinor: Long)
 internal data class AuditEvent(val id: String, val actorUserId: String?, val eventType: String, val entityType: String, val entityId: String?, val requestId: String?, val ipAddress: String?, val createdAt: String, val metadata: String)
@@ -60,8 +61,8 @@ internal data class BudgetLine(val category: String, val budgetMinor: Long, val 
 internal data class BudgetPlan(val id: String, val name: String, val currency: String, val start: String, val end: String, val lines: List<BudgetLine>)
 internal data class SavingsGoal(val id: String, val name: String, val category: String, val targetMinor: Long, val currentMinor: Long, val remainingMinor: Long, val currency: String, val targetDate: String?, val estimatedDate: String?)
 internal data class MerchantDashboard(val ordersTotal: Int, val ordersToday: Int, val draftOrders: Int, val awaitingPayment: Int, val activeProducts: Int, val lowStock: Int, val outOfStock: Int, val customers: Int, val suppliers: Int, val recentOrders: List<MerchantDashboardOrder>, val asOf: String)
-internal data class MerchantDashboardOrder(val number: String, val customer: String, val currency: String, val totalMinor: Long, val status: String, val createdAt: String)
 internal data class MerchantReceivable(val contactId: String, val customerName: String, val phone: String?, val email: String?, val balanceMinor: Long, val currency: String)
+internal data class MerchantDashboardOrder(val number: String, val customer: String, val currency: String, val totalMinor: Long, val status: String, val createdAt: String)
 internal data class MerchantContact(val id: String, val type: String, val name: String, val email: String?, val phone: String?, val city: String?, val active: Boolean)
 internal data class MerchantProduct(val id: String, val sku: String, val name: String, val unitPriceMinor: Long, val currency: String, val quantity: Long, val lowStockThreshold: Long, val stockStatus: String)
 internal data class MerchantSalesOrder(val id: String, val number: String, val customerName: String, val customerEmail: String?, val currency: String, val totalMinor: Long, val status: String, val items: List<String>)
@@ -87,6 +88,15 @@ internal class NexaApi(baseUrl: String) {
         val status = getPublic("health").optString("status")
         if (status != "operational") throw IOException("NEXAPAY API responded, but its health status is '$status'.")
         status
+    }
+
+    suspend fun activateDevice(code: String, deviceName: String): Pair<String, AccountProfile> = request {
+        val body = JSONObject()
+            .put("activation_code", code.trim())
+            .put("device_name", deviceName.trim())
+            .toString()
+        val result = post("devices/activate", body)
+        result.getString("token") to profile(result.getJSONObject("user"))
     }
 
     suspend fun login(email: String, password: String): Pair<String, AccountProfile> = request {
@@ -126,11 +136,33 @@ internal class NexaApi(baseUrl: String) {
         }
     }
 
+    suspend fun createStaff(token: String, name: String, email: String, role: String): StaffMember = request {
+        val body = JSONObject()
+            .put("name", name.trim())
+            .put("email", email.trim())
+            .put("role", role)
+            .toString()
+        val item = post("staff", body, token).getJSONObject("staff")
+        StaffMember(item.getString("id"), item.getString("name"), item.getString("email"), item.getString("role"), item.getString("status"))
+    }
+
     suspend fun inviteStaff(token: String, email: String, role: String): StaffInvitation = request {
         val body = JSONObject().put("email", email.trim()).put("role", role).toString()
         val result = post("staff/invitations", body, token)
         val invitation = result.getJSONObject("invitation")
         StaffInvitation(invitation.getString("email"), invitation.getString("role"), result.getString("invitation_token"), invitation.optString("expires_at"))
+    }
+
+    suspend fun issueDeviceActivationCode(token: String, userId: String, deviceName: String): DeviceActivationCode = request {
+        val body = JSONObject().put("user_id", userId).put("device_name", deviceName).toString()
+        val result = post("devices/activation-codes", body, token)
+        val user = result.getJSONObject("user")
+        DeviceActivationCode(
+            result.getString("activation_code"),
+            result.getString("expires_at"),
+            user.optString("name"),
+            user.optString("email")
+        )
     }
 
     suspend fun acceptStaffInvitation(invitationToken: String, name: String, password: String, confirmation: String): String = request {
