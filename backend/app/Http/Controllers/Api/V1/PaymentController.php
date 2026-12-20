@@ -68,6 +68,10 @@ class PaymentController extends Controller
         ]);
 
         $organizationId = $request->user()->organization_id;
+        $existing = DB::table('payment_intents')
+            ->where('organization_id', $organizationId)
+            ->where('idempotency_key', $data['idempotency_key'])
+            ->first();
         $salesOrderId = $data['sales_order_id'] ?? null;
         $salesOrder = null;
         if ($salesOrderId !== null) {
@@ -76,7 +80,10 @@ class PaymentController extends Controller
                 ->where('organization_id', $organizationId)
                 ->first();
             abort_unless($salesOrder, 404, 'Sales order not found.');
-            abort_unless($salesOrder->status === 'confirmed_unpaid', 409, 'Only confirmed unpaid orders can start checkout.');
+            $sameExistingOrderRetry = $existing
+                && (string) ($existing->sales_order_id ?? '') === (string) $salesOrderId
+                && $existing->status !== 'initialization_failed';
+            abort_unless($salesOrder->status === 'confirmed_unpaid' || $sameExistingOrderRetry, 409, 'Only confirmed unpaid orders can start checkout.');
             if ((int) $salesOrder->total_minor !== (int) $data['amount_minor']
                 || $salesOrder->currency !== $data['currency']) {
                 throw ValidationException::withMessages(['amount_minor' => ['Checkout amount and currency must exactly match the confirmed sales order.']]);
@@ -86,11 +93,6 @@ class PaymentController extends Controller
                 throw ValidationException::withMessages(['customer.email' => ['Checkout email must match the sales order customer email.']]);
             }
         }
-
-        $existing = DB::table('payment_intents')
-            ->where('organization_id', $organizationId)
-            ->where('idempotency_key', $data['idempotency_key'])
-            ->first();
 
         if ($existing && (string) ($existing->sales_order_id ?? '') !== (string) ($salesOrderId ?? '')) {
             throw ValidationException::withMessages(['idempotency_key' => ['This idempotency key is already bound to a different sales order.']]);
