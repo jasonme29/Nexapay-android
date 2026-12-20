@@ -14,7 +14,7 @@ class DeviceActivationController extends Controller
     public function issue(Request $request): JsonResponse
     {
         $actor = $request->user();
-        abort_unless($actor->role === 'owner' && $actor->status === 'active', 403, 'Only an active organization owner can issue device activation codes.');
+        abort_unless($actor->role === 'owner' && $actor->status === 'active' && $actor->organization?->status === 'active', 403, 'Only an active organization owner can issue device activation codes.');
 
         $data = $request->validate([
             'user_id' => ['required', 'uuid'],
@@ -88,7 +88,7 @@ class DeviceActivationController extends Controller
                 ->whereHas('organization', fn ($query) => $query->where('status', 'active'))
                 ->firstOrFail();
 
-            $token = $user->createToken('NEXAPAY Android - '.trim($data['device_name']))->plainTextToken;
+            $token = $user->createToken('NEXAPAY Android - '.trim($data['device_name']), ['*'], now()->addDays(90))->plainTextToken;
 
             return response()->json([
                 'token' => $token,
