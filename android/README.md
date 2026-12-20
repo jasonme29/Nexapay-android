@@ -66,3 +66,8 @@ GitHub Actions builds and uploads the installable debug APK.
 - Sample dashboard includes synthetic balance and cash-flow cards, recent transactions, account summaries and monthly budget progress.
 - Demo figures are fictional; money movement, real account linking, provider settlement and server synchronization remain disabled in demo mode.
 - Switch to live API authentication to use the Laravel backend when the phone can reach it.
+
+
+## Demo-free production behavior
+
+The Android client does not create offline demo users, local demo profiles, simulated transactions, or sample dashboard balances. Registration and sign-in require the configured NEXAPAY API. Dashboard figures are fetched from organization-scoped backend records; empty organizations display zero records. External bank and payment rails remain unavailable until their regulated provider integrations, credentials, and production deployment are configured.
