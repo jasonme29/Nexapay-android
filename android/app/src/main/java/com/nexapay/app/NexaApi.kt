@@ -52,6 +52,7 @@ internal data class SpendingCategory(val name: String, val amountMinor: Long)
 internal data class SpendingSummary(val currency: String, val incomeMinor: Long, val expensesMinor: Long, val netMinor: Long, val categories: List<SpendingCategory>, val from: String, val to: String)
 internal data class BudgetLine(val category: String, val budgetMinor: Long, val actualMinor: Long, val remainingMinor: Long)
 internal data class BudgetPlan(val id: String, val name: String, val currency: String, val start: String, val end: String, val lines: List<BudgetLine>)
+internal data class SavingsGoal(val id: String, val name: String, val category: String, val targetMinor: Long, val currentMinor: Long, val remainingMinor: Long, val currency: String, val targetDate: String?, val estimatedDate: String?)
 internal data class SafePayAssessment(val id: String, val score: Int, val level: String, val signals: List<String>, val recipientVerification: String, val explanation: String, val nextStep: String)
 
 internal class NexaApi(baseUrl: String) {
@@ -256,6 +257,28 @@ internal class NexaApi(baseUrl: String) {
         val body = JSONObject().put("name", name.trim()).put("currency", currency)
             .put("period_start", start).put("period_end", end).put("lines", lines).toString()
         post("budgets", body, token)
+    }
+
+    suspend fun savingsGoals(token: String): List<SavingsGoal> = request {
+        val rows = get("savings/goals", token).getJSONArray("goals")
+        (0 until rows.length()).map { index ->
+            val item = rows.getJSONObject(index)
+            SavingsGoal(item.optString("id"), item.optString("name"), item.optString("category"),
+                item.optLong("target_amount_minor"), item.optLong("current_amount_minor"), item.optLong("remaining_minor"),
+                item.optString("currency"), item.optString("target_date").takeIf { it.isNotBlank() && it != "null" },
+                item.optString("estimated_completion_date").takeIf { it.isNotBlank() && it != "null" })
+        }
+    }
+
+    suspend fun createSavingsGoal(token: String, name: String, category: String, targetMinor: Long, currency: String, targetDate: String?) = request {
+        val body = JSONObject().put("name", name.trim()).put("category", category)
+            .put("target_amount_minor", targetMinor).put("currency", currency).put("target_date", targetDate).toString()
+        post("savings/goals", body, token)
+    }
+
+    suspend fun addSavingsEntry(token: String, goalId: String, amountMinor: Long, date: String, note: String) = request {
+        val body = JSONObject().put("amount_minor", amountMinor).put("entry_date", date).put("note", note.trim()).toString()
+        post("savings/goals/$goalId/entries", body, token)
     }
 
     suspend fun createCheckout(token: String, amountMinor: Long, firstName: String, lastName: String, email: String): PaymentCheckout = request {
