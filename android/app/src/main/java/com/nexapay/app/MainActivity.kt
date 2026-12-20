@@ -65,9 +65,28 @@ private fun NexaRoot(api: NexaApi, sessions: SessionStore, apiBaseUrl: String, o
             profile = savedDemo
         } else {
             val token = sessions.token()
+            val savedUserId = sessions.userId()
+            val savedOrganizationId = sessions.organizationId()
             if (token != null) {
-                try { profile = api.me(token) } catch (e: Exception) {
-                    if (e is ApiHttpException && e.statusCode == 401) sessions.clear()
+                if (!savedUserId.isNullOrBlank() && !savedOrganizationId.isNullOrBlank()) {
+                    api.configureOfflineCache(context, savedUserId, savedOrganizationId)
+                }
+                try {
+                    val loaded = api.me(token)
+                    if (loaded.id.isNotBlank() && loaded.organizationId.isNotBlank()) {
+                        sessions.save(token, loaded.id, loaded.organizationId)
+                        api.configureOfflineCache(context, loaded.id, loaded.organizationId)
+                        OfflineSyncScheduler.schedule(context, loaded.id, loaded.organizationId)
+                    }
+                    profile = loaded
+                } catch (e: Exception) {
+                    if (e is ApiHttpException && e.statusCode == 401) {
+                        if (!savedUserId.isNullOrBlank() && !savedOrganizationId.isNullOrBlank()) {
+                            api.clearOfflineCache(savedUserId, savedOrganizationId)
+                            OfflineSyncScheduler.cancel(context, savedUserId, savedOrganizationId)
+                        }
+                        sessions.clear()
+                    }
                     profile = null
                     message = e.message ?: "Unable to load your account. Check the API connection and try again."
                 }
@@ -79,13 +98,29 @@ private fun NexaRoot(api: NexaApi, sessions: SessionStore, apiBaseUrl: String, o
     if (loading) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
     } else if (profile == null) {
-        AuthScreen(api, sessions, apiBaseUrl, onApiBaseUrlChanged, onAuthenticated = { if (it.isDemo) demoStore.save(it) else demoStore.clear(); profile = it }, initialMessage = message)
+        AuthScreen(api, sessions, apiBaseUrl, onApiBaseUrlChanged, onAuthenticated = {
+            if (it.isDemo) {
+                demoStore.save(it)
+            } else {
+                demoStore.clear()
+                if (it.id.isNotBlank() && it.organizationId.isNotBlank()) {
+                    api.configureOfflineCache(context, it.id, it.organizationId)
+                    OfflineSyncScheduler.schedule(context, it.id, it.organizationId)
+                }
+            }
+            profile = it
+        }, initialMessage = message)
     } else {
         Dashboard(profile!!, api, sessions.token().orEmpty(), onLogout = {
             scope.launch {
+                val current = profile
                 val token = sessions.token()
-                if (profile?.isDemo != true) {
+                if (current?.isDemo != true) {
                     try { if (token != null) api.logout(token) } catch (_: Exception) { }
+                    if (!current?.id.isNullOrBlank() && !current?.organizationId.isNullOrBlank()) {
+                        api.clearOfflineCache(current!!.id, current.organizationId)
+                        OfflineSyncScheduler.cancel(context, current.id, current.organizationId)
+                    }
                 }
                 sessions.clear()
                 demoStore.clear()
@@ -105,7 +140,7 @@ private fun AuthScreen(
     initialMessage: String?
 ) {
     var registering by remember { mutableStateOf(false) }
-    var demoMode by remember { mutableStateOf(true) }
+    var demoMode by remember { mutableStateOf(false) }
     var acceptingInvitation by remember { mutableStateOf(false) }
     var invitationToken by remember { mutableStateOf("") }
     var name by remember { mutableStateOf("") }
