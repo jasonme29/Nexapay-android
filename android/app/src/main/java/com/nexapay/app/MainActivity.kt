@@ -331,8 +331,8 @@ private fun normalizeApiBaseUrl(input: String): String? {
 private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLogout: () -> Unit) {
     val context = LocalContext.current
     var selectedTab by remember { mutableStateOf(0) }
-    val labels = listOf("Home", "Money", "Safety", "Plan", "Business", "Alerts")
-    val symbols = listOf("⌂", "↔", "✓", "◷", "▦", "♧")
+    val labels = listOf("Home", "Money", "Safety", "Plan", "Business", "Alerts", "Family")
+    val symbols = listOf("⌂", "↔", "✓", "◷", "▦", "♧", "⌂")
 
     Column(Modifier.fillMaxSize()) {
         Row(
@@ -422,6 +422,7 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                     }
                 }
                 5 -> if (profile.isDemo) DemoFeatureNotice("Notifications require a live NEXAPAY API connection.") else NotificationCenterPanel(api, token)
+                6 -> if (profile.isDemo) DemoFeatureNotice("FamilyBank requires a live NEXAPAY API connection.") else FamilyBankPanel(api, token)
             }
         }
 
