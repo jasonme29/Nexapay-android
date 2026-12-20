@@ -1,12 +1,12 @@
 <?php
 
-namespace Tests\\Feature;
+namespace Tests\Feature;
 
-use App\\Models\\Organization;
-use App\\Models\\User;
-use Illuminate\\Foundation\\Testing\\RefreshDatabase;
-use Illuminate\\Support\\Str;
-use Tests\\TestCase;
+use App\Models\Organization;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
+use Tests\TestCase;
 
 class MerchantDashboardTest extends TestCase
 {
@@ -30,14 +30,14 @@ class MerchantDashboardTest extends TestCase
         $user = $this->user('dashboard-owner@example.test');
         $organizationId = $user->organization_id;
 
-        \\Illuminate\\Support\\Facades\\DB::table('merchant_contacts')->insert([
+        \Illuminate\Support\Facades\DB::table('merchant_contacts')->insert([
             'id' => (string) Str::uuid(), 'organization_id' => $organizationId,
             'contact_type' => 'customer', 'name' => 'Dashboard Customer',
             'is_active' => true, 'created_by' => $user->id,
             'created_at' => now(), 'updated_at' => now(),
         ]);
 
-        \\Illuminate\\Support\\Facades\\DB::table('merchant_products')->insert([
+        \Illuminate\Support\Facades\DB::table('merchant_products')->insert([
             'id' => (string) Str::uuid(), 'organization_id' => $organizationId,
             'sku' => 'DASH-001', 'name' => 'Dashboard Product',
             'unit_price_minor' => 1000, 'currency' => 'ETB',
