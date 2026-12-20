@@ -9,6 +9,7 @@ on:
       - "backend/.dockerignore"
       - "backend/.env.docker.example"
       - "backend/docker/**"
+      - "web-admin/**"
       - ".github/workflows/docker-validation.yml"
   push:
     branches: [main]
@@ -37,4 +38,4 @@ jobs:
       - name: Validate Compose configuration
         run: docker compose config --quiet
       - name: Build API image
-        run: docker compose build app
+        run: docker compose build app web-admin
