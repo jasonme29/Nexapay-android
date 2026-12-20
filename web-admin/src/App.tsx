@@ -101,7 +101,7 @@ export default function App() {
 
   const refreshOverview = useCallback(async () => {
     if (!token) return;
-    const paths = ["payments", "ledger/balances", "merchant/products", "merchant/orders", "notifications"];
+    const paths = ["payments", "ledger/balances", "merchant/products", "merchant/orders", "notifications", "universal-money/summary", "smartpay/spending"];
     const values = await Promise.all(paths.map(path => get<Record<string, unknown>>(path, token).catch(() => ({}))));
     setOverview(Object.fromEntries(paths.map((path, index) => [path, values[index]])));
   }, [token]);
@@ -238,6 +238,18 @@ function Overview({ overview, profile }: { overview: Record<string, unknown>; pr
       <section className="panel"><div className="panel-head"><div><div className="eyebrow">FINANCIAL CONTROL</div><h3>Ledger balances</h3></div><span className="subtle">By account</span></div>
         {balances.slice(0, 6).map((row, i) => <div className="list-row" key={String(row.account_code || i)}><div className="row-icon">▤</div><div className="row-main"><strong>{String(row.name || row.account_code)}</strong><span>{String(row.account_type || "")}</span></div><div className="row-end"><strong>{money(Number(row.debit_minor || 0) - Number(row.credit_minor || 0), row.currency)}</strong><span className="subtle">{String(row.currency || "")}</span></div></div>)}
         {balances.length === 0 && <Empty text="No ledger balances available for your role." />}
+      </section>
+    </div>
+    <div className="panel-grid">
+      <section className="panel"><div className="panel-head"><div><div className="eyebrow">UNIVERSAL MONEY</div><h3>Provider balance coverage</h3></div></div>
+        {(((overview["universal-money/summary"] as Record<string, unknown> | undefined)?.currencies as Row[] | undefined) || []).map((row, i) =>
+          <div className="list-row" key={String(row.currency || i)}><div className="row-icon">◎</div><div className="row-main"><strong>{String(row.currency)}</strong><span>{Number(row.current_account_count || 0)} current · {Number(row.unavailable_account_count || 0)} unavailable</span></div><div className="row-end"><strong>{money(row.current_balance_minor, row.currency)}</strong></div></div>)}
+        {!(((overview["universal-money/summary"] as Record<string, unknown> | undefined)?.currencies as Row[] | undefined) || []).length && <Empty text="No current provider balances. External adapters are not connected." />}
+      </section>
+      <section className="panel"><div className="panel-head"><div><div className="eyebrow">SMARTPAY</div><h3>Current period spending</h3></div></div>
+        {(((overview["smartpay/spending"] as Record<string, unknown> | undefined)?.currencies as Row[] | undefined) || []).map((row, i) =>
+          <div className="list-row" key={String(row.currency || i)}><div className="row-icon">✧</div><div className="row-main"><strong>{String(row.currency)}</strong><span>Income {money(row.income_minor, row.currency)}</span></div><div className="row-end"><strong>{money(row.expenses_minor, row.currency)}</strong><span className="subtle">Expenses</span></div></div>)}
+        {!(((overview["smartpay/spending"] as Record<string, unknown> | undefined)?.currencies as Row[] | undefined) || []).length && <Empty text="No posted ledger spending data." />}
       </section>
     </div>
     <div className="notice-strip"><span>i</span><div><strong>Data coverage matters</strong><p>External bank and mobile-money balances are not included unless a certified provider integration has supplied current, authorized data. This overview never invents missing balances.</p></div></div>
