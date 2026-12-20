@@ -12,6 +12,7 @@ import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
+import java.util.UUID
 
 internal data class OfflineSnapshot(val payload: String, val fetchedAt: Long)
 
@@ -41,7 +42,7 @@ internal class OfflineSnapshotStore(context: Context) {
         val iv = cipher.iv
         val file = snapshotFile(userId, organizationId, baseUrl, path)
         file.parentFile?.mkdirs()
-        val temporary = File(file.parentFile, file.name + ".tmp")
+        val temporary = File(file.parentFile, file.name + "." + UUID.randomUUID().toString() + ".tmp")
         FileOutputStream(temporary).use { output ->
             output.write(magic)
             output.write(iv.size)
