@@ -355,6 +355,7 @@ function SectionView({ section, data, busy, token, profile, onAction, onRefresh 
     {!busy && rows.length === 0 && <div className="panel"><Empty text="No records returned for this section, or your role does not have access." /></div>}
     {rows.length > 0 && <div className="record-grid">{rows.map((row, i) => <RecordCard key={String(row.id || row.order_number || i)} row={row} section={section} onAction={rowAction} />)}</div>}
     {section === "agreements" && <div className="notice-strip"><span>!</span><div><strong>Agreement records only</strong><p>NEXAPAY does not hold or release funds. An authorized escrow partner is not connected.</p></div></div>}
+    {section === "audit" && <div className="notice-strip"><span>◷</span><div><strong>Append-only audit history</strong><p>Events are organization-scoped and read-only. Sensitive credentials are redacted; audit rows cannot be edited or deleted through the application.</p></div></div>}
     {section === "family" && <div className="notice-strip"><span>i</span><div><strong>Family budgeting only</strong><p>Family spaces do not create deposit accounts or move money.</p></div></div>}
   </div>;
 }
@@ -376,6 +377,7 @@ function RecordCard({ row, section, onAction }: { row: Row; section: Section; on
     {section === "orders" && status === "confirmed_unpaid" && Boolean(row.customer_email) && <button className="primary small" onClick={() => onAction(row, "pay")}>Pay with Chapa test checkout</button>}
     {section === "alerts" && !row.read_at && <button className="secondary small" onClick={() => onAction(row, "read")}>Mark as read</button>}
     {Array.isArray(row.terms) && <ul className="terms">{(row.terms as unknown[]).slice(0, 3).map((term, i) => <li key={i}>{String(term)}</li>)}</ul>}
+    {section === "audit" && row.metadata && <pre className="metadata-block">{JSON.stringify(row.metadata, null, 2)}</pre>}
     {Array.isArray(row.items) && <div className="subtle">{(row.items as unknown[]).length} line item(s)</div>}
   </article>;
 }
