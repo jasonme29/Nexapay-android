@@ -9,7 +9,7 @@
 - Universal Money totals only provider-confirmed current balances and keeps currencies separate. No live bank/mobile-money adapter is connected.
 - External services: Chapa is test-mode only. telebirr, M-PESA, AddisPay, Fayda, FCM, SMS and FX remain disabled until authorized access, credentials and verified contracts exist.
 - Local phone testing: a Windows PowerShell local API launcher is included but has not been executed on the founder's computer. No cloud API host is deployed.
-- CI evidence: merged PR #133 backend suite passed 87 tests (378 assertions). Android build for the merged commit is still running; earlier source-commit Android build passed. These are automated tests/builds, not independent QA or security certification.
+- CI evidence: merged-main commit passed 87 backend tests (378 assertions) and Android debug APK build. Android 0.8.0 APK artifact is available from GitHub Actions; it is not production-signed. These are automated tests/builds, not independent QA or security certification.
 **Next execution gate:** finish merged-main APK verification, then perform physical-device activation and LAN/HTTPS connectivity tests. No public/cloud API host is deployed, and the local launcher has not been run on the founder's device.
 **Implementation authorization:** D-093 authorizes full application development across all 12 systems and 136 feature IDs, superseding D-023's blanket internal restriction on UI, backend and persistence. External legal, regulatory, provider, security, accounting and production-funds gates remain in force.
 
