@@ -60,6 +60,9 @@ internal data class MerchantProduct(val id: String, val sku: String, val name: S
 internal data class DeviceSession(val id: String, val deviceName: String, val createdAt: String, val lastUsedAt: String?, val current: Boolean)
 internal data class SafePayAssessment(val id: String, val score: Int, val level: String, val signals: List<String>, val recipientVerification: String, val explanation: String, val nextStep: String)
 internal data class NexaNotification(val id: String, val title: String, val message: String, val createdAt: String, val read: Boolean, val category: String)
+internal data class FamilyBudget(val id: String, val name: String, val category: String, val amountMinor: Long, val currency: String, val start: String, val end: String)
+internal data class FamilyMember(val email: String, val role: String, val userId: String?)
+internal data class FamilySpace(val id: String, val name: String, val currency: String, val myRole: String, val members: List<FamilyMember>, val budgets: List<FamilyBudget>)
 
 internal class NexaApi(baseUrl: String) {
     private val base = baseUrl.trim().trimEnd('/') + "/"
@@ -249,6 +252,46 @@ internal class NexaApi(baseUrl: String) {
                 (0 until signals.length()).map { signals.optString(it) }, item.optString("recipient_verification"),
                 "Stored preliminary assessment.", "Verify the recipient independently before paying.")
         }
+    }
+
+    suspend fun familySpaces(token: String): List<FamilySpace> = request {
+        val rows = get("family/spaces", token).getJSONArray("family_spaces")
+        (0 until rows.length()).map { index ->
+            val item = rows.getJSONObject(index)
+            val memberRows = item.optJSONArray("members") ?: org.json.JSONArray()
+            val members = (0 until memberRows.length()).map { n ->
+                val member = memberRows.getJSONObject(n)
+                FamilyMember(member.optString("invited_email"), member.optString("role"), member.optString("user_id").takeIf { it.isNotBlank() && it != "null" })
+            }
+            val budgetRows = item.optJSONArray("budgets") ?: org.json.JSONArray()
+            val budgets = (0 until budgetRows.length()).map { n ->
+                val budget = budgetRows.getJSONObject(n)
+                FamilyBudget(budget.optString("id"), budget.optString("name"), budget.optString("category"),
+                    budget.optLong("budget_amount_minor"), budget.optString("currency"),
+                    budget.optString("period_start"), budget.optString("period_end"))
+            }
+            FamilySpace(item.optString("id"), item.optString("name"), item.optString("currency"), item.optString("my_role"), members, budgets)
+        }
+    }
+
+    suspend fun createFamilySpace(token: String, name: String, currency: String) = request {
+        post("family/spaces", JSONObject().put("name", name.trim()).put("currency", currency).toString(), token)
+    }
+
+    suspend fun inviteFamilyMember(token: String, familyId: String, email: String, role: String): String = request {
+        val result = post("family/spaces/$familyId/invitations",
+            JSONObject().put("email", email.trim()).put("role", role).toString(), token)
+        result.getJSONObject("invitation").getString("token")
+    }
+
+    suspend fun acceptFamilyInvitation(token: String, inviteToken: String) = request {
+        post("family/invitations/accept", JSONObject().put("token", inviteToken.trim()).toString(), token)
+    }
+
+    suspend fun createFamilyBudget(token: String, familyId: String, name: String, category: String, amountMinor: Long, start: String, end: String) = request {
+        val body = JSONObject().put("name", name.trim()).put("category", category.trim())
+            .put("budget_amount_minor", amountMinor).put("period_start", start).put("period_end", end).toString()
+        post("family/spaces/$familyId/budgets", body, token)
     }
 
     suspend fun notifications(token: String): Pair<Int, List<NexaNotification>> = request {
