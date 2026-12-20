@@ -3,11 +3,13 @@ import type { FormEvent } from "react";
 import { API_BASE, get, login, logout, me, patch, post } from "./api";
 import type { Profile } from "./api";
 
-type Section = "overview" | "payments" | "ledger" | "orders" | "inventory" | "staff" | "budgets" | "savings" | "safety" | "family" | "agreements" | "alerts";
+type Section = "overview" | "universal" | "insights" | "payments" | "ledger" | "orders" | "inventory" | "staff" | "budgets" | "savings" | "safety" | "family" | "agreements" | "alerts";
 type Row = Record<string, unknown>;
 
 const nav: { id: Section; label: string; icon: string; roles?: string[] }[] = [
   { id: "overview", label: "Overview", icon: "◫" },
+  { id: "universal", label: "Universal Money", icon: "◎" },
+  { id: "insights", label: "SmartPay insights", icon: "✧", roles: ["owner", "accountant", "auditor"] },
   { id: "payments", label: "Payments", icon: "↗" },
   { id: "ledger", label: "Ledger", icon: "▤", roles: ["owner", "accountant", "auditor"] },
   { id: "orders", label: "Sales orders", icon: "▧", roles: ["owner", "accountant", "auditor", "cashier", "operator"] },
@@ -22,6 +24,8 @@ const nav: { id: Section; label: string; icon: string; roles?: string[] }[] = [
 ];
 
 const endpoints: Record<Exclude<Section, "overview">, string> = {
+  universal: "universal-money/summary",
+  insights: "smartpay/spending",
   payments: "payments",
   ledger: "ledger/balances",
   orders: "merchant/orders",
@@ -39,6 +43,7 @@ function asRows(payload: unknown, section: Section): Row[] {
   if (!payload || typeof payload !== "object") return [];
   const value = payload as Record<string, unknown>;
   const key: Record<string, string> = {
+    universal: "currencies", insights: "currencies",
     payments: "payments", ledger: "balances", orders: "orders", inventory: "products",
     staff: "staff", budgets: "budgets", savings: "goals", safety: "assessments",
     family: "family_spaces", agreements: "transactions", alerts: "notifications",
@@ -252,7 +257,7 @@ function SectionView({ section, data, busy, token, profile, onAction, onRefresh 
   const [localError, setLocalError] = useState("");
   const [productOptions, setProductOptions] = useState<Row[]>([]);
   const titleMap: Record<string, string> = {
-    payments: "Payment records", ledger: "Ledger balances", orders: "Sales orders", inventory: "Inventory",
+    universal: "Universal Money balance coverage", insights: "SmartPay spending insights", payments: "Payment records", ledger: "Ledger balances", orders: "Sales orders", inventory: "Inventory",
     staff: "Team access", budgets: "Organization budgets", savings: "Savings goals", safety: "SafePay assessments",
     family: "Family spaces", agreements: "Conditional agreements", alerts: "Notifications",
   };
@@ -321,7 +326,7 @@ function SectionView({ section, data, busy, token, profile, onAction, onRefresh 
 function RecordCard({ row, section, onAction }: { row: Row; section: Section; onAction: (row: Row, action: "confirm" | "cancel" | "read") => void }) {
   const primary = String(row.name || row.title || row.order_number || row.merchant_reference || row.account_code || row.category || row.id || "Record");
   const status = String(row.status || row.partner_funding_status || "");
-  const important = ["amount_minor", "total_minor", "budget_amount_minor", "target_amount_minor"].find(key => row[key] !== undefined);
+  const important = ["amount_minor", "total_minor", "budget_amount_minor", "target_amount_minor", "current_balance_minor", "expenses_minor"].find(key => row[key] !== undefined);
   const currency = String(row.currency || "ETB");
   return <article className="record-card">
     <div className="record-top"><div className="record-icon">{section === "payments" ? "↗" : section === "orders" ? "▧" : section === "alerts" ? "♧" : "◈"}</div><span className={status.includes("confirm") || status === "active" || status === "payment_confirmed" ? "tag good" : "tag"}>{status.replaceAll("_", " ") || section}</span></div>
