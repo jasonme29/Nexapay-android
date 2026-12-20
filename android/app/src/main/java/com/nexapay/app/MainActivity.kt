@@ -350,8 +350,7 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                 Text("DEMO DATA ONLY · Changes are local to this session. Payments, ledger postings, staff invitations and server sync are disabled.", color = Color(0xFF76520A), fontSize = 12.sp, modifier = Modifier.padding(12.dp))
             }
             Spacer(Modifier.height(14.dp))
-            Text("Demo workspace", color = Ink, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
-            Text("This offline preview lets you inspect the dashboard without a Laravel server. Connect the live API to use real backend features.", color = Muted, fontSize = 12.sp)
+            DemoWorkspacePanel(profile)
         } else {
             PaymentProviderPanel(api, token, profile, onOpenCheckout = { url ->
                 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
