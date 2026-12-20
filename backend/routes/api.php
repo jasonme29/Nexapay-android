@@ -68,7 +68,8 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/merchant/contacts', [MerchantContactController::class, 'index']);
         Route::post('/merchant/contacts', [MerchantContactController::class, 'store'])->middleware('throttle:30,1');
         Route::patch('/merchant/contacts/{contactId}', [MerchantContactController::class, 'update'])->middleware('throttle:30,1');
-        Route::delete('/merchant/contacts/{contactId}', [MerchantContactController::class, 'deactivate'])->middleware('throttle:20,1');\n        Route::get('/merchant/products', [MerchantInventoryController::class, 'index']);
+        Route::delete('/merchant/contacts/{contactId}', [MerchantContactController::class, 'deactivate'])->middleware('throttle:20,1');
+        Route::get('/merchant/products', [MerchantInventoryController::class, 'index']);
         Route::get('/merchant/orders', [MerchantSalesOrderController::class, 'index']);
         Route::post('/merchant/orders', [MerchantSalesOrderController::class, 'store'])->middleware('throttle:20,1');
         Route::post('/merchant/orders/{orderId}/confirm', [MerchantSalesOrderController::class, 'confirm'])->middleware('throttle:20,1');
