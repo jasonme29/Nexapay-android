@@ -73,7 +73,7 @@ internal class NexaApi(baseUrl: String) {
     }
 
     suspend fun login(email: String, password: String): Pair<String, AccountProfile> = request {
-        val body = JSONObject().put("email", email.trim()).put("password", password).put("device_name", "NEXAPAY Android").toString()
+        val body = JSONObject().put("email", email.trim()).put("password", password).put("device_name", "NEXAPAY Android - ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}").toString()
         val result = post("auth/login", body)
         result.getString("token") to profile(result.getJSONObject("user"))
     }
@@ -81,7 +81,8 @@ internal class NexaApi(baseUrl: String) {
     suspend fun register(name: String, display: String, legal: String, email: String, password: String, confirmation: String): Pair<String, AccountProfile> = request {
         val organization = JSONObject().put("display_name", display.trim()).put("legal_name", legal.trim())
         val body = JSONObject().put("organization", organization).put("name", name.trim())
-            .put("email", email.trim()).put("password", password).put("password_confirmation", confirmation).toString()
+            .put("email", email.trim()).put("password", password).put("password_confirmation", confirmation)
+            .put("device_name", "NEXAPAY Android - ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}").toString()
         val result = post("auth/register", body)
         result.getString("token") to profile(result.getJSONObject("user"))
     }
