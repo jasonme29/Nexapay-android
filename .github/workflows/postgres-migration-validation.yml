@@ -1,0 +1,35 @@
+name: PostgreSQL migration validation
+
+on:
+  pull_request:
+    paths:
+      - "backend/database/migrations/**"
+      - "backend/app/Domain/Audit/**"
+      - "backend/Dockerfile"
+      - "docker-compose.yml"
+      - ".env.compose.example"
+      - "backend/.env.docker.example"
+      - ".github/workflows/postgres-migration-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare isolated example environment
+        run: |
+          cp .env.compose.example .env
+          cp backend/.env.docker.example backend/.env.docker
+          sed -i 's/^APP_KEY=$/APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=/' backend/.env.docker
+      - name: Build API container
+        run: docker compose build app
+      - name: Run all migrations against PostgreSQL and Redis
+        run: docker compose up -d --wait app
+      - name: Verify migration state
+        run: docker compose exec -T app php artisan migrate:status
+      - name: Stop test stack
+        if: always()
+        run: docker compose down -v
