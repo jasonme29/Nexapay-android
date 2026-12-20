@@ -19,6 +19,13 @@ class NotificationController extends Controller
             ->orderByDesc('id')
             ->paginate(30);
 
+        $page->getCollection()->transform(function (object $notification): array {
+            $notification->data = is_array($notification->data)
+                ? $notification->data
+                : (json_decode((string) $notification->data, true) ?: []);
+            return (array) $notification;
+        });
+
         return response()->json([
             'notifications' => $page,
             'unread_count' => DB::table('notifications')
