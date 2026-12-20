@@ -105,4 +105,62 @@ class PaymentProviderTest extends TestCase
             ->assertJsonPath('providers.0.configured', true)
             ->assertJsonMissing(['secret_key' => 'CHAPA_TEST_fake']);
     }
+    private function paymentIntent(User $user, string $reference, string $status = 'checkout_pending'): string
+    {
+        $id = (string) Str::uuid();
+        \Illuminate\Support\Facades\DB::table('payment_intents')->insert([
+            'id' => $id,
+            'organization_id' => $user->organization_id,
+            'provider_code' => 'chapa',
+            'merchant_reference' => $reference,
+            'idempotency_key' => 'history-'.$reference,
+            'amount_minor' => 2500,
+            'currency' => 'ETB',
+            'status' => $status,
+            'description' => 'History test',
+            'created_by' => $user->id,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        return $id;
+    }
+
+    public function test_payment_history_is_tenant_scoped_and_exposes_safe_receipt_fields(): void
+    {
+        $owner = $this->owner();
+        $firstId = $this->paymentIntent($owner, 'NXHISTORY0000000001', 'provider_confirmed');
+        $secondId = $this->paymentIntent($owner, 'NXHISTORY0000000002', 'checkout_pending');
+
+        $response = $this->actingAs($owner)->getJson('/api/v1/payments')
+            ->assertOk()
+            ->assertJsonPath('payments.total', 2)
+            ->assertJsonPath('payments.data.0.id', $secondId)
+            ->assertJsonPath('payments.data.1.id', $firstId)
+            ->assertJsonPath('payments.data.1.status', 'provider_confirmed')
+            ->assertJsonPath('payments.data.1.amount_minor', 2500)
+            ->assertJsonMissingPath('payments.data.1.safe_error');
+
+        $this->assertSame('ETB', $response->json('payments.data.1.currency'));
+    }
+
+    public function test_non_finance_user_only_sees_payments_they_created(): void
+    {
+        $owner = $this->owner();
+        $operator = User::query()->create([
+            'organization_id' => $owner->organization_id,
+            'name' => 'Cashier',
+            'email' => Str::uuid().'@example.test',
+            'password' => 'A-Strong-Password-2026',
+            'role' => 'cashier',
+            'status' => 'active',
+        ]);
+        $this->paymentIntent($owner, 'NXOWNER000000000001');
+        $operatorPayment = $this->paymentIntent($operator, 'NXOPERATOR000000001');
+
+        $this->actingAs($operator)->getJson('/api/v1/payments')
+            ->assertOk()
+            ->assertJsonPath('payments.total', 1)
+            ->assertJsonPath('payments.data.0.id', $operatorPayment);
+    }
+
 }
