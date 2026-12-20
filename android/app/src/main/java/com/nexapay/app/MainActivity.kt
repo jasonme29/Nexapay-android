@@ -337,6 +337,8 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                         }
                     }
                     Spacer(Modifier.height(18.dp))
+                    MerchantDashboardPanel(api, token)
+                    Spacer(Modifier.height(18.dp))
                     Text("Account profile", color = Ink, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
                     Spacer(Modifier.height(8.dp))
                     ProfileLine("Email", profile.email)
