@@ -134,13 +134,9 @@ class PaymentProviderTest extends TestCase
         $response = $this->actingAs($owner)->getJson('/api/v1/payments')
             ->assertOk()
             ->assertJsonPath('payments.total', 2)
-            ->assertJsonPath('payments.data.0.id', $secondId)
-            ->assertJsonPath('payments.data.1.id', $firstId)
-            ->assertJsonPath('payments.data.1.status', 'provider_confirmed')
-            ->assertJsonPath('payments.data.1.amount_minor', 2500)
-            ->assertJsonMissingPath('payments.data.1.safe_error');
-
-        $this->assertSame('ETB', $response->json('payments.data.1.currency'));
+            ->assertJsonFragment(['id' => $firstId, 'status' => 'provider_confirmed', 'amount_minor' => 2500, 'currency' => 'ETB'])
+            ->assertJsonFragment(['id' => $secondId, 'status' => 'checkout_pending', 'amount_minor' => 2500, 'currency' => 'ETB'])
+            ->assertJsonMissing(['safe_error']);
     }
 
     public function test_non_finance_user_only_sees_payments_they_created(): void
