@@ -43,6 +43,6 @@ jobs:
       - name: Build API and web admin images
         run: docker compose build app web-admin
       - name: Validate Nginx configuration
-        run: docker compose run --rm --no-deps nginx nginx -t
+        run: docker compose run --rm --no-deps --add-host app:127.0.0.1 nginx nginx -t
       - name: Validate Caddy configuration
         run: docker compose run --rm --no-deps caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
