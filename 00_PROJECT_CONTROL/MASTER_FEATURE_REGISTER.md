@@ -5,20 +5,36 @@
 
 | System | Prefix | Feature IDs | Count | Status |
 |---|---|---:|---:|---|
-| Universal Money | UM | UM-001–UM-008 | 8 | NOT STARTED |
-| SmartPay AI | AI | AI-001–AI-014 | 14 | NOT STARTED |
-| SafePay & Scam Shield | SP | SP-001–SP-012 | 12 | NOT STARTED |
+| Universal Money | UM | UM-001–UM-008 | 8 | PARTIAL FOUNDATION — linked-account consent/revocation and freshness-aware aggregation; no live provider sync |
+| SmartPay AI | AI | AI-001–AI-014 | 14 | PARTIAL FOUNDATION — deterministic ledger spending insights and budget planning; conversational/voice AI not implemented |
+| SafePay & Scam Shield | SP | SP-001–SP-012 | 12 | PARTIAL FOUNDATION — heuristic risk signals; no authoritative recipient verification or external threat intelligence |
 | Conditional Payments | CP | CP-001–CP-009 | 9 | NOT STARTED |
 | Global QR | QR | QR-001–QR-010 | 10 | NOT STARTED |
 | FamilyBank | FB | FB-001–FB-011 | 11 | NOT STARTED |
-| MerchantOS / NEXAPAY Business | MO | MO-001–MO-022 | 22 | NOT STARTED |
+| MerchantOS / NEXAPAY Business | MO | MO-001–MO-022 | 22 | PARTIAL FOUNDATION — inventory, stock movements and staff workspace; full merchant operations incomplete |
 | TapPay | TP | TP-001–TP-007 | 7 | NOT STARTED |
-| Smart Savings | SS | SS-001–SS-009 | 9 | NOT STARTED |
+| Smart Savings | SS | SS-001–SS-009 | 9 | PARTIAL FOUNDATION — goal tracking and self-reported progress; no deposit-taking or automated funding |
 | NEXAPAY Global | NG | NG-001–NG-009 | 9 | NOT STARTED |
-| Supporting Features | EX | EX-001–EX-012 | 12 | NOT STARTED |
+| Supporting Features | EX | EX-001–EX-012 | 12 | PARTIAL FOUNDATION — ledger/payment test core, device-session controls and in-app notifications; admin/compliance/operations incomplete |
 | Financial Autopilot | FA | FA-001–FA-013 | 13 | NOT STARTED |
 
 **Total: 136 feature IDs across 12 systems.**
+
+
+## Current implementation evidence (20 December 2026)
+
+These are component-level implementation notes, **not completed feature-ID claims**. Every permanent ID remains open until its own blueprint acceptance criteria and evidence are mapped.
+
+| Area | Implemented component evidence | Explicitly not yet delivered |
+|---|---|---|
+| Universal Money | `LinkedAccountController`, `linked_financial_accounts`, Android `UniversalMoneyPanel`; connection-request lifecycle, consent scopes, revocation, freshness-aware balance summary | Certified CBE/telebirr/M-PESA/bank API adapters, customer-authorized OAuth/consent handshakes, live sync, transaction aggregation, payment initiation and intelligent routing |
+| SmartPay | `SmartPayController`, `BudgetController`, Android `SmartPayPanel` and `BudgetPanel` | LLM conversation, voice, native-language financial understanding, AI tool orchestration, notifications/reminders and forecasts |
+| SafePay | `SafePayController` and Android `SafePayPanel` | Trusted recipient directory, verified identity/payment destination, live fraud intelligence, model governance and independent efficacy testing |
+| MerchantOS | `MerchantInventoryController`, inventory migrations and Android inventory/staff panels | Complete POS, order/invoice lifecycle, customer/supplier management, tax/accounting workflows, multi-branch controls and full reporting |
+| Smart Savings | `SavingsGoalController` and Android `SavingsGoalsPanel` | Regulated deposit account, bank-linked funding, automated transfers and provider-backed balances |
+| Supporting features | Ledger posting service, Chapa test checkout, device session controls, notification inbox | Production payment processing, settlement/reconciliation controls, FCM/SMS/email delivery, compliance case management and full admin console |
+
+**External integration truth:** bank/mobile-money account access is unavailable until providers authorize NEXAPAY and credentials/certification exist. Chapa remains test-mode only. Push notifications are not enabled. Do not replace these boundaries with fabricated balances, payments or status claims.
 
 ## Traceability
 For every feature, future artifacts must capture its exact ID and source description, user problem/evidence, requirements, legal and partner dependencies, UX journey and failure states, security/privacy controls, acceptance criteria, test evidence, release generation and status.
