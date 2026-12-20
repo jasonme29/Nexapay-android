@@ -401,6 +401,8 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                         SmartPayPanel(api, token)
                         Spacer(Modifier.height(14.dp))
                         BudgetPanel(api, token, profile.role)
+                        Spacer(Modifier.height(14.dp))
+                        SavingsGoalsPanel(api, token)
                     } else {
                         Text("Your role does not have access to organization financial insights.", color = Muted)
                     }
