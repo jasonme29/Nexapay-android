@@ -64,6 +64,7 @@ class PaymentController extends Controller
             'description' => ['nullable', 'string', 'max:120'],
             'idempotency_key' => ['required', 'string', 'min:16', 'max:100'],
             'return_url' => ['nullable', 'url', 'starts_with:https://'],
+            'sales_order_id' => ['nullable', 'uuid'],
         ]);
 
         $organizationId = $request->user()->organization_id;
@@ -71,7 +72,31 @@ class PaymentController extends Controller
             ->where('organization_id', $organizationId)
             ->where('idempotency_key', $data['idempotency_key'])
             ->first();
+        $salesOrderId = $data['sales_order_id'] ?? null;
+        $salesOrder = null;
+        if ($salesOrderId !== null) {
+            $salesOrder = DB::table('merchant_sales_orders')
+                ->where('id', $salesOrderId)
+                ->where('organization_id', $organizationId)
+                ->first();
+            abort_unless($salesOrder, 404, 'Sales order not found.');
+            $sameExistingOrderRetry = $existing
+                && (string) ($existing->sales_order_id ?? '') === (string) $salesOrderId
+                && $existing->status !== 'initialization_failed';
+            abort_unless($salesOrder->status === 'confirmed_unpaid' || $sameExistingOrderRetry, 409, 'Only confirmed unpaid orders can start checkout.');
+            if ((int) $salesOrder->total_minor !== (int) $data['amount_minor']
+                || $salesOrder->currency !== $data['currency']) {
+                throw ValidationException::withMessages(['amount_minor' => ['Checkout amount and currency must exactly match the confirmed sales order.']]);
+            }
+            if (!empty($salesOrder->customer_email)
+                && mb_strtolower($salesOrder->customer_email) !== mb_strtolower($data['customer']['email'])) {
+                throw ValidationException::withMessages(['customer.email' => ['Checkout email must match the sales order customer email.']]);
+            }
+        }
 
+        if ($existing && (string) ($existing->sales_order_id ?? '') !== (string) ($salesOrderId ?? '')) {
+            throw ValidationException::withMessages(['idempotency_key' => ['This idempotency key is already bound to a different sales order.']]);
+        }
         if ($existing && $existing->status !== 'initialization_failed') {
             return response()->json(['payment' => $this->paymentPayload($existing)], 200);
         }
@@ -99,6 +124,7 @@ class PaymentController extends Controller
                 'status' => 'initializing',
                 'description' => $data['description'] ?? 'NEXAPAY checkout',
                 'created_by' => $request->user()->id,
+                'sales_order_id' => $salesOrderId,
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
@@ -110,7 +136,7 @@ class PaymentController extends Controller
                 'currency' => $data['currency'],
                 'merchant_reference' => $reference,
                 'customer' => $data['customer'],
-                'meta' => ['nexapay_payment_id' => $id, 'organization_id' => $organizationId],
+                'meta' => ['nexapay_payment_id' => $id, 'organization_id' => $organizationId, 'sales_order_id' => $salesOrderId],
                 'customization' => [
                     'title' => 'NEXAPAY payment',
                     'description' => $data['description'] ?? 'Payment checkout',
@@ -262,6 +288,30 @@ class PaymentController extends Controller
                 return;
             }
 
+            $orderReviewRequired = false;
+            if ($nextStatus === 'provider_confirmed' && !empty($payment->sales_order_id)) {
+                $order = DB::table('merchant_sales_orders')
+                    ->where('id', $payment->sales_order_id)
+                    ->where('organization_id', $payment->organization_id)
+                    ->lockForUpdate()
+                    ->first();
+                if ($order && $order->status === 'confirmed_unpaid') {
+                    DB::table('merchant_sales_orders')->where('id', $order->id)->update([
+                        'status' => 'payment_confirmed',
+                        'payment_confirmed_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+                } else {
+                    $orderReviewRequired = true;
+                    if ($order) {
+                        DB::table('merchant_sales_orders')->where('id', $order->id)->update([
+                            'status' => 'payment_review',
+                            'updated_at' => now(),
+                        ]);
+                    }
+                }
+            }
+
             DB::table('payment_intents')->where('id', $payment->id)->update([
                 'status' => $nextStatus,
                 'provider_reference' => $event['chapa_reference'] ?? $payment->provider_reference,
@@ -282,11 +332,14 @@ class PaymentController extends Controller
                     'notifiable_id' => $payment->created_by,
                     'data' => json_encode([
                         'title' => $label,
-                        'message' => 'Payment '.$payment->merchant_reference.' is now '.$nextStatus.'.',
+                        'message' => $orderReviewRequired
+                            ? 'Provider confirmed payment '.$payment->merchant_reference.' but the linked order needs manual review.'
+                            : 'Payment '.$payment->merchant_reference.' is now '.$nextStatus.'.',
                         'payment_id' => $payment->id,
                         'status' => $nextStatus,
                         'amount_minor' => (int) $payment->amount_minor,
                         'currency' => $payment->currency,
+                        'sales_order_id' => $payment->sales_order_id ?? null,
                     ], JSON_THROW_ON_ERROR),
                     'created_at' => now(),
                     'updated_at' => now(),
@@ -307,6 +360,7 @@ class PaymentController extends Controller
             'currency' => $payment->currency,
             'status' => $payment->status,
             'checkout_url' => $payment->checkout_url,
+            'sales_order_id' => $payment->sales_order_id ?? null,
             'created_at' => $payment->created_at,
         ];
     }

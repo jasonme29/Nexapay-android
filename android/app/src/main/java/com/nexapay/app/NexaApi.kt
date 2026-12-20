@@ -57,6 +57,7 @@ internal data class BudgetLine(val category: String, val budgetMinor: Long, val 
 internal data class BudgetPlan(val id: String, val name: String, val currency: String, val start: String, val end: String, val lines: List<BudgetLine>)
 internal data class SavingsGoal(val id: String, val name: String, val category: String, val targetMinor: Long, val currentMinor: Long, val remainingMinor: Long, val currency: String, val targetDate: String?, val estimatedDate: String?)
 internal data class MerchantProduct(val id: String, val sku: String, val name: String, val unitPriceMinor: Long, val currency: String, val quantity: Long, val lowStockThreshold: Long, val stockStatus: String)
+internal data class MerchantSalesOrder(val id: String, val number: String, val customerName: String, val customerEmail: String?, val currency: String, val totalMinor: Long, val status: String, val items: List<String>)
 internal data class DeviceSession(val id: String, val deviceName: String, val createdAt: String, val lastUsedAt: String?, val current: Boolean)
 internal data class SafePayAssessment(val id: String, val score: Int, val level: String, val signals: List<String>, val recipientVerification: String, val explanation: String, val nextStep: String)
 internal data class NexaNotification(val id: String, val title: String, val message: String, val createdAt: String, val read: Boolean, val category: String)
@@ -411,6 +412,46 @@ internal class NexaApi(baseUrl: String) {
     suspend fun addSavingsEntry(token: String, goalId: String, amountMinor: Long, date: String, note: String) = request {
         val body = JSONObject().put("amount_minor", amountMinor).put("entry_date", date).put("note", note.trim()).toString()
         post("savings/goals/$goalId/entries", body, token)
+    }
+
+    suspend fun merchantSalesOrders(token: String): List<MerchantSalesOrder> = request {
+        val rows = get("merchant/orders", token).getJSONArray("orders")
+        (0 until rows.length()).map { index ->
+            val item = rows.getJSONObject(index)
+            val itemRows = item.optJSONArray("items") ?: org.json.JSONArray()
+            val descriptions = (0 until itemRows.length()).map { n ->
+                val line = itemRows.getJSONObject(n)
+                "${line.optLong("quantity")} × ${line.optString("name")}"
+            }
+            MerchantSalesOrder(item.optString("id"), item.optString("order_number"),
+                item.optString("customer_name"), item.optString("customer_email").takeIf { it.isNotBlank() && it != "null" },
+                item.optString("currency"), item.optLong("total_minor"), item.optString("status"), descriptions)
+        }
+    }
+
+    suspend fun createMerchantSalesOrder(token: String, customerName: String, customerEmail: String, productId: String, quantity: Long) = request {
+        val items = org.json.JSONArray().put(JSONObject().put("product_id", productId).put("quantity", quantity))
+        val body = JSONObject().put("customer_name", customerName.trim()).put("customer_email", customerEmail.trim())
+            .put("items", items).toString()
+        post("merchant/orders", body, token)
+    }
+
+    suspend fun confirmMerchantSalesOrder(token: String, orderId: String) = request {
+        post("merchant/orders/$orderId/confirm", "{}", token)
+    }
+
+    suspend fun cancelMerchantSalesOrder(token: String, orderId: String) = request {
+        post("merchant/orders/$orderId/cancel", "{}", token)
+    }
+
+    suspend fun createOrderCheckout(token: String, orderId: String, amountMinor: Long, currency: String,
+        firstName: String, lastName: String, email: String): PaymentCheckout = request {
+        val customer = JSONObject().put("first_name", firstName.trim()).put("last_name", lastName.trim()).put("email", email.trim())
+        val body = JSONObject().put("amount_minor", amountMinor).put("currency", currency).put("customer", customer)
+            .put("description", "NEXAPAY sales order checkout").put("sales_order_id", orderId)
+            .put("idempotency_key", UUID.randomUUID().toString()).toString()
+        val payment = post("payments/checkout", body, token).getJSONObject("payment")
+        PaymentCheckout(payment.getString("id"), payment.getString("status"), payment.optString("checkout_url").takeIf { it.startsWith("https://") })
     }
 
     suspend fun merchantProducts(token: String): List<MerchantProduct> = request {
