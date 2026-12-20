@@ -14,11 +14,16 @@ android {
         targetSdk = 35
         versionCode = 3
         versionName = "0.3.0"
-        buildConfigField("String", "API_BASE_URL", "\"${providers.gradleProperty("NEXAPAY_API_BASE_URL").orElse("http://10.0.2.2:8000/api/v1/").get()}\"")
     }
     buildTypes {
-        debug { }
-        release { isMinifyEnabled = false }
+        debug {
+            buildConfigField("String", "API_BASE_URL", "\"${providers.gradleProperty("NEXAPAY_API_BASE_URL").orElse("http://10.0.2.2:8000/api/v1/").get()}\"")
+        }
+        release {
+            isMinifyEnabled = false
+            // Release builds require an explicitly configured HTTPS API URL.
+            buildConfigField("String", "API_BASE_URL", "\"${providers.gradleProperty("NEXAPAY_API_BASE_URL").orElse("").get()}\"")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
