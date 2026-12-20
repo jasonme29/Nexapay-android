@@ -36,6 +36,12 @@ gradle assembleDebug
 ```
 APK: `app/build/outputs/apk/debug/app-debug.apk`.
 
+## Ledger workspace
+- Owners and accountants can create ledger accounts and post a simple balanced two-account journal.
+- Owners, accountants and auditors can read account debit/credit totals and recent journal entries; cashier access is denied by the API.
+- Amounts are sent as integer minor units. The server enforces tenant ownership, currency consistency, account roles and debit/credit balance.
+- The first Android journal form handles one debit and one equal credit. It is a starting workflow, not a complete accounting package or independently reviewed accounting system.
+
 ## Staff invitation behavior
 - The owner creates an invitation for a cashier, accountant or auditor.
 - The API returns a one-time token valid for 48 hours. The app displays it for copying; the owner must share it through a secure channel.
