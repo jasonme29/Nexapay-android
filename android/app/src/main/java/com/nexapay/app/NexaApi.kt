@@ -136,6 +136,16 @@ internal class NexaApi(baseUrl: String) {
         }
     }
 
+    suspend fun createStaff(token: String, name: String, email: String, role: String): StaffMember = request {
+        val body = JSONObject()
+            .put("name", name.trim())
+            .put("email", email.trim())
+            .put("role", role)
+            .toString()
+        val item = post("staff", body, token).getJSONObject("staff")
+        StaffMember(item.getString("id"), item.getString("name"), item.getString("email"), item.getString("role"), item.getString("status"))
+    }
+
     suspend fun inviteStaff(token: String, email: String, role: String): StaffInvitation = request {
         val body = JSONObject().put("email", email.trim()).put("role", role).toString()
         val result = post("staff/invitations", body, token)
