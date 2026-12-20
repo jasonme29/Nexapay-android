@@ -23,9 +23,11 @@ internal fun StaffManagementPanel(api: NexaApi, token: String) {
     var email by remember { mutableStateOf("") }
     var role by remember { mutableStateOf("cashier") }
     var invitationToken by remember { mutableStateOf<String?>(null) }
+    var activationCode by remember { mutableStateOf<DeviceActivationCode?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    var activationWorkingId by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(token) {
         try { members = api.staff(token) }
@@ -114,6 +116,31 @@ internal fun StaffManagementPanel(api: NexaApi, token: String) {
                         Text(member.email, color = Color(0xFF718096), fontSize = 10.sp)
                         Text("${member.role.uppercase()} • ${member.status.uppercase()}", color = Color(0xFF718096), fontSize = 10.sp)
                     }
+                    if (member.status == "active") {
+                        TextButton(
+                            enabled = !working,
+                            onClick = {
+                                activationWorkingId = member.id
+                                working = true
+                                message = null
+                                scope.launch {
+                                    try {
+                                        activationCode = api.issueDeviceActivationCode(
+                                            token,
+                                            member.id,
+                                            "NEXAPAY Android - ${member.name}".take(100)
+                                        )
+                                        message = "One-time activation code created for ${member.name}."
+                                    } catch (e: Exception) {
+                                        message = e.message ?: "Could not create device activation code."
+                                    } finally {
+                                        working = false
+                                        activationWorkingId = null
+                                    }
+                                }
+                            }
+                        ) { Text("Activate device", fontSize = 10.sp) }
+                    }
                     if (member.role != "owner") {
                         TextButton(
                             onClick = {
@@ -134,6 +161,33 @@ internal fun StaffManagementPanel(api: NexaApi, token: String) {
             }
         }
     }
+    if (activationCode != null) {
+        val code = activationCode!!
+        AlertDialog(
+            onDismissRequest = { activationCode = null },
+            title = { Text("Device activation code") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("For ${code.memberName} · ${code.memberEmail}", fontSize = 12.sp)
+                    Surface(color = Color(0xFFF2F6FA), shape = MaterialTheme.shapes.small) {
+                        Text(code.code, modifier = Modifier.padding(12.dp), color = Color(0xFF173B63), fontWeight = FontWeight.Bold)
+                    }
+                    Text("Expires: ${code.expiresAt}", fontSize = 11.sp, color = Color(0xFF718096))
+                    Text("Share privately. This code can be used once and expires after 10 minutes.", fontSize = 11.sp, color = Color(0xFF718096))
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                    clipboard.setPrimaryClip(ClipData.newPlainText("NEXAPAY device activation code", code.code))
+                    activationCode = null
+                    message = "Activation code copied. Share it privately before it expires."
+                }) { Text("Copy code") }
+            },
+            dismissButton = { TextButton(onClick = { activationCode = null }) { Text("Close") } }
+        )
+    }
+
     if (message != null) {
         Spacer(Modifier.height(8.dp))
         Text(message!!, color = if (message!!.contains("created") || message!!.contains("copied") || message!!.contains("updated")) Color(0xFF17633D) else MaterialTheme.colorScheme.error, fontSize = 11.sp)
