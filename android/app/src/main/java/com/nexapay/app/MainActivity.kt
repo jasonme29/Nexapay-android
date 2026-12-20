@@ -362,6 +362,8 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
             Spacer(Modifier.height(14.dp))
             DemoWorkspacePanel(profile)
         } else {
+            UniversalMoneyPanel(api, token)
+            Spacer(Modifier.height(14.dp))
             PaymentProviderPanel(api, token, profile, onOpenCheckout = { url ->
                 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
             })
