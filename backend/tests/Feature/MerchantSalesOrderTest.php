@@ -161,7 +161,7 @@ class MerchantSalesOrderTest extends TestCase
                     'status' => 'SUCCESS',
                     'amount' => 5000000,
                     'currency' => 'ETB',
-                    'merchant_reference' => 'NXORDERPAYMENT0000001',
+                    'merchant_reference' => 'NX'.str_repeat('A', 18),
                 ],
             ], 200),
         ]);
@@ -172,6 +172,7 @@ class MerchantSalesOrderTest extends TestCase
         $orderId = $order->json('order.id');
         $this->actingAs($user, 'sanctum')->postJson('/api/v1/merchant/orders/'.$orderId.'/confirm')->assertOk();
 
+        Str::createRandomStringsUsing(fn (int $length): string => str_repeat('A', $length));
         $checkout = $this->actingAs($user, 'sanctum')->postJson('/api/v1/payments/checkout', [
             'amount_minor' => 5000000,
             'currency' => 'ETB',
@@ -183,18 +184,9 @@ class MerchantSalesOrderTest extends TestCase
             ->assertJsonPath('payment.status', 'checkout_pending');
         $paymentId = $checkout->json('payment.id');
         $merchantReference = $checkout->json('payment.merchant_reference');
+        $this->assertSame('NX'.str_repeat('A', 18), $merchantReference);
 
-        Http::fake([
-            'api.chapa.global/v2/payments/chapa-order-ref/verify' => Http::response([
-                'status' => 'success',
-                'data' => [
-                    'status' => 'SUCCESS',
-                    'amount' => 5000000,
-                    'currency' => 'ETB',
-                    'merchant_reference' => $merchantReference,
-                ],
-            ], 200),
-        ]);
+        Str::createRandomStringsNormally();
 
         $event = [
             'webhook_type' => 'payment',
