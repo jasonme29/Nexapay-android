@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Domain\Audit\AuditEventLogger;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -85,7 +86,7 @@ class LinkedAccountController extends Controller
         return response()->json(['providers' => $providers]);
     }
 
-    public function requestConnection(Request $request): JsonResponse
+    public function requestConnection(Request $request, AuditEventLogger $audit): JsonResponse
     {
         $data = $request->validate([
             'provider_code' => ['required', 'string', 'in:cbe,telebirr,mpesa,awash,dashen'],
@@ -120,7 +121,7 @@ class LinkedAccountController extends Controller
         ], 202);
     }
 
-    public function revoke(Request $request, string $accountId): JsonResponse
+    public function revoke(Request $request, string $accountId, AuditEventLogger $audit): JsonResponse
     {
         $updated = DB::table('linked_financial_accounts')
             ->where('id', $accountId)
