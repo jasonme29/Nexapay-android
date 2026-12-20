@@ -59,6 +59,10 @@ class MerchantQrTest extends TestCase
             ->assertJsonPath('payment_initiation_available', false);
 
         $this->assertStringContainsString('No payment has been initiated', $resolved->json('notice'));
+        $this->assertDatabaseHas('merchant_qr_codes', [
+            'id' => $created->json('qr_code.id'),
+            'scan_count' => 1,
+        ]);
     }
 
     public function test_tampered_qr_signature_is_rejected(): void
