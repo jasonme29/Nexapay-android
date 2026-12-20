@@ -3,7 +3,7 @@ import type { FormEvent } from "react";
 import { API_BASE, get, login, logout, me, patch, post } from "./api";
 import type { Profile } from "./api";
 
-type Section = "overview" | "universal" | "insights" | "payments" | "ledger" | "orders" | "inventory" | "staff" | "budgets" | "savings" | "safety" | "family" | "agreements" | "alerts";
+type Section = "overview" | "universal" | "insights" | "payments" | "ledger" | "orders" | "inventory" | "staff" | "budgets" | "savings" | "safety" | "family" | "agreements" | "alerts" | "audit";
 type Row = Record<string, unknown>;
 
 const nav: { id: Section; label: string; icon: string; roles?: string[] }[] = [
@@ -21,6 +21,7 @@ const nav: { id: Section; label: string; icon: string; roles?: string[] }[] = [
   { id: "family", label: "FamilyBank", icon: "⌂" },
   { id: "agreements", label: "Agreements", icon: "⇄" },
   { id: "alerts", label: "Alerts", icon: "♧" },
+  { id: "audit", label: "Audit trail", icon: "◷", roles: ["owner", "accountant", "auditor"] },
 ];
 
 const endpoints: Record<Exclude<Section, "overview">, string> = {
@@ -37,6 +38,7 @@ const endpoints: Record<Exclude<Section, "overview">, string> = {
   family: "family/spaces",
   agreements: "conditional-payments",
   alerts: "notifications",
+  audit: "audit/events",
 };
 
 function asRows(payload: unknown, section: Section): Row[] {
@@ -46,7 +48,7 @@ function asRows(payload: unknown, section: Section): Row[] {
     universal: "currencies", insights: "currencies",
     payments: "payments", ledger: "balances", orders: "orders", inventory: "products",
     staff: "staff", budgets: "budgets", savings: "goals", safety: "assessments",
-    family: "family_spaces", agreements: "transactions", alerts: "notifications",
+    family: "family_spaces", agreements: "transactions", alerts: "notifications", audit: "events",
   };
   const raw = value[key[section]];
   if (Array.isArray(raw)) return raw as Row[];
@@ -358,7 +360,7 @@ function SectionView({ section, data, busy, token, profile, onAction, onRefresh 
 }
 
 function RecordCard({ row, section, onAction }: { row: Row; section: Section; onAction: (row: Row, action: "confirm" | "cancel" | "read" | "pay") => void }) {
-  const primary = String(row.name || row.title || row.order_number || row.merchant_reference || row.account_code || row.category || row.currency || row.id || "Record");
+  const primary = String(row.name || row.title || row.event_type || row.order_number || row.merchant_reference || row.account_code || row.category || row.currency || row.id || "Record");
   const status = String(row.status || row.partner_funding_status || "");
   const important = ["amount_minor", "total_minor", "budget_amount_minor", "target_amount_minor", "current_balance_minor", "expenses_minor"].find(key => row[key] !== undefined);
   const currency = String(row.currency || "ETB");
