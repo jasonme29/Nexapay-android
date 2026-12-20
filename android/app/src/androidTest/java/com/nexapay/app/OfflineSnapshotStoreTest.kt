@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -27,6 +28,9 @@ class OfflineSnapshotStoreTest {
         val restored = store.read(api, userId, organizationId, "ledger/balances")
         assertEquals(payload, restored?.payload)
         assertEquals(savedAt, restored?.fetchedAt)
+        val cacheRoot = java.io.File(context.filesDir, "nexapay_offline_cache")
+        val storedBytes = cacheRoot.walkTopDown().filter { it.isFile }.flatMap { it.readBytes().asSequence() }.toList().toByteArray()
+        assertFalse(String(storedBytes, Charsets.UTF_8).contains(payload))
         assertNull(store.read(api, otherUserId, organizationId, "ledger/balances"))
         assertNull(store.read("https://another-api.example.test/api/v1/", userId, organizationId, "ledger/balances"))
         assertNull(store.read(api, userId, UUID.randomUUID().toString(), "ledger/balances"))
