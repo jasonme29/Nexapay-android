@@ -1,0 +1,39 @@
+name: NEXAPAY Web Admin CI
+
+on:
+  pull_request:
+    paths:
+      - "web-admin/**"
+      - ".github/workflows/web-admin.yml"
+  push:
+    branches: [main]
+    paths:
+      - "web-admin/**"
+      - ".github/workflows/web-admin.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web-admin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Typecheck and production build
+        env:
+          VITE_NEXAPAY_API_BASE_URL: https://api.example.com/api/v1/
+        run: npm run build
+      - name: Upload web admin build
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexapay-web-admin-dist
+          path: web-admin/dist
+          if-no-files-found: error
