@@ -55,15 +55,22 @@ private fun NexaRoot(api: NexaApi, sessions: SessionStore, apiBaseUrl: String, o
     var loading by remember { mutableStateOf(true) }
     var message by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+    val demoStore = remember(context) { DemoProfileStore(context) }
 
     LaunchedEffect(api) {
         loading = true
-        val token = sessions.token()
-        if (token != null) {
-            try { profile = api.me(token) } catch (e: Exception) {
-                if (e is ApiHttpException && e.statusCode == 401) sessions.clear()
-                profile = null
-                message = e.message ?: "Unable to load your account. Check the API connection and try again."
+        val savedDemo = demoStore.load()
+        if (savedDemo != null) {
+            profile = savedDemo
+        } else {
+            val token = sessions.token()
+            if (token != null) {
+                try { profile = api.me(token) } catch (e: Exception) {
+                    if (e is ApiHttpException && e.statusCode == 401) sessions.clear()
+                    profile = null
+                    message = e.message ?: "Unable to load your account. Check the API connection and try again."
+                }
             }
         }
         loading = false
@@ -72,13 +79,16 @@ private fun NexaRoot(api: NexaApi, sessions: SessionStore, apiBaseUrl: String, o
     if (loading) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
     } else if (profile == null) {
-        AuthScreen(api, sessions, apiBaseUrl, onApiBaseUrlChanged, onAuthenticated = { profile = it }, initialMessage = message)
+        AuthScreen(api, sessions, apiBaseUrl, onApiBaseUrlChanged, onAuthenticated = { if (it.isDemo) demoStore.save(it) else demoStore.clear(); profile = it }, initialMessage = message)
     } else {
         Dashboard(profile!!, api, sessions.token().orEmpty(), onLogout = {
             scope.launch {
                 val token = sessions.token()
-                try { if (token != null) api.logout(token) } catch (_: Exception) { }
+                if (profile?.isDemo != true) {
+                    try { if (token != null) api.logout(token) } catch (_: Exception) { }
+                }
                 sessions.clear()
+                demoStore.clear()
                 profile = null
             }
         })
@@ -350,8 +360,7 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                 Text("DEMO DATA ONLY · Changes are local to this session. Payments, ledger postings, staff invitations and server sync are disabled.", color = Color(0xFF76520A), fontSize = 12.sp, modifier = Modifier.padding(12.dp))
             }
             Spacer(Modifier.height(14.dp))
-            Text("Demo workspace", color = Ink, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
-            Text("This offline preview lets you inspect the dashboard without a Laravel server. Connect the live API to use real backend features.", color = Muted, fontSize = 12.sp)
+            DemoWorkspacePanel(profile)
         } else {
             PaymentProviderPanel(api, token, profile, onOpenCheckout = { url ->
                 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))

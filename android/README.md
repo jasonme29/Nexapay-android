@@ -58,3 +58,11 @@ Run `scripts/start-local-api.ps1` from PowerShell at the repository root. It sta
 This build provides API-backed authentication, profile/session management and the current payment-provider test checkout surface. It is not yet the complete 12-system NEXAPAY product. Real-money movement, custody, settlement and production provider access remain gated by legal, partner, security and operational approvals.
 
 GitHub Actions builds and uploads the installable debug APK.
+
+
+## Offline demo workspace (0.7.0)
+
+- Demo profile is stored locally so the demo session survives app restarts until the user signs out.
+- Sample dashboard includes synthetic balance and cash-flow cards, recent transactions, account summaries and monthly budget progress.
+- Demo figures are fictional; money movement, real account linking, provider settlement and server synchronization remain disabled in demo mode.
+- Switch to live API authentication to use the Laravel backend when the phone can reach it.
