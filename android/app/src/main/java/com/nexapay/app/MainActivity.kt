@@ -364,6 +364,10 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
         } else {
             UniversalMoneyPanel(api, token)
             Spacer(Modifier.height(14.dp))
+            if (profile.role in listOf("owner", "accountant", "auditor")) {
+                BudgetPanel(api, token, profile.role)
+                Spacer(Modifier.height(14.dp))
+            }
             SafePayPanel(api, token)
             Spacer(Modifier.height(14.dp))
             PaymentProviderPanel(api, token, profile, onOpenCheckout = { url ->
