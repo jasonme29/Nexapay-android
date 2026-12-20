@@ -1,4 +1,5 @@
 name: NEXAPAY verification
+# Re-run backend and Android checks for the merged Global QR foundation.
 
 on:
   pull_request:
