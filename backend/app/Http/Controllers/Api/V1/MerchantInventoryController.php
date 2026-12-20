@@ -49,6 +49,14 @@ class MerchantInventoryController extends Controller
             'low_stock_threshold' => ['sometimes', 'integer', 'min:0', 'max:1000000'],
         ]);
 
+        $duplicateSku = DB::table('merchant_products')
+            ->where('organization_id', $request->user()->organization_id)
+            ->where('sku', trim($data['sku']))
+            ->exists();
+        if ($duplicateSku) {
+            throw ValidationException::withMessages(['sku' => ['This SKU already exists in your organization.']]);
+        }
+
         $id = (string) Str::uuid();
         DB::transaction(function () use ($data, $request, $id): void {
             DB::table('merchant_products')->insert([
@@ -94,7 +102,7 @@ class MerchantInventoryController extends Controller
             'reference' => ['nullable', 'string', 'max:120'],
             'note' => ['nullable', 'string', 'max:200'],
         ]);
-        if ($data['quantity'] === 0) {
+        if ($data['quantity'] === 0 && $data['movement_type'] !== 'set_count') {
             throw ValidationException::withMessages(['quantity' => ['Quantity must be greater than zero.']]);
         }
 
