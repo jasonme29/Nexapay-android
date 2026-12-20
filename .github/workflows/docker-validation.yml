@@ -1,0 +1,40 @@
+name: Docker deployment validation
+
+on:
+  pull_request:
+    paths:
+      - "docker-compose.yml"
+      - ".env.compose.example"
+      - "backend/Dockerfile"
+      - "backend/.dockerignore"
+      - "backend/.env.docker.example"
+      - "backend/docker/**"
+      - ".github/workflows/docker-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "docker-compose.yml"
+      - ".env.compose.example"
+      - "backend/Dockerfile"
+      - "backend/.dockerignore"
+      - "backend/.env.docker.example"
+      - "backend/docker/**"
+      - ".github/workflows/docker-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare example-only environment files
+        run: |
+          cp .env.compose.example .env
+          cp backend/.env.docker.example backend/.env.docker
+          sed -i 's/^APP_KEY=$/APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=/' backend/.env.docker
+      - name: Validate Compose configuration
+        run: docker compose config --quiet
+      - name: Build API image
+        run: docker compose build app
