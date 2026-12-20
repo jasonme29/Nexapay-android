@@ -635,6 +635,7 @@ internal class NexaApi(baseUrl: String) {
     private fun get(path: String, token: String, allowCacheFallback: Boolean = true): JSONObject {
         val cacheable = path in CACHEABLE_PATHS
         try {
+            requireConfigured()
             val result = execute(Request.Builder().url(base + path).header("Authorization", "Bearer $token").get().build())
             if (cacheable) {
                 val userId = cacheUserId
