@@ -54,6 +54,7 @@ internal data class BudgetLine(val category: String, val budgetMinor: Long, val 
 internal data class BudgetPlan(val id: String, val name: String, val currency: String, val start: String, val end: String, val lines: List<BudgetLine>)
 internal data class SavingsGoal(val id: String, val name: String, val category: String, val targetMinor: Long, val currentMinor: Long, val remainingMinor: Long, val currency: String, val targetDate: String?, val estimatedDate: String?)
 internal data class MerchantProduct(val id: String, val sku: String, val name: String, val unitPriceMinor: Long, val currency: String, val quantity: Long, val lowStockThreshold: Long, val stockStatus: String)
+internal data class DeviceSession(val id: String, val deviceName: String, val createdAt: String, val lastUsedAt: String?, val current: Boolean)
 internal data class SafePayAssessment(val id: String, val score: Int, val level: String, val signals: List<String>, val recipientVerification: String, val explanation: String, val nextStep: String)
 
 internal class NexaApi(baseUrl: String) {
@@ -73,7 +74,7 @@ internal class NexaApi(baseUrl: String) {
     }
 
     suspend fun login(email: String, password: String): Pair<String, AccountProfile> = request {
-        val body = JSONObject().put("email", email.trim()).put("password", password).put("device_name", "NEXAPAY Android").toString()
+        val body = JSONObject().put("email", email.trim()).put("password", password).put("device_name", "NEXAPAY Android - ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}").toString()
         val result = post("auth/login", body)
         result.getString("token") to profile(result.getJSONObject("user"))
     }
@@ -81,7 +82,8 @@ internal class NexaApi(baseUrl: String) {
     suspend fun register(name: String, display: String, legal: String, email: String, password: String, confirmation: String): Pair<String, AccountProfile> = request {
         val organization = JSONObject().put("display_name", display.trim()).put("legal_name", legal.trim())
         val body = JSONObject().put("organization", organization).put("name", name.trim())
-            .put("email", email.trim()).put("password", password).put("password_confirmation", confirmation).toString()
+            .put("email", email.trim()).put("password", password).put("password_confirmation", confirmation)
+            .put("device_name", "NEXAPAY Android - ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}").toString()
         val result = post("auth/register", body)
         result.getString("token") to profile(result.getJSONObject("user"))
     }
@@ -301,6 +303,26 @@ internal class NexaApi(baseUrl: String) {
     suspend fun moveMerchantStock(token: String, productId: String, movementType: String, quantity: Long) = request {
         val body = JSONObject().put("movement_type", movementType).put("quantity", quantity).toString()
         post("merchant/products/$productId/movements", body, token)
+    }
+
+    suspend fun deviceSessions(token: String): List<DeviceSession> = request {
+        val rows = get("auth/sessions", token).getJSONArray("sessions")
+        (0 until rows.length()).map { index ->
+            val item = rows.getJSONObject(index)
+            DeviceSession(item.optString("id"), item.optString("device_name"), item.optString("created_at"),
+                item.optString("last_used_at").takeIf { it.isNotBlank() && it != "null" }, item.optBoolean("is_current"))
+        }
+    }
+
+    suspend fun revokeDeviceSession(token: String, sessionId: String) = request {
+        val request = Request.Builder().url(base + "auth/sessions/" + sessionId)
+            .header("Authorization", "Bearer $token").delete().build()
+        execute(request)
+        Unit
+    }
+
+    suspend fun revokeOtherDeviceSessions(token: String) = request {
+        post("auth/sessions/revoke-others", "{}", token)
     }
 
     suspend fun createCheckout(token: String, amountMinor: Long, firstName: String, lastName: String, email: String): PaymentCheckout = request {

@@ -23,6 +23,7 @@ class AuthController extends Controller
             'name' => ['required', 'string', 'max:160'],
             'email' => ['required', 'string', 'email:rfc', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:12', 'confirmed'],
+            'device_name' => ['nullable', 'string', 'max:100'],
         ]);
 
         [$organization, $user] = DB::transaction(function () use ($data): array {
@@ -45,7 +46,7 @@ class AuthController extends Controller
             return [$organization, $user];
         });
 
-        $token = $user->createToken('nexapay-android')->plainTextToken;
+        $token = $user->createToken($data['device_name'] ?? 'nexapay-android')->plainTextToken;
 
         return response()->json([
             'message' => 'Organization account created.',
@@ -97,6 +98,55 @@ class AuthController extends Controller
         $request->user()->currentAccessToken()?->delete();
 
         return response()->json(['message' => 'Session ended.']);
+    }
+
+    public function sessions(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $currentId = $user->currentAccessToken()?->getKey();
+        $sessions = DB::table('personal_access_tokens')
+            ->where('tokenable_type', $user->getMorphClass())
+            ->where('tokenable_id', $user->id)
+            ->orderByDesc('last_used_at')
+            ->orderByDesc('created_at')
+            ->get(['id', 'name', 'created_at', 'last_used_at', 'expires_at'])
+            ->map(fn (object $session): array => [
+                'id' => $session->id,
+                'device_name' => $session->name,
+                'created_at' => $session->created_at,
+                'last_used_at' => $session->last_used_at,
+                'expires_at' => $session->expires_at,
+                'is_current' => (string) $session->id === (string) $currentId,
+            ]);
+
+        return response()->json(['sessions' => $sessions]);
+    }
+
+    public function revokeSession(Request $request, string $sessionId): JsonResponse
+    {
+        $deleted = DB::table('personal_access_tokens')
+            ->where('id', $sessionId)
+            ->where('tokenable_type', $request->user()->getMorphClass())
+            ->where('tokenable_id', $request->user()->id)
+            ->delete();
+
+        abort_unless($deleted > 0, 404, 'Session not found.');
+
+        return response()->json(['message' => 'Selected session revoked.']);
+    }
+
+    public function revokeOtherSessions(Request $request): JsonResponse
+    {
+        $currentId = $request->user()->currentAccessToken()?->getKey();
+        $query = DB::table('personal_access_tokens')
+            ->where('tokenable_type', $request->user()->getMorphClass())
+            ->where('tokenable_id', $request->user()->id);
+        if ($currentId !== null) {
+            $query->where('id', '<>', $currentId);
+        }
+        $deleted = $query->delete();
+
+        return response()->json(['message' => 'Other sessions revoked.', 'revoked_count' => $deleted]);
     }
 
     private function userPayload(User $user, Organization $organization): array
