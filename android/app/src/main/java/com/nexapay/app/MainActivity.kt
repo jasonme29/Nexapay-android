@@ -407,8 +407,13 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                 }
                 4 -> {
                     if (profile.isDemo) DemoFeatureNotice("Business management requires a live NEXAPAY API connection.")
-                    else if (profile.role == "owner") StaffManagementPanel(api, token)
-                    else Text("Staff administration is available to organization owners.", color = Muted)
+                    else {
+                        MerchantInventoryPanel(api, token, profile.role)
+                        if (profile.role == "owner") {
+                            Spacer(Modifier.height(14.dp))
+                            StaffManagementPanel(api, token)
+                        }
+                    }
                 }
             }
         }
