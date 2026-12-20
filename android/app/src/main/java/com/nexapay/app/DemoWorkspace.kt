@@ -45,7 +45,7 @@ internal fun DemoWorkspacePanel(profile: AccountProfile) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
             listOf("Overview", "Transactions", "Accounts", "Budgets").forEach {
                 TextButton(onClick = { tab = it }, contentPadding = PaddingValues(horizontal = 4.dp)) {
-                    Text(it, color = if (tab == it) Navy else Muted, fontSize = 10.sp, fontWeight = if (tab == it) FontWeight.Bold else FontWeight.Normal)
+                    Text(it, color = if (tab == it) DemoNavy else DemoMuted, fontSize = 10.sp, fontWeight = if (tab == it) FontWeight.Bold else FontWeight.Normal)
                 }
             }
         }
@@ -106,7 +106,7 @@ private fun TransactionRow(item: SampleTransaction) {
             Text(item.name, color = DemoInk, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
             Text(item.detail, color = DemoMuted, fontSize = 10.sp)
         }
-        Text(item.amount, color = if (item.incoming) Color(0xFF187447) else Ink, fontWeight = FontWeight.SemiBold, fontSize = 11.sp)
+        Text(item.amount, color = if (item.incoming) Color(0xFF187447) else DemoInk, fontWeight = FontWeight.SemiBold, fontSize = 11.sp)
     }
     HorizontalDivider(color = Color(0xFFE7ECF1))
 }
