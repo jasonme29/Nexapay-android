@@ -428,6 +428,8 @@ private fun Dashboard(profile: AccountProfile, api: NexaApi, token: String, onLo
                     else {
                         MerchantInventoryPanel(api, token, profile.role)
                         Spacer(Modifier.height(14.dp))
+                        MerchantContactsPanel(api, token, profile.role)
+                        Spacer(Modifier.height(14.dp))
                         MerchantSalesOrderPanel(api, token, profile, onOpenCheckout = { url ->
                             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                         })
