@@ -119,7 +119,7 @@ internal class NexaApi(baseUrl: String) {
         synced
     }
 
-    private val base = baseUrl.trim().trimEnd('/') + "/"
+    private val base = baseUrl.trim().let { if (it.isBlank()) "" else it.trimEnd('/') + "/" }
     private val host = runCatching { java.net.URI(base).host ?: "unknown host" }.getOrDefault("unknown host")
     private val client = OkHttpClient.Builder()
         .connectTimeout(12, TimeUnit.SECONDS)
@@ -618,7 +618,20 @@ internal class NexaApi(baseUrl: String) {
         catch (error: SocketTimeoutException) { throw IOException("Connection to '$host' timed out. Check the server and network, then test the API address again.", error) }
     }
 
-    private fun getPublic(path: String): JSONObject = execute(Request.Builder().url(base + path).get().build())
+    private fun requireConfigured() {
+        val uri = runCatching { java.net.URI(base) }.getOrNull()
+        if (uri == null || uri.host.isNullOrBlank() || uri.scheme !in setOf("http", "https")) {
+            throw IOException("NEXAPAY API address is not configured. Enter a reachable server URL in API connection settings.")
+        }
+        if (!BuildConfig.DEBUG && uri.scheme != "https") {
+            throw IOException("Production NEXAPAY connections require HTTPS.")
+        }
+    }
+
+    private fun getPublic(path: String): JSONObject {
+        requireConfigured()
+        return execute(Request.Builder().url(base + path).get().build())
+    }
     private fun get(path: String, token: String, allowCacheFallback: Boolean = true): JSONObject {
         val cacheable = path in CACHEABLE_PATHS
         try {
@@ -667,12 +680,14 @@ internal class NexaApi(baseUrl: String) {
     }
 
     private fun post(path: String, body: String, token: String? = null): JSONObject {
+        requireConfigured()
         val builder = Request.Builder().url(base + path).post(body.toRequestBody(jsonType))
         if (token != null) builder.header("Authorization", "Bearer $token")
         return execute(builder.build())
     }
 
     private fun patch(path: String, body: String, token: String): JSONObject {
+        requireConfigured()
         val request = Request.Builder().url(base + path)
             .header("Authorization", "Bearer $token")
             .patch(body.toRequestBody(jsonType))
