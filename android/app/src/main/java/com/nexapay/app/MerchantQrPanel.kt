@@ -2,6 +2,9 @@ package com.nexapay.app
 
 import android.graphics.Bitmap
 import android.graphics.Color as AndroidColor
+import androidx.activity.compose.rememberLauncherForActivityResult
+import com.journeyapps.barcodescanner.ScanContract
+import com.journeyapps.barcodescanner.ScanOptions
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -29,6 +32,7 @@ internal fun MerchantQrPanel(api: NexaApi, token: String, role: String) {
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var notice by remember { mutableStateOf<String?>(null) }
+    var resolved by remember { mutableStateOf<ResolvedMerchantQr?>(null) }
     val scope = rememberCoroutineScope()
     val canWrite = role in listOf("owner", "accountant")
 
@@ -42,6 +46,20 @@ internal fun MerchantQrPanel(api: NexaApi, token: String, role: String) {
         }
     }
 
+    val scanner = rememberLauncherForActivityResult(ScanContract()) { result ->
+        val payload = result.contents
+        if (!payload.isNullOrBlank()) {
+            scope.launch {
+                loading = true
+                error = null
+                resolved = null
+                try { resolved = api.resolveMerchantQr(token, payload) }
+                catch (e: Exception) { error = e.message ?: "This QR could not be resolved." }
+                finally { loading = false }
+            }
+        }
+    }
+
     LaunchedEffect(token) { refresh() }
 
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color.White)) {
@@ -52,6 +70,35 @@ internal fun MerchantQrPanel(api: NexaApi, token: String, role: String) {
                     Text("Signed NEXAPAY merchant request codes", color = Color(0xFF718096), fontSize = 11.sp)
                 }
                 TextButton(onClick = ::refresh, enabled = !loading) { Text("Refresh") }
+            }
+            OutlinedButton(
+                enabled = !loading,
+                onClick = {
+                    val options = ScanOptions()
+                    options.setDesiredBarcodeFormats(ScanOptions.QR_CODE)
+                    options.setPrompt("Scan a NEXAPAY merchant request QR")
+                    options.setBeepEnabled(false)
+                    options.setOrientationLocked(false)
+                    scanner.launch(options)
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Scan merchant QR") }
+            resolved?.let { item ->
+                Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFEFF6F5))) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Text("QR request resolved", color = Color(0xFF17633D), fontWeight = FontWeight.SemiBold)
+                        Text(item.merchantName, color = Color(0xFF17212F), fontWeight = FontWeight.Bold)
+                        Text(
+                            if (item.amountMinor == null) "Variable amount · ${item.currency}"
+                            else "${item.currency} ${NumberFormat.getNumberInstance(Locale.US).format(item.amountMinor / 100.0)}",
+                            color = Color(0xFF17212F)
+                        )
+                        item.description?.let { Text(it, color = Color(0xFF718096), fontSize = 12.sp) }
+                        item.reference?.let { Text("Reference: $it", color = Color(0xFF718096), fontSize = 11.sp) }
+                        Text(item.notice, color = Color(0xFF8A5A1F), fontSize = 10.sp)
+                        Text("No payment was initiated.", color = Color(0xFF8A5A1F), fontWeight = FontWeight.SemiBold, fontSize = 11.sp)
+                    }
+                }
             }
             if (canWrite) {
                 OutlinedTextField(
