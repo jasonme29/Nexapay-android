@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BudgetController;
 use App\Http\Controllers\Api\V1\LedgerController;
 use App\Http\Controllers\Api\V1\MerchantInventoryController;
+use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\LinkedAccountController;
 use App\Http\Controllers\Api\V1\PaymentController;
 use App\Http\Controllers\Api\V1\SafePayController;
@@ -43,6 +44,9 @@ Route::prefix('v1')->group(function (): void {
         Route::patch('/staff/{userId}/status', [StaffController::class, 'updateStatus']);
 
         Route::get('/providers', [PaymentController::class, 'providers']);
+        Route::get('/notifications', [NotificationController::class, 'index']);
+        Route::patch('/notifications/{notificationId}/read', [NotificationController::class, 'markRead']);
+        Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead'])->middleware('throttle:20,1');
         Route::get('/merchant/products', [MerchantInventoryController::class, 'index']);
         Route::post('/merchant/products', [MerchantInventoryController::class, 'store'])->middleware('throttle:20,1');
         Route::post('/merchant/products/{productId}/movements', [MerchantInventoryController::class, 'moveStock'])->middleware('throttle:30,1');
