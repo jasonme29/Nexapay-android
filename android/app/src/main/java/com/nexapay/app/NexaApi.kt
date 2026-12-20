@@ -624,6 +624,6 @@ internal class NexaApi(baseUrl: String) {
 
     private fun profile(user: JSONObject): AccountProfile {
         val org = user.getJSONObject("organization")
-        return AccountProfile(user.getString("name"), user.getString("email"), user.getString("role"), org.getString("display_name"), org.getString("default_currency"))
+        return AccountProfile(user.getString("name"), user.getString("email"), user.getString("role"), org.getString("display_name"), org.getString("default_currency"), id = user.optString("id"), organizationId = org.optString("id"))
     }
 }
