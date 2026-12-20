@@ -9,7 +9,7 @@ NEXAPAY is an Ethiopia-first financial operating system in active development, d
 Merged and verified on `main`:
 
 - **Laravel backend:** organization and staff administration, Sanctum sessions, owner-issued single-use device activation codes, 90-day revocable device tokens, tenant-scoped receivables ledger, double-entry ledger APIs, payment intents and Chapa test checkout.
-- **Android app:** Kotlin/Jetpack Compose 0.8.0; no demo profiles or fabricated financial data; no visible password login/registration; owner-managed staff onboarding and one-time device activation; encrypted session storage; configurable API URL and health check for LAN/HTTPS access; organization dashboard; MerchantOS sales, inventory and receivables; Chapa test checkout; ledger, Universal Money, SafePay, SmartPay, FamilyBank, savings, conditional-payment and notification workspaces.
+- **Android app:** Kotlin/Jetpack Compose 0.8.0; no demo profiles or fabricated financial data; no visible password login/registration; owner-managed staff onboarding and one-time device activation; encrypted session storage; configurable API URL and health check for LAN/HTTPS access; organization dashboard; MerchantOS sales, inventory, receivables and signed internal merchant QR generation/scanning; Chapa test checkout; ledger, Universal Money, SafePay, SmartPay, FamilyBank, savings, conditional-payment and notification workspaces.
 - **Local device testing:** Windows PowerShell launcher starts a local SQLite development API and prints the computer's LAN IP for a physical Android phone on the same Wi-Fi.
 - **Provider integration:** Chapa API v2 hosted checkout is test-mode only. telebirr, M-PESA, AddisPay, Fayda, Firebase FCM, SMS and FX services have disabled configuration placeholders where merchant credentials, partner onboarding or verified API contracts are unavailable.
 
@@ -29,6 +29,7 @@ Merged and verified on `main`:
 - PR #93: Offline demo authentication — merged; backend and Android CI passed.
 - PR #94: Persistent offline demo financial workspace — historical milestone, now superseded by demo removal.
 - PR #133: Remove demo/password onboarding; add secure device activation, owner-managed staff creation and MerchantOS receivables — merged; backend and Android CI passed; Android 0.8.0 debug APK artifact generated.
+- PR #134: Add signed internal merchant QR generation/resolution and Android QR display — merged. QR scanner UI and QR-specific automated verification are being finalized.
 
 CI evidence is automated test/build evidence only. It is not independent QA, penetration testing, security certification, accounting approval, provider certification, legal clearance or production readiness.
 
