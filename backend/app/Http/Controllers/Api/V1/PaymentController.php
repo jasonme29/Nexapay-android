@@ -178,10 +178,13 @@ class PaymentController extends Controller
 
     public function show(Request $request, string $paymentId): JsonResponse
     {
-        $payment = DB::table('payment_intents')
+        $query = DB::table('payment_intents')
             ->where('id', $paymentId)
-            ->where('organization_id', $request->user()->organization_id)
-            ->first();
+            ->where('organization_id', $request->user()->organization_id);
+        if (!in_array($request->user()->role, ['owner', 'accountant', 'auditor'], true)) {
+            $query->where('created_by', $request->user()->id);
+        }
+        $payment = $query->first();
 
         abort_if(!$payment, 404);
 
