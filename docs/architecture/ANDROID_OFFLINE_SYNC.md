@@ -1,78 +1,70 @@
 # Android offline data and synchronization architecture
 
-**Status:** Architecture baseline for subsequent implementation. The 0.7.0 demo workspace is local-only and is not a synchronization client.
+**Status:** Encrypted read-only offline snapshots and WorkManager refresh are implemented. Offline financial mutations are deliberately not supported.
 
-## 1. Two isolated data domains
+## 1. Isolated data domains
 
 ### Demo domain
-- Uses synthetic, hard-coded account, transaction, cash-flow and budget examples.
-- The demo profile is stored in a device-local preference namespace.
-- Demo records must never be uploaded, exported as customer records, or merged into a live tenant.
-- Signing out clears the local demo profile. Clearing app storage removes the sample profile.
+- Demo mode is opt-in; live API mode is the default.
+- Demo uses synthetic examples and a separate local profile namespace.
+- Demo records are never uploaded or merged into live tenant data.
 - Demo mode cannot initiate payments, create ledger postings, invite staff or trigger provider callbacks.
 
 ### Live domain
 - Uses the authenticated Laravel API and tenant-scoped server records.
-- Server is authoritative for identity, roles, account ownership, ledger postings, payment state and audit history.
-- Android's encrypted session store protects live bearer credentials.
-- A cached record must be visibly identified as cached/stale when the API cannot be reached. A cached balance must never be presented as a current provider-confirmed balance.
+- The server remains authoritative for identity, roles, ownership, ledger postings, payment state and audit history.
+- The encrypted session store retains the bearer token and the authenticated user/organization IDs.
+- Offline snapshots are keyed by API host, user ID, organization ID and endpoint. A tenant or API-host change cannot read another cache namespace.
 
-## 2. Planned local data layer
+## 2. Encrypted local snapshot store
 
-Before enabling offline live-data access, add Room with versioned migrations and explicit tenant partitioning. Candidate read models:
-- CachedOrganization
-- CachedLedgerAccount
-- CachedJournalEntry
-- CachedPaymentIntent
-- SyncCheckpoint
+- Selected read-only GET responses are stored as AES-256-GCM encrypted files in app-private storage.
+- The non-exportable AES key is generated and held by Android Keystore.
+- Each encrypted envelope includes API base URL, user ID, organization ID, endpoint, fetch timestamp and JSON payload. These values are authenticated by the GCM tag.
+- Cache files are written through a temporary file and renamed after a successful flush.
+- Snapshots older than seven days are discarded.
+- Sign-out clears the user's organization cache and cancels that user's scheduled work.
+- The cache does not store access tokens, bank credentials, PINs, OTPs or provider secrets.
+- The cache is encrypted at rest, but it remains sensitive financial data and is visible to the authenticated app while unlocked.
 
-Every cached row must include tenant ID, server record ID, server updated_at/version, cached_at, and a freshness state. Never store bank credentials, PINs, OTPs, provider secrets or raw authentication tokens in Room.
-
-Use encrypted Android storage for session material. Use Android Keystore-backed keys for any field-level encryption required by the threat model. Apply retention and wipe-on-logout rules to all tenant caches.
+The cache currently covers authenticated profile, provider status, staff, ledger accounts/balances/transactions, payments, merchant products/orders, budgets, savings goals, notifications, linked-account summaries, family spaces, conditional payments, SafePay assessments, SmartPay spending and audit events.
 
 ## 3. Synchronization policy
 
-- Use WorkManager for constrained, retryable background refresh; also refresh on foreground entry and explicit user request.
-- Prefer cursor-based incremental reads with server-issued cursors and stable ordering.
-- Use bounded exponential backoff with jitter for transient network failures; do not retry authorization failures indefinitely.
-- The server remains authoritative. Client timestamps must not overwrite server financial state.
-- Apply tenant and role checks on every server request; local UI gating is not authorization.
-- A cache miss or stale cache must never be represented as a successful live read.
+- WorkManager performs an immediate refresh after live authentication and a constrained periodic refresh every six hours.
+- Refresh requires network connectivity and a device that is not in battery-low state.
+- Before refreshing data, the worker calls the authenticated profile endpoint and verifies that the returned user and organization IDs match the work request.
+- Role-forbidden and unavailable optional endpoints are skipped; authentication failures stop the work.
+- Network and server failures use WorkManager retry/backoff. The app does not treat a cached response as a successful live response.
+- A cached response is used only for an allow-listed GET endpoint when the network fails or the server returns a 5xx response. Authorization errors (401/403) never fall back to cache.
+- The dashboard labels cached data with its endpoint and last-fetch time.
+
+This is currently full-snapshot refresh, not cursor-based incremental synchronization. It should be upgraded to server-issued cursors/versions as data volumes grow.
 
 ## 4. Mutation and financial safety
 
-Do not create a generic offline queue for money movement. Payment initiation, transfer, withdrawal, refund, journal posting, beneficiary changes and staff permission changes require online authorization and server-side validation.
+No offline mutation queue exists. Payment initiation, transfer, withdrawal, refund, journal posting, inventory movements, beneficiary changes, staff permission changes and all other POST/PATCH/DELETE operations require a live server connection.
 
-If future non-financial draft mutations are queued, each item must have:
-- UUID idempotency key generated once on the device;
-- tenant and authenticated actor binding;
-- action type and schema version;
-- creation time and expiry;
-- explicit user-visible pending state;
-- server acknowledgement and terminal result;
-- deterministic handling of duplicate delivery and conflict responses.
+A failed money-moving request is never queued or marked as completed offline. The client must query the authoritative server/provider status when the outcome is uncertain.
 
-A queued request must not be described as paid, settled, posted or completed until the authoritative server/provider state confirms it. Unknown outcomes must be reconciled by idempotency key before retrying.
-
-## 5. Conflict rules
+## 5. Conflict and tenant rules
 
 - Server financial facts are immutable from the client perspective.
-- For editable non-financial preferences, use explicit version checks and surface conflicts instead of silent last-write-wins.
-- Never merge two journal entries, payment intents or settlement records by field-level overwrite.
-- Tenant switch and sign-out must cancel workers, clear tenant-scoped caches and invalidate stale cursors.
-- Background jobs must verify the current session/tenant before each network operation.
+- Cached responses are read-only.
+- Background work verifies the authenticated identity and organization before caching.
+- Cache keys include the API host and tenant identity.
+- Sign-out wipes the tenant cache and cancels unique periodic and immediate work.
+- An expired or revoked token does not authorize access to cached data after the API returns 401.
+- Local UI gating is not a substitute for server authorization.
 
-## 6. Release gates
+## 6. Remaining release gates
 
-Before live offline synchronization is enabled:
-1. Implement Room schema, migrations and tenant-isolation tests.
-2. Implement authenticated incremental read endpoints and cursor semantics.
-3. Add WorkManager refresh with cancellation and backoff tests.
-4. Add idempotency and duplicate-delivery tests for every supported mutation.
-5. Test logout, tenant switching, expired credentials, clock skew, process death and partial network loss.
-6. Obtain independent security and accounting review for any financial-data cache or mutation flow.
-7. Keep all money-moving operations online-only unless a specific rail and operating model has been separately approved.
+1. Add cursor-based incremental reads and explicit server version metadata.
+2. Expand instrumentation coverage to cache corruption, key invalidation, expiry, process death, tenant switching and partial network loss.
+3. Test WorkManager retry/cancellation behavior across device reboot and app upgrades.
+4. Complete independent mobile security review and data-retention review.
+5. Keep all money-moving operations online-only unless a specific rail and operating model is separately approved.
 
-## 7. Current verified state
+## 7. Verified implementation boundary
 
-Android 0.7.0 has a persistent local demo profile and static synthetic dashboard examples. It does not yet have Room, WorkManager, a live-data cache, an offline mutation queue or live synchronization. Those are explicit future implementation items, not claimed capabilities.
+The app now supports encrypted, tenant-isolated read-only snapshots for selected live GET endpoints and scheduled background refresh. It does not support offline payments, offline journal posting, offline stock movement or conflict-resolving offline writes. No Room database or generic offline mutation queue is currently implemented.
