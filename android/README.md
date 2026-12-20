@@ -39,6 +39,7 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`.
 ## Staff invitation behavior
 - The owner creates an invitation for a cashier, accountant or auditor.
 - The API returns a one-time token valid for 48 hours. The app displays it for copying; the owner must share it through a secure channel.
+- Invitees can accept a token from the sign-in screen, set their password, and join the invited organization.
 - The current backend does not send invitation email/SMS. Delivery is not claimed as connected.
 
 ## Local Windows API for physical-device testing
