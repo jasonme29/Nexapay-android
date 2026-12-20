@@ -50,6 +50,8 @@ internal data class LinkedProvider(val code: String, val name: String, val integ
 internal data class LinkedFinancialAccount(val id: String, val providerCode: String, val providerName: String, val label: String, val maskedIdentifier: String?, val status: String, val balanceStatus: String)
 internal data class SpendingCategory(val name: String, val amountMinor: Long)
 internal data class SpendingSummary(val currency: String, val incomeMinor: Long, val expensesMinor: Long, val netMinor: Long, val categories: List<SpendingCategory>, val from: String, val to: String)
+internal data class BudgetLine(val category: String, val budgetMinor: Long, val actualMinor: Long, val remainingMinor: Long)
+internal data class BudgetPlan(val id: String, val name: String, val currency: String, val start: String, val end: String, val lines: List<BudgetLine>)
 internal data class SafePayAssessment(val id: String, val score: Int, val level: String, val signals: List<String>, val recipientVerification: String, val explanation: String, val nextStep: String)
 
 internal class NexaApi(baseUrl: String) {
@@ -233,6 +235,27 @@ internal class NexaApi(baseUrl: String) {
             SpendingSummary(item.optString("currency"), item.optLong("income_minor"), item.optLong("expenses_minor"),
                 item.optLong("net_minor"), categories, period.optString("from"), period.optString("to"))
         }
+    }
+
+    suspend fun budgets(token: String): List<BudgetPlan> = request {
+        val rows = get("budgets", token).getJSONArray("budgets")
+        (0 until rows.length()).map { index ->
+            val item = rows.getJSONObject(index)
+            val lineRows = item.optJSONArray("lines") ?: org.json.JSONArray()
+            val lines = (0 until lineRows.length()).map { n ->
+                val line = lineRows.getJSONObject(n)
+                BudgetLine(line.optString("category"), line.optLong("budget_amount_minor"), line.optLong("actual_amount_minor"), line.optLong("remaining_minor"))
+            }
+            BudgetPlan(item.optString("id"), item.optString("name"), item.optString("currency"),
+                item.optString("period_start"), item.optString("period_end"), lines)
+        }
+    }
+
+    suspend fun createBudget(token: String, name: String, currency: String, start: String, end: String, accountId: String, amountMinor: Long) = request {
+        val lines = org.json.JSONArray().put(JSONObject().put("ledger_account_id", accountId).put("budget_amount_minor", amountMinor))
+        val body = JSONObject().put("name", name.trim()).put("currency", currency)
+            .put("period_start", start).put("period_end", end).put("lines", lines).toString()
+        post("budgets", body, token)
     }
 
     suspend fun createCheckout(token: String, amountMinor: Long, firstName: String, lastName: String, email: String): PaymentCheckout = request {

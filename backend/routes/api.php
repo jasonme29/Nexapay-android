@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\BudgetController;
 use App\Http\Controllers\Api\V1\LedgerController;
 use App\Http\Controllers\Api\V1\LinkedAccountController;
 use App\Http\Controllers\Api\V1\PaymentController;
@@ -37,6 +38,8 @@ Route::prefix('v1')->group(function (): void {
         Route::patch('/staff/{userId}/status', [StaffController::class, 'updateStatus']);
 
         Route::get('/providers', [PaymentController::class, 'providers']);
+        Route::get('/budgets', [BudgetController::class, 'index']);
+        Route::post('/budgets', [BudgetController::class, 'store'])->middleware('throttle:20,1');
         Route::get('/universal-money/providers', [LinkedAccountController::class, 'providers']);
         Route::get('/universal-money/accounts', [LinkedAccountController::class, 'index']);
         Route::post('/universal-money/accounts', [LinkedAccountController::class, 'requestConnection'])->middleware('throttle:10,1');
